@@ -106,3 +106,13 @@ ponder hits and misses, process reuse across variants, a lost submission,
 process cleanup and reconnection. Fixture dependencies on this M2 were
 Python 3.12.4, chess 1.11.2, PyYAML 6.0.3, requests 2.34.2, backoff 2.2.1
 and rich 15.0.0. The engine has no Python runtime dependency.
+
+On the M2, the v0-search protocol build analyzed eight mixed standard/960
+positions at depth five and MultiPV=4. After warmup, five alternating
+timing batches took a median 1.688 s with one thread and 1.010 s with two
+threads (1.67× speedup). All four ranked scores agreed in every position
+and all PVs replayed legally. The two workers searched 10,589,071 nodes
+per batch versus 10,412,747 with one. An independent single-PV probe found
+less depth with the split-root implementation, so this analysis speedup
+has no implied match Elo. Two-thread idle and parked-ponder samples used
+0.0069 s and 0.0049 s of total process CPU over ten seconds, including setup.

@@ -268,6 +268,13 @@ def exercises(engine, trace, repetitions):
                         break
                     replay_pv(normal, line)
                     assert int(line.split(" nodes ")[1].split()[0]) <= cap
+        p.send("setoption name Clear Hash")
+        p.send("go ponder wtime 9000 btime 9000 depth 12")
+        _, before = p.recv("info depth 2 ", normal)
+        hit = p.send("ponderhit")
+        _, after = p.recv("info depth 4 ", normal)
+        assert int(after.split(" nodes ")[1].split()[0]) > int(before.split(" nodes ")[1].split()[0])
+        assert p.finish(normal, clock_from=hit) < 1.1
         p.send("setoption name UCI_Chess960 value true")
         p.send("position fen " + variant.fen(shredder=True))
         p.send("go ponder depth 3 searchmoves f1g1 f1e1")
