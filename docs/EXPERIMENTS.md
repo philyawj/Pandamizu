@@ -226,3 +226,21 @@ Kiwipete, depth capped at ten) reached completed depths nine and eight,
 triggering 55 deep verifications. These instrumented runs diagnose activation;
 equal-time matches use the clean, frozen Release binaries. The local
 profiles and annotated counts are in .local/session3/profile.
+
+**H1 confirmation inconclusive.** The 60 fresh pairs at 10+0.1 finished
+56/25/39, 57.08%, +49.6 Elo (paired 95% −2.9 to +104.4), bins
+4/11/22/10/13, 13,964 legal plies, zero faults. The interval includes
+even. Retain v0 as validated strength control. The runner completed all
+120 games before its shell reported an error because the script file
+changed during execution. Independently replaying the PGN recovered the
+missing audit. Later secondary jobs use immutable local script copies.
+
+**2T allocation correction.** The first 32 MiB split used replacement
+allocations when switching from 1T to 2T. On the M2 the v0-search protocol
+build peaked at 35,667,968 bytes for 1T and 69,861,376 for 2T. Dividing
+one backing array into disjoint cluster ranges reduced the respective
+peaks to 35,684,352 and 36,241,408 bytes. On a one-second start-position
+request the workers used 0.93 and 1.83 CPU seconds, respectively, reaching
+depths 8 and 7. This shows actual parallel work and the cost of independent
+full-window roots on this input. Single-thread cold signatures were
+identical before and after the change.

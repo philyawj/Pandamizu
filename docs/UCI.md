@@ -48,7 +48,7 @@ engine:
   uci_options:
     Threads: 1
     Hash: 32
-    Move Overhead: 20
+    Move Overhead: 75
     Style: Neutral
 fake_think_time: false
 move_overhead: 2000
@@ -91,13 +91,10 @@ Use `tests/protocol.py` for the current raw UCI and python-chess entry points.
 ## Session 3 analysis and wrapper tests
 
 Threads accepts 1 or 2 and MultiPV accepts 1–32. Both default to 1. With
-two workers the requested hash is divided across two private tables,
-rounding each share down to a power of two. A 1 MiB request gives the
-helper zero TT storage. Rank numbers start at 1 and the legal restricted
+two workers, the allocated table splits into two equal, disjoint cluster
+ranges. The helper gets half the clusters even at Hash=1. Rank numbers start at 1 and the legal restricted
 root count caps the number of lines. The default Move Overhead is 75 ms,
-the fault-free Session 2 panda profile. Clients can override it. For the
-example above use 75 in the engine stanza with the wrapper's separate
-transport reserve. A finished automatic draw emits bestmove 0000.
+the fault-free Session 2 panda profile. Clients can override it. The wrapper also applies its separate transport reserve. A finished automatic draw emits bestmove 0000.
 Protocol continues to accept explicit go ponder with either thread count.
 
 Run tests/wrapper.py with the engine, an isolated public wrapper checkout

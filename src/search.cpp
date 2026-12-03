@@ -419,19 +419,31 @@ static_assert(sizeof(Entry) == 32);
 
 bool Table::resize(unsigned mib) {
     std::size_t count = std::bit_floor(std::size_t{mib} * 1024 * 1024 / sizeof(Cluster));
-    if (count == clusters_.size()) {
+    if (count == storage_.size()) {
+        clusters_ = storage_;
         clear();
         return true;
     }
     // An empty table remains a valid search fallback if allocation fails.
-    std::vector<Cluster>().swap(clusters_);
+    clusters_ = {};
+    std::vector<Cluster>().swap(storage_);
     try {
-        clusters_.resize(count);
+        storage_.resize(count);
+        clusters_ = storage_;
     } catch (const std::bad_alloc&) {
         return false;
     }
     generation_ = 0;
     return true;
+}
+
+// The controller drains both workers and detaches helper before resizing
+// this allocation. Each worker can then mutate only its own cluster range.
+void Table::splitWith(Table& helper) {
+    const auto half = clusters_.size() / 2;
+    helper.clusters_ = clusters_.subspan(half);
+    helper.generation_ = generation_;
+    clusters_ = clusters_.first(half);
 }
 
 void Table::clear() {

@@ -134,11 +134,10 @@ void Controller::position(std::span<const std::string> tokens) {
 }
 
 void Controller::resizeTables() {
-    unsigned share = threads_ == 2 ? hash_ / 2 : 0;
-    bool ok = helperTable_.resize(0);
-    ok = table_.resize(hash_ - share) && ok;
-    if (threads_ == 2) ok = helperTable_.resize(share) && ok;
-    if (!ok) std::cerr << "Pandamizu: reduced Hash after allocation failure\n";
+    helperTable_.resize(0);
+    if (!table_.resize(hash_))
+        std::cerr << "Pandamizu: Hash allocation failed, continuing without hash storage\n";
+    if (threads_ == 2) table_.splitWith(helperTable_);
 }
 
 void Controller::setOption(std::span<const std::string> tokens) {

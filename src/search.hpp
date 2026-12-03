@@ -31,7 +31,10 @@ struct Entry {
 class Table {
 public:
     explicit Table(unsigned mib = 32) { resize(mib); }
+    Table(const Table&) = delete;
+    Table& operator=(const Table&) = delete;
     bool resize(unsigned mib);
+    void splitWith(Table& helper);
     void clear();
     void nextGeneration();
     Entry probe(const State& state) const;
@@ -41,7 +44,8 @@ public:
 
 private:
     using Cluster = std::array<Entry, 4>;
-    std::vector<Cluster> clusters_;
+    std::vector<Cluster> storage_;
+    std::span<Cluster> clusters_;
     std::uint16_t generation_ = 0;
 };
 
