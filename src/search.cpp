@@ -93,6 +93,7 @@ private:
     bool reference_;
     QuietHistory history_{};
     bool aborted_ = false;
+    bool nullAllowed_ = true;
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
     std::atomic<std::uint64_t>* remaining_ = nullptr;
@@ -199,6 +200,19 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     if (!tactical.size && !board_.hasLegalMove(Stage::Quiet))
         return board_.inCheck() ? -Mate + ply : 0;
     if (board_.automaticDraw()) return 0;
+    if (!reference_ && nullAllowed_ && depth >= 4 && beta == alpha + 1
+        && std::abs(beta) < MateBand - 1 && board_.nullMaterial() && !board_.inCheck()
+        && state.halfmove < 80 && !board_.mayClaimByMove() && board_.evaluate() >= beta) {
+        nullAllowed_ = false;
+        State before = board_.makeNull();
+        int score = -visit(depth - 3, ply + 1, -beta, 1 - beta);
+        board_.unmakeNull(before);
+        if (!aborted_ && score >= beta && depth >= 6)
+            score = visit(depth - 1, ply, alpha, beta);
+        nullAllowed_ = true;
+        if (aborted_) return 0;
+        if (score >= beta) return beta;
+    }
     const int originalAlpha = alpha;
     int best = board_.claimable() ? 0 : -Infinity;
     if (best >= beta) return best;

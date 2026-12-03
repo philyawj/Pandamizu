@@ -499,6 +499,31 @@ void Position::pushHistory(bool irreversible) {
     history_.push_back({state_.key, occurrences});
 }
 
+bool Position::nullMaterial() const {
+    Bits pawns = pieces_[piece(side_, Pawn)];
+    Bits men = colors_[side_] & ~(pawns | pieces_[piece(side_, King)]);
+    return pawns && std::popcount(men) >= 2;
+}
+
+State Position::makeNull() {
+    State before = state_;
+    state_.key ^= stateKey();
+    side_ = opposite(side_);
+    state_.ep = NoSquare;
+    // A search-only pass is a barrier for game history and claim accounting.
+    state_.halfmove = 0;
+    state_.key ^= stateKey();
+    pushHistory(true);
+    state_.context ^= 0x84a113e8a52cf671ULL;
+    return before;
+}
+
+void Position::unmakeNull(const State& before) {
+    history_.pop_back();
+    side_ = opposite(side_);
+    state_ = before;
+}
+
 void Position::make(Move move, Undo& undo) {
     undo = {state_};
     int from = move.from(), to = move.to();

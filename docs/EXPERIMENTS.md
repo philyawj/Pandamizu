@@ -175,3 +175,13 @@ used 2,860,396 nodes at depth six against A1's 4,770,761, with one changed
 score on 32 positions. Screen on screen-4 with the same conditions as H1
 if the preceding trials permit continuation. A1 and L1 builds and
 depth comparisons remain reproducible at their respective commits.
+
+## S3-N1 · null-move prototype
+
+Prototype a reduced null probe in scout nodes with depth ≥4, static score
+at beta or better, at least two friendly non-pawn pieces plus a pawn, no
+check, no immediate claim and a halfmove clock below 80. Suppress further
+null probes until return. Verify deep fail-highs on the actual board. The
+test saves/restores the entire state, severs repetition across the synthetic
+pass and expires EP. Pawn-only and minor-piece zugzwangs are ineligible.
+Reserve screen-5 against the corresponding LMR parent after earlier gates.

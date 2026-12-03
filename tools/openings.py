@@ -83,11 +83,7 @@ def main():
         for trial in range(1, 7):
             groups[f"screen-{trial}"] = (10, 10, 12)
         groups["confirm-2"] = (18, 18, 24)
-        # After six screens only 13 unused d4 families remain in this book.
-        groups["confirm-3"] = (20, 4, 36)
-        groups["confirm-4"] = (20, 4, 36)
-        groups["confirm-5"] = (20, 3, 37)
-        groups["confirm-6"] = (20, 2, 38)
+        groups["confirm-3"] = (18, 11, 31)
     args.out.mkdir(parents=True, exist_ok=True)
     for lane, counts in groups.items():
         target = dict(zip(("e2e4", "d2d4", "other"), counts))

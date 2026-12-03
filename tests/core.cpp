@@ -118,6 +118,16 @@ int main() {
     CHECK(repeat.occurrences() == 5 && repeat.automaticDraw());
     CHECK(repeat.state().context != from(repeat.fen()).state().context);
 
+    for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
+        State initial = pos.state();
+        std::string fen = pos.fen();
+        auto before = pos.makeNull();
+        CHECK(pos.occurrences() == 1 && pos.state().ep == NoSquare);
+        CHECK(pos.state().key == from(pos.fen()).state().key);
+        pos.unmakeNull(before);
+        CHECK(pos.fen() == fen && pos.state() == initial && pos.verify());
+    }
+    CHECK(start.nullMaterial() && !pinned.nullMaterial());
     Table table(1);
     CHECK(run(from("7k/6Q1/5K2/8/8/8/8/8 b - - 150 1"), 2, table).line.score == -Mate);
     CHECK(run(from("7k/8/5KQ1/8/8/8/8/8 w - - 149 1"), 2, table).line.score == Mate - 1);
