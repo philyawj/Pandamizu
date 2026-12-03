@@ -34,7 +34,9 @@ struct OrderedMoves {
     std::array<int, 512> priority;
     std::size_t next = 0;
 
-    OrderedMoves(const Position& p, MoveList moves, Move hint) : list(moves) {
+    void reset(const Position& p, const MoveList& moves, Move hint = {}) {
+        list = moves;
+        next = 0;
         for (std::size_t i = 0; i < list.size; ++i) {
             Move move = list.moves[i];
             Type victim = move.kind() == EnPassant ? Pawn
@@ -83,6 +85,9 @@ private:
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
     std::array<SearchLine, MaxPly> pv_{};
+    // One move picker per ply, allocated once per search. Keeping these buffers
+    // off the worker stack also leaves room for deep quiescence on macOS.
+    std::vector<OrderedMoves> ordered_{MaxPly};
 };
 
 bool Search::enter(int ply) {
@@ -138,7 +143,8 @@ int Search::quiescence(int ply, int alpha, int beta) {
     if (ply == MaxPly - 1) return std::max(best, board_.evaluate());
     if (best >= beta) return best;
     alpha = std::max(alpha, best);
-    OrderedMoves moves(board_, board_.legalMoves(check ? Stage::All : Stage::Tactical), {});
+    auto& moves = ordered_[ply];
+    moves.reset(board_, board_.legalMoves(check ? Stage::All : Stage::Tactical));
     while (Move move = moves.pick()) {
         int score = branch(move, 0, ply, alpha, beta, false);
         if (aborted_) return 0;
@@ -210,7 +216,8 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     for (Stage stage : {Stage::Tactical, Stage::Quiet}) {
         if (!more) break;
         if (stage == Stage::Quiet && !quietGenerated) quiet = board_.legalMoves(stage);
-        OrderedMoves moves(board_, stage == Stage::Tactical ? tactical : quiet, {});
+        auto& moves = ordered_[ply];
+        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet);
         while (Move move = moves.pick()) {
             if (move == hint) continue;
             more = play(move);
@@ -247,7 +254,8 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report) {
 
     for (int depth = 1; depth <= limits_.depth; ++depth) {
         if (!enter(0)) break;
-        OrderedMoves picker(board_, roots, result.line.moves[0]);
+        auto& picker = ordered_[0];
+        picker.reset(board_, roots, result.line.moves[0]);
         SearchLine line;
         line.score = -Infinity;
         while (Move move = picker.pick()) {
