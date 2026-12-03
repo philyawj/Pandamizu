@@ -92,8 +92,15 @@ When all Session 2 acceptance criteria are satisfied, finalize the documentation
 Stop at the Session 2 boundary. Do not begin Session 3 without my explicit approval.
 ```
 
-## Session 3
+## Session 3 — Advanced Search, Evaluation and Protocol Qualification
 
+- Model: GPT-6.2-Astra
+- Reasoning effort: High
+- Started: 2026-12-02
+
+### Initial Prompt
+
+```text
 Read AGENTS.md and all project documentation in its entirety, particularly docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/UCI.md and docs/HANDOFF.md.
 
 This is a fresh Codex context for Pandamizu Session 3, using GPT-6.2-Astra at High reasoning effort.
@@ -131,3 +138,4 @@ Update all relevant project documentation, benchmark results, experiment records
 At the Session 3 checkpoint, open a PR against main and provide a concise summary of implementation changes, correctness and protocol tests, measured playing-strength improvements against Neutral v0, comparisons against Pandafish and Pandatran, rejected experiments, resource consumption, remaining limitations and readiness for Session 4.
 
 Stop at the Session 3 boundary. Do not begin Session 4 without my explicit approval.
+```

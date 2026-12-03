@@ -280,3 +280,18 @@ the population on v0's shallow evaluation. Results are specific to that
 population. Local generator fresh.py, input lines, filter scores, EPDs and
 ancestry TSVs are stored in .local/session3. The final S6 reserve stays
 untouched. The five blocks were generated before reading X1 confirmation.
+
+**X1 confirmation inconclusive.** The independent 120 games finished
+48/32/40 for exchange ordering, 53.33%, +23.2 Elo (paired 95% −26.1 to
++76.5), bins 7/9/22/13/9. All 15,167 plies replayed legally. The second
+consecutive trial missed the promotion gate.
+
+**A1 screen and interrupted confirmation.** The 64-game screen against
+X1 finished 26/18/20, 54.69%, +32.7 Elo (paired 95% −10.9 to +77.2),
+bins 0/4/20/6/2, 7,332 legal plies. During confirmation, game 32 overlapped
+the host's 235-second clamshell sleep at 09:16:23 PST on December 3.
+Fastchess charged the aspiration candidate 234674 ms on a legal move with
+6066 ms remaining. The wire log, timeout and original 31-game PGN are
+preserved. Retain the first 15 complete pairs. Re-run both sides of family
+16 and the remaining families on unchanged binaries/settings; count the
+original unpaired draw and the aborted timeout as starts.
