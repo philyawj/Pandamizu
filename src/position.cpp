@@ -284,6 +284,61 @@ bool Position::attacked(int sq, Color by, Bits occupied, Bits removed) const {
              & rooks) && (straight(sq, occupied) & rooks));
 }
 
+// Material-only swap sequence on one square. After the legal first move each
+// side can decline, or use its least valuable legal attacker (square-order
+// tie break). Recompute rays after each removal to uncover x-rays and pins.
+int Position::exchange(Move move) const {
+    if (move.kind() == Castle) return 0;
+    int target = move.to();
+    int captured = move.kind() == EnPassant ? target - forward(side_) : target;
+    Type landed = move.kind() == Promotion ? move.promotion() : typeOf(at(move.from()));
+    std::array<int, 32> gain;
+    gain[0] = material(typeOf(at(captured))) + material(landed) - material(typeOf(at(move.from())));
+    Bits removed = bit(move.from()) | bit(captured) | bit(target);
+    Bits occupied = ((colors_[White] | colors_[Black]) & ~removed) | bit(target);
+    Color turn = opposite(side_);
+    int depth = 0;
+    while (landed != King) {
+        Bits bishops = pieces_[piece(turn, Bishop)] | pieces_[piece(turn, Queen)];
+        Bits rooks = pieces_[piece(turn, Rook)] | pieces_[piece(turn, Queen)];
+        Bits attackers = (tables.pawns[opposite(turn)][target] & pieces_[piece(turn, Pawn)])
+            | (tables.knights[target] & pieces_[piece(turn, Knight)])
+            | (tables.kings[target] & pieces_[piece(turn, King)])
+            | (diagonal(target, occupied) & bishops) | (straight(target, occupied) & rooks);
+        attackers &= ~removed;
+        int origin = NoSquare;
+        for (Type type : {Pawn, Knight, Bishop, Rook, Queen, King}) {
+            Bits options = attackers & pieces_[piece(turn, type)];
+            while (options) {
+                int sq = pop(options);
+                if (!attacked(type == King ? target : king(turn), opposite(turn),
+                              occupied ^ bit(sq), removed | bit(sq))) {
+                    origin = sq;
+                    break;
+                }
+            }
+            if (origin != NoSquare) break;
+        }
+        if (origin == NoSquare) break;
+        int value = material(landed);
+        landed = typeOf(at(origin));
+        if (landed == Pawn && (rank(target) == 0 || rank(target) == 7)) {
+            landed = Queen;
+            value += material(Queen) - material(Pawn);
+        }
+        gain[depth + 1] = value - gain[depth];
+        ++depth;
+        occupied ^= bit(origin);
+        removed |= bit(origin);
+        turn = opposite(turn);
+    }
+    while (depth > 0) {
+        gain[depth - 1] = std::min(gain[depth - 1], -gain[depth]);
+        --depth;
+    }
+    return gain[0];
+}
+
 bool Position::inCheck() const {
     return attacked(king(side_), opposite(side_), colors_[White] | colors_[Black]);
 }

@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <random>
+#include <tuple>
 
 using namespace mizu;
 
@@ -27,6 +28,24 @@ SearchResult run(Position p, int depth, Table& table, bool reference = false) {
     return search(p, limits, control, table, {}, reference);
 }
 
+// Slower SEE oracle using actual legal captures and board make/unmake.
+int exchangeOracle(Position& board, Move m) {
+    int gain = m.kind() == EnPassant ? material(Pawn) : material(typeOf(board.at(m.to())));
+    if (m.kind() == Promotion) gain += material(m.promotion()) - material(Pawn);
+    Undo undo;
+    board.make(m, undo);
+    Move reply;
+    for (Move candidate : board.legalMoves(Stage::Tactical)) {
+        if (candidate.to() != m.to() || (candidate.kind() == Promotion && candidate.promotion() != Queen))
+            continue;
+        auto cost = [&](Move a) { return std::pair(typeOf(board.at(a.from())), a.from()); };
+        if (!reply || cost(candidate) < cost(reply)) reply = candidate;
+    }
+    if (reply) gain -= std::max(0, exchangeOracle(board, reply));
+    board.unmake(m, undo);
+    return gain;
+}
+
 int main() {
     auto start = from(StartFen);
     CHECK(perft(start, 5) == 4865609);
@@ -43,6 +62,17 @@ int main() {
         == from("k7/8/8/r4pPK/8/8/8/8 w - - 0 1").state().key);
     CHECK(!from("k7/8/8/8/8/8/8/rR1K4 w B - 0 1", true).parseMove("d1b1"));
 
+    for (auto [fen, wire, expected] : {
+        std::tuple{"4k3/4n3/8/3p4/2Q5/8/8/K3R3 w - - 0 1", "c4d5", 100},
+        std::tuple{"7k/4p3/8/3p4/2Q5/8/8/K7 w - - 0 1", "c4d5", 100},
+        std::tuple{"7k/8/4p3/3p4/2Q5/8/8/K7 w - - 0 1", "c4d5", -850},
+        std::tuple{"k6r/6P1/8/8/8/8/8/K7 w - - 0 1", "g7h8n", 720},
+        std::tuple{"k7/8/8/3pP3/8/8/8/4K3 w - d6 0 1", "e5d6", 100}}) {
+        auto p = from(fen);
+        Move m = move(p, wire);
+        CHECK(p.exchange(m) == expected && p.exchange(m) == exchangeOracle(p, m));
+    }
+
     std::mt19937 random(701);
     for (Position root : {start, complex, from("2kr4/8/8/8/8/8/8/5KR1 w Gd - 0 1", true)}) {
         for (int i = 0; i < 100; ++i) {
@@ -52,6 +82,10 @@ int main() {
                 auto all = position.legalMoves();
                 auto tactical = position.legalMoves(Stage::Tactical);
                 auto quiet = position.legalMoves(Stage::Quiet);
+                if (i < 5) {
+                    for (Move m : tactical)
+                        CHECK(position.exchange(m) == exchangeOracle(position, m));
+                }
                 CHECK(tactical.size + quiet.size == all.size);
                 CHECK(position.hasLegalMove() == (all.size != 0));
                 CHECK(position.verify());

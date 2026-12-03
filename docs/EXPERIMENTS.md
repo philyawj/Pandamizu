@@ -124,3 +124,16 @@ the M2 with the S2 panda runner settings and both overheads at 75 ms.
 Advance on a positive score without faults. Confirm on the 60 S2 promotion
 pairs at 10+0.1 using the preregistered fixed-N stratified paired 95%
 interval, lower endpoint above even. Keep final families untouched.
+
+## S3-X1 · exchange ordering
+
+The original least-valuable-attacker evaluator refreshes sliding attacks
+after every capture and excludes attackers pinned to their king. It handles
+EP and promotion material explicitly. As in the Alexandria study, a losing
+capture can move behind quiet moves but remains available to search.
+The candidate also deprioritizes these captures in quiescence. Compare with
+its quiet-history parent on 32 independent screen-2 pairs at 5+0.05. Require
+positive score and zero faults to advance, then confirm on fresh families.
+The 32-position cold suite and shallow reference search are correctness
+preflights. This tests ordering only. No SEE-dependent pruning is authorized
+by an ordering win.

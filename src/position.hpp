@@ -89,6 +89,7 @@ public:
     const State& state() const { return state_; }
     bool inCheck() const;
     int evaluate() const;
+    int exchange(Move move) const;
     int occurrences() const { return history_.back().occurrences; }
     bool mayClaimByMove() const;
     bool claimable() const { return state_.halfmove >= 100 || occurrences() >= 3; }

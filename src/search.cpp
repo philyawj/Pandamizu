@@ -35,6 +35,7 @@ using QuietHistory = std::array<std::array<int, 64>, 16>;
 
 struct OrderedMoves {
     MoveList list;
+    MoveList deferred;
     std::array<int, 512> priority;
     std::size_t next = 0;
 
@@ -47,6 +48,8 @@ struct OrderedMoves {
                 : move.kind() == Castle ? Empty : typeOf(p.at(move.to()));
             int order = victim != Empty
                 ? 4000 + 12 * material(victim) - material(typeOf(p.at(move.from())))/8 : 0;
+            if (victim != Empty && material(typeOf(p.at(move.from()))) > material(victim)
+                && p.exchange(move) < 0) order -= 20000;
             if (move.kind() == Promotion) order += 4000 + 4 * material(move.promotion());
             if (history) order += (*history)[p.at(move.from())][move.to()];
             if (move == hint) order += 50000;
@@ -236,6 +239,8 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (std::find(list.begin(), list.end(), entry.move) != list.end()) hint = entry.move;
     }
 
+    auto& deferred = ordered_[ply].deferred;
+    deferred.size = 0;
     bool more = !hint || play(hint);
     for (Stage stage : {Stage::Tactical, Stage::Quiet}) {
         if (!more) break;
@@ -245,9 +250,17 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
                     stage == Stage::Quiet && !reference_ ? &history_ : nullptr);
         while (Move move = moves.pick()) {
             if (move == hint) continue;
+            if (stage == Stage::Tactical && moves.priority[moves.next - 1] < 0) {
+                deferred.add(move);
+                continue;
+            }
             more = play(move);
             if (!more) break;
         }
+    }
+    for (Move move : deferred) {
+        if (!more) break;
+        more = play(move);
     }
     if (!reference_ && !aborted_) {
         Bound bound = best >= beta ? Bound::Lower : best <= originalAlpha ? Bound::Upper : Bound::Exact;
