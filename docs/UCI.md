@@ -1,0 +1,65 @@
+# UCI and local bot qualification
+
+Treat stdin as a stream of events. An accepted go owns exactly one result until completion or orderly cancellation. A newly received go cannot inherit the right to print an older bestmove. Test with raw pipes, python-chess and the pinned production wrapper. [UCI specification](https://backscattering.de/chess/uci/) · [Source pins](RESEARCH.md)
+
+| Input / situation | Contract | Observable test |
+| --- | --- | --- |
+| uci, debug on/off | Flush id name Pandamizu, author, supported options then uciok. Keep stdout protocol-only. Diagnostic trace via stderr. | Parse options/types/defaults and all output through strict client, including CRLF, spaces and unknown tokens. |
+| isready / ucinewgame | Ready barrier for prior deferred initialization. During ordinary search answer promptly without cancelling. New game resets histories, age/clear TT, cancels and drains any prior generation. | Search infinite and ping; alternate games and 960 rights without process restart. |
+| setoption name … [value …] | Case-insensitive known names, button without value, validate type/range. Defer mutable resources safely to idle boundary. For a disruptive change during search, stop/drain first and complete before acknowledging barrier. | Hash resize while pondering, bad integer, huge integer, missing value and multiword name. No crash, partial resize or misleading readyok. |
+| position startpos/fen … moves … | Parse six FEN fields, track history, validate moves sequentially, transactional replacement. Default standard. | Truncated FEN, invalid move mid-list, black to move and all promotions. Ensure invalid line leaves prior position usable. |
+| go [wtime/btime/winc/binc/movestogo/movetime] | Own-side clock, saturating budgets, hard deadline. With several numeric limits finish on earliest effective limit. No clock or limit means unbounded search until stopped. | Test zero/tiny times, increment only with a clock, conflicting movetime, missing values, large values and black-side asymmetry. |
+| depth/nodes/mate | Depth counts completed plies, nodes include qsearch; cap aggregate worker work. Mate in N moves means search for a forced mate within 2N−1 plies for the mover, bound effort by horizon/other limits. Never invent a mate score. | mate-in-one, losing mate, no mate in range, nodes=1 legal fallback, exact 1T cap and reproducible cold search. |
+| infinite / searchmoves | Infinite suppresses spontaneous bestmove until stop, including if combined numeric work limit is exhausted. Parse all legal allowed root moves including promotions and 960 castles. Empty/invalid restriction reports error and empty result for accepted go; never silently play unrestricted. | One allowed move, duplicates, disallowed TT move, MultiPV greater than permitted roots, cap then stop. |
+| info / bestmove | Flush depth, seldepth, time (ms), nodes, nps, score cp or mate from root mover, lowerbound/upperbound when warranted, pv, sampled hashfull per mille. MultiPV lines from same completed iteration, distinct legal roots, ranked and indexed. Emit bestmove 0000 if no legal move. | Replay every PV and optional ponder reply on its own board. Test terminal root, partial iteration and fail-high retry. Correct mate sign and units. |
+| stop / quit / EOF / overlapping requests | Stop an active go, drain one bestmove, no duplicate on repeated stop. On orderly quit drain accepted work and join, EOF tolerates closed output pipe. During replacement finalize old result before accepting new go. | Flood stop-position-go-isready, quit during held/cancelled search, closed pipes; verify generation-to-position legal result and prompt exit. |
+
+Options at release: Threads (spin, default 1), Hash (MiB, 32), Clear Hash (button), Ponder (check, false), UCI_Chess960 (check, false), Move Overhead (ms, initial 20 subject to measurement), MultiPV (spin, 1), Style (combo Neutral/Zen, initial default Neutral until the matched style review). Advertise tested ranges only. Implement MultiPV through root exclusions or independently verified full-window lines, sharing neutral child entries. Analysis selects Neutral. Optional WDL, tablebases, EvalFile and weakening options need their own implementation and validation before advertisement.
+
+**Chess960.** Parse file-letter rights and unambiguous X-FEN KQkq rights with the correct entitled rook. In 960 mode encode castles as king-origin to rook-origin in searchmoves, PV, ponder and bestmove; standard uses king destination. Test all 960 starts against python-chess, plus positions with immediately legal castling, checks through transit, blocked paths, pinned or captured entitled rook, king/rook crossing or already at destination. Include EP pin, underpromotion, repetition with changed rights and asymmetric halfmove across TT hits.
+
+## Ponder state transitions
+
+| State and event | Work and output |
+| --- | --- |
+| Idle + normal go | Snapshot root and legal fallback, search. Upon completion take PV[1] only if legal after PV[0], omit prediction otherwise. |
+| Idle + go ponder | GUI already applied our move and predicted reply. Search this supplied position once. Keep active generation, stack, TT, nodes and completed iteration. Ordinary time cannot release bestmove. |
+| Ponder + finite work cap / solved or terminal | Save result. Wait on a condition variable with no busy polling. Ping remains responsive. |
+| Ponder + ponderhit | Atomically switch to normal in the **same generation**; start own-clock charging at receipt. Use clock/increment supplied by go ponder; UCI has no updated time field on ponderhit. Preserve all usable work. Release held result if work limit was satisfied, else continue within recomputed remaining budget. |
+| Ponder + stop (miss or GUI cancel) | Cancel/drain the required result for predicted board, then accept actual position and new go. Controller ignores a stray hit when no ponder is active. |
+| Any + shutdown | Wake parked workers, cancel, join, flush on open pipe, exit. Ponder=false means no automatic speculative work. An explicit go ponder is still a command. |
+
+Test a hit trace with timestamped info before and after, an internal test observer for same session ID, monotonic node totals and preserved completed depth; a warm TT after a restart cannot satisfy this test. Hit can arrive before first iteration, during output and after parking. Test stop before hit, miss to a board with a disjoint legal root set, no PV reply after mate, quit while parked, rapid consecutive games and terminal go ponder. Aim for 1,000 randomized command sequences with no duplicate/stale results. Measure p99 stop→bestmove and ping→readyok ≤50 ms on unloaded M2/Pi; under a defined one-core competitor target ≤100 ms, record maxima and all flag losses. Sample parked/idle CPU (<1% of a core averaged over 10 s). Search stop targets do not substitute for earlier bullet clock reserves.
+
+## Wrapper boundary and dry run
+
+The published Lichess guidance calls for serial API requests and a full minute of backoff after HTTP 429. Bot participation in an arena depends on the organizer enabling bots. These belong in deployment/client qualification. Engine integration uses offline fixtures throughout development. [Lichess API guidance](https://lichess.org/page/api-tips) · [Arena creation schema](https://github.com/lichess-org/api/blob/87b513327cf4b21bfd20fec6060e47f0914495f3/doc/specs/tags/arenatournaments/api-tournament.yaml) · [Fair-play rules](https://lichess.org/page/fair-play)
+
+Upstream wrapper 2026.11.22.1 differs from the available sibling checkout (2026.11.12.1). Pin the former in an isolated test directory with a compatible chess 1.11.x package (start with 1.11.2), lock exact dependency versions, then test the owner's deployed pin when known. python-chess manages Ponder, MultiPV, UCI_Variant and UCI_Chess960. A matching board alone is insufficient for a ponderhit; game identity, history and options matter. The wrapper disables pondering after the first move. Exercise hit/miss after that boundary. [Wrapper implementation](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/lib/engine_wrapper.py) · [python-chess protocol](https://github.com/niklasf/python-chess/blob/cc98e47c7f803d555528a2669e718ef38c16c07b/chess/engine.py)
+
+Token-free fragment to merge with the chosen wrapper's defaults for local testing. Owner sets challenge acceptance and production latency allowance.
+
+```yaml
+engine:
+  dir: "./engines/"
+  name: "pandamizu"
+  protocol: "uci"
+  ponder: false
+  uci_options:
+    Threads: 1
+    Hash: 32
+    Move Overhead: 20
+    Style: Neutral
+fake_think_time: false
+move_overhead: 2000
+challenge:
+  concurrency: 1
+  variants: [standard, chess960]
+  time_controls: [bullet, blitz, rapid, classical]
+```
+
+Top-level move_overhead is the wrapper's millisecond transport/setup allowance (upstream example 2000). The engine reserve protects local output/stop latency. Measure them together before lowering either. Dedicated opt-in is `engine.ponder: true`; expect continuous CPU on some games and measure thermal headroom. Restrict outgoing matchmaking to the same variants/controls if enabled. UltraBullet is excluded. Correspondence needs separate qualification and owner opt-in. [Pinned configuration](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/config.yml.default)
+
+1. Raw subprocess transcript exercises every matrix row. Repeat using SimpleEngine.play/analyse with persistent game identity, explicit limits and two successive positions. Capture exact stdin/stdout including go ponder and ponderhit.
+2. Instantiate real lib.engine_wrapper.create_engine with a local Configuration and executable. Supply synthetic standard and 960 Game/gameState fixtures, controlled clocks, transport stub at the API boundary. Exercise the wrapper move path, legal move submission into the stub, timeout cleanup, reconnect from move list and a new game in the same process. Check first-move exception and managed options on the wire. No account, HTTP call or private config required.
+3. Simulate latency/CPU contention and abrupt disconnect; show every accepted move replays, draw/termination and new game cleanup work, idle CPU returns to baseline. Wrapper owns challenge filtering, matchmaking, arenas, draw offers/claims, resignation, game/event streams, backoff on 429 and reconstruction on reconnect. Engine receives local UCI only. Any future live test requires the owner's BOT account and explicit authorization. [Bot API](https://lichess.org/api) · [Game stream schema](https://github.com/lichess-org/api/blob/87b513327cf4b21bfd20fec6060e47f0914495f3/doc/specs/tags/bot/api-bot-game-stream-gameId.yaml)
