@@ -91,3 +91,43 @@ When all Session 2 acceptance criteria are satisfied, finalize the documentation
 
 Stop at the Session 2 boundary. Do not begin Session 3 without my explicit approval.
 ```
+
+## Session 3
+
+Read AGENTS.md and all project documentation in its entirety, particularly docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/UCI.md and docs/HANDOFF.md.
+
+This is a fresh Codex context for Pandamizu Session 3, using GPT-6.2-Astra at High reasoning effort.
+
+Sessions 1 and 2 have been reviewed, approved and merged into main. Session 2 established and froze Neutral v0 at commit 60db7c7.
+
+Execute Session 3 of the approved roadmap: advanced search, evaluation and protocol qualification.
+
+Begin by verifying the frozen Neutral v0 baseline, its artifacts, deterministic search signature and benchmark infrastructure.
+
+Prioritize the highest-value improvements identified during Session 1 research, including static exchange evaluation, advanced move ordering, history heuristics, aspiration windows, guarded late move reductions, null-move pruning and improved positional evaluation.
+
+Use the actual research findings from Stockfish, Arasan, Patricia and the other reference engines where relevant. Develop original implementations consistent with the project's licensing requirements.
+
+Prioritize measurable playing-strength improvements over feature count. Preserve correctness, efficient ARM64 performance, Chess960 support and genuine pondering.
+
+Complete the Session 3 protocol and integration requirements, including genuine MultiPV, optional multithreaded search and offline qualification against the pinned lichess-bot wrapper.
+
+Investigate NNUE only within the approved research and authorization boundaries. Do not undertake separately budgeted neural network implementation or training without approval.
+
+Address clock safety and any relevant limitations identified during Session 2 without prematurely implementing Session 5's personality and adaptive time-management experiments.
+
+Follow the documented experimental methodology. Test changes against frozen baselines, record unsuccessful and inconclusive experiments, and preserve independent and held-out opening sets.
+
+Use the approved Session 3 ceilings of 2,400 games, 36 CPU-hours and 26 active host-hours as maximums, not targets to exhaust.
+
+Work autonomously throughout Session 3. Do not interrupt me for routine implementation decisions. Stop and report significant blockers, exhausted budgets or unmet acceptance criteria rather than claiming unsupported success.
+
+Append this exact starting prompt to PROMPTS.md as the Session 3 historical record.
+
+Create a dedicated Session 3 development branch from the merged main and make logical commits as appropriate.
+
+Update all relevant project documentation, benchmark results, experiment records and handoff instructions.
+
+At the Session 3 checkpoint, open a PR against main and provide a concise summary of implementation changes, correctness and protocol tests, measured playing-strength improvements against Neutral v0, comparisons against Pandafish and Pandatran, rejected experiments, resource consumption, remaining limitations and readiness for Session 4.
+
+Stop at the Session 3 boundary. Do not begin Session 4 without my explicit approval.

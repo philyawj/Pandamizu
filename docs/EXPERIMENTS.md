@@ -112,3 +112,15 @@ confirmation. The 241 charged games include every interrupted start.
 The runners measured 0.843 CPU-hours and 0.936 wall-hours. Exact audits,
 engine and PGN identities, perft counts, and timing summaries are in the
 [Neutral v0 manifest](../benchmarks/neutral-v0-manifest.json).
+
+## S3-H1 · quiet cutoff history
+
+Against Neutral v0, give quiet moves that previously caused a beta cutoff
+priority within the quiet stage. Use a bounded piece/destination table per
+search. Expect better ordering in repeated middlegame positions. First
+require parity with shallow reference search, two equal cold signatures,
+and legal protocol output. Screen 32 fresh screen-1 pairs at 5+0.05 on
+the M2 with the S2 panda runner settings and both overheads at 75 ms.
+Advance on a positive score without faults. Confirm on the 60 S2 promotion
+pairs at 10+0.1 using the preregistered fixed-N stratified paired 95%
+interval, lower endpoint above even. Keep final families untouched.
