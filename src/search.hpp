@@ -37,6 +37,7 @@ public:
     Entry probe(const State& state) const;
     void store(const State& state, Move move, int depth, int score, Bound bound);
     int hashfull() const;
+    std::size_t clusters() const { return clusters_.size(); }
 
 private:
     using Cluster = std::array<Entry, 4>;

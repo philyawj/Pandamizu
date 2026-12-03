@@ -317,7 +317,13 @@ SearchResult Search::ranked(const MoveList& roots, const std::function<void(cons
             }
         };
         if (helper) {
-            std::jthread thread(evaluateRoots, std::ref(*helper), 1, 2);
+            std::jthread thread;
+            try {
+                thread = std::jthread(evaluateRoots, std::ref(*helper), 1, 2);
+            } catch (const std::system_error&) {
+                // A host thread limit can force serial execution of this partition.
+                evaluateRoots(*helper, 1, 2);
+            }
             evaluateRoots(*this, 0, 2);
         } else {
             evaluateRoots(*this, 0, 1);
@@ -330,12 +336,18 @@ SearchResult Search::ranked(const MoveList& roots, const std::function<void(cons
         result.line = lines.front();
         int count = std::min<int>(limits_.multiPV, lines.size());
         auto elapsed = control_.elapsed();
+        int occupancy = table_.hashfull();
+        if (helper && helperTable->clusters()) {
+            auto total = table_.clusters() + helperTable->clusters();
+            occupancy = static_cast<int>((occupancy * table_.clusters()
+                + helperTable->hashfull() * helperTable->clusters()) / total);
+        }
         for (int i = 0; i < count; ++i) {
             auto line = lines[i];
             if (board_.claimable()) line.score = std::max(0, line.score);
             if (i == 0) result.line = line;
             if (report) report({depth, std::max(seldepth_, helper ? helper->seldepth_ : 0),
-                                elapsed, result.nodes, table_.hashfull(), line, i + 1});
+                                elapsed, result.nodes, occupancy, line, i + 1});
         }
         if (control_.outOfTime(true, Clock::now())) break;
     }

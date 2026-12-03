@@ -195,3 +195,12 @@ corridor and reaches full weight only at zero phase. Cache the signed
 score on pawn changes and check it against FEN rebuilds, including EP and
 promotions. Screen on screen-6 versus its search-identical HCE parent if
 the plateau rule permits. Keep the original evaluator for frozen controls.
+
+The fixed-node secondary uses the first 12 pilot families with both colors,
+50,000 nodes and a generous 300+5 clock to keep time nonbinding. The slower
+secondary uses four reversed-color pilot pairs at 30+0.3. These repeated
+development starts measure transfer and are reported separately. The two
+panda comparisons repeat the 16 paired Session 2 development starts at
+5+0.05 to enable direct comparison of conditions. None of these secondary
+lanes establishes held-out superiority. Run these on the strongest eligible
+candidate after the primary trials close.
