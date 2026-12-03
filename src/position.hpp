@@ -62,6 +62,7 @@ struct State {
     int mg = 0;
     int eg = 0;
     int phase = 0;
+    int passers = 0;
     bool operator==(const State&) const = default;
 };
 
@@ -113,6 +114,7 @@ private:
     bool legalCastle(Move move) const;
     int effectiveEp() const;
     Bits stateKey() const;
+    int passerScore() const;
     void put(int square, Piece p);
     void take(int square, Piece p);
     void pushHistory(bool irreversible);

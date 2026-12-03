@@ -128,6 +128,10 @@ int main() {
         CHECK(pos.fen() == fen && pos.state() == initial && pos.verify());
     }
     CHECK(start.nullMaterial() && !pinned.nullMaterial());
+    CHECK(from("7k/8/1P6/8/8/8/8/K7 w - - 0 1").state().passers == 40);
+    CHECK(from("7k/8/1P6/8/1P6/8/8/K7 w - - 0 1").state().passers == 40);
+    CHECK(from("7k/p7/1P6/8/8/8/8/K7 w - - 0 1").state().passers == 0);
+    CHECK(from("k7/8/8/8/8/1p6/8/7K b - - 0 1").state().passers == -40);
     Table table(1);
     CHECK(run(from("7k/6Q1/5K2/8/8/8/8/8 b - - 150 1"), 2, table).line.score == -Mate);
     CHECK(run(from("7k/8/5KQ1/8/8/8/8/8 w - - 149 1"), 2, table).line.score == Mate - 1);

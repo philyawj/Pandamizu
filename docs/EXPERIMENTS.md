@@ -185,3 +185,13 @@ null probes until return. Verify deep fail-highs on the actual board. The
 test saves/restores the entire state, severs repetition across the synthetic
 pass and expires EP. Pawn-only and minor-piece zugzwangs are ineligible.
 Reserve screen-5 against the corresponding LMR parent after earlier gates.
+
+## S3-P1 · passed pawns in the endgame
+
+Trial a tapered bonus for a frontmost pawn that has no opposing pawn ahead
+on its file or either adjacent file. The existing PSQT rewards advancement
+for all pawns. This term measures only the additional value of a clear
+corridor and reaches full weight only at zero phase. Cache the signed
+score on pawn changes and check it against FEN rebuilds, including EP and
+promotions. Screen on screen-6 versus its search-identical HCE parent if
+the plateau rule permits. Keep the original evaluator for frozen controls.
