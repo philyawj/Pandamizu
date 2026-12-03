@@ -53,6 +53,7 @@ struct Limits {
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::int64_t softMs = UnlimitedMs;
     std::int64_t hardMs = UnlimitedMs;
+    int multiPV = 1;
     bool ponder = false;
     bool infinite = false;
     bool restricted = false;
@@ -95,6 +96,7 @@ struct Iteration {
     std::uint64_t nodes;
     int hashfull;
     SearchLine line;
+    int rank = 1;
 };
 
 struct SearchResult {
@@ -104,6 +106,7 @@ struct SearchResult {
 
 // Disabling PVS and TT provides a full-window alpha-beta test reference.
 SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
-                    const std::function<void(const Iteration&)>& report = {}, bool reference = false);
+                    const std::function<void(const Iteration&)>& report = {}, bool reference = false,
+                    Table* helperTable = nullptr);
 
 } // namespace mizu

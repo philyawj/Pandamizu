@@ -79,7 +79,7 @@ class Pipe:
 
 def replay_pv(board, line):
     assert re.match(r"info depth \d+ seldepth \d+ time \d+ nodes \d+ nps \d+ "
-                    r"hashfull \d+ score (cp|mate) -?\d+( pv |$)", line), line
+                    r"hashfull \d+(?: multipv \d+)? score (cp|mate) -?\d+( pv |$)", line), line
     if " pv " in line:
         child = board.copy(stack=False)
         for move in line.split(" pv ", 1)[1].split():
@@ -215,6 +215,46 @@ def exercises(engine, trace, repetitions):
                 p.send("ucinewgame")
                 p.finish(normal, "e2e4")
             p.send("stop")
+        p.send("go ponder depth 1 searchmoves g1f3")
+        p.recv("info ", normal)
+        p.send("stop")
+        p.finish(normal, "g1f3")
+        # Compare full-window candidates with three independent restricted searches.
+        p.send("setoption name MultiPV value 32")
+        roots = ["g1f3", "e2e4", "d2d4"]
+        for threads in (1, 2):
+            p.send(f"setoption name Threads value {threads}")
+            expected = {}
+            for move in roots:
+                p.send(f"go depth 3 searchmoves {move}")
+                _, line = p.recv("info depth 3 ", normal)
+                expected[move] = int(line.split("score cp ")[1].split()[0])
+                p.finish(normal, move)
+            p.send("go ponder depth 3 searchmoves " + " ".join(roots))
+            ordered = []
+            for rank in range(1, 4):
+                _, line = p.recv("info depth 3 ", normal)
+                assert f" multipv {rank} " in line
+                move = line.split(" pv ")[1].split()[0]
+                assert move not in ordered
+                assert expected[move] == int(line.split("score cp ")[1].split()[0])
+                ordered.append(move)
+            assert [expected[m] for m in ordered] == sorted(expected.values(), reverse=True)
+            p.send("ponderhit")
+            p.finish(normal, ordered[0])
+            for cap in (1, 7, 1234, 11111):
+                p.send(f"go nodes {cap}")
+                while True:
+                    _, line = p.lines.get(timeout=4)
+                    if line.startswith("bestmove "):
+                        normal.parse_uci(line.split()[1])
+                        break
+                    replay_pv(normal, line)
+                    assert int(line.split(" nodes ")[1].split()[0]) <= cap
+        p.send("go infinite")
+        p.recv("info depth 2 ", normal)
+        p.send("setoption name Threads value 1")
+        p.finish(normal)
         p.send("go ponder depth 1 searchmoves g1f3")
         p.recv("info ", normal)
         p.send("quit")
