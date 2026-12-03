@@ -1,0 +1,57 @@
+# Pandamizu Development Prompts
+
+A historical record of the prompts used to develop Pandamizu through AI-assisted engineering. `AGENTS.md` remains the authoritative project charter. Append the exact prompts used in subsequent sessions, preserving their original wording and recording the actual model and reasoning effort.
+
+## Session 1: Research and Architecture
+
+- Model: GPT-6.2-Astra
+- Reasoning effort: High
+- Prepared: 2026-12-02
+
+### Initial Prompt
+
+```text
+Read AGENTS.md in its entirety. Treat it as the authoritative project charter and development instructions for Pandamizu.
+
+Execute Session 1 only: comprehensive research, architectural planning and development strategy.
+
+Be exceptionally thorough. Study my previous engines, Pandafish and Pandatran, all specified reference engines, and the required additional research sources. Inspect actual implementations, development histories, benchmarks and relevant technical documentation wherever available.
+
+My objective is to build the strongest practical original C++ chess engine while establishing a genuinely distinctive conservative, patient, adaptable and risk-aware playing personality.
+
+Pandamizu is named after the Japanese word for water. Its guiding philosophy is:
+
+Chop wood. Carry water. Play chess.
+
+It should embody quiet strength, positional stability, patience, adaptability and persistent pressure without sacrificing tactical capability or becoming passive.
+
+Prioritize evidence-based decisions, playing strength, efficient ARM64 performance, complete UCI and lichess-bot compatibility, and efficient use of development and computational resources.
+
+Development and initial testing will take place on my Mac M2. Production deployment will eventually be on a Raspberry Pi 4 or Pi 5, potentially on a dedicated Raspberry Pi 4 running my OneZenPanda Lichess bot.
+
+Pay particular attention to:
+
+- Lessons from Pandafish and Pandatran.
+- High-value techniques from established C++ chess engines.
+- Modern search and evaluation architecture.
+- The feasibility and tradeoffs of NNUE.
+- Genuine UCI pondering and complete engine compatibility.
+- Conservative playing personality without unnecessarily sacrificing strength.
+- Productive, patient time management.
+- Automated strength testing and statistically meaningful improvements.
+- Recognizing diminishing returns during autonomous optimization.
+
+Challenge assumptions in AGENTS.md where research warrants it. Do not blindly adopt techniques simply because stronger engines use them. Verify your findings against actual source code and available evidence.
+
+Produce all Session 1 documentation specified in AGENTS.md, including the complete staged implementation roadmap, measurable acceptance criteria, benchmarking methodology, proposed computational budgets and optimization stopping conditions.
+
+Work autonomously throughout the research phase. Do not interrupt me for routine decisions. Record significant unresolved questions for the final checkpoint.
+
+Do not begin implementing or scaffolding the engine.
+
+When Session 1 is complete, present your findings, recommended architecture, anticipated challenges, proposed development roadmap, expected practical limitations and any decisions requiring my approval.
+
+Provide a PR-ready summary of the research and documentation.
+
+Stop and wait for my explicit approval before proceeding to Session 2.
+```
