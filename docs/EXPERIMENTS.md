@@ -204,3 +204,12 @@ panda comparisons repeat the 16 paired Session 2 development starts at
 5+0.05 to enable direct comparison of conditions. None of these secondary
 lanes establishes held-out superiority. Run these on the strongest eligible
 candidate after the primary trials close.
+
+The completed H1 development screen scored 31/10/23 (W/D/L), 56.25%,
+95% paired interval 46.09–65.63%, bins 4/1/15/7/5. The 64 replayed
+games contained 6,990 legal plies and zero faults. The extra sleep-aborted
+start is accounted separately above. Its positive screen enabled the
+predeclared promotion run. X1's control is c1fdec2 with MultiPV=1 and
+Threads=1, SHA-256 22a2f3cc2e190c36868d7666f3fff40c8d80d77019ef52dd5031b23fa09652aa.
+Its complete cold signature matched f3cbccf. Using the immediate source
+parent isolates SEE from the optional analysis machinery.

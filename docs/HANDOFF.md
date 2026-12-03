@@ -152,3 +152,29 @@ is guarded by successful parse before use. The local build output and flags are 
 Linux/Pi native execution and production wrapper/deployment have no local
 qualification evidence here. The workflow adds Linux and macOS CI for the
 committed suites.
+
+## Session 3 working record · December 3
+
+Session 3 runs on development/session-3 from merged main 691b471, under
+the requested GPT-6.2-Astra High configuration. A fresh Release build
+reproduced both v0 hashes shown above. The repeated 32-position benchmark
+reported 1,672,587 completed nodes in each pass. Both predecessor binaries,
+fastchess, all S2 opening schedules and the recorded panda/anchor PGNs
+matched their manifest digests. External Arasan's executable, weights and
+config and the Stockfish 19 executable matched their calibrated pins.
+
+The experiment register contains the H1 sleep incident and recovery.
+The complete screening PGN is .local/session3/h1-combined.pgn, and the
+audited result is .local/session3/h1-audit.json. Recover any interrupted
+later lane from its events, completed opening pairs and exact argv before
+starting replacements. The reserved final families have no match games.
+Candidate commits preserve isolated history, static exchange ordering,
+aspiration, guarded LMR, null move and passed-pawn prototypes. Candidate
+implementation is separate from the decision to promote it. Inspect the
+closing disposition before selecting a default binary.
+
+At faeca7e the differential suite passed 13,893 legal positions, 960 start
+divides and 148 special divides. Release, ASan/UBSan and TSan passed the
+core and pipe tests including MultiPV and parallel stop. The pinned wrapper
+ran both variants offline. Expanded protocol tests also exercised a forced
+knight underpromotion, exact shared node budgets and transport recovery.
