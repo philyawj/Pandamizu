@@ -49,6 +49,9 @@ std::string pvText(Position root, const SearchLine& line) {
         result += root.wire(move);
         Undo undo;
         root.make(move, undo);
+        // Referees may adjudicate claims immediately. Keep the displayed PV
+        // through the claim position while search still considers playing on.
+        if (root.claimable()) break;
     }
     return result;
 }
@@ -263,7 +266,7 @@ void Controller::go(std::span<const std::string> tokens) {
             Undo undo;
             reply.make(line.moves[0], undo);
             auto legal = reply.legalMoves();
-            if (std::find(legal.begin(), legal.end(), line.moves[1]) != legal.end())
+            if (!reply.claimable() && std::find(legal.begin(), legal.end(), line.moves[1]) != legal.end())
                 output += " ponder " + reply.wire(line.moves[1]);
         }
         emit(id, output);
