@@ -69,7 +69,7 @@ def main():
     state["moves"] = " ".join(state["moves"].split()[:2])
     board = setup_board(game)
     try:
-        with create_engine(cfg) as interrupted:
+        with create_engine(cfg, game) as interrupted:
             terminated = interrupted.engine.returncode
             interrupted.play_move(board, game, LostConnection(), Timer(), zero, True,
                                   False, zero, cfg.engine, zero)
@@ -78,7 +78,7 @@ def main():
     else:
         raise AssertionError("missing synthetic transport timeout")
     terminated.result(timeout=5)
-    with create_engine(cfg) as reconnected:
+    with create_engine(cfg, game) as reconnected:
         reconnected.play_move(setup_board(game), game, transport, Timer(), zero, False,
                               False, zero, cfg.engine, zero)
     trace = args.transcript.read_text()

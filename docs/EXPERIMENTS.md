@@ -249,3 +249,34 @@ For the selected candidate also repeat the 12-pair S2 external checks against
 Stockfish 19 Skill 5 and Arasan v26.1 Elo 2050, on the S2 anchor schedule.
 Both binary identities and Arasan assets were verified before promotion.
 These use the external runner's separate clocks and 512 MiB RSS envelope.
+
+X1 screened 25/18/21, 53.125%, bins 0/11/11/5/5, on screen-2. The
+positive fault-free screen opened the 60-pair fixed-N confirm-2 lane.
+
+### Conditional promotion schedule locked before X1 confirmation
+
+If all first three trials miss their criteria, stop and qualify the
+protocol-only build with v0 search. Otherwise compose only positively
+confirmed X1/A1 changes onto v0 plus the qualified protocol work. Compare
+that rebased build directly against frozen v0 on 60 fresh pairs. Require
+the same lower paired 95% limit above even at 10+0.1. On a miss retain the
+last directly qualified build. Count each unsuccessful trial, including a
+failed rebase, toward the existing consecutive-failure limit. If the limit
+permits, screen L1, N1 and P1 individually on screen-4 through screen-6
+against the current validated parent. Confirm positive screens on distinct
+60-family blocks. For a final stack that changed after the direct comparison,
+repeat a direct fixed-N comparison against frozen v0 on a new block. Retain
+the strongest directly qualified build if that final check misses.
+
+After the book allocations, only 110 unused four-ply families remained,
+109 outside e4/d4. Conditional additional blocks therefore use original
+eight-ply development lines. Seed 6120304 generates legal pawn and minor
+piece development, captures and castles. Exclude four-ply families and
+endpoints in the entire original book and the archived Pandafish PGNs,
+deduplicate all new families and endpoints, and keep only positions that
+v0 scores within 85 cp at cold depth five. Each block has 20 e4, 20 d4 and
+20 c4/Nf3 starts and is shuffled before play. This selection conditions
+the population on v0's shallow evaluation. Results are specific to that
+population. Local generator fresh.py, input lines, filter scores, EPDs and
+ancestry TSVs are stored in .local/session3. The final S6 reserve stays
+untouched. The five blocks were generated before reading X1 confirmation.
