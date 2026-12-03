@@ -128,3 +128,17 @@ request's observed wall time. Full games at these clocks belong to S6.
 ```sh
 "$ORACLE" tests/clock_samples.py "$CANDIDATE" "$OUT/clock-sample"
 ```
+
+Run the pinned wrapper fixture directly on a checkout with Python 3.12:
+
+```sh
+git clone https://github.com/lichess-bot-devs/lichess-bot .local/wrapper
+git -C .local/wrapper checkout --detach a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd
+.local/venv/bin/python -m pip install -r tests/wrapper-requirements.txt
+.local/venv/bin/python tests/wrapper.py build/pandamizu .local/wrapper .local/wrapper.log
+```
+
+The actual move and reconnect tests run offline. The proposed dedicated
+CI job is preserved in commit `f256438`. The repository credential lacked
+GitHub workflow-write scope, so the checkpoint uses the existing hosted
+jobs and qualifies the wrapper locally.
