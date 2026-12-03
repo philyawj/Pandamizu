@@ -169,6 +169,9 @@ int main() {
             p.make(m, u);
         }
     }
+    auto knightMate = from("7n/5P1k/5K1p/3B4/8/8/8/8 w - - 0 1");
+    auto forced = run(knightMate, 4, table);
+    CHECK(forced.line.moves[0] == move(knightMate, "f7f8n") && forced.line.score == Mate - 1);
     Limits cap;
     cap.nodes = 100000;
     SearchControl work(cap, Clock::now());
@@ -176,6 +179,14 @@ int main() {
     CHECK(fixed.nodes == cap.nodes);
     CHECK(fixed.line.length > 0);
 
+    Table helper(1);
+    for (auto n : {1, 2, 3, 63, 1024, 100000}) {
+        cap.nodes = n;
+        cap.multiPV = 3;
+        SearchControl bounded(cap, Clock::now());
+        auto multi = search(complex, cap, bounded, table, {}, false, &helper);
+        CHECK(multi.nodes == cap.nodes && multi.line.length > 0);
+    }
     Limits timed;
     timed.ponder = true;
     timed.softMs = 40;

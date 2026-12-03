@@ -33,6 +33,7 @@ def main():
     insert_default_values(raw)
     cfg = Configuration(raw)
     zero = timedelta()
+
     class Transport:
         def make_move(self, game_id, result):
             assert game_id == game.id and result.move in board.legal_moves
@@ -59,9 +60,36 @@ def main():
                 else:
                     reply = next(m for m in board.legal_moves if m != result.ponder)
                 state["moves"] = " ".join(filter(None, (state["moves"], played, board.uci(reply))))
+    # Drop the transport exactly when the wrapper submits its move. Its
+    # exceptional context exit must close even an active ponder subprocess.
+    class LostConnection:
+        def make_move(self, game_id, result):
+            raise TimeoutError("fixture submission timeout")
+
+    state["moves"] = " ".join(state["moves"].split()[:2])
+    board = setup_board(game)
+    try:
+        with create_engine(cfg) as interrupted:
+            terminated = interrupted.engine.returncode
+            interrupted.play_move(board, game, LostConnection(), Timer(), zero, True,
+                                  False, zero, cfg.engine, zero)
+    except TimeoutError as error:
+        assert str(error) == "fixture submission timeout"
+    else:
+        raise AssertionError("missing synthetic transport timeout")
+    terminated.result(timeout=5)
+    with create_engine(cfg) as reconnected:
+        reconnected.play_move(setup_board(game), game, transport, Timer(), zero, False,
+                              False, zero, cfg.engine, zero)
     trace = args.transcript.read_text()
     for command in ("go ponder", "ponderhit", "UCI_Chess960 value true", "stop", "quit"):
         assert command in trace, command
+    commands = [row.split(" << ", 1)[1] for row in trace.splitlines() if " << " in row]
+    first = [i for i, cmd in enumerate(commands) if cmd.startswith("go ") and "movetime 10000" in cmd]
+    assert len(first) == 2
+    for i in first:
+        assert next(cmd for cmd in commands[i+1:] if cmd.startswith("go ")).startswith("go wtime")
+    assert commands.count("ponderhit") == 2
     print("Pinned wrapper passed standard and Chess960 reconstruction, ponder hit/miss and shutdown.")
 
 

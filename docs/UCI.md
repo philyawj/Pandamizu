@@ -87,3 +87,25 @@ continuations with exercising the claim.
 Genuine MultiPV, helper threads, the full pinned-wrapper fixture, and larger
 protocol/time-control qualification remain on the Session 3 and 6 roadmap.
 Use `tests/protocol.py` for the current raw UCI and python-chess entry points.
+
+## Session 3 analysis and wrapper tests
+
+Threads accepts 1 or 2 and MultiPV accepts 1–32. Both default to 1. With
+two workers the requested hash is divided across two private tables,
+rounding each share down to a power of two. A 1 MiB request gives the
+helper zero TT storage. Rank numbers start at 1 and the legal restricted
+root count caps the number of lines. The default Move Overhead is 75 ms,
+the fault-free Session 2 panda profile. Clients can override it. For the
+example above use 75 in the engine stanza with the wrapper's separate
+transport reserve. A finished automatic draw emits bestmove 0000.
+Protocol continues to accept explicit go ponder with either thread count.
+
+Run tests/wrapper.py with the engine, an isolated public wrapper checkout
+at a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd and an output log path.
+The test constructs Configuration and Game objects, reconstructs each
+position through setup_board, and calls create_engine and play_move with
+a local move-submission stub. It covers the first-move clock exception,
+ponder hits and misses, process reuse across variants, a lost submission,
+process cleanup and reconnection. Fixture dependencies on this M2 were
+Python 3.12.4, chess 1.11.2, PyYAML 6.0.3, requests 2.34.2, backoff 2.2.1
+and rich 15.0.0. The engine has no Python runtime dependency.

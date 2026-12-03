@@ -90,3 +90,18 @@ The frozen code uses no selectivity beyond alpha-beta/PVS and quiescence.
 The hash, tactical generator, complete-iteration protocol and score scale are
 interfaces for Session 3 experiments. Retain a baseline binary independent
 of the working checkout before any search, evaluation, or clock changes.
+
+## Session 3 root analysis and concurrency
+
+At MultiPV >1, each allowed root receives a full-window score at the same
+iteration depth. Sort the completed lines stably and publish the top K.
+With two workers, partition the legal roots by alternating index. Each
+worker owns a board, PV array, move pickers, history and TT. The coordinator
+joins at the depth boundary before reading helper results or writing info.
+Both workers share cancellation and ponder-clock state. Finite node budgets
+use a shared remaining count so unused work on one partition can be spent
+on the other. One-thread analysis keeps a local counter. On interruption
+both modes retain the last complete iteration. Single-PV, single-thread
+search retains PVS across root moves. Splitting work by root can have poor
+load balance and costs root pruning. Two-thread Elo and Pi scaling require
+independent measurements.
