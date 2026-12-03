@@ -25,6 +25,24 @@ jobs:
       - run: python tests/bench.py build/pandamizu build/bench
       - run: diff -u benchmarks/neutral-v0-signature.json build/bench/signature.json
 
+  wrapper:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: lichess-bot-devs/lichess-bot
+          ref: a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd
+          path: .local/wrapper
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/wrapper-requirements.txt
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel 2
+      - run: python tests/wrapper.py build/pandamizu .local/wrapper build/wrapper.log
+
   sanitize:
     runs-on: macos-15
     strategy:

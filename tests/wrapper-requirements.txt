@@ -1,0 +1,5 @@
+-r requirements.txt
+backoff==2.2.1
+PyYAML==6.0.3
+requests==2.34.2
+rich==15.0.0
