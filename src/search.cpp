@@ -1,0 +1,398 @@
+#include "search.hpp"
+
+#include <algorithm>
+#include <bit>
+#include <cstdlib>
+#include <new>
+
+namespace mizu {
+namespace {
+
+std::int64_t tick(Clock::time_point now) {
+    return std::chrono::duration_cast<Millis>(now.time_since_epoch()).count();
+}
+constexpr auto Pondering = std::numeric_limits<std::int64_t>::min();
+
+bool matches(const Entry& entry, const State& state) {
+    return entry.context == state.context && entry.halfmove == state.halfmove;
+}
+
+int packScore(int score, int ply) {
+    if (score >= MateBand) return score + ply;
+    if (score <= -MateBand) return score - ply;
+    return score;
+}
+
+int unpackScore(int score, int ply) {
+    if (score >= MateBand) return score - ply;
+    if (score <= -MateBand) return score + ply;
+    return score;
+}
+
+struct OrderedMoves {
+    MoveList list;
+    std::array<int, 512> priority;
+    std::size_t next = 0;
+
+    OrderedMoves(const Position& p, MoveList moves, Move hint) : list(moves) {
+        for (std::size_t i = 0; i < list.size; ++i) {
+            Move move = list.moves[i];
+            Type victim = move.kind() == EnPassant ? Pawn
+                : move.kind() == Castle ? Empty : typeOf(p.at(move.to()));
+            int order = victim != Empty
+                ? 4000 + 12 * material(victim) - material(typeOf(p.at(move.from())))/8 : 0;
+            if (move.kind() == Promotion) order += 4000 + 4 * material(move.promotion());
+            if (move == hint) order += 50000;
+            priority[i] = order;
+        }
+    }
+
+    Move pick() {
+        if (next == list.size) return {};
+        std::size_t best = next;
+        for (std::size_t i = next + 1; i < list.size; ++i)
+            if (priority[i] > priority[best]) best = i;
+        std::swap(priority[best], priority[next]);
+        std::swap(list.moves[best], list.moves[next]);
+        return list.moves[next++];
+    }
+};
+
+class Search {
+public:
+    Search(Position root, const Limits& limits, SearchControl& control, Table& table, bool reference)
+        : board_(std::move(root)), limits_(limits), control_(control), table_(table), reference_(reference) {
+        board_.reserveSearchHistory();
+    }
+
+    SearchResult run(const std::function<void(const Iteration&)>& report);
+
+private:
+    bool enter(int ply);
+    int visit(int depth, int ply, int alpha, int beta);
+    int quiescence(int ply, int alpha, int beta);
+    bool quietClaim();
+    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout);
+
+    Position board_;
+    const Limits& limits_;
+    SearchControl& control_;
+    Table& table_;
+    bool reference_;
+    bool aborted_ = false;
+    std::uint64_t nodes_ = 0;
+    int seldepth_ = 0;
+    std::array<SearchLine, MaxPly> pv_{};
+};
+
+bool Search::enter(int ply) {
+    if (control_.cancelled() || nodes_ >= limits_.nodes
+        || (!(nodes_ & 63) && control_.outOfTime(false, Clock::now()))) {
+        aborted_ = true;
+        return false;
+    }
+    ++nodes_;
+    seldepth_ = std::max(seldepth_, ply);
+    pv_[ply].length = 0;
+    return true;
+}
+
+bool Search::quietClaim() {
+    if (!board_.mayClaimByMove()) return false;
+    for (Move move : board_.legalMoves(Stage::Quiet)) {
+        Undo undo;
+        board_.make(move, undo);
+        bool claim = board_.claimable();
+        board_.unmake(move, undo);
+        if (claim) return true;
+    }
+    return false;
+}
+
+int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout) {
+    Undo undo;
+    board_.make(move, undo);
+    // The mover may claim before playing a qualifying intended move.
+    bool claim = board_.claimable();
+    int score;
+    if (scout && !reference_) {
+        score = -visit(depth, ply + 1, -alpha - 1, -alpha);
+        if (claim) score = std::max(score, 0);
+        if (score > alpha && score < beta && !aborted_)
+            score = -visit(depth, ply + 1, -beta, -alpha);
+    } else {
+        score = -visit(depth, ply + 1, -beta, -alpha);
+    }
+    board_.unmake(move, undo);
+    return claim ? std::max(score, 0) : score;
+}
+
+int Search::quiescence(int ply, int alpha, int beta) {
+    if (!enter(ply)) return 0;
+    bool check = board_.inCheck();
+    // An early exit avoids constructing the noisy list on stand-pat cutoffs.
+    if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
+    if (board_.automaticDraw()) return 0;
+    int best = check ? -Infinity : board_.evaluate();
+    if (best < 0 && (board_.claimable() || (!check && quietClaim()))) best = 0;
+    if (ply == MaxPly - 1) return std::max(best, board_.evaluate());
+    if (best >= beta) return best;
+    alpha = std::max(alpha, best);
+    OrderedMoves moves(board_, board_.legalMoves(check ? Stage::All : Stage::Tactical), {});
+    while (Move move = moves.pick()) {
+        int score = branch(move, 0, ply, alpha, beta, false);
+        if (aborted_) return 0;
+        if (score > best) best = score;
+        if (score > alpha) {
+            pv_[ply].prepend(move, pv_[ply + 1]);
+            alpha = score;
+        }
+        if (score >= beta) break;
+    }
+    return best;
+}
+
+int Search::visit(int depth, int ply, int alpha, int beta) {
+    if (depth <= 0 || ply == MaxPly - 1) return quiescence(ply, alpha, beta);
+    if (!enter(ply)) return 0;
+
+    const State& state = board_.state();
+    Entry entry = reference_ ? Entry{} : table_.probe(state);
+    if (beta == alpha + 1 && entry.bound != Bound::Empty
+        && entry.depth >= depth && matches(entry, state)) {
+        int score = unpackScore(entry.score, ply);
+        if (entry.bound == Bound::Exact || (entry.bound == Bound::Lower && score >= beta)
+            || (entry.bound == Bound::Upper && score <= alpha)) return score;
+    }
+
+    auto tactical = board_.legalMoves(Stage::Tactical);
+    if (!tactical.size && !board_.hasLegalMove(Stage::Quiet))
+        return board_.inCheck() ? -Mate + ply : 0;
+    if (board_.automaticDraw()) return 0;
+    const int originalAlpha = alpha;
+    int best = board_.claimable() ? 0 : -Infinity;
+    if (best >= beta) return best;
+    alpha = std::max(alpha, best);
+
+    Move bestMove;
+    bool searched = false;
+    auto play = [&](Move move) {
+        int score = branch(move, depth - 1, ply, alpha, beta, searched);
+        searched = true;
+        if (aborted_) return false;
+        if (score > best) {
+            best = score;
+            bestMove = move;
+        }
+        if (score > alpha) {
+            pv_[ply].prepend(move, pv_[ply + 1]);
+            alpha = score;
+        }
+        return score < beta;
+    };
+
+    Move hint;
+    MoveList quiet;
+    bool quietGenerated = false;
+    // Validate the hash move within its own stage before using it as the lead.
+    if (entry.move) {
+        bool noisy = entry.move.kind() == Promotion || entry.move.kind() == EnPassant
+            || (entry.move.kind() != Castle && board_.at(entry.move.to()));
+        if (!noisy) {
+            quiet = board_.legalMoves(Stage::Quiet);
+            quietGenerated = true;
+        }
+        const auto& list = noisy ? tactical : quiet;
+        if (std::find(list.begin(), list.end(), entry.move) != list.end()) hint = entry.move;
+    }
+
+    bool more = !hint || play(hint);
+    for (Stage stage : {Stage::Tactical, Stage::Quiet}) {
+        if (!more) break;
+        if (stage == Stage::Quiet && !quietGenerated) quiet = board_.legalMoves(stage);
+        OrderedMoves moves(board_, stage == Stage::Tactical ? tactical : quiet, {});
+        while (Move move = moves.pick()) {
+            if (move == hint) continue;
+            more = play(move);
+            if (!more) break;
+        }
+    }
+    if (!reference_ && !aborted_) {
+        Bound bound = best >= beta ? Bound::Lower : best <= originalAlpha ? Bound::Upper : Bound::Exact;
+        table_.store(state, bestMove, depth, packScore(best, ply), bound);
+    }
+    return best;
+}
+
+SearchResult Search::run(const std::function<void(const Iteration&)>& report) {
+    MoveList legal = board_.legalMoves();
+    MoveList roots;
+    for (Move move : legal)
+        if (!limits_.restricted || std::find(limits_.roots.begin(), limits_.roots.end(), move)
+            != limits_.roots.end()) roots.add(move);
+
+    SearchResult result;
+    if (roots.size) {
+        result.line.moves[0] = roots.moves[0];
+        result.line.length = 1;
+    }
+    auto publish = [&](int depth) {
+        if (report) report({depth, seldepth_, control_.elapsed(), nodes_, table_.hashfull(), result.line});
+    };
+    if (!roots.size || board_.automaticDraw()) {
+        if (!legal.size && board_.inCheck()) result.line.score = -Mate;
+        publish(0);
+        return result;
+    }
+
+    for (int depth = 1; depth <= limits_.depth; ++depth) {
+        if (!enter(0)) break;
+        OrderedMoves picker(board_, roots, result.line.moves[0]);
+        SearchLine line;
+        line.score = -Infinity;
+        while (Move move = picker.pick()) {
+            int score = branch(move, depth - 1, 0, line.score, Infinity, line.length != 0);
+            if (aborted_) break;
+            if (score > line.score) {
+                line.prepend(move, pv_[1]);
+                line.score = score;
+            }
+        }
+        if (aborted_) break;
+        if (board_.claimable()) line.score = std::max(line.score, 0);
+        result.line = line;
+        publish(depth);
+        if (std::abs(line.score) >= MateBand || control_.outOfTime(true, Clock::now())) break;
+    }
+    result.nodes = nodes_;
+    return result;
+}
+
+} // namespace
+
+static_assert(sizeof(Entry) == 32);
+
+bool Table::resize(unsigned mib) {
+    std::size_t count = std::bit_floor(std::size_t{mib} * 1024 * 1024 / sizeof(Cluster));
+    if (count == clusters_.size()) {
+        clear();
+        return true;
+    }
+    // An empty table remains a valid search fallback if allocation fails.
+    std::vector<Cluster>().swap(clusters_);
+    try {
+        clusters_.resize(count);
+    } catch (const std::bad_alloc&) {
+        return false;
+    }
+    generation_ = 0;
+    return true;
+}
+
+void Table::clear() {
+    std::fill(clusters_.begin(), clusters_.end(), Cluster{});
+    generation_ = 0;
+}
+
+void Table::nextGeneration() {
+    if (++generation_ == 0) {
+        clear();
+        generation_ = 1;
+    }
+}
+
+Entry Table::probe(const State& state) const {
+    if (clusters_.empty()) return {};
+    Entry hint;
+    for (const Entry& entry : clusters_[state.key & (clusters_.size() - 1)]) {
+        if (entry.bound == Bound::Empty || entry.key != state.key) continue;
+        if (matches(entry, state)) return entry;
+        if (entry.move && (!hint.move || entry.depth > hint.depth)) hint = entry;
+    }
+    return hint;
+}
+
+void Table::store(const State& state, Move move, int depth, int score, Bound bound) {
+    if (clusters_.empty()) return;
+    auto& cluster = clusters_[state.key & (clusters_.size() - 1)];
+    auto quality = [&](const Entry& entry) {
+        return entry.bound == Bound::Empty ? -1000
+            : entry.depth - (entry.generation == generation_ ? 0 : 128);
+    };
+    Entry* replacement = &cluster.front();
+    for (Entry& entry : cluster) {
+        if (entry.bound != Bound::Empty && entry.key == state.key && matches(entry, state)) {
+            if (entry.depth > depth && entry.generation == generation_) return;
+            replacement = &entry;
+            break;
+        }
+        if (quality(entry) < quality(*replacement)) replacement = &entry;
+    }
+    *replacement = {state.key, state.context, state.halfmove, move, static_cast<std::int16_t>(score),
+                    static_cast<std::uint8_t>(depth), bound, generation_};
+}
+
+int Table::hashfull() const {
+    std::size_t count = std::min<std::size_t>(250, clusters_.size());
+    int used = 0;
+    for (std::size_t i = 0; i < count; ++i)
+        for (const Entry& entry : clusters_[i])
+            used += entry.bound != Bound::Empty && entry.generation == generation_;
+    return count ? used * 250 / count : 0;
+}
+
+SearchControl::SearchControl(const Limits& limits, Clock::time_point started)
+    : started_(started), softMs_(limits.softMs), hardMs_(limits.hardMs), infinite_(limits.infinite),
+      chargeStart_(limits.ponder ? Pondering : tick(started)) {}
+
+void SearchControl::stop() {
+    {
+        std::lock_guard lock(mutex_);
+        stopped_.store(true, std::memory_order_relaxed);
+    }
+    release_.notify_all();
+}
+
+bool SearchControl::hit(Clock::time_point now) {
+    {
+        std::lock_guard lock(mutex_);
+        if (chargeStart_.load(std::memory_order_relaxed) != Pondering || cancelled()) return false;
+        chargeStart_.store(tick(now), std::memory_order_relaxed);
+    }
+    release_.notify_all();
+    return true;
+}
+
+bool SearchControl::holding() const {
+    return infinite_ || chargeStart_.load(std::memory_order_relaxed) == Pondering;
+}
+
+void SearchControl::waitForRelease() {
+    std::unique_lock lock(mutex_);
+    release_.wait(lock, [&] { return cancelled() || !holding(); });
+}
+
+bool SearchControl::outOfTime(bool soft, Clock::time_point now) const {
+    auto start = chargeStart_.load(std::memory_order_relaxed);
+    auto budget = soft ? softMs_ : hardMs_;
+    return start != Pondering && budget != UnlimitedMs && tick(now) - start >= budget;
+}
+
+std::int64_t SearchControl::elapsed() const {
+    return std::chrono::duration_cast<Millis>(Clock::now() - started_).count();
+}
+
+void SearchLine::prepend(Move move, const SearchLine& child) {
+    moves[0] = move;
+    int count = std::min(child.length, MaxPly - 1);
+    std::copy_n(child.moves.begin(), count, moves.begin() + 1);
+    length = count + 1;
+}
+
+SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
+                    const std::function<void(const Iteration&)>& report, bool reference) {
+    table.nextGeneration();
+    return Search(std::move(root), limits, control, table, reference).run(report);
+}
+
+} // namespace mizu
