@@ -1,96 +1,154 @@
-# Session 1 handoff • 2 December 2026
+# Session 2 handoff · 2 December 2026
 
-**Session 1 research is complete. The owner approved the initial development direction and will review and merge the research PR before starting Session 2 in a fresh Codex session.** Actual session model `gpt-6.2-astra`, effort `high`, confirmed in this thread's turn metadata. Matches the charter schedule. Work began on main at d4e981557252cacebe54361e3a5456569abe543f, already one local commit ahead of origin/main. Deliverable is eight new documents. The research branch includes that existing charter commit and the eight Session 1 documents. Engine implementation begins in the owner’s next session.
+Session 2 used GPT-6.2-Sol at High reasoning effort, as specified at the start
+of the fresh session. Session 1 used GPT-6.2-Astra at High and was approved
+and merged at `b014c97a64b1c928a9585a2454a78d8ba97a7960`. The dedicated
+development branch is `development/session-2`. The prompt is recorded
+verbatim in [PROMPTS.md](../PROMPTS.md). Original engine code uses the
+approved MIT license. The [Session 1 handoff at the merged checkpoint](https://github.com/philyawj/Pandamizu/blob/b014c97a64b1c928a9585a2454a78d8ba97a7960/docs/HANDOFF.md)
+preserves the prior decisions, source pins and replay commands.
 
-## Approved decisions
+## Frozen reference
 
-| Owner decision | Approved direction and remaining decisions |
+| Item | Verified identity or setting |
 | --- | --- |
-| Architecture and roadmap | C++20/CMake, original 1T bitboards/PVS, neutral HCE, staged tactical generation and asynchronous UCI. Build Chess960, history and ponder ownership into the foundation. Defer NNUE until a budgeted compatibility or training proposal earns review. |
-| Project license | MIT covers original Pandamizu code. Keep external engines as study material/test processes. Any third-party code, training data or weight redistribution gets an independent provenance and obligations review. |
-| Resource limits | The ceilings are 200 total CPU-hours, 148 active host wall-hours and 10,656 games across S2–6, at most two games concurrently on M2. S2 ceiling alone is 12 CPU-hours, 10 host-hours, 256 games. No Pi tournament capacity is assumed. Leave unused budget unspent. Stop as soon as the preregistered decision or plateau rule is reached, or at the first applicable cap. |
-| Provisional evidence thresholds | The minimum worthwhile late gain is +10 Elo. Stop after three unsuccessful high-priority strength trials. Require ≥55% plus adjusted lower bound above even against each panda. Zen requires an independent −20 Elo noninferiority margin and a measurable risk-aware style shift. Report inconclusive results with their uncertainty and retain the last validated baseline. |
-| Default mode and deployment | Develop Neutral first, qualify Zen separately. Decide playing default after the matched style/strength comparison. Initial 1T, Hash 32 MiB and ponder off. Confirm eventual Pi model/RAM, access, cooling and shared vs dedicated use before native qualification; these need not delay the M2 foundation. |
+| Neutral v0 engine source | `60db7c72ab0b7e6e4fbed488d9d8309493f47d92` |
+| Native Apple Silicon executable | `58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41` SHA-256, `.local/session2/pandamizu-neutral-v0-stack-safe` |
+| Cold 32-position search signature | `8e4ad5978a87740264a6a8570781832c9b98cedae3819a47daaadcd3f28bda52` SHA-256, [committed signature](../benchmarks/neutral-v0-signature.json) |
+| Development host | MacBook Air Mac14,2, Apple M2, 4 performance and 4 efficiency cores, 16 GiB, macOS 26.6.2 build 25G83, arm64 |
+| Reproduction toolchain | CMake 3.30.2, AppleClang 21.0.0 `clang-2100.3.34.2`, CLT macOS SDK 27.0, deployment target 26.6, Release `-O3 -DNDEBUG -std=c++20`, no native ISA override |
+| Defaults | 1 thread, 32 MiB hash, 20 ms Move Overhead, Ponder false, standard chess and Neutral style |
 
-Principal risks are history-dependent draws leaking through TT scores, Chess960 castling ambiguities, stale output or incorrect clocks on ponderhit, an underpowered style test, and a cache/thermal profile on Pi that differs from M2. Top-engine strength, a numerical absolute rating and both panda leads are unestablished. A default-size Arasan network plus the default TT already stresses a small process budget. The project can reach a credible finite-budget plateau with HCE and still have significant unexplored neural upside.
+The source provides standard/960 FEN and move generation, packed moves,
+make/unmake, repetition history, incremental Zobrist and tapered evaluation,
+iterative fail-soft PVS, tactical quiescence, clustered TT, monotonic limits
+and an asynchronous UCI controller. It preserves the active search on
+ponderhit. [Architecture](ARCHITECTURE.md) and [protocol](UCI.md) record the
+interfaces, rule handling and supported options.
 
-## Evidence and reproducibility
+## Qualification commands and results
 
-Read [research and pinned sources](RESEARCH.md), [architecture](ARCHITECTURE.md), [staged roadmap](ROADMAP.md), [match design and allocations](BENCHMARKING.md), [Zen criteria](PERSONALITY.md), [protocol/fixture matrix](UCI.md) and [experiment register](EXPERIMENTS.md). Source inspection included all fourteen engines, fastchess, fishtest, python-chess, lichess-bot and the Bot API schema. Only small public source/metadata files were fetched for inspection. No network binaries were fetched. The local wrapper checkout and its installed python-chess sources were inspected without reading a private client configuration.
-
-Read-only inventory and source identity commands (run from repository root):
-
-```sh
-cat AGENTS.md
-git status --short --branch
-git log -3 --oneline
-git -C ../Pandafish rev-parse 'v1.0^{}'
-git -C ../Pandatran rev-parse 'v1.0^{}'
-git -C ../Pandatran log --oneline --first-parent -17
-git -C ../Pandafish log --oneline --first-parent -15
-git -C ../Pandatran diff --stat be79ccd44fe89756647182ce1f85f72c1d5f5420 v1.0 -- src app fpm.toml
-git -C ../Pandatran diff --stat v1.0 HEAD -- src app fpm.toml
-shasum -a 256 ../Pandatran/.local/checkpoint-10/{engine/*,primary.pgn,longer.pgn}
-```
-
-Pandafish v1.0 resolves to 27a34937c2aaee23d6e22bf60cee9b0075c16ad6. Pandatran v1.0 resolves to 54c1551b95ebe9780078a90d17fbc896c64731f9. Checkpoint 10's measured engine is the step 9 staged build; the diff through v1.0 on src/app/fpm.toml is empty. The later tree changed src/uci_input.F90 for Windows. Mac opponent digests are in [Benchmarking](BENCHMARKING.md). PGN SHA-256 values are a0575d5f60569d4550dd23edddb543f87f58402799630d9396796a77be962919 (primary) and d1b6cff757a6e1f3cc487e033d1f01574310814ec98a4aefcfdc5c2c57be3eae (longer). All four hashes matched the historical report.
-
-Remote inspection used `gh api repos/OWNER/REPO/commits/HEAD --jq .sha`, `gh api 'repos/OWNER/REPO/git/trees/SHA?recursive=1' --jq '.tree[].path'`, repository metadata/license files, tag lists and the latest five commit messages at each pin. Selected files were retrieved with `curl -fsSL https://raw.githubusercontent.com/OWNER/REPO/SHA/PATH`. Substitute the exact owner, SHA and file from the linked matrix to reproduce. For external performance claims, read the referenced commit message/test record. We did not build or run the reference engines. Arasan network size/blob identity was checked via the GitHub contents API without downloading weights.
-
-**Independent PGN replay.** A first pairing check assumed adjacent PGNs and failed on the concurrent output order. Grouping by starting EPD and color reproduces both archived distributions. This is also the proposed runner audit. Exact successful command:
+From repository root, with the pinned oracle environment:
 
 ```sh
-../lichess-bot/venv/bin/python - <<'PY'
-from pathlib import Path
-from collections import Counter, defaultdict
-import chess, chess.pgn
-root = Path('../Pandatran/.local/checkpoint-10')
-for lane in ('primary', 'longer'):
-    pairs, wdl, bins = defaultdict(dict), Counter(), Counter()
-    plies = 0
-    with (root / (lane+'.pgn')).open() as f:
-        while (g := chess.pgn.read_game(f)):
-            assert not g.errors
-            b = g.board()
-            opening = b.epd()
-            color = g.headers['White'] == 'Pandatran'
-            for move in g.mainline_moves():
-                assert move in b.legal_moves
-                b.push(move)
-                plies += 1
-            result = g.headers['Result']
-            assert b.result(claim_draw=True) == result
-            points = {'1-0':2, '0-1':0, '1/2-1/2':1}[result]
-            points = points if color else 2-points
-            assert color not in pairs[opening]
-            pairs[opening][color] = points
-            wdl[points] += 1
-    assert set(pairs) == set((root/(lane+'.epd')).read_text().splitlines())
-    for game_pair in pairs.values():
-        assert len(game_pair) == 2
-        bins[sum(game_pair.values())] += 1
-    print(lane, len(pairs), plies, [wdl[i] for i in (2,1,0)], [bins[i] for i in range(5)])
-PY
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
+cmake --build build --parallel 2
+ctest --test-dir build --output-on-failure
+../lichess-bot/venv/bin/python tests/differential.py build/pandamizu
+../lichess-bot/venv/bin/python tests/protocol.py build/pandamizu .local/session2/protocol-stack
+../lichess-bot/venv/bin/python tests/bench.py build/pandamizu .local/session2/bench-stack
+cmp benchmarks/neutral-v0-signature.json .local/session2/bench-stack/signature.json
+
+cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DPANDAMIZU_SANITIZER=address,undefined
+cmake --build build-asan --parallel 2
+ctest --test-dir build-asan --output-on-failure
+../lichess-bot/venv/bin/python tests/protocol.py build-asan/pandamizu .local/session2/asan-stack --skip-game
+
+cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DPANDAMIZU_SANITIZER=thread
+cmake --build build-tsan --parallel 2
+ctest --test-dir build-tsan --output-on-failure
+../lichess-bot/venv/bin/python tests/protocol.py build-tsan/pandamizu .local/session2/tsan-stack --skip-game
 ```
 
-| Lane | Opening pairs | Legal plies | W/D/L from Pandatran | Pair bins (0 to 2 points) |
-| --- | ---: | ---: | --- | --- |
-| Primary | 64 | 14,683 | 89/19/20 | 0, 5, 16, 12, 31 |
-| Longer | 40 | 10,950 | 61/14/5 | 0, 0, 6, 12, 22 |
+- Start position depth 5 was 4,865,609 and Kiwipete depth 4 was 4,085,603.
+  Both divides matched. python-chess 1.11.2 independently verified 13,893
+  legal sets, all 960 start divides at depth 2 and 148 special divides at
+  depth 3. The C++ suite exercised seeded playout/rewind with state rebuilds,
+  EP/castling keys, checkmate precedence, claim floors, shallow alpha-beta
+  equality, exact node cancellation and a simulated ponder clock.
+- Two clean Release builds from a separate `git archive` source directory
+  matched each other byte for byte and matched the frozen executable. The repeated cold 100k-node suite agreed on all 32
+  bestmoves, completed depths, scores, node totals and PVs. Summed
+  completed-iteration nodes were 1,672,587 across the suite. Search wall
+  totals were 0.463 and 0.457 s. Median per-position completed-nodes per wall
+  second measured 3.62 and 3.75 million, including pipe and unfinished
+  iteration time.
+- Raw UCI passed 1,000 randomized sequences with 507 explicit stops,
+  including overlapping go commands, EOF and closed output. Release ping
+  p99/max was 1.76/16.29 ms and stop p99/max 0.85/6.15 ms with the
+  other local checks active. A live
+  ponderhit kept increasing cumulative depth and nodes. The separate
+  [python-chess game](../benchmarks/neutral-v0-local.pgn) ended in checkmate
+  after 23 legal plies. ASan/UBSan and TSan both passed CTest and the
+  1,000-sequence protocol smoke. Idle and finite parked pondering each used
+  less than 0.02 cumulative CPU seconds by the macOS time tool's precision
+  during 10 seconds of wall.
+- Native peak RSS was 35,667,968 bytes (34.02 MiB) on a default-hash timed
+  search. The 32-to-128 MiB resize case reached 169,902,080 bytes (162.03 MiB)
+  peak RSS despite freeing the original TT first. The 64 MiB HCE match
+  envelope applies to the 32 MiB profile. Larger hash needs more headroom.
 
-All final game results agreed with the local chess 1.11.2 oracle with claims enabled. Intervals in the research report are from the original opening-pair analysis. Session 1 used zero match games, zero training or tournament CPU-hours and no Pi time. Small source inspections, hashing and replay are research overhead; aggregate CPU/wall time for those commands was not metered. Accepted/rejected/inconclusive **Pandamizu** experiments: none. No known implementation defects can yet be assessed.
+## Equal-clock panda pilots
 
-## Next checkpoint
+The final candidate ran at 5+0.05, 1T, 32 MiB, ponder off and a 75 ms engine
+reserve. Both opponents used their frozen engines and default fixed memory
+profiles. The referee used zero grace, reversed colors on each paired start,
+fresh processes, one concurrent game and no score/move-count adjudication.
+The M2 was sampled on battery during the matches, with no thermal warning
+reported. The initial 20 ms reserve incurred a time loss, so keep that run
+separate from the completed 75 ms profile.
 
-Documentation QA checked the eight required filenames, every relative document link, code-fence balance, trailing whitespace and the pinned source-matrix paths against the Git trees. Final worktree inspection used `git status --short -uall` and showed only the eight new Markdown files in docs/.
+| Opponent | Pairs | W/D/L | Score | Paired 95% interval | Verified plies | Game p50/p90 |
+| --- | ---: | --- | ---: | --- | ---: | --- |
+| Pandafish v1.0 | 16 | 20/8/4 | 75.00% | 64.06–84.38% | 3,972 | 15/22 s |
+| Pandatran cp10 | 16 | 9/6/17 | 37.50% | 23.44–50.00% | 4,076 | 14.5/21 s |
 
-The owner will review and merge the Session 1 PR, then initiate Session 2 in a fresh Sol High context. Re-read the charter, roadmap and handoff. First pin test tools and opponents, set aside held-out families, and freeze the correctness protocol before writing board/search code. Report changes and stop after the S2 gate. Hardware availability, production wrapper pin, NNUE rights/compute and the eventual Zen default are deferred decisions.
+All 64 final games replayed independently with zero forfeits, illegal moves
+or crashes. Pandamizu had median reported depth 7 in both lanes and median
+reported NPS of 7.07 and 7.03 million respectively. Both predecessor lanes
+reported median depth 6. Search definitions differ between engines.
+Pandamizu led the Pandafish pilot and Pandatran led its pilot. The same
+development starts were used across both correctness revisions. The
+held-out strength gate remains open. The [manifest](../benchmarks/neutral-v0-manifest.json)
+identifies the binaries, schedules and saved artifacts. See the
+[benchmark commands](BENCHMARKING.md#session-2-frozen-pilot-reproduction)
+and [experiment register](EXPERIMENTS.md#s2-freeze--neutral-v0-2-december-2026).
 
-## PR-ready summary
+## Independent anchors and budget
 
-**Suggested title:** Document Pandamizu’s architecture and bounded strength-testing plan
+The fixed-nodes signature stayed identical through the worker stack correction.
+The Stockfish calibration on the earlier search-equivalent build remains the
+selected Stockfish profile. The adjusted Arasan calibration used the final
+binary.
 
-* Establishes a source-pinned comparison of both predecessor engines, nine charter references and three additional C++ engines; independently replays the two archived panda confirmation matches.
-* Specifies a portable HCE-first engine, a separate measurable Zen policy, real ponder transitions, complete UCI/Chess960 qualification and a token-free bot configuration.
-* Defines five implementation stages, statistical promotion criteria, independent opponents, approved compute ceilings, provisional strength and personality criteria, and plateau rules. Records the owner’s MIT license choice for original code.
-* Validation scope is documentation, source, artifact identity and historical game replay. Engine builds, new strength runs, Pi qualification and live deployment belong to subsequent approved work.
+| Anchor profile | Pairs | W/D/L | Score | Paired 95% interval | Decision |
+| --- | ---: | --- | ---: | --- | --- |
+| Sacrifice v0.2.0 with Tal evaluation | 12 | 17/5/2 | 81.25% | 72.92–89.58% | Weak for the calibration band |
+| Stockfish 19 Skill 5 | 12 | 5/10/9 | 41.67% | 31.25–54.17% | Selected |
+| Arasan v26.1 Elo 2250 | 12 | 1/1/22 | 6.25% | 0.00–14.58% | Strong for the calibration band |
+| Arasan v26.1 Elo 2050 | 12 | 13/1/10 | 56.25% | 45.83–66.67% | Selected |
+
+The 96 anchor games replayed legally with zero forfeits or crashes. Stockfish
+and the selected Arasan profile peaked at 394.3 and 65.5 MiB respectively
+in the external memory lane. The combined benchmark runners consumed
+0.843 CPU-hours and 0.936 wall-hours. The elapsed development and test
+window was about 1 hour 11 minutes, including builds and checks outside
+runner accounting. The game ceiling charged 241 starts, including four
+python-chess games, the preflight interruptions and both full panda runs.
+Fifteen game slots were unused. One match ran at a time. No promotion or
+final-reserve families were played. See the [match manifest](../benchmarks/neutral-v0-manifest.json).
+
+## Open work after review
+
+Begin Session 3 only in a fresh context after review, merge and explicit
+owner approval. Rebuild and verify Neutral v0 before staged search trials.
+Keep each candidate independently testable. Track new protocol and timed
+failure modes alongside Elo. The first Session 3 priorities are SEE and
+history-based ordering, aspiration windows and guarded reductions. Confirm
+the external anchor choices before promotion trials and preserve unused
+opening reserves. Genuine MultiPV, helper threads and the actual pinned
+lichess-bot wrapper fixture remain Session 3 work. Zen and production
+qualification follow their separate stages.
+
+Apple Clang was tested natively. The installed Homebrew GCC 14.1 initially
+failed in its own fixed system headers, including for a standalone
+`#include <string>` probe. A separate GCC build bypassed those fixed headers
+with `-nostdinc` and explicit GCC/libstdc++/SDK include paths. CTest passed
+and its 32-position signature matched Apple Clang. GCC emitted an
+optional-value warning in the offline oracle entry point. The depth value
+is guarded by successful parse before use. The local build output and flags are in
+`.local/session2/gcc-stack.txt` and `.local/session2/gcc-flags.txt`.
+
+Linux/Pi native execution and production wrapper/deployment have no local
+qualification evidence here. The workflow adds Linux and macOS CI for the
+committed suites.

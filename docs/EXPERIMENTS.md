@@ -17,3 +17,98 @@ Session 1 has zero Pandamizu engine trials. The historical panda measurements an
 | Next decision | What evidence would change the outcome, estimated remaining cost and status at next approval gate |
 
 Keep failed entries when revising an experiment. Use a new ID for a changed threshold, reused candidate on fresh starts or a new primary endpoint. Stop for the recorded plateau or resource limit.
+
+## S2-FREEZE — Neutral v0, 2 December 2026
+
+Predeclared qualification on Apple Silicon M2, one active game and one search
+thread. Use 16 paired openings per historical panda and 12 paired openings per
+independent pilot. Primary clock is 5+0.05 with zero grace, a fresh engine per
+game, no score adjudication and no pondering. Use 32 MiB where available. The
+Stockfish lane uses the 512 MiB common ceiling and Skill 5 at initial
+calibration. Sacrifice uses the historical Tal evaluation profile. Keep
+opponents frozen within a lane. Calibrate on pilot openings only. None of
+these runs is a strength-promotion test.
+
+The gates are legal paired games and complete rule, build and protocol evidence.
+Record relative scores with paired uncertainty and faults individually. A
+weak score is acceptable. The opening schedule is SHA-256 ordered and
+four-ply-family-separated, with e4/d4/other strata. The 60 promotion and 60
+final reserve families remain unused. Preserve exact inputs and outputs locally.
+
+**Clock failure and retry.** An early process using the preflight binary was
+interrupted after 10 completed games when the raw UCI checks exposed that
+bare `go` could release a solved result without `stop`. The corrected binary
+preserves that work until stopped. Its first strict-clock run stopped in game
+1 with a Pandamizu time loss by 18 ms and the default 20 ms engine overhead.
+Keep both logs. Retry from the same complete schedule with candidate
+`Move Overhead=75`, zero referee grace and full protocol/event logging.
+Stockfish and Sacrifice pilots use the same 75 ms candidate profile. Record
+the benchmark override separately from the UCI default.
+
+**PV compatibility retry.** The 75 ms strict retry halted when fastchess
+treated a claimable threefold as immediate termination and rejected a legal
+continuation. The final engine ends the displayed PV at the claim position.
+Internal claim and continuation scores stayed the same. A restricted root
+fixture confirms the zero score, the first move and the omitted ponder reply
+when the first move reaches the claim boundary. The cold suite signature
+matched across the display change. [Referee validation at d7b47e8](https://github.com/Disservin/fastchess/blob/d7b47e8/app/src/matchmaking/match/match.cpp)
+
+**Compiler probe.** The default GCC 14.1/macOS SDK build failed in the
+compiler package's fixed system headers. An explicit include search path
+with the current SDK passed core tests and reproduced the Apple Clang
+signature. The baseline remains the byte-reproducible Apple Clang build.
+
+**External calibration policy.** If the Stockfish Skill 5 score falls outside
+25–75%, use Skill 3 if Pandamizu scores below 25%, or Skill 7 if above 75%,
+in one additional 12-pair pilot. If Sacrifice falls outside range, use Arasan
+v26.1 as the independent replacement, with OwnBook off, 1 search thread,
+32 MiB hash, UCI_LimitStrength true and UCI_Elo 2250 as the trial starting
+point. Arasan belongs in the external memory lane with Stockfish. Treat
+those additional samples as calibration. Keep the original scores separate.
+
+**Worker stack fix and refreeze.** Apple Clang Release stack usage showed
+5,408 bytes for the recursive visit frame and another 160 bytes for its
+branch caller. The measured std::thread stack was 536,576 bytes. At the
+128-ply limit the static frame estimate exceeded that capacity. This was
+a static risk and did not produce a match crash. The final build allocates
+move pickers once per search outside the stack. The measured visit frame
+fell to 3,344 bytes. An upper estimate for 127 stacked visits and branch
+callers plus main search storage is about 471 KiB on this compiler.
+The revised binary matched the full 32-position cold signature and passed
+dual Release rebuilds, ASan/UBSan and TSan. Timed panda pilots were started
+again with the final binary. This was a correctness fix with a fixed-work
+equivalence check, not a search strength trial.
+
+The earlier otherwise qualified `fdee6a8` build is archived locally.
+It scored 16/5/11 vs Pandafish and 7/4/21 vs Pandatran with zero audited
+faults. Its external calibration went 17/5/2 against Sacrifice and 5/10/9
+against Stockfish Skill 5, both over 24 games. The former's 81.25% candidate
+score triggered the predeclared Arasan replacement. Stockfish Skill 5
+was within range at 41.67%. Earlier PGNs and traces remain under
+`.local/session2/panda-final` and `.local/session2/anchors`.
+
+If the Arasan 2250 trial falls outside 25–75%, use one additional 12-pair
+pilot at Elo 2050 when Pandamizu scores below 25%, or Elo 2450 when it
+scores above 75%. In that case retain the completed Stockfish Skill 5
+calibration on the search-equivalent earlier binary to stay within the
+256-game Session 2 ceiling. If Arasan 2250 is in range, repeat Stockfish
+Skill 5 with the final stack-safe binary. Treat the repeat as calibration,
+since it reuses the same opening pairs.
+
+During position development the incremental-state property check caught
+a repetition scan that skipped the most recent possible four-ply match.
+The correction entered the foundation before match qualification. The
+regression fixtures verify both the occurrence count and the intended-move
+claim across make/unmake.
+
+**Closed disposition.** Neutral v0 at `60db7c7` is the accepted Session 2
+reference. Its matched panda pilots returned 20/8/4 and 9/6/17 with no
+faults, and the adjusted Arasan trial returned 13/1/10. Arasan Elo 2250
+was outside the band at 6.25%. Keep Arasan Elo 2050 and the earlier
+Stockfish Skill 5 profile as the two independent anchors. No search
+strength candidate or later-stage technique was accepted. Both panda
+strength thresholds and longer-clock transfer remain open for
+confirmation. The 241 charged games include every interrupted start.
+The runners measured 0.843 CPU-hours and 0.936 wall-hours. Exact audits,
+engine and PGN identities, perft counts, and timing summaries are in the
+[Neutral v0 manifest](../benchmarks/neutral-v0-manifest.json).

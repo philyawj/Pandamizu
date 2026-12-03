@@ -1,0 +1,364 @@
+{
+  "baseline": "Neutral v0",
+  "source_commit": "60db7c72ab0b7e6e4fbed488d9d8309493f47d92",
+  "binary_local_path": ".local/session2/pandamizu-neutral-v0-stack-safe",
+  "binary_sha256": "58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41",
+  "build": {
+    "host": "Mac14,2 Apple M2, arm64, 16 GiB, macOS 26.6.2 (25G83)",
+    "cmake": "3.30.2",
+    "compiler": "AppleClang 21.0.0 (clang-2100.3.34.2)",
+    "sdk": "macOS 27.0",
+    "deployment_target": "26.6",
+    "flags": "-O3 -DNDEBUG -std=c++20"
+  },
+  "position_and_search_checks": {
+    "oracle": "chess 1.11.2",
+    "startpos_d5": 4865609,
+    "kiwipete_d4": 4085603,
+    "legal_sets": 13893,
+    "chess960_start_divides_d2": 960,
+    "special_divides_d3": 148,
+    "fixed_nodes_per_case": 100000,
+    "fixed_node_cases": 32,
+    "signature_sha256": "8e4ad5978a87740264a6a8570781832c9b98cedae3819a47daaadcd3f28bda52"
+  },
+  "bench_match": {
+    "clock_seconds": "5+0.05",
+    "grace_ms": 0,
+    "candidate_options": {
+      "Threads": 1,
+      "Hash": 32,
+      "Ponder": false,
+      "Move Overhead": 75,
+      "Style": "Neutral"
+    },
+    "concurrent_games": 1,
+    "runner": "fastchess alpha 1.8.3 20261107-d7b47e8",
+    "runner_sha256": "3088af5fd26bcf2c1e470351a4e5a39f38464662c50ab5d17af73a22d3caa9c9",
+    "external_runner": "tools/anchor_matches.py (chess 1.11.2)",
+    "opening_seed": "pandamizu-s2-m2-20261202",
+    "openings_sha256": {
+      "book_archive": "7e1e9dd118b4bb97d8a8b5b8a790c86e21f8509d59a27d2883767d94477be02e",
+      "pilot.epd": "789d1a4713b23e1d6e27187dff206dc61d4be321ff96037d11a22a3bb51bf7a0",
+      "anchors.epd": "d2dee6330d46dea96028eb3b8759d47b1fe3e3bc80c040fa265177421ffa0f1e",
+      "promotion-reserve.epd": "49b84bb9f2e34d09b7417ee9dbccc4726baa9b28afee75972f692e8b45dee52a",
+      "final-reserve.epd": "699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48"
+    },
+    "opponent_sha256": {
+      "pandafish-v1.0": "085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3",
+      "pandatran-cp10": "d43220c05a75e8ff7a9968446efc4bd41a5a4355801d0fbcc5cad09b721d219b",
+      "sacrifice-0.2.0": "5c2c63f19ff6f8be65aaa127a7cbe884f6cb52d7c4daee6967b1da7a7f8fa0e5",
+      "sacrifice-Tal.pgn": "da7d473f53ac933c3a14ca4aff872bc50fe64385234f3635094cc500c0b0ad59",
+      "stockfish-19": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+      "arasan-26.1-dmg": "a35de22c6653e5ba94cae7c54111ccabaf654cf80a2babff4ab870844c228189",
+      "arasanx-64-neon": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+      "arasanv8-20261005.nnue": "1f98bc6c1ac615646d66d409e138225c56765ad0c1065f1ce20a22a56c631927",
+      "arasan.rc": "a53d28442b62766e1b33744869a7a203ce1a8ba1583750de8b6ceb42b29341f1"
+    }
+  },
+  "final_panda_results": {
+    "pandafish-v1.0": {
+      "games": 32,
+      "plies": 3972,
+      "wdl": [
+        20,
+        8,
+        4
+      ],
+      "penta": [
+        0,
+        2,
+        3,
+        4,
+        7
+      ],
+      "raw_score": 0.75,
+      "elo_estimate": 190.8,
+      "score_ci95": [
+        0.640625,
+        0.84375
+      ],
+      "elo_ci95": [
+        100.4,
+        293.0
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "pandafish-v1.0": 6
+      },
+      "p50_game_s": 15.0,
+      "p90_game_s": 22,
+      "pgn_local_path": ".local/session2/panda-stack-final/pandafish-v1.0/games.pgn",
+      "pgn_sha256": "b13c16ce6787263d7d8d3335d8d67bcbf7626378ce650c07ee931dbfbad9e34b",
+      "seconds": {
+        "real": 520.46,
+        "user": 472.37,
+        "sys": 22.03
+      },
+      "median_uci_nps": 7068218,
+      "events_local_path": ".local/session2/panda-stack-final/pandafish-v1.0/events.jsonl",
+      "events_sha256": "22d0ff1c14c217cbd0a35a8bb7392ea928a448aff5173ea7d0b1dfbf805d6902",
+      "wire_log_local_path": ".local/session2/panda-stack-final/pandafish-v1.0/wire.log"
+    },
+    "pandatran-cp10": {
+      "games": 32,
+      "plies": 4076,
+      "wdl": [
+        9,
+        6,
+        17
+      ],
+      "penta": [
+        4,
+        3,
+        7,
+        1,
+        1
+      ],
+      "raw_score": 0.375,
+      "elo_estimate": -88.7,
+      "score_ci95": [
+        0.234375,
+        0.5
+      ],
+      "elo_ci95": [
+        -205.6,
+        0.0
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7.0,
+        "pandatran-cp10": 6.0
+      },
+      "p50_game_s": 14.5,
+      "p90_game_s": 21,
+      "pgn_local_path": ".local/session2/panda-stack-final/pandatran-cp10/games.pgn",
+      "pgn_sha256": "fe4f365acc99cf5a26838ee0030e2b3e9b84cc30be454b5d61ac0930b4ce5bbb",
+      "seconds": {
+        "real": 495.8,
+        "user": 446.32,
+        "sys": 27.32
+      },
+      "median_uci_nps": 7029486,
+      "events_local_path": ".local/session2/panda-stack-final/pandatran-cp10/events.jsonl",
+      "events_sha256": "5de2f24ae06196f345d012ecdd67e936e396d06bf6faa243d6e372297005c00a",
+      "wire_log_local_path": ".local/session2/panda-stack-final/pandatran-cp10/wire.log"
+    }
+  },
+  "prior_anchor_calibration": {
+    "sacrifice": {
+      "games": 24,
+      "plies": 2020,
+      "wdl": [
+        17,
+        5,
+        2
+      ],
+      "penta": [
+        0,
+        0,
+        2,
+        5,
+        5
+      ],
+      "raw_score": 0.8125,
+      "elo_estimate": 254.7,
+      "score_ci95": [
+        0.7291666666666666,
+        0.8958333333333334
+      ],
+      "elo_ci95": [
+        172.0,
+        373.8
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "Sacrifice-0.2.0": 6
+      },
+      "pgn_local_path": ".local/session2/anchors/sacrifice/games.pgn",
+      "pgn_sha256": "7f65b78865917b304eb785ddcb05dfbc62f37ee4b35da6c70cf1118c822b37d2",
+      "runner_stats": {
+        "wdl": {
+          "W": 17,
+          "D": 5,
+          "L": 2
+        },
+        "wall_seconds": 294.7926296661608,
+        "cpu_seconds": 284.094515,
+        "max_child_rss_native_units": 78151680,
+        "p50_game_s": 12.834965458605438,
+        "p90_game_s": 14.344068792182952
+      }
+    },
+    "stockfish-skill5": {
+      "games": 24,
+      "plies": 2278,
+      "wdl": [
+        5,
+        10,
+        9
+      ],
+      "penta": [
+        2,
+        4,
+        3,
+        2,
+        1
+      ],
+      "raw_score": 0.4166666666666667,
+      "elo_estimate": -58.5,
+      "score_ci95": [
+        0.3125,
+        0.5416666666666666
+      ],
+      "elo_ci95": [
+        -137.0,
+        29.0
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "Stockfish-19-skill5": 12
+      },
+      "pgn_local_path": ".local/session2/anchors/stockfish-skill5/games.pgn",
+      "pgn_sha256": "ee61b75e0dac4512774d56574522e7a1466d0b16f4e7ae51a678133f38033564",
+      "runner_stats": {
+        "wdl": {
+          "D": 10,
+          "L": 9,
+          "W": 5
+        },
+        "wall_seconds": 329.8550477921963,
+        "cpu_seconds": 316.528694,
+        "max_child_rss_native_units": 413433856,
+        "p50_game_s": 12.845015354221687,
+        "p90_game_s": 17.920786125119776
+      }
+    }
+  },
+  "final_anchor_results": {
+    "arasan-elo2250": {
+      "games": 24,
+      "plies": 2312,
+      "wdl": [
+        1,
+        1,
+        22
+      ],
+      "penta": [
+        10,
+        1,
+        1,
+        0,
+        0
+      ],
+      "raw_score": 0.0625,
+      "elo_estimate": -470.4,
+      "score_ci95": [
+        0.0,
+        0.14583333333333334
+      ],
+      "elo_ci95": [
+        "-inf",
+        -307.1
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "Arasan-26.1-elo2250": 9
+      },
+      "pgn_local_path": ".local/session2/anchors/arasan-elo2250/games.pgn",
+      "pgn_sha256": "62bca563759157028c42783b57c43ba224b65f2cf5f800fa8e677af9c710b0a6",
+      "runner_stats": {
+        "wdl": {
+          "D": 1,
+          "L": 22,
+          "W": 1
+        },
+        "wall_seconds": 296.6755737089552,
+        "cpu_seconds": 194.651075,
+        "max_child_rss_native_units": 68534272,
+        "p50_game_s": 11.844833916518837,
+        "p90_game_s": 15.547861542087048
+      }
+    },
+    "arasan-elo2050": {
+      "games": 24,
+      "plies": 1848,
+      "wdl": [
+        13,
+        1,
+        10
+      ],
+      "penta": [
+        1,
+        0,
+        8,
+        1,
+        2
+      ],
+      "raw_score": 0.5625,
+      "elo_estimate": 43.7,
+      "score_ci95": [
+        0.4583333333333333,
+        0.6666666666666666
+      ],
+      "elo_ci95": [
+        -29.0,
+        120.4
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "Arasan-26.1-elo2050": 7
+      },
+      "pgn_local_path": ".local/session2/anchors/arasan-elo2050/games.pgn",
+      "pgn_sha256": "654cd078878fafb70775ca09eddc5c0f1e3da6d37ad2611db10cca18adba6c82",
+      "runner_stats": {
+        "wdl": {
+          "L": 10,
+          "W": 13,
+          "D": 1
+        },
+        "wall_seconds": 263.53171745780855,
+        "cpu_seconds": 158.15666399999998,
+        "max_child_rss_native_units": 68681728,
+        "p50_game_s": 9.82242324994877,
+        "p90_game_s": 16.803256625309587
+      }
+    }
+  },
+  "qualified_anchors": {
+    "Stockfish 19": {
+      "skill": 5,
+      "candidate_source": "fdee6a8601293bacd3d8e4d15982afc47e817fa6",
+      "Hash": 32,
+      "Threads": 1
+    },
+    "Arasan 26.1": {
+      "uci_elo": 2050,
+      "uci_limit_strength": true,
+      "source": "0c0bebd04b5e5b99560cfd0998fd1cc48a97f8a9",
+      "candidate_source": "60db7c72ab0b7e6e4fbed488d9d8309493f47d92",
+      "Hash": 32,
+      "Threads": 1,
+      "OwnBook": false
+    }
+  },
+  "resource_ledger": {
+    "games_started_including_local_games": 241,
+    "metered_runner_cpu_seconds": 3034.56,
+    "metered_runner_wall_seconds": 3371.04,
+    "game_ceiling": 256,
+    "cpu_hour_ceiling": 12,
+    "active_host_hour_ceiling": 10
+  }
+}

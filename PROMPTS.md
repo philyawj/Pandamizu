@@ -55,3 +55,39 @@ Provide a PR-ready summary of the research and documentation.
 
 Stop and wait for my explicit approval before proceeding to Session 2.
 ```
+
+## Session 2: Foundation and Core Search
+
+- Model: GPT-6.2-Sol
+- Reasoning effort: High
+- Prepared: 2026-12-02
+
+### Initial Prompt
+
+```text
+Read AGENTS.md and all Session 1 research, architecture, roadmap, benchmarking, experiment, and handoff documentation in their entirety.
+
+This is a fresh Codex context for Pandamizu Session 2, using GPT-6.2-Sol at High reasoning effort.
+
+Session 1 was completed with GPT-6.2-Astra at High. Its research and architectural recommendations were approved and merged into main.
+
+Execute Session 2 of the approved roadmap: establish and freeze a correct, high-performance neutral C++ chess engine foundation.
+
+Follow the approved architecture, implementation milestones, acceptance criteria, testing methodology, computational ceilings, and development rules documented in the repository.
+
+Work autonomously throughout Session 2. Prioritize correctness, clean architecture, efficient tactical move generation, reproducible testing, and the strongest practical foundation for subsequent development.
+
+Use the approved Session 2 limits of 12 CPU-hours, 10 active host-hours, and 256 games as ceilings, not targets.
+
+Do not implement features reserved for later sessions unless necessary for the correct foundation.
+
+Record implementation decisions, benchmark results, unsuccessful experiments, unresolved issues, and the actual model and reasoning effort in the appropriate project documents.
+
+Append this exact starting prompt to PROMPTS.md as the Session 2 historical record.
+
+Create a dedicated Session 2 development branch and make logical commits as appropriate.
+
+When all Session 2 acceptance criteria are satisfied, finalize the documentation and handoff, open a PR against main, and provide a concise summary of the implementation, tests, benchmarks, limitations, and readiness for Session 3.
+
+Stop at the Session 2 boundary. Do not begin Session 3 without my explicit approval.
+```

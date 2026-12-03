@@ -57,3 +57,90 @@ Measure correctness and deterministic fixed work first. A 32-position mixed midd
 One worker means one game at a time, one active thinking engine when pondering is off. Start one on M2; use at most two concurrent games after measuring identical control vs control, latency/thermal drift and no flags. Dedicated Pi qualification one game; shared Pi testing needs an approved slot, never fill its cores. At two workers and mean 35 s/game, 1,024 games take ~5 wall-hours before harness overhead, ~10 active core-hours. At 90 s/game the same batch needs ~13 wall-hours and hits the cap. Estimate rather than promise: allow 2–4× variability for slower hardware, longer clocks and contention. Pilot 12 pairs, forecast using p50/p90 duration and CPU, then reduce planned sample or mark underpowered **before** unblinding. Long-clock and soak work draws from the same caps, including opponent time, replay and referee. Rough calendar at four available host-hours/day is up to 37 active testing days plus review gaps. No paid/cloud compute or model training included.
 
 Stop autonomous strength optimization at the **first** of three consecutive pre-ranked high-priority trials without established worthwhile gain, any applicable budget exhaustion, or a correctness blocker. Preserve the best validated baseline and adverse/inconclusive rows. Do not reset the failure count by renaming or retuning the same mechanism. A fix to invalid infrastructure is recorded separately. Small speed-only wins can be maintained with exact-equivalence evidence but cannot reset the strength plateau. Report unused budget, expected value of remaining ideas and what additional sample or hardware could change the decision; only the owner extends scope. Release safety work is independently gated.
+
+## Session 2 frozen pilot reproduction
+
+Run from the Pandamizu root. The archived binaries are local inputs from
+neighboring checkouts. Verify their digests against the hashes above and
+the Session 2 baseline manifest before launching games.
+
+```sh
+session_dir="$PWD/.local/session2"
+oracle="$PWD/../lichess-bot/venv/bin/python"
+checkpoint="$PWD/../Pandatran/.local/checkpoint-10"
+book="$PWD/../Pandatran/.local/checkpoint-01/downloads/8moves_v3.pgn.zip"
+archived_pgn="$PWD/../Pandafish/tools/research/validation/v1.0-release"
+candidate="$session_dir/pandamizu-neutral-v0-stack-safe"
+
+"$oracle" tools/openings.py "$book" "$session_dir/openings" \
+  --exclude-epd "$checkpoint/primary.epd" "$checkpoint/longer.epd" \
+    ../Pandatran/benchmarks/development.epd ../Pandatran/benchmarks/evaluation.epd \
+    ../Pandatran/benchmarks/exchange-retest.epd \
+  --exclude-pgn "$archived_pgn"/external/*/games.pgn "$archived_pgn"/concurrent/*/games.pgn
+
+sh tools/panda_matches.sh "$checkpoint/fastchess" "$candidate" "$checkpoint/engine" \
+  "$session_dir/openings/pilot.epd" "$session_dir/panda-reproduction"
+
+"$oracle" tools/anchor_matches.py "$candidate" \
+  "$PWD/../Pandafish/tools/benchmark/bin/sacrifice-source/target/release/Sacrifice-Engine" \
+  "$session_dir/openings/anchors.epd" "$session_dir/sacrifice-reproduction" --label Sacrifice-0.2.0
+
+"$oracle" tools/anchor_matches.py "$candidate" \
+  "$PWD/../Pandatran/.local/stockfish-calibration-01/engine/stockfish-19" \
+  "$session_dir/openings/anchors.epd" "$session_dir/stockfish-reproduction" \
+  --label Stockfish-19-skill5 --skill 5
+
+"$oracle" tools/audit_matches.py "$session_dir/panda-reproduction/pandafish-v1.0/games.pgn" \
+  "$session_dir/openings/pilot.epd"
+```
+
+Repeat the audit for the second panda and both anchor PGNs with their
+respective input EPD. The external python-chess runner measures wall from
+the play call to its return and uses an increment after the move. Fastchess
+includes one increment in the opening clock. Treat external and panda clock
+lanes separately. W/D/L and confidence intervals are descriptive pilot
+results. Sacrifice has a Tal PGN-dependent evaluation/ordering profile.
+Its normal `go` performs a search and produced searched moves in the local
+pilot. The Stockfish skill selector can legitimately select a move outside
+its reported PV, so the external runner verifies the actual move rather than
+requiring equality with PV[0].
+
+The schedule generator recovered ancestry through exact eight-move
+positions from the pinned archive. Among 186 excluded endpoints, 104 matched
+within the book. Another source of early ancestry was the archived Pandafish
+games from the ordinary starting position. In all, 63 four-ply families were
+excluded. The generated EPDs cover the pilot, anchors and both reserves. Companion TSVs
+preserve four-ply family metadata. Promotion/final
+reserves are disjoint from the pilots. The small 60-family reserves are
+starting blocks for later curation and cannot fill the eventual S6
+held-out schedule on their own. The upstream pinned tree contained the
+archive and a list of books, but no license file/grant was present in the
+tree or archive. Retain derived inputs and match PGNs locally pending
+confirmation of redistribution rights. [Pinned upstream archive](https://github.com/official-stockfish/books/tree/2ec69181c0b1367c5c58bcf5304a79c7b198b655)
+
+Sacrifice scored above the 75% candidate ceiling and is retained as a weak
+calibration trace. The independent replacement uses the standalone
+`arasanx-64-neon` and `arasanv8-20261005.nnue` from the official
+`arasan26.1.dmg` at `0c0bebd04b5e5b99560cfd0998fd1cc48a97f8a9`. Mount
+the verified archive read-only, copy the two files and `arasan.rc` into
+a local directory and unmount. The manifest records its archive, executable,
+network and config hashes. [Official Arasan release](https://github.com/jdart1/arasan-chess/releases/tag/v26.1)
+
+```sh
+"$oracle" tools/anchor_matches.py "$candidate" \
+  "$session_dir/arasan-26.1/arasanx-64-neon" "$session_dir/openings/anchors.epd" \
+  "$session_dir/arasan-reproduction" --label Arasan-26.1-elo2250 \
+  --option Threads=1 --option Hash=32 --option OwnBook=false \
+  --option 'Position learning=false' --option 'Use tablebases=false' \
+  --option UCI_LimitStrength=true --option UCI_Elo=2250
+```
+
+Arasan and Stockfish use the 512 MiB external RSS envelope. The closed
+pilot scores identify these opponents only at the recorded settings and clock.
+
+The 2250 pilot was outside the band. For the selected profile repeat the
+same command with a new output directory, label `Arasan-26.1-elo2050`
+and `--option UCI_Elo=2050`. Stockfish Skill 5's original calibration
+used the immediately preceding search-equivalent build. Its result stands
+as calibration under the Session 2 game ceiling. See the
+[frozen identities and results](../benchmarks/neutral-v0-manifest.json).

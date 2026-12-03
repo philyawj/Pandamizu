@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint: Session 1, documentation only.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint: Session 2, Neutral v0.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |

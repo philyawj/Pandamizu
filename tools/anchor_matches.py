@@ -84,11 +84,17 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--label", required=True)
     parser.add_argument("--skill", type=int)
+    parser.add_argument("--option", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     logging.basicConfig(filename=args.out / "wire.log", level=logging.DEBUG,
                         format="%(asctime)s %(name)s %(levelname)s %(message)s")
     options = {} if args.skill is None else {"Skill Level": args.skill, "Hash": 32, "Threads": 1}
+    for setting in args.option:
+        name, sep, value = setting.partition("=")
+        if not sep or not name:
+            parser.error(f"invalid UCI option: {setting}")
+        options[name] = value
     rows = args.openings.read_text().splitlines()
     if len(rows) != 12:
         raise ValueError("An anchor pilot requires 12 opening pairs")

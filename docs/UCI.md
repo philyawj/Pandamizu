@@ -63,3 +63,27 @@ Top-level move_overhead is the wrapper's millisecond transport/setup allowance (
 1. Raw subprocess transcript exercises every matrix row. Repeat using SimpleEngine.play/analyse with persistent game identity, explicit limits and two successive positions. Capture exact stdin/stdout including go ponder and ponderhit.
 2. Instantiate real lib.engine_wrapper.create_engine with a local Configuration and executable. Supply synthetic standard and 960 Game/gameState fixtures, controlled clocks, transport stub at the API boundary. Exercise the wrapper move path, legal move submission into the stub, timeout cleanup, reconnect from move list and a new game in the same process. Check first-move exception and managed options on the wire. No account, HTTP call or private config required.
 3. Simulate latency/CPU contention and abrupt disconnect; show every accepted move replays, draw/termination and new game cleanup work, idle CPU returns to baseline. Wrapper owns challenge filtering, matchmaking, arenas, draw offers/claims, resignation, game/event streams, backoff on 429 and reconstruction on reconnect. Engine receives local UCI only. Any future live test requires the owner's BOT account and explicit authorization. [Bot API](https://lichess.org/api) · [Game stream schema](https://github.com/lichess-org/api/blob/87b513327cf4b21bfd20fec6060e47f0914495f3/doc/specs/tags/bot/api-bot-game-stream-gameId.yaml)
+
+## Neutral v0 coverage
+
+The engine advertises Hash (1–128 MiB, power-of-two allocation rounded down),
+Clear Hash, Ponder, UCI_Chess960, Move Overhead, Threads and Style. Threads
+has the single supported value 1. Style has the single value Neutral.
+Clients opt into pondering through their own managed setting and send
+`go ponder` when appropriate. Setting Ponder on the engine never starts
+speculative work by itself. Changing UCI_Chess960 resets the root to that
+mode's start position. The client supplies the intended position afterward.
+
+The initial 1T protocol includes searchmoves, depth, nodes, mate, movetime,
+infinite and clock limits. Mate limits cap main-search depth at 2N−1 plies.
+Noisy/evasion quiescence can extend a line past main depth and reported mate
+distance reflects the verified line. A bare unbounded ordinary `go` parks
+a solved result until stopped. Completed `info` lines describe the last
+complete depth, so the displayed node count can be below the exact node cap
+when a deeper iteration is interrupted. At a claimable position the displayed
+PV ends at the claim boundary for referee compatibility. Search still compares
+continuations with exercising the claim.
+
+Genuine MultiPV, helper threads, the full pinned-wrapper fixture, and larger
+protocol/time-control qualification remain on the Session 3 and 6 roadmap.
+Use `tests/protocol.py` for the current raw UCI and python-chess entry points.
