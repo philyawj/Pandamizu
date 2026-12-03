@@ -1,0 +1,109 @@
+#pragma once
+
+#include "position.hpp"
+
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <functional>
+#include <limits>
+#include <mutex>
+
+namespace mizu {
+
+constexpr int Mate = 31000;
+constexpr int MateBand = Mate - MaxPly;
+constexpr int Infinity = 32000;
+
+enum class Bound : std::uint8_t { Empty, Exact, Lower, Upper };
+
+struct Entry {
+    Bits key = 0;
+    Bits context = 0;
+    int halfmove = 0;
+    Move move;
+    std::int16_t score = 0;
+    std::uint8_t depth = 0;
+    Bound bound = Bound::Empty;
+    std::uint16_t generation = 0;
+};
+
+class Table {
+public:
+    explicit Table(unsigned mib = 32) { resize(mib); }
+    bool resize(unsigned mib);
+    void clear();
+    void nextGeneration();
+    Entry probe(const State& state) const;
+    void store(const State& state, Move move, int depth, int score, Bound bound);
+    int hashfull() const;
+
+private:
+    using Cluster = std::array<Entry, 4>;
+    std::vector<Cluster> clusters_;
+    std::uint16_t generation_ = 0;
+};
+
+using Clock = std::chrono::steady_clock;
+using Millis = std::chrono::milliseconds;
+constexpr auto UnlimitedMs = std::numeric_limits<std::int64_t>::max();
+
+struct Limits {
+    int depth = MaxPly / 2;
+    std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
+    std::int64_t softMs = UnlimitedMs;
+    std::int64_t hardMs = UnlimitedMs;
+    bool ponder = false;
+    bool infinite = false;
+    bool restricted = false;
+    std::vector<Move> roots;
+};
+
+class SearchControl {
+public:
+    SearchControl(const Limits& limits, Clock::time_point started);
+    void stop();
+    bool hit(Clock::time_point now);
+    void waitForRelease();
+    bool cancelled() const { return stopped_.load(std::memory_order_relaxed); }
+    bool outOfTime(bool soft, Clock::time_point now) const;
+    std::int64_t elapsed() const;
+    bool holding() const;
+
+private:
+    Clock::time_point started_;
+    std::int64_t softMs_;
+    std::int64_t hardMs_;
+    bool infinite_;
+    std::atomic<std::int64_t> chargeStart_;
+    std::atomic<bool> stopped_{false};
+    std::mutex mutex_;
+    std::condition_variable release_;
+};
+
+struct SearchLine {
+    int score = 0;
+    std::array<Move, MaxPly> moves{};
+    int length = 0;
+    void prepend(Move move, const SearchLine& child);
+};
+
+struct Iteration {
+    int depth;
+    int seldepth;
+    std::int64_t time;
+    std::uint64_t nodes;
+    int hashfull;
+    SearchLine line;
+};
+
+struct SearchResult {
+    SearchLine line;
+    std::uint64_t nodes = 0;
+};
+
+// Disabling PVS and TT provides a full-window alpha-beta test reference.
+SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
+                    const std::function<void(const Iteration&)>& report = {}, bool reference = false);
+
+} // namespace mizu

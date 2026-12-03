@@ -53,3 +53,40 @@ Default 32 MiB total hash, Threads=1. Target ≤64 MiB engine RSS with HCE on th
 A monotonic clock tracks search elapsed and *chargeable own-clock* time separately. Convert all UCI milliseconds with checked arithmetic. For a first experiment let usable be max(0, own time minus measured engine overhead and a small reserve); divide by a bounded moves-to-go estimate (try 30 in sudden death), add a fraction of the increment, clamp to usable. Start hard limit at min(usable, 3 × soft), with explicit movetime as an additional ceiling. An exhausted clock returns the legal fallback immediately. Near a deadline bound polling by elapsed time and check before expensive root/evaluation work. A time-critical input can arrive between nodes.
 
 At iteration boundaries record PV-head changes, best-vs-next verified score gap, root effort fraction, score drops, last iteration cost and growth. Trial a bounded soft multiplier (initial range 0.6–1.6) and skip starting an iteration unlikely to finish. Reduce spend on forced moves, spend more to resolve unstable positions, never exceed hard limit. The wrapper already subtracts transport/setup overhead; measure that separately from the engine's dispatch/stop reserve. Optimize actual score and flags with a full game clock. A high average think time is no goal. See [UCI](UCI.md) for accounting on ponderhit.
+
+## Session 2 implementation
+
+The board uses one packed 16-bit move format, a 64-square mailbox and
+piece/color bitboards. Sliding attacks clip precomputed rays at the nearest
+occupied square using portable C++20 bit operations. Legality checks project
+the move's occupancy and remove a captured enemy from the attack query before
+applying any state changes. Castling stores the entitled rook's square and
+checks transit and final occupancies separately. Search reserves history and allocates one move picker per ply before
+entering recursion. The move-picker storage sits outside the worker stack. Undo snapshots preserve the incremental key and
+tapered evaluation, including promotions and overlapping Chess960 origins.
+
+The exact repetition key uses legal EP only. An ordered 64-bit signature
+covers the reversible suffix, and the rule clock is stored separately.
+TT entries occupy 32 bytes and four entries share a cluster. Score cutoffs
+are used only for scout windows with matching board, history and halfmove
+counter. Position-only matches can still order a legal move. Quiescence
+has a separate search path and no TT entries. Search poses threefold/50-move
+claims as an available draw and checks mate/stalemate before automatic draws.
+Quiescence uses an early legal-move probe for stalemate and searches captures
+and all promotions, or all evasions while checked. Main search emits the
+last completed iteration and falls back to a legal restricted root on an
+early stop.
+
+The input/controller path owns the root and option state. A single worker
+searches the immutable root/limits snapshot. Its output passes through the
+controller's serialized generation-aware writer. Resource mutations drain the
+worker before changing shared storage. Ponderhit sets the own-clock start
+on the existing search control. Work limits park an unfinished UCI request
+on a condition variable. The board, TT, iteration, and node count survive the
+hit. Evaluation is incremental material plus original generated PSQT values
+with a promotion-safe tapered phase.
+
+The frozen code uses no selectivity beyond alpha-beta/PVS and quiescence.
+The hash, tactical generator, complete-iteration protocol and score scale are
+interfaces for Session 3 experiments. Retain a baseline binary independent
+of the working checkout before any search, evaluation, or clock changes.
