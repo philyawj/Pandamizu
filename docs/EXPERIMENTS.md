@@ -149,3 +149,29 @@ nonselective change. Reject on a node increase, any score discrepancy or
 loss of legal PV. Separately screen survivors on screen-3 under H1's
 equal-time conditions. Commission a timed confirmation only after a
 fault-free positive screen. Skip a timed lane for a failed preflight.
+
+H1 ran through 16 complete pairs. Game 33 overlapped M2 clamshell sleep at
+21:52:40 and another 252 s sleep at 22:09:25. Fastchess recorded the v0
+control taking 249280 ms on a move with 3189 ms left, aborted the game and
+exited. The original PGN, events and wire trace remain in .local/session3/h1.
+Count the start and the control timeout in the incident ledger. The replay
+starts at opening 17 in a new directory with both colors. No finished pair
+was discarded. Both binaries and settings are identical across lanes.
+
+A1 preflight versus X1 used 4,770,761 versus 4,961,827 nodes over 32 cold
+depth-six searches. All scores agreed. For X1 and later positive screens,
+allocate 60 fresh families per confirmation before play. Same clock and
+fixed-N criterion as H1. A failed or inconclusive component is removed
+from a promoted chain. Prototypes built atop one require fresh independent
+testing if rebased. Three consecutive unsuccessful trials end optimization.
+
+## S3-L1 · guarded late quiet reductions
+
+Reduce by one ply from the fifth legal move at non-PV scout nodes of depth
+at least three. Exclude checks, evasions, captures, promotions, castling,
+mate bands and positions with potential intended-move claims. A reduced
+alpha improvement requires full-depth verification. Development preflight
+used 2,860,396 nodes at depth six against A1's 4,770,761, with one changed
+score on 32 positions. Screen on screen-4 with the same conditions as H1
+if the preceding trials permit continuation. A1 and L1 builds and
+depth comparisons remain reproducible at their respective commits.
