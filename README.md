@@ -32,7 +32,8 @@ python3 -m venv .local/venv
 cmp benchmarks/neutral-v0-signature.json .local/bench/signature.json
 ```
 
-See the [handoff](docs/HANDOFF.md) for the frozen baseline,
+The Session 3 build retains Neutral v0 search after three inconclusive
+confirmations. See the [handoff](docs/HANDOFF.md) for measured results,
 [protocol notes](docs/UCI.md) for UCI coverage, and the
 [roadmap](docs/ROADMAP.md) for the remaining qualification stages.
 Original engine code is available under the [MIT license](LICENSE).

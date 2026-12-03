@@ -167,3 +167,27 @@ runner may be wrapped in caffeinate -i for the duration of a lane. Closing
 the lid can still suspend the machine. Preserve runner events and reconcile
 the wall-clock gap against the host sleep log before replaying an affected
 pair. Count every start, including infrastructure losses, in the ledger.
+
+For the selected build, replay the fixed-node and slower-clock transfer
+lanes with the first 12 and 4 pilot families, respectively. These development
+families also appear in the historical panda pilots. Set `FAMILIES` to the
+generated Session 3 schedule directory and `OUT` to an empty directory.
+The TSV preserves the strata used by the paired interval calculation.
+
+```sh
+for suffix in epd tsv; do
+    head -n 12 "$FAMILIES/pilot.$suffix" > "$OUT/nodes.$suffix"
+    head -n 4 "$FAMILIES/pilot.$suffix" > "$OUT/slow.$suffix"
+done
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+    "$OUT/nodes.epd" 300+5 12 "$OUT/fixed" 50000
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+    "$OUT/slow.epd" 30+0.3 4 "$OUT/slower"
+"$ORACLE" tools/audit_matches.py "$OUT/fixed/games.pgn" "$OUT/nodes.epd"
+"$ORACLE" tools/audit_matches.py "$OUT/slower/games.pgn" "$OUT/slow.epd"
+```
+
+Use the same candidate with the Session 2 panda and anchor commands above.
+The Stockfish skill selector is stochastic. The local wire traces retain
+individual decisions. Run the synthetic wrapper fixture, full protocol
+suite and CPU-contention samples separately from these timed matches.

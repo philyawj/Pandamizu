@@ -105,3 +105,11 @@ both modes retain the last complete iteration. Single-PV, single-thread
 search retains PVS across root moves. Splitting work by root can have poor
 load balance and costs root pruning. Two-thread Elo and Pi scaling require
 independent measurements.
+
+The selected Session 3 source at `618291c` retains the frozen v0
+single-PV search and incremental material/PSQT evaluator. The three
+timed search candidates missed promotion. Their source commits and
+mechanism measurements remain in the [experiment register](EXPERIMENTS.md#session-3-promotion-decision).
+The default 32 MiB TT is one allocation split into disjoint ranges when a
+second worker is requested; switching thread count at the same hash size
+clears and repartitions the existing allocation.

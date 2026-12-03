@@ -35,7 +35,7 @@ Test a hit trace with timestamped info before and after, an internal test observ
 
 The published Lichess guidance calls for serial API requests and a full minute of backoff after HTTP 429. Bot participation in an arena depends on the organizer enabling bots. These belong in deployment/client qualification. Engine integration uses offline fixtures throughout development. [Lichess API guidance](https://lichess.org/page/api-tips) · [Arena creation schema](https://github.com/lichess-org/api/blob/87b513327cf4b21bfd20fec6060e47f0914495f3/doc/specs/tags/arenatournaments/api-tournament.yaml) · [Fair-play rules](https://lichess.org/page/fair-play)
 
-Upstream wrapper 2026.11.22.1 differs from the available sibling checkout (2026.11.12.1). Pin the former in an isolated test directory with a compatible chess 1.11.x package (start with 1.11.2), lock exact dependency versions, then test the owner's deployed pin when known. python-chess manages Ponder, MultiPV, UCI_Variant and UCI_Chess960. A matching board alone is insufficient for a ponderhit; game identity, history and options matter. The wrapper disables pondering after the first move. Exercise hit/miss after that boundary. [Wrapper implementation](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/lib/engine_wrapper.py) · [python-chess protocol](https://github.com/niklasf/python-chess/blob/cc98e47c7f803d555528a2669e718ef38c16c07b/chess/engine.py)
+Upstream wrapper 2026.11.22.1 differs from the available sibling checkout (2026.11.12.1). Pin the former in an isolated test directory with a compatible chess 1.11.x package (start with 1.11.2), lock exact dependency versions, then test the owner's deployed pin when known. python-chess manages Ponder, MultiPV, UCI_Variant and UCI_Chess960. A matching board alone is insufficient for a ponderhit; game identity, history and options matter. The wrapper gives the bot's first move a fixed 10-second limit and suppresses pondering on that reply. Subsequent clocked moves honor the client's ponder setting. [Wrapper implementation](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/lib/engine_wrapper.py) · [python-chess protocol](https://github.com/niklasf/python-chess/blob/cc98e47c7f803d555528a2669e718ef38c16c07b/chess/engine.py)
 
 Token-free fragment to merge with the chosen wrapper's defaults for local testing. Owner sets challenge acceptance and production latency allowance.
 
@@ -84,8 +84,8 @@ when a deeper iteration is interrupted. At a claimable position the displayed
 PV ends at the claim boundary for referee compatibility. Search still compares
 continuations with exercising the claim.
 
-Genuine MultiPV, helper threads, the full pinned-wrapper fixture, and larger
-protocol/time-control qualification remain on the Session 3 and 6 roadmap.
+Session 3 added genuine MultiPV, helper threads and the pinned-wrapper
+fixture described below. Sustained real-clock qualification belongs to Session 6.
 Use `tests/protocol.py` for the current raw UCI and python-chess entry points.
 
 ## Session 3 analysis and wrapper tests
@@ -116,3 +116,15 @@ per batch versus 10,412,747 with one. An independent single-PV probe found
 less depth with the split-root implementation, so this analysis speedup
 has no implied match Elo. Two-thread idle and parked-ponder samples used
 0.0069 s and 0.0049 s of total process CPU over ten seconds, including setup.
+
+For the M2 clock stress sample run the following after timed matches have
+finished. Each of the six project clocks is sampled with 75, 150 and 500 ms
+left on the moving side, at both colors, on normal go and on a live ponderhit.
+The referee charges 10 ms before sending and 10 ms after receiving. Repeat
+with one runnable CPU competitor and measure 200 active-search pings and
+stops per condition. The output directory contains the timestamps and each
+request's observed wall time. Full games at these clocks belong to S6.
+
+```sh
+"$ORACLE" tests/clock_samples.py "$CANDIDATE" "$OUT/clock-sample"
+```

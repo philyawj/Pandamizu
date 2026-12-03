@@ -295,3 +295,26 @@ Fastchess charged the aspiration candidate 234674 ms on a legal move with
 preserved. Retain the first 15 complete pairs. Re-run both sides of family
 16 and the remaining families on unchanged binaries/settings; count the
 original unpaired draw and the aborted timeout as starts.
+
+### Session 3 promotion decision
+
+The recovered A1 confirmation finished 43/30/47 (W/D/L), 48.33%,
+−11.6 Elo (paired 95% −46.6 to +20.3), bins 4/6/42/6/2. The audit
+replayed all 15,551 legal plies across the 60 scheduled pairs with zero
+engine faults. Three successive confirmations missed the decision threshold.
+The optimization loop closed at that point. The first three trials together
+used 555 starts for 552 scored games, including the quarantined results.
+
+| Isolated change | Screen W/D/L (64) | Confirmation W/D/L (120) | Score, paired 95% | Relative Elo, paired 95% |
+| --- | ---: | ---: | --- | --- |
+| Quiet cutoff history vs frozen v0 | 31/10/23 | 56/25/39 | 57.08% [49.58%, 64.58%] | +49.6 [−2.9, +104.4] |
+| SEE ordering vs history with protocol changes | 25/18/21 | 48/32/40 | 53.33% [46.25%, 60.83%] | +23.2 [−26.1, +76.5] |
+| Aspiration windows vs SEE | 26/18/20 | 43/30/47 | 48.33% [43.33%, 52.92%] | −11.6 [−46.6, +20.3] |
+
+Each row used its own independent confirmation. The relative estimates
+refer to different controls. The selected engine source is `618291c`;
+it retains v0 search and evaluation with the Session 3 protocol improvements.
+LMR, null move and passed pawns remain preflight-only prototypes. Their
+mechanism measurements are available above for review. They received zero
+promotion games. Continuation history, killers, futility and further
+positional terms did not reach a trial before the stopping rule.
