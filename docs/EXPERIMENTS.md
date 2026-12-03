@@ -244,3 +244,8 @@ request the workers used 0.93 and 1.83 CPU seconds, respectively, reaching
 depths 8 and 7. This shows actual parallel work and the cost of independent
 full-window roots on this input. Single-thread cold signatures were
 identical before and after the change.
+
+For the selected candidate also repeat the 12-pair S2 external checks against
+Stockfish 19 Skill 5 and Arasan v26.1 Elo 2050, on the S2 anchor schedule.
+Both binary identities and Arasan assets were verified before promotion.
+These use the external runner's separate clocks and 512 MiB RSS envelope.

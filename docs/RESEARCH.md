@@ -90,3 +90,18 @@ The wiki documents re-searching promising late moves after reductions and varyin
 ## Protocol and style sources
 
 The April 2006 UCI text requires asynchronous input, a reply to each stopped search and a wait during ponder. The bot schema and wrapper code above define the actual integration surface. EAS uses win-conditioned sacrifice and short-win measures and material-based draw classifications. Keep component denominators and matched opportunities alongside every aggregate. [UCI specification](https://backscattering.de/chess/uci/) · [Lichess API](https://lichess.org/api) · [EAS list](https://www.sp-cc.de/eas-ratinglist.htm) · [Scoring rules](https://www.sp-cc.de/files/eas_scoring_explanation.txt)
+
+## Session 3 application of the pinned research
+
+The Alexandria move-picker study motivated testing losing captures later
+in the move order while preserving them in the tree. Stockfish's selective
+scout work and the scale of its null-move tests informed the guarded LMR
+and verified null prototypes. The Arasan early-finish wait state informed
+the wrapper tests for parked and active pondering. Patricia's path-dependent
+material incentives were left for the separate style stage. Here, quiet
+history records a cutoff at a piece/destination and stays independent of
+root color or sacrifice preference. All engine changes are original C++.
+The neutral evaluation trial used passed pawns. The Arasan weight footprint,
+format parity work and the Willow training-data scale still require a
+separate NNUE decision. No network or engine source was imported into the
+playing binary.
