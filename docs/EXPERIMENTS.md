@@ -213,3 +213,16 @@ predeclared promotion run. X1's control is c1fdec2 with MultiPV=1 and
 Threads=1, SHA-256 22a2f3cc2e190c36868d7666f3fff40c8d80d77019ef52dd5031b23fa09652aa.
 Its complete cold signature matched f3cbccf. Using the immediate source
 parent isolates SEE from the optional analysis machinery.
+
+### Mechanism checks on the prototype stack
+
+Apple Clang source-coverage counters on the 32 cold depth-six positions
+recorded 192 completed iterations, 16 aspiration retries, about 64,600
+captures deferred behind quiets and 71,200 quiet cutoff history updates.
+About 31,600 reduced scouts ran; 589 raised alpha and required full-depth
+verification. There were about 1,490 null probes. At depth six none needed
+the deep verification branch. Two separate 4M-node probes (startpos and
+Kiwipete, depth capped at ten) reached completed depths nine and eight,
+triggering 55 deep verifications. These instrumented runs diagnose activation;
+equal-time matches use the clean, frozen Release binaries. The local
+profiles and annotated counts are in .local/session3/profile.
