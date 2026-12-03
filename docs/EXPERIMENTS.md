@@ -137,3 +137,15 @@ positive score and zero faults to advance, then confirm on fresh families.
 The 32-position cold suite and shallow reference search are correctness
 preflights. This tests ordering only. No SEE-dependent pruning is authorized
 by an ordering win.
+
+## S3-A1 · aspiration preflight
+
+Center a 36 cp window on the last completed score from depth four. Double
+the margin on a failed bound, including mate-band failures, and search the
+whole iteration again. Only a completed exact iteration can replace the
+last PV. Use the previous search as control. First compare depth-6 node
+totals on the 32 cold positions and require score parity for this
+nonselective change. Reject on a node increase, any score discrepancy or
+loss of legal PV. Separately screen survivors on screen-3 under H1's
+equal-time conditions. Commission a timed confirmation only after a
+fault-free positive screen. Skip a timed lane for a failed preflight.

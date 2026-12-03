@@ -349,17 +349,27 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
 
     for (int depth = 1; depth <= limits_.depth; ++depth) {
         if (!enter(0)) break;
-        auto& picker = ordered_[0];
-        picker.reset(board_, roots, result.line.moves[0]);
+        int margin = !reference_ && depth >= 4 ? 36 : 2 * Infinity;
         SearchLine line;
-        line.score = -Infinity;
-        while (Move move = picker.pick()) {
-            int score = branch(move, depth - 1, 0, line.score, Infinity, line.length != 0);
-            if (aborted_) break;
-            if (score > line.score) {
-                line.prepend(move, pv_[1]);
-                line.score = score;
+        while (true) {
+            const int low = std::max(-Infinity, result.line.score - margin);
+            const int high = std::min(Infinity, result.line.score + margin);
+            auto& picker = ordered_[0];
+            picker.reset(board_, roots, result.line.moves[0]);
+            line = {};
+            line.score = -Infinity;
+            while (Move move = picker.pick()) {
+                int alpha = std::max(low, line.score);
+                int score = branch(move, depth - 1, 0, alpha, high, line.length != 0);
+                if (aborted_) break;
+                if (score > line.score) {
+                    line.prepend(move, pv_[1]);
+                    line.score = score;
+                }
+                if (score >= high) break;
             }
+            if (aborted_ || (line.score > low && line.score < high)) break;
+            margin = std::min(2 * Infinity, 2 * margin);
         }
         if (aborted_) break;
         if (board_.claimable()) line.score = std::max(line.score, 0);
