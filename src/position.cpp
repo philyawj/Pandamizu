@@ -38,7 +38,6 @@ struct Tables {
     std::array<std::array<Bits, 64>, 16> keys{};
     std::array<std::array<Bits, 64>, 4> rights{};
     std::array<Bits, 8> ep{};
-    std::array<std::array<Bits, 64>, 2> passedMask{};
     Bits black;
     std::array<std::array<int, 64>, 16> mg{}, eg{};
     static constexpr int dx[] = {0, 1, 0, -1, 1, -1, 1, -1};
@@ -73,9 +72,6 @@ struct Tables {
                 for (int x : {-1, 1})
                     if (inside(f + x, r + advance))
                         pawns[color][sq] |= bit(8 * (r + advance) + f + x);
-                for (int y = r + advance; y >= 0 && y < 8; y += advance)
-                    for (int x = f - 1; x <= f + 1; ++x)
-                        if (inside(x, y)) passedMask[color][sq] |= bit(8 * y + x);
                 int rr = color == White ? r : 7 - r;
                 int sign = color == White ? 1 : -1;
                 int center = 14 - absInt(2 * f - 7) - absInt(2 * r - 7);
@@ -220,7 +216,6 @@ std::optional<Position> Position::fromFen(std::string_view fen, bool chess960) {
         || p.attacked(p.king(opposite(p.side_)), p.side_, p.colors_[White] | p.colors_[Black]))
         return std::nullopt;
     p.state_.key ^= p.stateKey();
-    p.state_.passers = p.passerScore();
     p.pushHistory(true);
     return p;
 }
@@ -287,61 +282,6 @@ bool Position::attacked(int sq, Color by, Bits occupied, Bits removed) const {
              & bishops) && (diagonal(sq, occupied) & bishops))
         || (((tables.rays[0][sq] | tables.rays[1][sq] | tables.rays[2][sq] | tables.rays[3][sq])
              & rooks) && (straight(sq, occupied) & rooks));
-}
-
-// Material-only swap sequence on one square. After the legal first move each
-// side can decline, or use its least valuable legal attacker (square-order
-// tie break). Recompute rays after each removal to uncover x-rays and pins.
-int Position::exchange(Move move) const {
-    if (move.kind() == Castle) return 0;
-    int target = move.to();
-    int captured = move.kind() == EnPassant ? target - forward(side_) : target;
-    Type landed = move.kind() == Promotion ? move.promotion() : typeOf(at(move.from()));
-    std::array<int, 32> gain;
-    gain[0] = material(typeOf(at(captured))) + material(landed) - material(typeOf(at(move.from())));
-    Bits removed = bit(move.from()) | bit(captured) | bit(target);
-    Bits occupied = ((colors_[White] | colors_[Black]) & ~removed) | bit(target);
-    Color turn = opposite(side_);
-    int depth = 0;
-    while (landed != King) {
-        Bits bishops = pieces_[piece(turn, Bishop)] | pieces_[piece(turn, Queen)];
-        Bits rooks = pieces_[piece(turn, Rook)] | pieces_[piece(turn, Queen)];
-        Bits attackers = (tables.pawns[opposite(turn)][target] & pieces_[piece(turn, Pawn)])
-            | (tables.knights[target] & pieces_[piece(turn, Knight)])
-            | (tables.kings[target] & pieces_[piece(turn, King)])
-            | (diagonal(target, occupied) & bishops) | (straight(target, occupied) & rooks);
-        attackers &= ~removed;
-        int origin = NoSquare;
-        for (Type type : {Pawn, Knight, Bishop, Rook, Queen, King}) {
-            Bits options = attackers & pieces_[piece(turn, type)];
-            while (options) {
-                int sq = pop(options);
-                if (!attacked(type == King ? target : king(turn), opposite(turn),
-                              occupied ^ bit(sq), removed | bit(sq))) {
-                    origin = sq;
-                    break;
-                }
-            }
-            if (origin != NoSquare) break;
-        }
-        if (origin == NoSquare) break;
-        int value = material(landed);
-        landed = typeOf(at(origin));
-        if (landed == Pawn && (rank(target) == 0 || rank(target) == 7)) {
-            landed = Queen;
-            value += material(Queen) - material(Pawn);
-        }
-        gain[depth + 1] = value - gain[depth];
-        ++depth;
-        occupied ^= bit(origin);
-        removed |= bit(origin);
-        turn = opposite(turn);
-    }
-    while (depth > 0) {
-        gain[depth - 1] = std::min(gain[depth - 1], -gain[depth]);
-        --depth;
-    }
-    return gain[0];
 }
 
 bool Position::inCheck() const {
@@ -504,31 +444,6 @@ void Position::pushHistory(bool irreversible) {
     history_.push_back({state_.key, occurrences});
 }
 
-bool Position::nullMaterial() const {
-    Bits pawns = pieces_[piece(side_, Pawn)];
-    Bits men = colors_[side_] & ~(pawns | pieces_[piece(side_, King)]);
-    return pawns && std::popcount(men) >= 2;
-}
-
-State Position::makeNull() {
-    State before = state_;
-    state_.key ^= stateKey();
-    side_ = opposite(side_);
-    state_.ep = NoSquare;
-    // A search-only pass is a barrier for game history and claim accounting.
-    state_.halfmove = 0;
-    state_.key ^= stateKey();
-    pushHistory(true);
-    state_.context ^= 0x84a113e8a52cf671ULL;
-    return before;
-}
-
-void Position::unmakeNull(const State& before) {
-    history_.pop_back();
-    side_ = opposite(side_);
-    state_ = before;
-}
-
 void Position::make(Move move, Undo& undo) {
     undo = {state_};
     int from = move.from(), to = move.to();
@@ -559,8 +474,6 @@ void Position::make(Move move, Undo& undo) {
     if (typeOf(man) == King)
         state_.rooks[2 * side_] = state_.rooks[2 * side_ + 1] = NoSquare;
 
-    if (typeOf(man) == Pawn || typeOf(undo.captured) == Pawn)
-        state_.passers = passerScore();
     bool reset = typeOf(man) == Pawn || undo.captured;
     state_.halfmove = reset ? 0 : increment(state_.halfmove);
     if (side_ == Black) state_.fullmove = increment(state_.fullmove);
@@ -608,27 +521,9 @@ bool Position::automaticDraw() const {
     return !knights && (!(bishops & light) || !(bishops & ~light));
 }
 
-int Position::passerScore() const {
-    constexpr int bonus[] = {0, 3, 6, 12, 22, 40, 68, 0};
-    int score = 0;
-    for (Color color : {White, Black}) {
-        Bits pawns = pieces_[piece(color, Pawn)];
-        Bits enemy = pieces_[piece(opposite(color), Pawn)];
-        while (pawns) {
-            int sq = pop(pawns);
-            Bits ahead = tables.passedMask[color][sq];
-            Bits ownFile = 0x0101010101010101ULL << file(sq);
-            // Only the front pawn of a doubled pair can claim this bonus.
-            if (ahead & (enemy | (ownFile & pieces_[piece(color, Pawn)]))) continue;
-            score += color == White ? bonus[rank(sq)] : -bonus[7 - rank(sq)];
-        }
-    }
-    return score;
-}
-
 int Position::evaluate() const {
     int phase = std::min(state_.phase, 24);
-    int white = (phase * state_.mg + (24 - phase) * (state_.eg + state_.passers)) / 24;
+    int white = (phase * state_.mg + (24 - phase) * state_.eg) / 24;
     return side_ == White ? white : -white;
 }
 

@@ -31,15 +31,12 @@ int unpackScore(int score, int ply) {
     return score;
 }
 
-using QuietHistory = std::array<std::array<int, 64>, 16>;
-
 struct OrderedMoves {
     MoveList list;
-    MoveList deferred;
     std::array<int, 512> priority;
     std::size_t next = 0;
 
-    void reset(const Position& p, const MoveList& moves, Move hint = {}, const QuietHistory* history = nullptr) {
+    void reset(const Position& p, const MoveList& moves, Move hint = {}) {
         list = moves;
         next = 0;
         for (std::size_t i = 0; i < list.size; ++i) {
@@ -48,10 +45,7 @@ struct OrderedMoves {
                 : move.kind() == Castle ? Empty : typeOf(p.at(move.to()));
             int order = victim != Empty
                 ? 4000 + 12 * material(victim) - material(typeOf(p.at(move.from())))/8 : 0;
-            if (victim != Empty && material(typeOf(p.at(move.from()))) > material(victim)
-                && p.exchange(move) < 0) order -= 20000;
             if (move.kind() == Promotion) order += 4000 + 4 * material(move.promotion());
-            if (history) order += (*history)[p.at(move.from())][move.to()];
             if (move == hint) order += 50000;
             priority[i] = order;
         }
@@ -84,16 +78,14 @@ private:
     int visit(int depth, int ply, int alpha, int beta);
     int quiescence(int ply, int alpha, int beta);
     bool quietClaim();
-    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce = false);
+    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout);
 
     Position board_;
     const Limits& limits_;
     SearchControl& control_;
     Table& table_;
     bool reference_;
-    QuietHistory history_{};
     bool aborted_ = false;
-    bool nullAllowed_ = true;
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
     std::atomic<std::uint64_t>* remaining_ = nullptr;
@@ -136,17 +128,14 @@ bool Search::quietClaim() {
     return false;
 }
 
-int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce) {
+int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout) {
     Undo undo;
     board_.make(move, undo);
     // The mover may claim before playing a qualifying intended move.
     bool claim = board_.claimable();
     int score;
     if (scout && !reference_) {
-        bool shallow = reduce && !claim && !board_.inCheck();
-        score = -visit(depth - int(shallow), ply + 1, -alpha - 1, -alpha);
-        if (shallow && score > alpha && !aborted_)
-            score = -visit(depth, ply + 1, -alpha - 1, -alpha);
+        score = -visit(depth, ply + 1, -alpha - 1, -alpha);
         if (claim) score = std::max(score, 0);
         if (score > alpha && score < beta && !aborted_)
             score = -visit(depth, ply + 1, -beta, -alpha);
@@ -200,32 +189,16 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     if (!tactical.size && !board_.hasLegalMove(Stage::Quiet))
         return board_.inCheck() ? -Mate + ply : 0;
     if (board_.automaticDraw()) return 0;
-    if (!reference_ && nullAllowed_ && depth >= 4 && beta == alpha + 1
-        && std::abs(beta) < MateBand - 1 && board_.nullMaterial() && !board_.inCheck()
-        && state.halfmove < 80 && !board_.mayClaimByMove() && board_.evaluate() >= beta) {
-        nullAllowed_ = false;
-        State before = board_.makeNull();
-        int score = -visit(depth - 3, ply + 1, -beta, 1 - beta);
-        board_.unmakeNull(before);
-        if (!aborted_ && score >= beta && depth >= 6)
-            score = visit(depth - 1, ply, alpha, beta);
-        nullAllowed_ = true;
-        if (aborted_) return 0;
-        if (score >= beta) return beta;
-    }
     const int originalAlpha = alpha;
     int best = board_.claimable() ? 0 : -Infinity;
     if (best >= beta) return best;
     alpha = std::max(alpha, best);
 
     Move bestMove;
-    int searched = 0;
-    const bool reduceLate = !reference_ && depth >= 3 && beta == alpha + 1
-        && std::abs(alpha) < MateBand - 1 && !board_.inCheck() && !board_.mayClaimByMove();
+    bool searched = false;
     auto play = [&](Move move) {
-        bool reduce = reduceLate && searched >= 4 && move.kind() == Normal && !board_.at(move.to());
-        int score = branch(move, depth - 1, ply, alpha, beta, searched != 0, reduce);
-        ++searched;
+        int score = branch(move, depth - 1, ply, alpha, beta, searched);
+        searched = true;
         if (aborted_) return false;
         if (score > best) {
             best = score;
@@ -234,12 +207,6 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (score > alpha) {
             pv_[ply].prepend(move, pv_[ply + 1]);
             alpha = score;
-        }
-        if (score >= beta && !reference_ && (move.kind() == Castle
-            || (move.kind() == Normal && !board_.at(move.to())))) {
-            int& weight = history_[board_.at(move.from())][move.to()];
-            const int bonus = std::min(256, depth * depth);
-            weight += bonus - bonus * weight / 4096;
         }
         return score < beta;
     };
@@ -259,28 +226,17 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (std::find(list.begin(), list.end(), entry.move) != list.end()) hint = entry.move;
     }
 
-    auto& deferred = ordered_[ply].deferred;
-    deferred.size = 0;
     bool more = !hint || play(hint);
     for (Stage stage : {Stage::Tactical, Stage::Quiet}) {
         if (!more) break;
         if (stage == Stage::Quiet && !quietGenerated) quiet = board_.legalMoves(stage);
         auto& moves = ordered_[ply];
-        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet, {},
-                    stage == Stage::Quiet && !reference_ ? &history_ : nullptr);
+        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet);
         while (Move move = moves.pick()) {
             if (move == hint) continue;
-            if (stage == Stage::Tactical && moves.priority[moves.next - 1] < 0) {
-                deferred.add(move);
-                continue;
-            }
             more = play(move);
             if (!more) break;
         }
-    }
-    for (Move move : deferred) {
-        if (!more) break;
-        more = play(move);
     }
     if (!reference_ && !aborted_) {
         Bound bound = best >= beta ? Bound::Lower : best <= originalAlpha ? Bound::Upper : Bound::Exact;
@@ -381,27 +337,17 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
 
     for (int depth = 1; depth <= limits_.depth; ++depth) {
         if (!enter(0)) break;
-        int margin = !reference_ && depth >= 4 ? 36 : 2 * Infinity;
+        auto& picker = ordered_[0];
+        picker.reset(board_, roots, result.line.moves[0]);
         SearchLine line;
-        while (true) {
-            const int low = std::max(-Infinity, result.line.score - margin);
-            const int high = std::min(Infinity, result.line.score + margin);
-            auto& picker = ordered_[0];
-            picker.reset(board_, roots, result.line.moves[0]);
-            line = {};
-            line.score = -Infinity;
-            while (Move move = picker.pick()) {
-                int alpha = std::max(low, line.score);
-                int score = branch(move, depth - 1, 0, alpha, high, line.length != 0);
-                if (aborted_) break;
-                if (score > line.score) {
-                    line.prepend(move, pv_[1]);
-                    line.score = score;
-                }
-                if (score >= high) break;
+        line.score = -Infinity;
+        while (Move move = picker.pick()) {
+            int score = branch(move, depth - 1, 0, line.score, Infinity, line.length != 0);
+            if (aborted_) break;
+            if (score > line.score) {
+                line.prepend(move, pv_[1]);
+                line.score = score;
             }
-            if (aborted_ || (line.score > low && line.score < high)) break;
-            margin = std::min(2 * Infinity, 2 * margin);
         }
         if (aborted_) break;
         if (board_.claimable()) line.score = std::max(line.score, 0);
