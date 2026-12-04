@@ -85,6 +85,7 @@ def main():
     parser.add_argument("--label", required=True)
     parser.add_argument("--event", default="Pandamizu Session 2 anchor pilot")
     parser.add_argument("--skill", type=int)
+    parser.add_argument("--pairs", type=int, default=12)
     parser.add_argument("--option", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
@@ -97,8 +98,8 @@ def main():
             parser.error(f"invalid UCI option: {setting}")
         options[name] = value
     rows = args.openings.read_text().splitlines()
-    if len(rows) != 12:
-        raise ValueError("An anchor pilot requires 12 opening pairs")
+    if args.pairs <= 0 or len(rows) != args.pairs:
+        raise ValueError(f"Expected {args.pairs} positive, scheduled opening pairs")
     stats = Counter()
     timings = []
     manifest = dict(vars(args), out=str(args.out), openings=str(args.openings), options=options)

@@ -359,7 +359,7 @@ three unused book screens for separate checks. The S6 reserve is
 
 Use the S3 bootstrap (20,000 within-stratum pair resamples, seed 20261202).
 A pair SD of 0.30 implies about 26 Elo half-width and 96% approximate
-power at +50 Elo, 71% at +30, 38% at +20. At the observed S3 H1 SD of
+power at +50 Elo, 61% at +30, 32% at +20. At the observed S3 H1 SD of
 about 0.30, a 10 Elo effect remains below practical resolution.
 At the measured 31.5 seconds/game, expect about 4.2 serial hours.
 Ceiling 8 wall-hours / 16 CPU-hours for this lane. Count every start
@@ -372,3 +372,97 @@ Selected control SHA-256
 `26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396`.
 Release core tests passed before play. Verify deterministic cold work and
 the protocol matrix before any promotion.
+
+## S4-QW · exact-work quiescence legality
+
+CPU samples pointed to move generation and attack checks. The S3
+quiescence path probes for any legal move before evaluating and then
+generates tactical moves if stand pat fails. Generate tactical moves
+directly on that continuation path. A nonempty list proves liveness,
+and the empty, non-check list falls back to a quiet legality probe.
+In check, an empty evasion list is mate. Stand-pat exits and the ply cap
+still probe for a legal move. Automatic draws can bypass generation
+out of check. In check, mate retains precedence.
+
+Five alternating warm runs over the mixed 32-position suite on M2
+measured median depth-six wall time of 0.800 s versus 0.894 s for S3
+(10.5% less). At 300k nodes, 1.296 versus 1.398 s (7.3% less).
+Each depth-six batch visited 5,960,534 nodes. Completed iterations at
+300k contained 5,967,981 nodes. All five batches agreed on per-position
+depth, nodes, score and PV; the cold 100k signature matched v0.
+Retain the exact-work speed change subject to final correctness and
+transfer checks. These measurements carry no Elo estimate and do not
+affect the strength stopping counter.
+
+Exploratory alternatives on quiet history also preserved the cold
+signature when checked. Skipping projection for origins off king rays
+saved 0.5% at depth six and 1.1% at 300k. Computing sole blockers between
+king and enemy sliders saved 3.0% and 3.5%, at the cost of a new 32 KiB
+table and a second legality path. Undo without duplicate incremental
+accounting saved 2.2% and 1.6%. Incremental castling-right XOR saved
+1.4% at 300k and was 17.7% slower in a noisier depth-six batch. Set these
+aside given the larger measured quiescence improvement. Local patches,
+timing batches and CPU sample stacks are in .local/session4.
+
+## S4-L1 · guarded late quiet reductions
+
+Use the S3 LMR implementation from `366f3fb`, isolated from SEE and
+aspiration. Choose the current promotion-validated search parent after H1.
+Upgrade to the history parent only if H1 qualifies. Search every legal
+move, but reduce later quiet scouts by one ply at eligible non-check,
+non-PV nodes. Preserve the original protections for checks, evasions,
+castles, captures, promotions, draw claims and mate bands and verify
+a reduced improvement at full depth. The rank threshold assumes early
+moves are better ordered, which is why both history contexts received
+preflight.
+
+At cold depth six, 3,177,340 versus 5,085,822 nodes on history (37.5%
+less, 3 small score changes, max 8 cp). On S3 without history, 3,993,776
+versus 5,960,534 (33.0% less, 6 score changes, max 16 cp). Each candidate
+passed core and the 1,000 randomized UCI sequences. These counts measure
+tree reduction on the sampled depth. The 32 open-book screen-4 families
+receive both colors at 5+0.05. Require a score above even, fault-free
+replay and clean critical tactical probes. For the 10+0.1 confirmation,
+use the fresh 255 generated families in lmr-confirm.epd
+(`0628ef39abe20156ca3b62fda9434f73730cb55986dc66c3310fe46d8074739a`).
+Use paired logistic SPRT 0 vs +20 Elo, alpha and beta .05, at most
+255 pairs / 8 wall-hours / 16 CPU-hours. Promotion also requires a point
+estimate of at least +10 Elo and no correctness faults. A capped SPRT
+without an upper boundary crossing remains inconclusive even if its
+descriptive interval excludes even. A negative or even complete screen
+ends this trial before confirmation.
+
+## S4-P1 · tapered pawn structure
+
+Use the S3 passers prototype as the basis for a cached pawn score. Reward
+a clear corridor more as the pawn advances. Charge a fixed smaller penalty
+to isolated pawns and each rear pawn on a doubled file. The rearmost pawn
+gets neither the front pawn's passer bonus nor a second contribution for
+the same corridor. Score both colors symmetrically. Recompute only after
+pawn moves or pawn captures and restore from Undo. This single evaluation
+family tests positional information absent from material/PSQT, with one
+update pass for isolation, doubling and passing. Activate on standard
+and 960 only if qualified. Preserve the same search as the selected
+parent. Require make/unmake and evaluation symmetry checks, tactical
+preflight and two repeated cold signatures.
+
+Use the 32 unused screen-5 book pairs under L1's conditions, then
+pawn-confirm.epd
+(`48856c1e8e3ea3398c49f5678b0bde081894b8b0de5654133cddfa3c599557cf`),
+with L1's independent 255-pair confirmation and decision rules.
+A positive bundled result establishes the pawn evaluator as a whole.
+Use ablation only for diagnosing a material reversal or cost.
+
+## S4-N1 · guarded null probes
+
+Rebase the S3 null prototype from `26deaa0` onto the validated search
+only if the stopping count permits and cold-depth work improves next
+to that parent. Null serves a distinct high-beta opportunity from LMR.
+Review repetition barriers and any draw-rule or TT interaction.
+Require exact state restoration, preserved zugzwang and mate probes,
+and useful observed probe activity. Use the unused screen-6 block and,
+if it advances, null-confirm.epd
+(`9f8b7a798d21fa214a7e2ef1bbcae92233122eb14ea34fc3c7be62d36480a036`)
+with the L1 rules. Aspiration stays out of the queue. Its smaller
+fixed-depth tree and positive initial screen did not transfer to the
+independent timed confirmation.
