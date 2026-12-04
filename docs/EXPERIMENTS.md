@@ -373,6 +373,27 @@ Selected control SHA-256
 Release core tests passed before play. Verify deterministic cold work and
 the protocol matrix before any promotion.
 
+### S4-H1 confirmation disposition
+
+**Accepted.** At 10+0.1, the isolated history build won 221, drew 99
+and lost 160 against the frozen S3 engine. Score 56.35%, paired 95%
+interval 52.71–59.90%. Logistic estimate +44.4 Elo, paired interval
++18.8 to +69.7. Complete pair counts from 0 to 2 points are
+19/33/101/42/45. All 480 scheduled games completed, with 56,448 legal
+plies and zero engine faults. The primary result meets both
+preregistered strength thresholds. It resets the consecutive-miss
+count to zero. Both sides' median reported depth was eight, which
+does not resolve the move-level effect of ordering.
+
+The native match ran from 17:46 to 22:01 PST with no interrupted
+starts. The runner measured 15,263.89 s wall and 15,251.91 s CPU
+(4.2400 and 4.2366 hours). The PGN SHA-256 is
+`14a5c0684a102bc89449e8aeefc31b53c769a423425330ba51056e68bf035438`.
+The full audit and referee argv, configuration and events are under
+`.local/session4/history-confirm`. The server recovered during the
+match. The same referee process completed all 480 scheduled starts.
+L1 began at 22:01 PST against the exact history match binary.
+
 ## S4-QW · exact-work quiescence legality
 
 CPU samples pointed to move generation and attack checks. The S3
@@ -432,78 +453,6 @@ without an upper boundary crossing remains inconclusive even if its
 descriptive interval excludes even. A negative or even complete screen
 ends this trial before confirmation.
 
-## S4-P1 · tapered pawn structure
-
-Use the S3 passers prototype as the basis for a cached pawn score. Reward
-a clear corridor more as the pawn advances. Charge a fixed smaller penalty
-to isolated pawns and each rear pawn on a doubled file. The rearmost pawn
-gets neither the front pawn's passer bonus nor a second contribution for
-the same corridor. Score both colors symmetrically. Recompute only after
-pawn moves or pawn captures and restore from Undo. This single evaluation
-family tests positional information absent from material/PSQT, with one
-update pass for isolation, doubling and passing. Activate on standard
-and 960 only if qualified. Preserve the same search as the selected
-parent. Require make/unmake and evaluation symmetry checks, tactical
-preflight and two repeated cold signatures.
-
-Use the 32 unused screen-5 book pairs under L1's conditions, then
-pawn-confirm.epd
-(`48856c1e8e3ea3398c49f5678b0bde081894b8b0de5654133cddfa3c599557cf`),
-with L1's independent 255-pair confirmation and decision rules.
-A positive bundled result establishes the pawn evaluator as a whole.
-Use ablation only for diagnosing a material reversal or cost.
-
-## S4-N1 · guarded null probes
-
-Rebase the S3 null prototype from `26deaa0` onto the validated search
-only if the stopping count permits and cold-depth work improves next
-to that parent. Null serves a distinct high-beta opportunity from LMR.
-Review repetition barriers and any draw-rule or TT interaction.
-Require exact state restoration, preserved zugzwang and mate probes,
-and useful observed probe activity. Use the unused screen-6 block and,
-if it advances, null-confirm.epd
-(`9f8b7a798d21fa214a7e2ef1bbcae92233122eb14ea34fc3c7be62d36480a036`)
-with the L1 rules. Aspiration stays out of the queue. Its smaller
-fixed-depth tree and positive initial screen did not transfer to the
-independent timed confirmation.
-
-The independent S3 null rebase used 5,362,159 versus 5,960,534 nodes
-at depth six (10.0% less), with all 32 scores equal. It restored the
-legal EP, FEN and repetition state on unmake and passed core and the
-1,000-sequence protocol test. Clear the verification search's temporary
-PV when returning to the original ply. A subordinate scout bound cannot
-supply the resumed normal search's line. The entry gate uses a fresh
-repeat of this comparison on the parent selected after P1.
-
-The pawn rebase at depth six visited 5,873,323 versus 5,960,534 nodes
-and changed 19 scores. The deterministic 100k signature was
-`83b1621c8254bfc0508acf0b3b2e1cf22328b213f4ade95ecf4586423ad993d3`.
-The mirrored score, isolated, doubled, blocked passer and native
-make/unmake tests passed. The 1,000 protocol sequences passed.
-These are implementation checks. Promotion requires the planned clocked
-comparison.
-
-### S4-H1 confirmation disposition
-
-**Accepted.** At 10+0.1, the isolated history build won 221, drew 99
-and lost 160 against the frozen S3 engine. Score 56.35%, paired 95%
-interval 52.71–59.90%. Logistic estimate +44.4 Elo, paired interval
-+18.8 to +69.7. Complete pair counts from 0 to 2 points are
-19/33/101/42/45. All 480 scheduled games completed, with 56,448 legal
-plies and zero engine faults. The primary result meets both
-preregistered strength thresholds. It resets the consecutive-miss
-count to zero. Both sides' median reported depth was eight, which
-does not resolve the move-level effect of ordering.
-
-The native match ran from 17:46 to 22:01 PST with no interrupted
-starts. The runner measured 15,263.89 s wall and 15,251.91 s CPU
-(4.2400 and 4.2366 hours). The PGN SHA-256 is
-`14a5c0684a102bc89449e8aeefc31b53c769a423425330ba51056e68bf035438`.
-The full audit and referee argv, configuration and events are under
-`.local/session4/history-confirm`. The server recovered during the
-match. The same referee process completed all 480 scheduled starts.
-L1 began at 22:01 PST against the exact history match binary.
-
 ### S4-L1 screen disposition
 
 The guarded LMR build on accepted history scored 36/15/13 over 32
@@ -535,6 +484,35 @@ against the committed S3 manifest, corrected the local pin and
 relaunched without changing any inputs, clocks, binaries or results.
 The consecutive-miss count is zero.
 
+## S4-P1 · tapered pawn structure
+
+Use the S3 passers prototype as the basis for a cached pawn score. Reward
+a clear corridor more as the pawn advances. Charge a fixed smaller penalty
+to isolated pawns and each rear pawn on a doubled file. The rearmost pawn
+gets neither the front pawn's passer bonus nor a second contribution for
+the same corridor. Score both colors symmetrically. Recompute only after
+pawn moves or pawn captures and restore from Undo. This single evaluation
+family tests positional information absent from material/PSQT, with one
+update pass for isolation, doubling and passing. Activate on standard
+and 960 only if qualified. Preserve the same search as the selected
+parent. Require make/unmake and evaluation symmetry checks, tactical
+preflight and two repeated cold signatures.
+
+Use the 32 unused screen-5 book pairs under L1's conditions, then
+pawn-confirm.epd
+(`48856c1e8e3ea3398c49f5678b0bde081894b8b0de5654133cddfa3c599557cf`),
+with L1's independent 255-pair confirmation and decision rules.
+A positive bundled result establishes the pawn evaluator as a whole.
+Use ablation only for diagnosing a material reversal or cost.
+
+The pawn rebase at depth six visited 5,873,323 versus 5,960,534 nodes
+and changed 19 scores. The deterministic 100k signature was
+`83b1621c8254bfc0508acf0b3b2e1cf22328b213f4ade95ecf4586423ad993d3`.
+The mirrored score, isolated, doubled, blocked passer and native
+make/unmake tests passed. The 1,000 protocol sequences passed.
+These are implementation checks. Promotion requires the planned clocked
+comparison.
+
 ### S4-P1 screen disposition
 
 The pawn-structure candidate on confirmed history plus LMR scored
@@ -548,32 +526,6 @@ The preflight passed core and the 1,000-sequence UCI test.
 The independent confirmation began at 23:49 PST. Its sequential
 decision determines whether the pawn evaluator enters the freeze.
 
-## S4-K1 · tapered king shelter
-
-Fifth ranked candidate, preregistered before the P1 confirmation
-result. Several S3 losses involved pawn advances in front of the
-moving king, and the frozen Pandatran study found a positive king
-safety screen. Test a neutral positional score for the pawn cover on
-three files around each king, plus enemy pawns that are closer than
-the friendly shield. Scale by the opponent's attacking material,
-taper with the normal middlegame phase and cache until a king or pawn
-moves or material is captured. This measures king-relative protection
-separately from the global isolation, doubling and passer terms.
-The existing PSQT retains its location term. Use the last validated
-parent after N1. Require repeated cold signatures, make/unmake and
-mirrored score checks, and clean UCI preflight.
-
-Run only if fewer than three consecutive trials have missed and there
-is sufficient budget left for transfer and a useful independent
-confirmation. Screen on the first 32 of 33 disjoint S4 generated starts,
-SHA-256 `7d6415e0e69429ab64e9846858ecf1716629198d0cc53c3a7353f36396d44d66`.
-Use L1's screen and promotion rules with a 192-pair confirmation cap
-and independent EPD SHA-256
-`219fa1b44c08000548aa864f37e058613b16dc3f11e46685e7bc3dae9432aea3`.
-The S4 opening generator used seed 2026120404, block arguments
-shelter-screen=33 and shelter-confirm=192, and the same archive and
-exclusions as the adjustment schedule plus anchor-adjust.tsv.
-
 ### S4-P1 confirmation disposition
 
 **Accepted.** The paired logistic SPRT stopped at its upper boundary
@@ -586,6 +538,28 @@ point was +33.1 to +111.3 Elo. Pair bins 12/9/47/24/29. All
 `25a48829bb562acdf8b96309effbbda8fb449f8566ce894a7e6247971e12c3cf`.
 The consecutive-miss count remains zero. N1 began at 01:59 PST on
 the same accepted pawn candidate.
+
+## S4-N1 · guarded null probes
+
+Rebase the S3 null prototype from `26deaa0` onto the validated search
+only if the stopping count permits and cold-depth work improves next
+to that parent. Null serves a distinct high-beta opportunity from LMR.
+Review repetition barriers and any draw-rule or TT interaction.
+Require exact state restoration, preserved zugzwang and mate probes,
+and useful observed probe activity. Use the unused screen-6 block and,
+if it advances, null-confirm.epd
+(`9f8b7a798d21fa214a7e2ef1bbcae92233122eb14ea34fc3c7be62d36480a036`)
+with the L1 rules. Aspiration stays out of the queue. Its smaller
+fixed-depth tree and positive initial screen did not transfer to the
+independent timed confirmation.
+
+The independent S3 null rebase used 5,362,159 versus 5,960,534 nodes
+at depth six (10.0% less), with all 32 scores equal. It restored the
+legal EP, FEN and repetition state on unmake and passed core and the
+1,000-sequence protocol test. Clear the verification search's temporary
+PV when returning to the original ply. A subordinate scout bound cannot
+supply the resumed normal search's line. The entry gate uses a fresh
+repeat of this comparison on the parent selected after P1.
 
 ### S4-N1 screen disposition
 
@@ -613,6 +587,32 @@ The consecutive-miss count remains zero. This independently
 qualifies the null-move prototype with selected LMR, history and
 pawn evaluation. The S4 king-shelter screen began at 05:23 PST
 against this same match binary.
+
+## S4-K1 · tapered king shelter
+
+Fifth ranked candidate, preregistered before the P1 confirmation
+result. Several S3 losses involved pawn advances in front of the
+moving king, and the frozen Pandatran study found a positive king
+safety screen. Test a neutral positional score for the pawn cover on
+three files around each king, plus enemy pawns that are closer than
+the friendly shield. Scale by the opponent's attacking material,
+taper with the normal middlegame phase and cache until a king or pawn
+moves or material is captured. This measures king-relative protection
+separately from the global isolation, doubling and passer terms.
+The existing PSQT retains its location term. Use the last validated
+parent after N1. Require repeated cold signatures, make/unmake and
+mirrored score checks, and clean UCI preflight.
+
+Run only if fewer than three consecutive trials have missed and there
+is sufficient budget left for transfer and a useful independent
+confirmation. Screen on the first 32 of 33 disjoint S4 generated starts,
+SHA-256 `7d6415e0e69429ab64e9846858ecf1716629198d0cc53c3a7353f36396d44d66`.
+Use L1's screen and promotion rules with a 192-pair confirmation cap
+and independent EPD SHA-256
+`219fa1b44c08000548aa864f37e058613b16dc3f11e46685e7bc3dae9432aea3`.
+The S4 opening generator used seed 2026120404, block arguments
+shelter-screen=33 and shelter-confirm=192, and the same archive and
+exclusions as the adjustment schedule plus anchor-adjust.tsv.
 
 ### S4-K1 screen disposition
 
