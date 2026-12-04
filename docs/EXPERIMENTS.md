@@ -625,3 +625,29 @@ matched signature
 The benchmark binary SHA-256 is
 `d58a5d1a9ea3076b442a5bd71ebef4c8fec22725c25a4663fd89bb3b9b2e60b1`.
 The positive screen opened the independent 10+0.1 SPRT at 05:41 PST.
+
+### S4-K1 confirmation disposition
+
+**Inconclusive at cap.** The confirmation completed all 192 pairs at
+10+0.1 with final LLR 1.68 inside the predeclared ±2.94 boundaries.
+W/D/L 166/85/133, score 54.30%, estimated +29.9 Elo. The bootstrap
+at stop was +0.9 to +60.3 Elo and remains descriptive under the
+sequential design. Pair bins 23/26/71/39/33. All 49,129 plies
+replayed legally with zero engine faults. Match time was
+12,622.56 s wall and 12,662.36 s CPU. PGN SHA-256
+`a7cfe21fb12aea7d409b9908c5004a02e517d56b1a18496708542b1feb7a6d08`.
+Keep the king-shelter prototype in .local/session4/shelter-trial.
+The strongest promoted parent remains history, LMR, pawn structure
+and null move. The consecutive-miss count closes at one. The
+five ranked trials are complete, with four promotions. This
+does not establish a practical strength ceiling.
+
+The final selection adds S4-QW to that promoted parent. The cold
+32-position parent and final runs matched at 2,041,748 completed
+nodes, including scores and PVs, and the final engine passed the
+native protocol/sanitizer checks. The M2 binary SHA-256 is
+`0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23`.
+A clean build from the repository reproduced it byte-for-byte.
+The exact search source is `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`.
+The stronger engine and the two historical references each retain
+their own build identities and content signatures.

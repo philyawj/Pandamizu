@@ -29,11 +29,11 @@ python3 -m venv .local/venv
 .local/venv/bin/python tests/differential.py build/pandamizu
 .local/venv/bin/python tests/protocol.py build/pandamizu .local/protocol
 .local/venv/bin/python tests/bench.py build/pandamizu .local/bench
-cmp benchmarks/neutral-v0-signature.json .local/bench/signature.json
+cmp benchmarks/neutral-selected-signature.json .local/bench/signature.json
 ```
 
-The Session 3 build retains Neutral v0 search after three inconclusive
-confirmations. See the [handoff](docs/HANDOFF.md) for measured results,
+Session 4 retained quiet cutoff history, guarded late-move reductions,
+tapered pawn structure, and guarded null move after independent confirmations. See the [handoff](docs/HANDOFF.md) for measured results,
 [protocol notes](docs/UCI.md) for UCI coverage, and the
 [roadmap](docs/ROADMAP.md) for the remaining qualification stages.
 Original engine code is available under the [MIT license](LICENSE).
