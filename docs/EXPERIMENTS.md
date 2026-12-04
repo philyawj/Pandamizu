@@ -651,3 +651,50 @@ A clean build from the repository reproduced it byte-for-byte.
 The exact search source is `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`.
 The stronger engine and the two historical references each retain
 their own build identities and content signatures.
+
+## Session 4B · competitive handcrafted strength
+
+The primary parent is frozen Session 4 at `380a1c3` (binary SHA-256
+`0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23`).
+Start the consecutive miss count at zero. No more than 3,200 starts,
+48 CPU-hours or 32 active host-hours. Run one game at a time on M2
+with 1T, 32 MiB, Neutral, 75 ms overhead, pondering off and zero
+referee grace. Fresh process per game, reversed colors, no score or
+move-count adjudication. Use pinned fastchess d7b47e8. Screen 32
+fresh pairs at 5+0.05. Advance only with a score above even and zero
+faults after independent replay. Confirm at 10+0.1 on a separate
+block of up to 255 pairs, 8 wall-hours or 16 CPU-hours, whichever
+comes first. Use logistic paired SPRT 0 vs +20 Elo at α=β=.05 and
+require the upper boundary plus an estimate of at least +10 Elo.
+Keep the immediate validated parent on any miss. Do not reinterpret
+a capped test using its descriptive paired interval. Three consecutive
+misses end ranked trials. Reserve final transfer capacity before
+starting any confirmation.
+
+At opening pair SD 0.30, a 255-pair fixed-N analogue has roughly
+39% two-sided power at +20 Elo and 97% at +50 Elo. The sequential
+threshold is different. At equal play and a game duration around
+32 s, even all 510 games cost roughly 4.5 wall-hours. Treat a
+confirmation as a test for substantial gain. An inconclusive outcome
+at this scale leaves smaller gains unresolved.
+
+### S4B-M1 · tapered piece mobility
+
+The selected evaluation has square and pawn-structure terms, so it can
+assign the same marginal value to a bishop on the same square with
+different pawn walls. Count knight, bishop, rook and queen reach off
+friendly squares and enemy pawn attacks. Use the existing occupied rays
+and smaller queen weights for overlapping reach. Apply symmetric
+midgame/endgame weights (N 5/3, B 5/4, R 3/4, Q 1/2 cp per square).
+This tests the developed piece's options on the current board. The
+mask is a positional heuristic and can include pinned destinations.
+Evaluation recomputes mobility from the bitboards, with zero added
+per-ply state. Expect useful signal on trapped minors and inactive
+rooks and a measurable cost at quiescence stand-pat. Require native
+core, repeated cold signature and protocol before play. Measure timed
+depth and NPS to account for that cost.
+
+Opening seed 2026120405. Screen on the first 32 rows of mobility-screen
+(source 33-row EPD SHA-256 `017f23cb6b6ffa3ce416219bc29048b91a4131df43ea6132e294b3a7b8f36321`).
+Confirmation EPD SHA-256 `a94f4f24ee944e76fb90d2cf94f270917e0b292777d41ec207c150514f940630`.
+See [mobility and pawn-controlled squares](https://www.chessprogramming.org/Mobility).
