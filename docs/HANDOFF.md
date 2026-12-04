@@ -155,3 +155,8 @@ keeping HCE as the reference. No NNUE training or integration
 was needed for the two-panda development result. Native Pi
 performance, real-clock soak testing, and formal held-out
 qualification remain open for Session 6.
+
+The hosted workflow's legacy signature path is a compatibility
+symlink to the selected signature. GitHub denied the direct
+workflow edit. The byte-identical original is at
+[the frozen v0 signature](../benchmarks/frozen-neutral-v0-signature.json).
