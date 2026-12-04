@@ -286,3 +286,76 @@ HTTPS credential lacks workflow-write scope. The existing workflow
 resolves its legacy signature path through a symlink to the active
 expectation. The original v0 signature is archived byte-for-byte
 as `benchmarks/frozen-neutral-v0-signature.json`.
+
+## Session 4B competitive development
+
+The owner authorized separate ceilings of 3,200 starts, 48 CPU-hours
+and 32 active host-hours. Single-game serial scheduling and the
+Session 4 default match profile remain in force. Four ranked trials
+reserve at most 2,296 starts (four 64-game screens and four
+510-game confirmations). Direct/transfer qualification reserves up to
+804 starts. The other 100 starts cover verified infrastructure retries.
+Plan around a 7.5-hour transfer allowance and reserve two hours for
+full build and correctness verification. The three-miss stopping
+rule starts at zero. See the [trial register](EXPERIMENTS.md#session-4b--competitive-handcrafted-strength).
+
+The source control is `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`,
+the archived M2 binary at `.local/session4/selected/build/pandamizu`,
+and [its archived cold signature](../benchmarks/session-4-signature.json).
+A fresh Release C++20 rebuild at deployment target 26.6 matched both.
+The historical v0, Session 3, Panda binaries, fastchess and independent
+anchor assets matched their recorded SHA-256 digests. The ordinary
+32-position test suite contains development positions only.
+
+Reproduce the generated standard lanes with
+`tools/development_openings.py`, seed `2026120405`, the pinned
+Session 4 archive and v0 evaluator. Use Session 4's book and historical
+PGN exclusions, plus its six generated TSVs, the adjusted-anchor
+TSV and both shelter TSVs. Exclude the S3 pilot, promotion, six
+screens, confirms 2–6, direct and rebase TSVs, and the pilot anchor
+EPD endpoint list. The full book exclusion already includes the
+sealed Session 6 families. The reserve files are not inputs to the
+4B generator. Use these ordered `--block` arguments.
+
+```text
+mobility-screen=33  mobility-confirm=255
+rfp-screen=33       rfp-confirm=255
+exchange-screen=33  exchange-confirm=255
+history-screen=33   history-confirm=255
+direct=120  panda=60  slow=18  nodes=24  anchors=48  stronger=48
+```
+
+Use the first 32 rows of each screen block and its matching TSV.
+A promotion confirmation uses all 255 pairs unless the SPRT crosses
+a boundary or a resource cap intervenes. Preserve the 10+0.1
+confirmation and the independent positive screen rule. Record the
+paired bootstrap as descriptive at sequential stop. When torn down
+by infrastructure, retain original events and count affected starts.
+The exact local schedule generation command is
+`.local/session4b/openings.sh`.
+
+Lock the final candidate before direct transfer. Play 120 fresh
+standard pairs against S4 at 10+0.1. If all strength changes miss,
+run a 16-pair S4-versus-S4 identity check instead. Report the primary
+fixed-N direct interval independently from each incremental trial.
+A direct relative regression with an upper 95% endpoint below even
+requires diagnosis before selection. Test 18 fresh pairs at 30+0.3,
+24 pairs at 50,000 nodes with 300+5 nonbinding clocks, and 24 pairs
+at 10+0.1 from deterministic distinct Chess960 starting indices.
+The same 60-pair standard development schedule goes to each frozen
+panda at 10+0.1, with the development 55% score and lower 95%
+endpoint above even reported for each. Session 6 retains its
+separate four-cell held-out requirement.
+
+External comparisons use the established `tools/anchor_matches.py`
+referee at 5+0.05. Play 24 fresh pairs each versus Stockfish Skill 5
+and Arasan Elo 2150 using separate slices of `anchors`. If the
+respective point estimate is at least 25%, run 24 further pairs on a
+new slice of `stronger` at Skill 7 or Elo 2250. Preserve the old
+2050 comparison, binary identity, exact options and clock semantics.
+The stronger rung is descriptive calibration, including if it
+falls outside the 25–75% band. Record historical and current
+opening populations explicitly. Direct score differences across
+different opening families are descriptive comparisons. Positions
+for the 960 check are new, with verified file-letter rights and both
+colors on each start.

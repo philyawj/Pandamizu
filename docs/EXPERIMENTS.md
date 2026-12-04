@@ -672,7 +672,7 @@ misses end ranked trials. Reserve final transfer capacity before
 starting any confirmation.
 
 At opening pair SD 0.30, a 255-pair fixed-N analogue has roughly
-39% two-sided power at +20 Elo and 97% at +50 Elo. The sequential
+33% two-sided power at +20 Elo and 97% at +50 Elo. The sequential
 threshold is different. At equal play and a game duration around
 32 s, even all 510 games cost roughly 4.5 wall-hours. Treat a
 confirmation as a test for substantial gain. An inconclusive outcome
@@ -698,3 +698,61 @@ Opening seed 2026120405. Screen on the first 32 rows of mobility-screen
 (source 33-row EPD SHA-256 `017f23cb6b6ffa3ce416219bc29048b91a4131df43ea6132e294b3a7b8f36321`).
 Confirmation EPD SHA-256 `a94f4f24ee944e76fb90d2cf94f270917e0b292777d41ec207c150514f940630`.
 See [mobility and pawn-controlled squares](https://www.chessprogramming.org/Mobility).
+
+### S4B-R1 · guarded reverse futility
+
+Shallow fail-high scouts at depths 1–3 cannot use Session 4's
+depth-4-plus null probe. In those scouts only, return beta when
+evaluation exceeds it by 120/210/300 cp respectively. Require the
+existing null material guard, no check, no null subtree, less than
+80 halfmoves, no draw claim and a non-mate window. Run after terminal
+checks. The mechanism removes proof work on clearly favorable shallow
+nodes and risks false fail-highs when static advantage conceals a
+tactical threat. Gate on a reduction in 32 cold depth-six node totals
+against the then-validated parent, legal deterministic signatures
+and core/reference and protocol qualification. Use the common screen
+rules on the first 32 rfp-screen rows (source EPD SHA-256
+`c567d78be708cdb081b1ddf63b20954699796db5cff7d64921c9877cd6f90045`).
+The independent confirmation EPD SHA-256 is
+`312d011d4e9c0f86e0f0e0ca613801b2ba11f9012c51ebc11d6604c435a107ac`.
+[Futility method](https://www.chessprogramming.org/Reverse_Futility_Pruning)
+
+### S4B-H1 · signed quiet cutoff history
+
+Session 4's table only rewards a cutoff. A move which worked early
+can stay ahead of useful moves even after repeated misses. When a
+quiet move cuts off, give the existing depth-squared reward to it
+and apply equal signed feedback to earlier searched quiets in that
+node. Use gravity toward ±4096. This excludes unsearched moves and
+leaves captures, LMR thresholds and TT unchanged. Record candidates
+in the existing per-ply heap picker. The mechanism should reduce
+unproductive early quiets without growing the history table.
+
+Use the first 32 rows of history-screen (33-row EPD SHA-256
+`5a23046580a9388d3a591ae462c73ff9175b2ffbbf2a842dfb80a75020385fc4`).
+The independent confirmation EPD SHA-256 is
+`73e68002e0f70f6c3ec5a1ee2d8cb171e4d657292c0a6a3e1fa2d5f3722215f5`.
+
+### S4B-X1 · threshold-based capture staging
+
+S3's full-score exchange prototype failed to confirm and spent work
+simulating legal recaptures in both main search and quiescence.
+This trial asks only whether an ordinary capture breaks even on its
+destination. Use a cheap material gate and alternate least valuable
+attackers with occupancy refreshed after each recapture. Stop when
+either side can secure its preferred threshold result by declining
+another exchange. Account for recapture promotion and defended king
+recaptures. Other pins are approximated in this ordering heuristic.
+Keep the preferred hash move first, promotions and en passant in
+the normal tactical stage, and losing exchanges in their prior
+relative order after quiets. Evasions and quiescence retain their
+existing order. Every candidate move remains available to search.
+This tests the effect of substantially lower exchange cost and
+staging on the stronger, selectively searched Session 4 parent.
+Use the shared correctness gates plus direct classifier fixtures.
+
+Screen on the first 32 rows of exchange-screen (33-row source
+SHA-256 `77e95b68a907184399d2d67225e0a7de1ef6a23e7e24b44ba7b56416e627d45b`).
+Independent confirmation EPD SHA-256
+`011a5620ec209520a9c01d7fd76b584f953391cfc0ac783f7bafffd29b211aa7`.
+[Threshold SEE](https://www.chessprogramming.org/Static_Exchange_Evaluation)

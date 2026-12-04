@@ -221,3 +221,56 @@ piece activity with measured overhead. The clear handcrafted gains give
 no evidence that NNUE is a prerequisite for further progress. A
 separate offline inference evaluation could be justified for a higher
 competitive target once a compatible weight and its rights are known.
+
+## Session 4B · competitive handcrafted candidates
+
+The main evidence is Session 4's repeatable gain from better ordering,
+selectivity and pawn structure. Its S3 loss review found quiet
+improvements and king exposure among the unresolved decisions. The S4
+profile also put move generation and attack checks at the top of the
+sample. Together these observations favor terms that provide new
+position information and search changes that avoid unnecessary visits.
+S4 shelter reached an inconclusive SPRT at its cap. The ranked queue
+leaves it and aspiration frozen in the experiment archive.
+
+| Priority | Mechanism and expected leverage | Risk or limiting cost |
+| --- | --- | --- |
+| 1. Tapered mobility | Differentiate blocked or pinned-down pieces on the same square. Use the existing rays and exclude enemy pawn-controlled destinations. | Occupancy-dependent work at each evaluated leaf. Compare useful depth as well as node speed. |
+| 2. Guarded reverse futility | Skip clearly winning shallow scout subtrees, outside the depth range of the existing null probe. | Static score may miss initiative. Restrict to high margins and reuse material, check and rule safeguards. |
+| 3. Signed quiet history | Correct stale positive history when real earlier quiet tries fail and another quiet cuts off. | Extra updates change ordering and therefore effective LMR. Qualify separately. |
+| 4. Threshold capture ordering | Session 3's broad exchange simulation could erase a tree benefit. Use threshold short-circuiting and leave quiescence alone. | Approximate pin handling may defer sound captures. Hash move, evasions and legal enumeration remain protected. |
+
+The mobility model follows the idea of filtering pawn-controlled
+destinations. It neither counts full legal moves nor treats an
+attacked square as tactically safe. Reverse futility uses a beta bound
+and separate draw/terminal gates. Alexandria's pinned staged picker
+motivates separating a losing-capture ordering decision from a pruning
+decision. Signed feedback draws on the history study in Session 4.
+The implementations and weights are original Pandamizu code.
+[Mobility](https://www.chessprogramming.org/Mobility) ·
+[Reverse futility](https://www.chessprogramming.org/Reverse_Futility_Pruning) ·
+[Threshold exchange](https://www.chessprogramming.org/Static_Exchange_Evaluation) ·
+[Alexandria pinned picker](https://github.com/PGG106/Alexandria/blob/1c48e415cf55ab6a7579ae323ec800da28a0b044/src/movepicker.cpp)
+
+### Independent-opponent ladder
+
+| Family | Historical local profile | Next comparable rung |
+| --- | --- | --- |
+| Arasan v26.1, official pinned NEON build, MIT | Elo 2050 and 2150 at 5+0.05. The latter was near even with frozen S4. Elo 2250 previously exceeded v0's practical challenge band. | Try 2250 on fresh paired families if the selected engine remains competitive against 2150. Retain 2050 as a historical lower rung. |
+| Stockfish 19, pinned M2 build, GPLv3 | Skill 5 at 5+0.05 nearly even with frozen S4. | Try Skill 7 on fresh starts if the selected engine remains competitive at Skill 5. Skill can sample a legal move outside its displayed PV. |
+| Patricia 5.1 and Willow 4.0.0.1, MIT | No local calibrated lanes. The official tagged asset lists have Linux/Windows builds, with no macOS ARM64 artifact. | Consider native-source builds in a later calibrated pilot. They are both much higher in the external pool than the limited-strength local profiles suggest, and that pool supplies no local score. |
+| Euwe v2.1.0, C++ under Apache-2.0 | An additional HCE reference with automatically tuned terms. The tagged binaries are Linux/Windows. | Useful candidate for a separately pinned native build and calibration as a third family. No source or build parity qualified in 4B. |
+
+Each ladder rung is identified by its clock, options, binary and
+referee. Configured Elo, unrated local match Elo and public pool
+ratings measure different things. The 4B ladder uses the verified
+external executables already present on the M2. Match-side network
+assets belong to those existing external programs. No assets move
+into the Pandamizu engine or its packaging.
+[Arasan release](https://github.com/jdart1/arasan-chess/releases/tag/v26.1) ·
+[Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19) ·
+[Patricia release](https://github.com/Adam-Kulju/Patricia/releases/tag/5.1) ·
+[Willow release](https://github.com/Adam-Kulju/Willow/releases/tag/4.0.0.1) ·
+[Euwe repository](https://github.com/JoostHouben/Euwe-chess-engine) ·
+[Euwe release](https://github.com/JoostHouben/Euwe-chess-engine/releases/tag/v2.1.0) ·
+[CCRL pool](https://computerchess.org.uk/4040/index.html)

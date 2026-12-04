@@ -268,8 +268,15 @@ If beating Pandatran remains unproven, report that explicitly and provide an evi
 Stop at the Session 4 boundary. Do not proceed to Session 5 without my explicit approval.
 ```
 
-# Session 4B — starting prompt
+## Session 4B — Competitive Handcrafted Strength Development
 
+- Model: GPT-6.2-Sol
+- Reasoning effort: High
+- Started: 2026-12-04
+
+### Initial Prompt
+
+```text
 Read AGENTS.md and all project documentation in its entirety, particularly docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/PERSONALITY.md, docs/UCI.md and docs/HANDOFF.md.
 
 This is a fresh Codex context for Pandamizu Session 4B, using GPT-6.2-Sol at High reasoning effort.
@@ -601,3 +608,4 @@ The owner will review the Session 4B PR and determine the next development stage
 Stop at the Session 4B boundary.
 
 Do not merge the PR or proceed to another session without my explicit approval.
+```
