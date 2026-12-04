@@ -190,3 +190,34 @@ claim of strength from history alone on Pandatran nor an evaluation
 ceiling. The independent timed comparisons decide both promotion
 and external transfer. Data are in
 `.local/session4/diagnostic-transfer.jsonl`.
+
+### What survived the Session 4 gates
+
+Quiet history reproduced a gain with four times the S3 confirmation
+sample. Guarded LMR retained its fixed-work advantage on a validated
+parent and added a confirmed timed gain. A neutral pawn-structure
+score added another timed gain after search improvements, establishing
+that the original material/PSQT evaluator left useful positional
+information on the table. Guarded null move passed timed confirmation
+even with a smaller cold tree saving after LMR. These are direct
+internal experiments on their immediate parents. The four effects
+need not add across control clocks, opponent styles and opening pools.
+
+The full freeze's 10+0.1 matches against both pandas used the same
+60 development opening families. Both paired intervals cleared even.
+The previous S3 deficit versus Pandatran was at 5+0.05 on different
+book starts. The new comparison establishes the head-to-head result
+under the new conditions. It cannot assign Pandatran's earlier edge
+to a single heuristic. The retained stack now reports greater median
+depth within the new matches. That observation and the pawn
+confirmation support the search-efficiency and evaluation hypotheses
+together.
+
+The king-shelter implementation remained inconclusive at its
+predeclared cap. The historical king-exposure failures still support
+considering richer evaluation. A fresh trial would need a different,
+specifically motivated mechanism, such as attack-weighted danger or
+piece activity with measured overhead. The clear handcrafted gains give
+no evidence that NNUE is a prerequisite for further progress. A
+separate offline inference evaluation could be justified for a higher
+competitive target once a compatible weight and its rights are known.
