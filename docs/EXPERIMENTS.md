@@ -534,3 +534,42 @@ the local screen-6 pin was mistyped. Confirmed the original file
 against the committed S3 manifest, corrected the local pin and
 relaunched without changing any inputs, clocks, binaries or results.
 The consecutive-miss count is zero.
+
+### S4-P1 screen disposition
+
+The pawn-structure candidate on confirmed history plus LMR scored
+36/9/19 over 32 pairs, 63.28% with a paired 95% interval of
+52.34–74.22%. Zero engine faults across 7,315 legal replayed plies.
+The candidate SHA-256 is
+`a2a8f9a9a5c8d13a3c4a331e1b299415b49d90f1ffac20df58f8fa4593b136ff`.
+Its two cold runs matched signature
+`058dfc7f96f907edb622d8a19eaec2287f3dc5fd1a67467349514a2eadf4407d`.
+The preflight passed core and the 1,000-sequence UCI test.
+The independent confirmation began at 23:49 PST. Its sequential
+decision determines whether the pawn evaluator enters the freeze.
+
+## S4-K1 · tapered king shelter
+
+Fifth ranked candidate, preregistered before the P1 confirmation
+result. Several S3 losses involved pawn advances in front of the
+moving king, and the frozen Pandatran study found a positive king
+safety screen. Test a neutral positional score for the pawn cover on
+three files around each king, plus enemy pawns that are closer than
+the friendly shield. Scale by the opponent's attacking material,
+taper with the normal middlegame phase and cache until a king or pawn
+moves or material is captured. This measures king-relative protection
+separately from the global isolation, doubling and passer terms.
+The existing PSQT retains its location term. Use the last validated
+parent after N1. Require repeated cold signatures, make/unmake and
+mirrored score checks, and clean UCI preflight.
+
+Run only if fewer than three consecutive trials have missed and there
+is sufficient budget left for transfer and a useful independent
+confirmation. Screen on the first 32 of 33 disjoint S4 generated starts,
+SHA-256 `7d6415e0e69429ab64e9846858ecf1716629198d0cc53c3a7353f36396d44d66`.
+Use L1's screen and promotion rules with a 192-pair confirmation cap
+and independent EPD SHA-256
+`219fa1b44c08000548aa864f37e058613b16dc3f11e46685e7bc3dae9432aea3`.
+The S4 opening generator used seed 2026120404, block arguments
+shelter-screen=33 and shelter-confirm=192, and the same archive and
+exclusions as the adjustment schedule plus anchor-adjust.tsv.
