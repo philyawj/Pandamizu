@@ -62,6 +62,8 @@ struct State {
     int mg = 0;
     int eg = 0;
     int phase = 0;
+    int pawnMg = 0;
+    int pawnEg = 0;
     bool operator==(const State&) const = default;
 };
 
@@ -81,6 +83,9 @@ public:
     bool hasLegalMove(Stage stage = Stage::All) const;
     void make(Move move, Undo& undo);
     void unmake(Move move, const Undo& undo);
+    State makeNull();
+    void unmakeNull(const State& before);
+    bool nullMaterial() const;
     void reserveSearchHistory() { history_.reserve(history_.size() + MaxPly + 1); }
 
     Color side() const { return side_; }
@@ -109,6 +114,7 @@ private:
     bool legalCastle(Move move) const;
     int effectiveEp() const;
     Bits stateKey() const;
+    void updatePawnStructure();
     void put(int square, Piece p);
     void take(int square, Piece p);
     void pushHistory(bool irreversible);

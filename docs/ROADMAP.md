@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 3 protocol qualified, timed strength gate open.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 4 Neutral frozen after confirmed strength gains.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -41,6 +41,16 @@ authorization in a fresh context. See the [handoff](HANDOFF.md) and
 1. Profile fixed-depth and timed workloads on M2 with CPU sampling and allocation/peak RSS, include qsearch, legality, attack computation, TT behavior and search time consumed by evaluation. Queue at most five opportunities, each with measured hotspot or observed error, expected activation, complexity and estimated test cost. Prioritize tactical generation and search ordering before micro-tuning margins.
 2. For each trial freeze parent, apply one change, run cheap correctness and deterministic gates, complete screen then independent promotion test. Exact work-preserving speed changes must maintain legal order, scores and node signatures and improve representative timings; test equal-clock games before claiming strength. Register reverted and inconclusive candidates. Cross-check slower control and external opponents for retained changes.
 3. **Exit evidence.** Enforce budgets/three-trial plateau, freeze best validated Neutral binary/config and produce benchmark report with full attempt count, intervals and resource ledger. Quantify whether the leads over **both** predecessors are established. Report transfer to Pi only if measured there.
+
+**Session 4 checkpoint, 4 December 2026.** Quiet history, guarded LMR,
+tapered pawn structure and guarded null move each passed promotion.
+The final freeze also includes the work-preserving quiescence change.
+Direct timed results favor the selected engine over both frozen controls
+and both pandas, including a slower Pandatran check. King shelter
+reached its sequential cap without promotion. The three-miss trigger
+did not fire. The planned ranked queue is complete. Preserve the Session
+6 holdout and wait for owner approval before Session 5.
+[Handoff](HANDOFF.md) · [Match manifest](../benchmarks/session-4-manifest.json)
 
 ## 5 · Select personality and clock policy
 

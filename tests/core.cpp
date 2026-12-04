@@ -84,11 +84,42 @@ int main() {
     CHECK(repeat.occurrences() == 5 && repeat.automaticDraw());
     CHECK(repeat.state().context != from(repeat.fen()).state().context);
 
+    auto passer = from("7k/8/1P6/8/8/8/8/K7 w - - 0 1");
+    auto doubled = from("7k/8/1P6/8/1P6/8/8/K7 w - - 0 1");
+    auto blocked = from("7k/p7/1P6/8/8/8/8/K7 w - - 0 1");
+    auto switched = from("k7/8/8/8/8/1p6/8/7K b - - 0 1");
+    CHECK(passer.state().pawnMg == -2 && passer.state().pawnEg == 32);
+    CHECK(doubled.state().pawnMg == -26 && doubled.state().pawnEg == 8);
+    CHECK(blocked.state().pawnMg == 0 && blocked.state().pawnEg == 0);
+    CHECK(passer.evaluate() == switched.evaluate());
+    for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
+        State initial = pos.state();
+        std::string fen = pos.fen();
+        auto before = pos.makeNull();
+        CHECK(pos.occurrences() == 1 && pos.state().ep == NoSquare);
+        CHECK(pos.state().key == from(pos.fen()).state().key);
+        pos.unmakeNull(before);
+        CHECK(pos.fen() == fen && pos.state() == initial && pos.verify());
+    }
+    CHECK(start.nullMaterial() && !pinned.nullMaterial());
     Table table(1);
     CHECK(run(from("7k/6Q1/5K2/8/8/8/8/8 b - - 150 1"), 2, table).line.score == -Mate);
     CHECK(run(from("7k/8/5KQ1/8/8/8/8/8 w - - 149 1"), 2, table).line.score == Mate - 1);
     CHECK(run(from("7k/5Q2/6K1/8/8/8/8/8 b - - 150 1"), 2, table).line.score == 0);
     CHECK(run(from("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"), 2, table).line.score == 0);
+    // Force the terminal position to occur at a quiescence leaf.
+    for (auto fen : {"7k/8/5KQ1/8/8/8/8/8 w - - 0 1", "7k/8/5KQ1/8/8/8/8/8 w - - 149 1"}) {
+        auto board = from(fen);
+        for (auto [wire, score] : {std::pair{"g6f7", 0}, std::pair{"g6g7", Mate - 1}}) {
+            Limits leaf;
+            leaf.depth = 1;
+            leaf.restricted = true;
+            leaf.roots = {move(board, wire)};
+            SearchControl control(leaf, Clock::now());
+            auto result = search(board, leaf, control, table);
+            CHECK(result.line.score == score && result.line.moves[0] == leaf.roots.front());
+        }
+    }
     CHECK(from("7k/8/8/8/2B5/8/8/3BK3 w - - 0 1").automaticDraw());
     CHECK(!from("7k/8/8/8/8/8/8/1N1NK3 w - - 0 1").automaticDraw());
     auto winning = from("4k3/8/8/8/8/8/3Q4/4K3 w - - 0 1");

@@ -142,3 +142,25 @@ The actual move and reconnect tests run offline. The proposed dedicated
 CI job is preserved in commit `f256438`. The repository credential lacked
 GitHub workflow-write scope, so the checkpoint uses the existing hosted
 jobs and qualifies the wrapper locally.
+
+## Session 4 requalification
+
+The frozen neutral candidate passed the native 1T/2T and MultiPV
+protocol paths, including active ponderhit and start/stop races,
+Chess960 and managed options. Release, ASan/UBSan and TSan passed
+core tests and 1,000 raw-pipe sequences each. Differential replay
+checked 13,893 sets, 960 Chess960 starting divides and 148 special
+divides. Standard startpos depth five and Kiwipete depth four returned
+4,865,609 and 4,085,603. The local python-chess game ended in mate
+after 25 plies. The pinned wrapper fixture passed standard and
+Chess960 reconstruction, hit/miss, transport loss, reconnect and
+shutdown. Evidence is in `.local/session4/follow-search.log` and
+`.local/session4/selected/wrapper.log`.
+
+The current M2 clock sampler passed 144 requests across the six
+tested controls with 20 ms simulated transport and at least 49.76 ms
+left. Active-search ping/stop p99 was 0.06/0.06 ms idle and
+0.08/0.05 ms under the defined one-CPU competitor. At Hash=32 peak
+RSS was 35,635,200 bytes at 1T and 36,159,488 at 2T for a 750 ms
+startpos probe. Full real-clock games and native Pi measurements
+remain Session 6 qualification items.

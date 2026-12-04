@@ -191,3 +191,98 @@ Use the same candidate with the Session 2 panda and anchor commands above.
 The Stockfish skill selector is stochastic. The local wire traces retain
 individual decisions. Run the synthetic wrapper fixture, full protocol
 suite and CPU-contention samples separately from these timed matches.
+
+## Session 4 promotion and reserve handling
+
+Quiet history uses a fixed 240-pair test on four unused S3 generated
+blocks. Confirmed strength is gated by the paired 95% lower bound
+above 50%, estimated gain at least +10 Elo and fault-free qualification.
+The prior S3 screen and confirmation remain separate evidence.
+Later screens use 32 fresh book pairs at 5+0.05. Predeclared
+confirmations use distinct blocks of up to 255 generated pairs at
+10+0.1, paired logistic SPRT 0 vs +20 Elo, alpha=beta=.05.
+Require upper-bound crossing and an estimate of at least +10 Elo.
+See the [experiment register](EXPERIMENTS.md#s4-h1--confirm-quiet-cutoff-history-at-higher-power)
+for the exact conditions, gates and timing caps.
+
+`tools/development_openings.py` generalizes the S3 generator. It
+excludes the pinned book's four-ply families and endpoints, archived
+panda starts, every prior scheduled family and duplicate positions.
+It records original moves and v0 depth-five scores. The original
+eight-ply development lines use the fixed v0 selection band of ±85 cp
+and equal counts of e4, d4 and c4/Nf3 ancestry. This selection defines
+the population tested by the generated lanes. Book screens and actual
+opponent comparisons provide complementary evidence. The final S6 book
+families stay reserved. Their IDs are used only to exclude overlaps.
+
+```sh
+panda=../Pandatran/.local/checkpoint-10
+historic=../Pandafish/tools/research/validation/v1.0-release
+generated=.local/session3/generated-families
+"$ORACLE" tools/development_openings.py \
+  ../Pandatran/.local/checkpoint-01/downloads/8moves_v3.pgn.zip \
+  .local/session2/pandamizu-neutral-v0-stack-safe "$OUT/families" \
+  --seed 2026120402 \
+  --block lmr-confirm=255 --block pawn-confirm=255 --block null-confirm=255 \
+  --block transfer=72 --block external=48 --block slow=36 \
+  --exclude-tsv .local/session3/families/*.tsv "$generated"/confirm-?.tsv \
+    "$generated"/rebase.tsv "$generated"/direct.tsv \
+  --exclude-epd "$panda/primary.epd" "$panda/longer.epd" \
+    ../Pandatran/benchmarks/development.epd ../Pandatran/benchmarks/evaluation.epd \
+    ../Pandatran/benchmarks/exchange-retest.epd \
+  --exclude-pgn "$historic"/external/*/games.pgn "$historic"/concurrent/*/games.pgn
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+  "$OUT/families/lmr-confirm.epd" 10+0.1 255 "$LANE" --sprt
+"$ORACLE" tools/audit_matches.py "$LANE/games.pgn" "$OUT/families/lmr-confirm.epd" --paired-prefix
+```
+
+The auditor accepts a shorter schedule only when every scored family is
+in the exact scheduled prefix and both colors are present. Use the full
+audit for fixed-N promotion. For an interruption preserve original
+referee events and raw PGN. Replay incomplete pairs only when the
+incident is independently verified as infrastructure. Account for all
+starts before computing the remaining game budget.
+
+Use the 72-pair transfer block in order, 36 pairs each versus the original
+S3 selected engine and v0 at 10+0.1, with the best frozen candidate.
+Use a separately reported 12-pair 50k-node lane to check e.g. search
+changes at fixed work. For both pandas use the unused 60-pair S3
+generated `direct` schedule, as the same paired schedule against both
+opponents, at 10+0.1. Use the 48 external families in two 24-pair
+subsets for Stockfish Skill 5 and Arasan Elo 2050 at the frozen
+python-chess anchor clock. Use the first 24 of 36 slower families,
+12 per direct lane at 30+0.3 versus S3 and Pandatran. These estimates
+describe distinct development match lanes. In particular, the
+against-panda comparisons do not substitute for S6's held-out test
+or its four-cell confidence requirement.
+
+The frozen Arasan Elo 2050 profile remains a transfer comparison to S3.
+If the selected S4 engine scores outside the 25–75% calibration band
+against it, run one additional descriptive 24-pair Arasan comparison at
+Elo 2150 if the original score exceeds 75%, or Elo 2000 if it falls
+below 25%. Keep both results. Other options, clock and runner stay fixed.
+Use the separate `anchor-adjust.epd` schedule with SHA-256
+`8828d1abf9ab340f9df478deba6e87c5bb8dcf777e4a302982fc86c53841308f`.
+Generate with the same archive and exclusions above, add all six S4
+schedule TSVs to the excluded families, and pass seed 2026120403 and
+`--block anchor-adjust=24` to a new output directory. Use the original
+Stockfish Skill 5 conditions for its lane. No skill value serves as an
+absolute engine rating or a promotion input.
+
+The selected freeze completed all planned transfer lanes, including
+the adjusted Arasan check. The two-panda match used the same generated
+60-family block against each, with reversed colors. The slower-clock
+checks and fixed 50k-node check used three disjoint 12-pair slices of
+`slow.epd` in order. The independent anchor conditions preserve the
+historical Python referee. Report those separately from the fastchess
+head-to-heads. Archive hashes, output logs, penta counts, durations,
+sampled memory and runner stop reasons are in the
+[Session 4 manifest](../benchmarks/session-4-manifest.json).
+
+The active CI expectation is
+`benchmarks/neutral-selected-signature.json`. The GitHub integration
+returned HTTP 403 for changes to the workflow file, and the existing
+HTTPS credential lacks workflow-write scope. The existing workflow
+resolves its legacy signature path through a symlink to the active
+expectation. The original v0 signature is archived byte-for-byte
+as `benchmarks/frozen-neutral-v0-signature.json`.

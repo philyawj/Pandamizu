@@ -26,6 +26,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pgn", type=Path)
     parser.add_argument("openings", type=Path)
+    parser.add_argument("--paired-prefix", action="store_true",
+                        help="accept a complete opening prefix from a stopped sequential match")
     args = parser.parse_args()
     expected = [chess.Board(epd + " 0 1").epd() for epd in args.openings.read_text().splitlines()]
     pairs = defaultdict(dict)
@@ -67,7 +69,10 @@ def main():
                 points = 2 - points
             pairs[start][candidate_white] = points
             wdl[points] += 1
-    assert set(expected) == set(pairs) and all(len(pair) == 2 for pair in pairs.values())
+    if args.paired_prefix:
+        expected = expected[:len(pairs)]
+    assert expected and len(expected) == len(pairs) and set(expected) == set(pairs)
+    assert all(len(pair) == 2 for pair in pairs.values())
     samples = [sum(pairs[start].values()) / 4 for start in expected]
     mean = sum(samples) / len(samples)
     # Same stratum definitions as the forward schedule. An EPD may be transposed;

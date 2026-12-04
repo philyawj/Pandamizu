@@ -326,3 +326,328 @@ Pandatran on the development starts. All six secondary replays were clean.
 The [handoff table](HANDOFF.md#selected-engine-comparisons) gives each
 interval, and the [manifest](../benchmarks/session-3-manifest.json)
 preserves raw counts, digests and the resource ledger.
+
+## S4-H1 · confirm quiet cutoff history at higher power
+
+Preregistered before the first game on 3 December 2026. Session 4 starts
+its consecutive-miss count at zero. Reapply only the search diff from
+`f3cbccf` to merged main `1b65d59`. The identical quiet-history policy
+had two positive point estimates on independent S3 samples, including
++49.6 Elo on the 60 confirmation pairs. This trial isolates the policy
+on the qualified protocol engine and uses four times as many fresh pairs.
+The S3 screen is prior development evidence. No S3 result enters the S4
+interval. Keep its 10+0.1 primary clock and use a fixed 240 pairs. Promotion
+requires the lower two-sided stratified paired 95% bound above even, a
+point estimate of at least +10 Elo, and clean correctness and match replay.
+
+The runner is the pinned checkpoint-10 fastchess, single serial game, 1T,
+32 MiB, Ponder false, 75 ms overhead, zero grace, fresh engines and no
+adjudication. Selected S3 is the primary control. The v0 control remains
+frozen for direct transfer checks. Use the formerly conditional S3
+`rebase` and `confirm-4` through `confirm-6` blocks. Their four-ply
+families and endpoints are disjoint from each other, all used S3 blocks
+and the sealed S6 reserve. Concatenate the four TSVs in that order,
+shuffle with Python Random(2026120401), and extract the third TSV field
+as EPD. The shuffled TSV SHA-256 is
+`d91b301953ce8fe61c4c5f91d9d24afa64514606bd94ee61db5ee4c2e45a900e`.
+EPD SHA-256 is
+`07c6f611b1f4e85f3bea551141c23663f239d492a8d1930e4dc36fd5d6c1af94`.
+Each stratum has 80 pairs. This tests balanced generated development
+starts selected by v0 depth-five evaluation. Reserve `direct` and the
+three unused book screens for separate checks. The S6 reserve is
+`699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48`.
+
+Use the S3 bootstrap (20,000 within-stratum pair resamples, seed 20261202).
+A pair SD of 0.30 implies about 26 Elo half-width and 96% approximate
+power at +50 Elo, 61% at +30, 32% at +20. At the observed S3 H1 SD of
+about 0.30, a 10 Elo effect remains below practical resolution.
+At the measured 31.5 seconds/game, expect about 4.2 serial hours.
+Ceiling 8 wall-hours / 16 CPU-hours for this lane. Count every start
+and preserve the complete-pair prefix if there is a verified host sleep.
+Repeat only an affected incomplete pair with unchanged settings. Freeze
+candidate before play. AppleClang 21.0.0, Release C++20, SDK 27.0, target
+26.6. Candidate binary SHA-256
+`92d5891359384628e9c43fb365f83664564b4be2159936bf3896b9ecf4016cb0`.
+Selected control SHA-256
+`26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396`.
+Release core tests passed before play. Verify deterministic cold work and
+the protocol matrix before any promotion.
+
+### S4-H1 confirmation disposition
+
+**Accepted.** At 10+0.1, the isolated history build won 221, drew 99
+and lost 160 against the frozen S3 engine. Score 56.35%, paired 95%
+interval 52.71–59.90%. Logistic estimate +44.4 Elo, paired interval
++18.8 to +69.7. Complete pair counts from 0 to 2 points are
+19/33/101/42/45. All 480 scheduled games completed, with 56,448 legal
+plies and zero engine faults. The primary result meets both
+preregistered strength thresholds. It resets the consecutive-miss
+count to zero. Both sides' median reported depth was eight, which
+does not resolve the move-level effect of ordering.
+
+The native match ran from 17:46 to 22:01 PST with no interrupted
+starts. The runner measured 15,263.89 s wall and 15,251.91 s CPU
+(4.2400 and 4.2366 hours). The PGN SHA-256 is
+`14a5c0684a102bc89449e8aeefc31b53c769a423425330ba51056e68bf035438`.
+The full audit and referee argv, configuration and events are under
+`.local/session4/history-confirm`. The server recovered during the
+match. The same referee process completed all 480 scheduled starts.
+L1 began at 22:01 PST against the exact history match binary.
+
+## S4-QW · exact-work quiescence legality
+
+CPU samples pointed to move generation and attack checks. The S3
+quiescence path probes for any legal move before evaluating and then
+generates tactical moves if stand pat fails. Generate tactical moves
+directly on that continuation path. A nonempty list proves liveness,
+and the empty, non-check list falls back to a quiet legality probe.
+In check, an empty evasion list is mate. Stand-pat exits and the ply cap
+still probe for a legal move. Automatic draws can bypass generation
+out of check. In check, mate retains precedence.
+
+Five alternating warm runs over the mixed 32-position suite on M2
+measured median depth-six wall time of 0.800 s versus 0.894 s for S3
+(10.5% less). At 300k nodes, 1.296 versus 1.398 s (7.3% less).
+Each depth-six batch visited 5,960,534 nodes. Completed iterations at
+300k contained 5,967,981 nodes. All five batches agreed on per-position
+depth, nodes, score and PV; the cold 100k signature matched v0.
+Retain the exact-work speed change subject to final correctness and
+transfer checks. These measurements carry no Elo estimate and do not
+affect the strength stopping counter.
+
+Exploratory alternatives on quiet history also preserved the cold
+signature when checked. Skipping projection for origins off king rays
+saved 0.5% at depth six and 1.1% at 300k. Computing sole blockers between
+king and enemy sliders saved 3.0% and 3.5%, at the cost of a new 32 KiB
+table and a second legality path. Undo without duplicate incremental
+accounting saved 2.2% and 1.6%. Incremental castling-right XOR saved
+1.4% at 300k and was 17.7% slower in a noisier depth-six batch. Set these
+aside given the larger measured quiescence improvement. Local patches,
+timing batches and CPU sample stacks are in .local/session4.
+
+## S4-L1 · guarded late quiet reductions
+
+Use the S3 LMR implementation from `366f3fb`, isolated from SEE and
+aspiration. Choose the current promotion-validated search parent after H1.
+Upgrade to the history parent only if H1 qualifies. Search every legal
+move, but reduce later quiet scouts by one ply at eligible non-check,
+non-PV nodes. Preserve the original protections for checks, evasions,
+castles, captures, promotions, draw claims and mate bands and verify
+a reduced improvement at full depth. The rank threshold assumes early
+moves are better ordered, which is why both history contexts received
+preflight.
+
+At cold depth six, 3,177,340 versus 5,085,822 nodes on history (37.5%
+less, 3 small score changes, max 8 cp). On S3 without history, 3,993,776
+versus 5,960,534 (33.0% less, 6 score changes, max 16 cp). Each candidate
+passed core and the 1,000 randomized UCI sequences. These counts measure
+tree reduction on the sampled depth. The 32 open-book screen-4 families
+receive both colors at 5+0.05. Require a score above even, fault-free
+replay and clean critical tactical probes. For the 10+0.1 confirmation,
+use the fresh 255 generated families in lmr-confirm.epd
+(`0628ef39abe20156ca3b62fda9434f73730cb55986dc66c3310fe46d8074739a`).
+Use paired logistic SPRT 0 vs +20 Elo, alpha and beta .05, at most
+255 pairs / 8 wall-hours / 16 CPU-hours. Promotion also requires a point
+estimate of at least +10 Elo and no correctness faults. A capped SPRT
+without an upper boundary crossing remains inconclusive even if its
+descriptive interval excludes even. A negative or even complete screen
+ends this trial before confirmation.
+
+### S4-L1 screen disposition
+
+The guarded LMR build on accepted history scored 36/15/13 over 32
+disjoint reversed-color book pairs at 5+0.05. Score 67.97% with paired
+95% interval 57.81–78.13%. The audit replayed 7,201 legal plies with
+zero engine faults. Candidate/control median reported depths were
+eight/seven. Its binary SHA-256 is
+`ff77c148c0be292e13ec607fe2d8db23404870e67c400ea2f8a8f912a8b8eeca`.
+Advance to the preregistered SPRT on `lmr-confirm.epd`; it began at
+22:18 PST. The screen has no promotion role in the SPRT. Keep the
+two outcomes separate.
+
+### S4-L1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT crossed its upper boundary at
+LLR 2.97 against the predeclared boundaries ±2.94 after 67 fresh
+pairs at 10+0.1. W/D/L 71/33/30, score 65.30%, estimated +109.8 Elo
+against quiet history. Pair bins 2/5/25/20/15. The stratified pair
+bootstrap gives a descriptive interval of +65.6 to +157.8 Elo at this
+stopping point. The sequential boundary is the decision criterion.
+All 15,834 plies replayed legally with zero engine faults. The match
+took 4,248.90 s wall and 4,256.76 s CPU. The H1/L1 gains refer to
+different controls and samples. Measure the combined effect directly
+against the frozen reference engines.
+
+The subsequent automation stopped before opening any P1 lane because
+the local screen-6 pin was mistyped. Confirmed the original file
+against the committed S3 manifest, corrected the local pin and
+relaunched without changing any inputs, clocks, binaries or results.
+The consecutive-miss count is zero.
+
+## S4-P1 · tapered pawn structure
+
+Use the S3 passers prototype as the basis for a cached pawn score. Reward
+a clear corridor more as the pawn advances. Charge a fixed smaller penalty
+to isolated pawns and each rear pawn on a doubled file. The rearmost pawn
+gets neither the front pawn's passer bonus nor a second contribution for
+the same corridor. Score both colors symmetrically. Recompute only after
+pawn moves or pawn captures and restore from Undo. This single evaluation
+family tests positional information absent from material/PSQT, with one
+update pass for isolation, doubling and passing. Activate on standard
+and 960 only if qualified. Preserve the same search as the selected
+parent. Require make/unmake and evaluation symmetry checks, tactical
+preflight and two repeated cold signatures.
+
+Use the 32 unused screen-5 book pairs under L1's conditions, then
+pawn-confirm.epd
+(`48856c1e8e3ea3398c49f5678b0bde081894b8b0de5654133cddfa3c599557cf`),
+with L1's independent 255-pair confirmation and decision rules.
+A positive bundled result establishes the pawn evaluator as a whole.
+Use ablation only for diagnosing a material reversal or cost.
+
+The pawn rebase at depth six visited 5,873,323 versus 5,960,534 nodes
+and changed 19 scores. The deterministic 100k signature was
+`83b1621c8254bfc0508acf0b3b2e1cf22328b213f4ade95ecf4586423ad993d3`.
+The mirrored score, isolated, doubled, blocked passer and native
+make/unmake tests passed. The 1,000 protocol sequences passed.
+These are implementation checks. Promotion requires the planned clocked
+comparison.
+
+### S4-P1 screen disposition
+
+The pawn-structure candidate on confirmed history plus LMR scored
+36/9/19 over 32 pairs, 63.28% with a paired 95% interval of
+52.34–74.22%. Zero engine faults across 7,315 legal replayed plies.
+The candidate SHA-256 is
+`a2a8f9a9a5c8d13a3c4a331e1b299415b49d90f1ffac20df58f8fa4593b136ff`.
+Its two cold runs matched signature
+`058dfc7f96f907edb622d8a19eaec2287f3dc5fd1a67467349514a2eadf4407d`.
+The preflight passed core and the 1,000-sequence UCI test.
+The independent confirmation began at 23:49 PST. Its sequential
+decision determines whether the pawn evaluator enters the freeze.
+
+### S4-P1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT stopped at its upper boundary
+after 121 pairs at 10+0.1. Final reported LLR 2.94 (rounded).
+W/D/L 126/39/77, score 60.12%, estimated +71.3 Elo over validated
+quiet history and LMR. The descriptive interval at the stopping
+point was +33.1 to +111.3 Elo. Pair bins 12/9/47/24/29. All
+29,546 plies replayed legally with zero engine faults. Time was
+7,782.16 s wall and 7,803.27 s CPU. PGN SHA-256
+`25a48829bb562acdf8b96309effbbda8fb449f8566ce894a7e6247971e12c3cf`.
+The consecutive-miss count remains zero. N1 began at 01:59 PST on
+the same accepted pawn candidate.
+
+## S4-N1 · guarded null probes
+
+Rebase the S3 null prototype from `26deaa0` onto the validated search
+only if the stopping count permits and cold-depth work improves next
+to that parent. Null serves a distinct high-beta opportunity from LMR.
+Review repetition barriers and any draw-rule or TT interaction.
+Require exact state restoration, preserved zugzwang and mate probes,
+and useful observed probe activity. Use the unused screen-6 block and,
+if it advances, null-confirm.epd
+(`9f8b7a798d21fa214a7e2ef1bbcae92233122eb14ea34fc3c7be62d36480a036`)
+with the L1 rules. Aspiration stays out of the queue. Its smaller
+fixed-depth tree and positive initial screen did not transfer to the
+independent timed confirmation.
+
+The independent S3 null rebase used 5,362,159 versus 5,960,534 nodes
+at depth six (10.0% less), with all 32 scores equal. It restored the
+legal EP, FEN and repetition state on unmake and passed core and the
+1,000-sequence protocol test. Clear the verification search's temporary
+PV when returning to the original ply. A subordinate scout bound cannot
+supply the resumed normal search's line. The entry gate uses a fresh
+repeat of this comparison on the parent selected after P1.
+
+### S4-N1 screen disposition
+
+On the accepted history/LMR/pawn parent, guarded null reduced sampled
+depth-six work from 2,933,808 to 2,842,153 nodes (3.1%), with scores equal
+on all 32 positions. The smaller gain than on S3 illustrates
+interaction with the selected search. The screen scored 29/16/19
+over 32 book pairs, 57.81% with paired 95% interval 49.22–66.41%.
+All 7,678 plies replayed legally and all games were fault-free.
+Candidate SHA-256
+`4ac018bf2febf3cec9a8aba41c65b42898811edcdfdcf0f6ad64da0f805cec20`.
+Advance to the independent confirmation, begun at 02:17 PST.
+
+### S4-N1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT stopped at LLR 3.03
+after 171 pairs at 10+0.1. W/D/L 158/79/105, score 57.75%,
+estimated +54.3 Elo over the validated pawn candidate. The
+descriptive interval at the stopping point was +21.4 to +88.2
+Elo. Pair bins 19/21/54/42/35. The audit replayed all 43,187 plies
+with zero engine faults. Total 11,158.06 s wall and 11,192.99 s CPU.
+PGN SHA-256
+`6b535958366870785363e5f7e0e9cc8ebf16ded2f3dbbe10fad9669533a3d1ad`.
+The consecutive-miss count remains zero. This independently
+qualifies the null-move prototype with selected LMR, history and
+pawn evaluation. The S4 king-shelter screen began at 05:23 PST
+against this same match binary.
+
+## S4-K1 · tapered king shelter
+
+Fifth ranked candidate, preregistered before the P1 confirmation
+result. Several S3 losses involved pawn advances in front of the
+moving king, and the frozen Pandatran study found a positive king
+safety screen. Test a neutral positional score for the pawn cover on
+three files around each king, plus enemy pawns that are closer than
+the friendly shield. Scale by the opponent's attacking material,
+taper with the normal middlegame phase and cache until a king or pawn
+moves or material is captured. This measures king-relative protection
+separately from the global isolation, doubling and passer terms.
+The existing PSQT retains its location term. Use the last validated
+parent after N1. Require repeated cold signatures, make/unmake and
+mirrored score checks, and clean UCI preflight.
+
+Run only if fewer than three consecutive trials have missed and there
+is sufficient budget left for transfer and a useful independent
+confirmation. Screen on the first 32 of 33 disjoint S4 generated starts,
+SHA-256 `7d6415e0e69429ab64e9846858ecf1716629198d0cc53c3a7353f36396d44d66`.
+Use L1's screen and promotion rules with a 192-pair confirmation cap
+and independent EPD SHA-256
+`219fa1b44c08000548aa864f37e058613b16dc3f11e46685e7bc3dae9432aea3`.
+The S4 opening generator used seed 2026120404, block arguments
+shelter-screen=33 and shelter-confirm=192, and the same archive and
+exclusions as the adjustment schedule plus anchor-adjust.tsv.
+
+### S4-K1 screen disposition
+
+Tapered king shelter on the four-change validated parent scored
+30/13/21, 57.03% across 64 games. The paired 95% interval was
+47.66–66.41%. Zero faults and 7,811 legal replayed plies. Both
+players' median reported depth was eight. Repeated cold runs
+matched signature
+`368813d43821c303f1b0607b730c40090d3da6566b52e39fe0116b0b358e58b8`.
+The benchmark binary SHA-256 is
+`d58a5d1a9ea3076b442a5bd71ebef4c8fec22725c25a4663fd89bb3b9b2e60b1`.
+The positive screen opened the independent 10+0.1 SPRT at 05:41 PST.
+
+### S4-K1 confirmation disposition
+
+**Inconclusive at cap.** The confirmation completed all 192 pairs at
+10+0.1 with final LLR 1.68 inside the predeclared ±2.94 boundaries.
+W/D/L 166/85/133, score 54.30%, estimated +29.9 Elo. The bootstrap
+at stop was +0.9 to +60.3 Elo and remains descriptive under the
+sequential design. Pair bins 23/26/71/39/33. All 49,129 plies
+replayed legally with zero engine faults. Match time was
+12,622.56 s wall and 12,662.36 s CPU. PGN SHA-256
+`a7cfe21fb12aea7d409b9908c5004a02e517d56b1a18496708542b1feb7a6d08`.
+Keep the king-shelter prototype in .local/session4/shelter-trial.
+The strongest promoted parent remains history, LMR, pawn structure
+and null move. The consecutive-miss count closes at one. The
+five ranked trials are complete, with four promotions. This
+does not establish a practical strength ceiling.
+
+The final selection adds S4-QW to that promoted parent. The cold
+32-position parent and final runs matched at 2,041,748 completed
+nodes, including scores and PVs, and the final engine passed the
+native protocol/sanitizer checks. The M2 binary SHA-256 is
+`0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23`.
+A clean build from the repository reproduced it byte-for-byte.
+The exact search source is `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`.
+The stronger engine and the two historical references each retain
+their own build identities and content signatures.

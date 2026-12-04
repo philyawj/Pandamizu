@@ -113,3 +113,53 @@ mechanism measurements remain in the [experiment register](EXPERIMENTS.md#sessio
 The default 32 MiB TT is one allocation split into disjoint ranges when a
 second worker is requested; switching thread count at the same hash size
 clears and repartitions the existing allocation.
+
+## Session 4 exact-work quiescence path
+
+Quiescence uses its generated tactical list as proof that a legal move
+exists on the continuation path. If the list is empty and the king is
+safe, an early quiet probe distinguishes a live position from stalemate.
+In check the generated list includes every evasion. Stand-pat and maximum
+ply exits still require a legal-move probe. Automatic draws can return
+without generation when the king is safe, and require mate precedence
+when checked. This changes no move list, ordering, evaluation, repetition
+rule or search window. The 32-position fixed-depth and fixed-node
+comparisons preserve visited work and PV. A restricted depth-one fixture
+forces stalemate and mate to occur specifically inside quiescence.
+
+## Session 4 validated search and evaluation
+
+Single-thread Neutral uses a per-search, per-worker 16 × 64 quiet
+history table keyed by moving piece and destination. A quiet beta
+cutoff increases the score by capped depth squared with a saturating
+update. The table orders the quiet stage after the legal hash hint
+and tactical stage. Capture and quiescence ordering keep their prior
+behavior. A fresh search owns a fresh table.
+
+Late quiet moves receive a one-ply reduced scout from the fifth move
+on eligible one-centipawn windows at depth three or more. Skip checks,
+evasions, captures, promotions, castling, mate-band windows and
+intended-claim situations. An alpha improvement triggers a normal
+full-depth scout. The ordinary PVS full-window retry still handles
+improvements that require a PV. The unpruned reference-search path
+exercises shared move generation and evaluation without reductions.
+
+Guarded null probes run at depth four or more in eligible scouts,
+with static evaluation at or above beta, at least two friendly
+non-pawn pieces plus a pawn, a safe king, fewer than 80 halfmoves
+and no nearby intended claim. A synthetic pass expires en passant,
+changes the side/key, and starts a separate reversible context.
+Undo restores the exact preceding state and history. Further null
+probes stay disabled within the probe and its verification search.
+At depth six or more, a fail-high must survive a reduced search on
+the actual board. That verification's temporary PV is cleared before
+resuming at the original ply. A successful null cutoff returns beta.
+
+Pawn structure caches middlegame and endgame contributions in State.
+A frontmost pawn earns a rank-scaled clear-corridor bonus, with a
+quarter-weight middlegame contribution. Isolation costs 12/8 cp and
+each rear pawn of a doubled file costs 12/16 cp. Pawn moves and pawn
+captures rebuild the signed cache, and Undo restores it. The movement
+term remains in the original PSQT. The work-preserving quiescence
+path and these promoted changes run through the existing serial and
+split-root entry points.

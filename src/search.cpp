@@ -31,12 +31,14 @@ int unpackScore(int score, int ply) {
     return score;
 }
 
+using QuietHistory = std::array<std::array<int, 64>, 16>;
+
 struct OrderedMoves {
     MoveList list;
     std::array<int, 512> priority;
     std::size_t next = 0;
 
-    void reset(const Position& p, const MoveList& moves, Move hint = {}) {
+    void reset(const Position& p, const MoveList& moves, Move hint = {}, const QuietHistory* history = nullptr) {
         list = moves;
         next = 0;
         for (std::size_t i = 0; i < list.size; ++i) {
@@ -46,6 +48,7 @@ struct OrderedMoves {
             int order = victim != Empty
                 ? 4000 + 12 * material(victim) - material(typeOf(p.at(move.from())))/8 : 0;
             if (move.kind() == Promotion) order += 4000 + 4 * material(move.promotion());
+            if (history) order += (*history)[p.at(move.from())][move.to()];
             if (move == hint) order += 50000;
             priority[i] = order;
         }
@@ -78,14 +81,16 @@ private:
     int visit(int depth, int ply, int alpha, int beta);
     int quiescence(int ply, int alpha, int beta);
     bool quietClaim();
-    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout);
+    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce = false);
 
     Position board_;
     const Limits& limits_;
     SearchControl& control_;
     Table& table_;
     bool reference_;
+    QuietHistory history_{};
     bool aborted_ = false;
+    bool nullAllowed_ = true;
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
     std::atomic<std::uint64_t>* remaining_ = nullptr;
@@ -128,14 +133,17 @@ bool Search::quietClaim() {
     return false;
 }
 
-int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout) {
+int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce) {
     Undo undo;
     board_.make(move, undo);
     // The mover may claim before playing a qualifying intended move.
     bool claim = board_.claimable();
     int score;
     if (scout && !reference_) {
-        score = -visit(depth, ply + 1, -alpha - 1, -alpha);
+        bool shallow = reduce && !claim && !board_.inCheck();
+        score = -visit(depth - int(shallow), ply + 1, -alpha - 1, -alpha);
+        if (shallow && score > alpha && !aborted_)
+            score = -visit(depth, ply + 1, -alpha - 1, -alpha);
         if (claim) score = std::max(score, 0);
         if (score > alpha && score < beta && !aborted_)
             score = -visit(depth, ply + 1, -beta, -alpha);
@@ -149,16 +157,22 @@ int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scou
 int Search::quiescence(int ply, int alpha, int beta) {
     if (!enter(ply)) return 0;
     bool check = board_.inCheck();
-    // An early exit avoids constructing the noisy list on stand-pat cutoffs.
-    if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
-    if (board_.automaticDraw()) return 0;
+    if (board_.automaticDraw())
+        return check && !board_.hasLegalMove() ? -Mate + ply : 0;
     int best = check ? -Infinity : board_.evaluate();
     if (best < 0 && (board_.claimable() || (!check && quietClaim()))) best = 0;
-    if (ply == MaxPly - 1) return std::max(best, board_.evaluate());
-    if (best >= beta) return best;
+    // Stand pat and the ply cap can return before generating tactical moves,
+    // so they still need a legal-move probe for mate and stalemate.
+    if (ply == MaxPly - 1 || best >= beta) {
+        if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
+        return ply == MaxPly - 1 ? std::max(best, board_.evaluate()) : best;
+    }
     alpha = std::max(alpha, best);
     auto& moves = ordered_[ply];
-    moves.reset(board_, board_.legalMoves(check ? Stage::All : Stage::Tactical));
+    auto legal = board_.legalMoves(check ? Stage::All : Stage::Tactical);
+    if (!legal.size && (check || !board_.hasLegalMove(Stage::Quiet)))
+        return check ? -Mate + ply : 0;
+    moves.reset(board_, legal);
     while (Move move = moves.pick()) {
         int score = branch(move, 0, ply, alpha, beta, false);
         if (aborted_) return 0;
@@ -189,16 +203,34 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     if (!tactical.size && !board_.hasLegalMove(Stage::Quiet))
         return board_.inCheck() ? -Mate + ply : 0;
     if (board_.automaticDraw()) return 0;
+    if (!reference_ && nullAllowed_ && depth >= 4 && beta == alpha + 1
+        && std::abs(beta) < MateBand - 1 && board_.nullMaterial() && !board_.inCheck()
+        && state.halfmove < 80 && !board_.mayClaimByMove() && board_.evaluate() >= beta) {
+        nullAllowed_ = false;
+        State before = board_.makeNull();
+        int score = -visit(depth - 3, ply + 1, -beta, 1 - beta);
+        board_.unmakeNull(before);
+        if (!aborted_ && score >= beta && depth >= 6) {
+            score = visit(depth - 1, ply, alpha, beta);
+            pv_[ply].length = 0;
+        }
+        nullAllowed_ = true;
+        if (aborted_) return 0;
+        if (score >= beta) return beta;
+    }
     const int originalAlpha = alpha;
     int best = board_.claimable() ? 0 : -Infinity;
     if (best >= beta) return best;
     alpha = std::max(alpha, best);
 
     Move bestMove;
-    bool searched = false;
+    int searched = 0;
+    const bool reduceLate = !reference_ && depth >= 3 && beta == alpha + 1
+        && std::abs(alpha) < MateBand - 1 && !board_.inCheck() && !board_.mayClaimByMove();
     auto play = [&](Move move) {
-        int score = branch(move, depth - 1, ply, alpha, beta, searched);
-        searched = true;
+        bool reduce = reduceLate && searched >= 4 && move.kind() == Normal && !board_.at(move.to());
+        int score = branch(move, depth - 1, ply, alpha, beta, searched != 0, reduce);
+        ++searched;
         if (aborted_) return false;
         if (score > best) {
             best = score;
@@ -207,6 +239,12 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (score > alpha) {
             pv_[ply].prepend(move, pv_[ply + 1]);
             alpha = score;
+        }
+        if (score >= beta && !reference_ && (move.kind() == Castle
+            || (move.kind() == Normal && !board_.at(move.to())))) {
+            int& weight = history_[board_.at(move.from())][move.to()];
+            const int bonus = std::min(256, depth * depth);
+            weight += bonus - bonus * weight / 4096;
         }
         return score < beta;
     };
@@ -231,7 +269,8 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (!more) break;
         if (stage == Stage::Quiet && !quietGenerated) quiet = board_.legalMoves(stage);
         auto& moves = ordered_[ply];
-        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet);
+        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet, {},
+                    stage == Stage::Quiet && !reference_ ? &history_ : nullptr);
         while (Move move = moves.pick()) {
             if (move == hint) continue;
             more = play(move);
