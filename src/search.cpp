@@ -81,7 +81,7 @@ private:
     int visit(int depth, int ply, int alpha, int beta);
     int quiescence(int ply, int alpha, int beta);
     bool quietClaim();
-    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout);
+    int branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce = false);
 
     Position board_;
     const Limits& limits_;
@@ -132,14 +132,17 @@ bool Search::quietClaim() {
     return false;
 }
 
-int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout) {
+int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce) {
     Undo undo;
     board_.make(move, undo);
     // The mover may claim before playing a qualifying intended move.
     bool claim = board_.claimable();
     int score;
     if (scout && !reference_) {
-        score = -visit(depth, ply + 1, -alpha - 1, -alpha);
+        bool shallow = reduce && !claim && !board_.inCheck();
+        score = -visit(depth - int(shallow), ply + 1, -alpha - 1, -alpha);
+        if (shallow && score > alpha && !aborted_)
+            score = -visit(depth, ply + 1, -alpha - 1, -alpha);
         if (claim) score = std::max(score, 0);
         if (score > alpha && score < beta && !aborted_)
             score = -visit(depth, ply + 1, -beta, -alpha);
@@ -205,10 +208,13 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     alpha = std::max(alpha, best);
 
     Move bestMove;
-    bool searched = false;
+    int searched = 0;
+    const bool reduceLate = !reference_ && depth >= 3 && beta == alpha + 1
+        && std::abs(alpha) < MateBand - 1 && !board_.inCheck() && !board_.mayClaimByMove();
     auto play = [&](Move move) {
-        int score = branch(move, depth - 1, ply, alpha, beta, searched);
-        searched = true;
+        bool reduce = reduceLate && searched >= 4 && move.kind() == Normal && !board_.at(move.to());
+        int score = branch(move, depth - 1, ply, alpha, beta, searched != 0, reduce);
+        ++searched;
         if (aborted_) return false;
         if (score > best) {
             best = score;

@@ -515,3 +515,22 @@ eight/seven. Its binary SHA-256 is
 Advance to the preregistered SPRT on `lmr-confirm.epd`; it began at
 22:18 PST. The screen has no promotion role in the SPRT. Keep the
 two outcomes separate.
+
+### S4-L1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT crossed its upper boundary at
+LLR 2.97 against the predeclared boundaries ±2.94 after 67 fresh
+pairs at 10+0.1. W/D/L 71/33/30, score 65.30%, estimated +109.8 Elo
+against quiet history. Pair bins 2/5/25/20/15. The stratified pair
+bootstrap gives a descriptive interval of +65.6 to +157.8 Elo at this
+stopping point. The sequential boundary is the decision criterion.
+All 15,834 plies replayed legally with zero engine faults. The match
+took 4,248.90 s wall and 4,256.76 s CPU. The H1/L1 gains refer to
+different controls and samples. Measure the combined effect directly
+against the frozen reference engines.
+
+The subsequent automation stopped before opening any P1 lane because
+the local screen-6 pin was mistyped. Confirmed the original file
+against the committed S3 manifest, corrected the local pin and
+relaunched without changing any inputs, clocks, binaries or results.
+The consecutive-miss count is zero.
