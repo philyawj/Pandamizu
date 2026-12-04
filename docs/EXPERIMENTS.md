@@ -482,3 +482,24 @@ The mirrored score, isolated, doubled, blocked passer and native
 make/unmake tests passed. The 1,000 protocol sequences passed.
 These are implementation checks. Promotion requires the planned clocked
 comparison.
+
+### S4-H1 confirmation disposition
+
+**Accepted.** At 10+0.1, the isolated history build won 221, drew 99
+and lost 160 against the frozen S3 engine. Score 56.35%, paired 95%
+interval 52.71–59.90%. Logistic estimate +44.4 Elo, paired interval
++18.8 to +69.7. Complete pair counts from 0 to 2 points are
+19/33/101/42/45. All 480 scheduled games completed, with 56,448 legal
+plies and zero engine faults. The primary result meets both
+preregistered strength thresholds. It resets the consecutive-miss
+count to zero. Both sides' median reported depth was eight, which
+does not resolve the move-level effect of ordering.
+
+The native match ran from 17:46 to 22:01 PST with no interrupted
+starts. The runner measured 15,263.89 s wall and 15,251.91 s CPU
+(4.2400 and 4.2366 hours). The PGN SHA-256 is
+`14a5c0684a102bc89449e8aeefc31b53c769a423425330ba51056e68bf035438`.
+The full audit and referee argv, configuration and events are under
+`.local/session4/history-confirm`. The server recovered during the
+match. The same referee process completed all 480 scheduled starts.
+L1 began at 22:01 PST against the exact history match binary.
