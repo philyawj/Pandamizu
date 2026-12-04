@@ -16,6 +16,7 @@ from openings import BOOK_SHA, endpoints, games
 
 STRATA = ("e2e4", "d2d4", "other")
 V0_SHA = "58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41"
+START_EPD = chess.Board().epd()
 
 
 def develop(board, rng):
@@ -38,16 +39,13 @@ def add_pgn_exclusions(stream, families, positions):
     for game in games(stream):
         end, family, _ = endpoints(game)
         positions.add(end)
-        if family and game.board().epd() == chess.STARTING_BOARD_FEN + " w KQkq -":
+        if family and game.board().epd() == START_EPD:
             families.add(family)
 
 
 def generate_block(engine, rng, size, families, positions):
     rows = []
     for _ in range(100_000):
-        if len(rows) == size:
-            rng.shuffle(rows)
-            return rows
         stratum = STRATA[len(rows) % len(STRATA)]
         board = chess.Board()
         board.push_uci(rng.choice(("c2c4", "g1f3")) if stratum == "other" else stratum)
@@ -72,6 +70,9 @@ def generate_block(engine, rng, size, families, positions):
         families.add(family)
         positions.add(end)
         rows.append((stratum, family, end, " ".join(move.uci() for move in board.move_stack), score))
+        if len(rows) == size:
+            rng.shuffle(rows)
+            return rows
     raise ValueError(f"only generated {len(rows)} of {size} families")
 
 
