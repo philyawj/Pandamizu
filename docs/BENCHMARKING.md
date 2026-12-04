@@ -268,3 +268,13 @@ schedule TSVs to the excluded families, and pass seed 2026120403 and
 `--block anchor-adjust=24` to a new output directory. Use the original
 Stockfish Skill 5 conditions for its lane. No skill value serves as an
 absolute engine rating or a promotion input.
+
+The selected freeze completed all planned transfer lanes, including
+the adjusted Arasan check. The two-panda match used the same generated
+60-family block against each, with reversed colors. The slower-clock
+checks and fixed 50k-node check used three disjoint 12-pair slices of
+`slow.epd` in order. The independent anchor conditions preserve the
+historical Python referee. Report those separately from the fastchess
+head-to-heads. Archive hashes, output logs, penta counts, durations,
+sampled memory and runner stop reasons are in the
+[Session 4 manifest](../benchmarks/session-4-manifest.json).

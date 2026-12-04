@@ -1,0 +1,1678 @@
+{
+  "host": "Mac14,2 Apple M2 arm64, 8 cores, 16 GiB RAM, macOS 26.6.2 (25G83), AC power",
+  "build": "AppleClang 21.0.0, CMake 3.30.2, Release -O3 -DNDEBUG -std=c++20, SDK 27.0, target 26.6",
+  "frozen_source": "380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591",
+  "binary": {
+    "path": ".local/session4/selected/build/pandamizu",
+    "sha256": "0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23"
+  },
+  "cold_signature": {
+    "path": "benchmarks/neutral-selected-signature.json",
+    "sha256": "f8566ecd91be41c4279df743928ffb9af8f07e527b7415d9dda5aa8fecb5d5eb"
+  },
+  "rebuild": {
+    "path": ".local/session4/rebuild-selected/pandamizu",
+    "sha256": "0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23"
+  },
+  "neutral_settings": {
+    "Threads": 1,
+    "Hash": 32,
+    "Move Overhead": 75,
+    "MultiPV": 1,
+    "Ponder": false,
+    "Style": "Neutral",
+    "UCI_Chess960": false
+  },
+  "controls": {
+    "neutral_v0": {
+      "path": ".local/session2/pandamizu-neutral-v0-stack-safe",
+      "sha256": "58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41"
+    },
+    "session3": {
+      "path": ".local/session3/neutral-protocol",
+      "sha256": "26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396"
+    }
+  },
+  "preregistered_schedules": {
+    ".local/session3/families/screen-4.epd": "ce6656d01001294aeb40cb2685bfb5a4a1e951a7ee9f1bcf56318f5fc33fa0f4",
+    ".local/session3/families/screen-5.epd": "14667970b996444cacaac5aad67e303913690d8331595f2625dd38c5f209427b",
+    ".local/session3/families/screen-6.epd": "1a94f589db2cdeb33fd22949d0b0abc82f3efd094603cbe04906979b22585b73",
+    ".local/session3/generated-families/direct.epd": "5d0cf48b14e9de34f1a67a2b332da9cac5cdef40fb88a3d66a7b9b817eae536f",
+    ".local/session4/anchor-adjust/anchor-adjust.epd": "8828d1abf9ab340f9df478deba6e87c5bb8dcf777e4a302982fc86c53841308f",
+    ".local/session4/families/external.epd": "da53983cbcb5c1079cef878a3aed1da669189553cd69ac80e179d68e3815ab7e",
+    ".local/session4/families/lmr-confirm.epd": "0628ef39abe20156ca3b62fda9434f73730cb55986dc66c3310fe46d8074739a",
+    ".local/session4/families/null-confirm.epd": "9f8b7a798d21fa214a7e2ef1bbcae92233122eb14ea34fc3c7be62d36480a036",
+    ".local/session4/families/pawn-confirm.epd": "48856c1e8e3ea3398c49f5678b0bde081894b8b0de5654133cddfa3c599557cf",
+    ".local/session4/families/slow.epd": "5b5c1064ac9977ed60ebc4936f780c3a8250b5bcec81f9f6ea391509a24cf045",
+    ".local/session4/families/transfer.epd": "f4017765ed32891e08139043c3c904aac79cc30dfbfc02711cd9ba14d7fe5f22",
+    ".local/session4/history-confirm.epd": "07c6f611b1f4e85f3bea551141c23663f239d492a8d1930e4dc36fd5d6c1af94",
+    ".local/session4/shelter-families/shelter-confirm.epd": "219fa1b44c08000548aa864f37e058613b16dc3f11e46685e7bc3dae9432aea3",
+    ".local/session4/shelter-families/shelter-screen-first32.epd": "7d6415e0e69429ab64e9846858ecf1716629198d0cc53c3a7353f36396d44d66",
+    ".local/session4/shelter-families/shelter-screen.epd": "06e67f6b9d80e65bd7067b65db62d16fbb2ab27ef3989ae1559adf81525a548f",
+    ".local/session4/transfer/arasan.epd": "16de04ab8eaec8c44eacc3726b0e2bd6d2726e030000a05199b55cdd31af9c44",
+    ".local/session4/transfer/fixed-nodes.epd": "bb8200609a62a8e63e969c412f66ee36ce43fe65c234a530b122aa1c05343923",
+    ".local/session4/transfer/slower-pandatran.epd": "7902092e5974a17ea4bee05706db9a1bdc1f3f0e212a79a09efeec8e18af1467",
+    ".local/session4/transfer/slower-session3.epd": "6c89627451c08da530e572ef2d66c02d2f7b6fe8e399899eaace4380cd79fc61",
+    ".local/session4/transfer/stockfish.epd": "c1c0b1731655f37475d94146cdf472393b7fab6f8e6fd7ad3d2a30207ec04d70",
+    ".local/session4/transfer/vs-session3.epd": "a26c0eceb58bfeb8d3c41d692b3048580ccfcd816db49c99bde5f4fb0223de30",
+    ".local/session4/transfer/vs-v0.epd": "33751a1ece9ac34ff43572017840c2c22cfed55706befaa4c7c48c10c73087d5"
+  },
+  "untouched_session6_openings": {
+    "path": ".local/session3/families/final-reserve.epd",
+    "sha256": "699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48"
+  },
+  "transfer_peak_sample_rss_bytes": {
+    "session3": 36929536,
+    "candidate": 37175296,
+    "v0": 36929536,
+    "Pandafish": 20692992,
+    "Pandatran": 5439488,
+    "Stockfish": 413581312,
+    "Arasan": 67993600
+  },
+  "fixed_node_cap_check": {
+    "node_limit": 50000,
+    "requests": 2439,
+    "recorded_legal_moves": 2439
+  },
+  "qualification_log": {
+    "path": ".local/session4/follow-search.log",
+    "sha256": "699d33362f1f162d97c9a121b206d8f12ce294cbb17c6fc60da50c35852195bb"
+  },
+  "decisions": {
+    "history": true,
+    "lmr": true,
+    "pawn": true,
+    "null": true,
+    "shelter": false
+  },
+  "matches": {
+    "history-confirm": {
+      "starts": 480,
+      "finishes": 480,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 15263.89,
+        "user": 14888.4,
+        "sys": 363.51
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/history-confirm/argv.txt",
+          "sha256": "352f01f3f0f57ab1e6ddd9a9f9b9ab6948727154e6a2c9ffc43a58c862b07751"
+        },
+        "audit.json": {
+          "path": ".local/session4/history-confirm/audit.json",
+          "sha256": "7d3f6cbede88bed1c8e2df3a95791c33e9df43169216b0dc2ac8e22b79bcbdf1"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/history-confirm/events.jsonl",
+          "sha256": "071e7126c72195a193d13cc3cccaef57b11848337306b49042ac301821296b50"
+        },
+        "games.pgn": {
+          "path": ".local/session4/history-confirm/games.pgn",
+          "sha256": "14a5c0684a102bc89449e8aeefc31b53c769a423425330ba51056e68bf035438"
+        },
+        "run.json": {
+          "path": ".local/session4/history-confirm/run.json",
+          "sha256": "ff06d569340da6ca7797efb4f2b04423d62aae671c3fbb6320844e0bc8acfb7a"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/history-confirm/stdout.txt",
+          "sha256": "3639b26d5bb4a5a47e9ff37207c28c74db6c41645b8432860d776f75fe910786"
+        },
+        "time.txt": {
+          "path": ".local/session4/history-confirm/time.txt",
+          "sha256": "aef731b2c67f9cdc4311eecc512f35ad3cc4c02428f815a3c1482ba5d4b80bc2"
+        },
+        "wire.log": {
+          "path": ".local/session4/history-confirm/wire.log",
+          "sha256": "c52da792dbe9db4d7190dbc8128263968620d8303b02b41130a1f562677d0291"
+        }
+      },
+      "audit": {
+        "games": 480,
+        "plies": 56448,
+        "wdl": [
+          221,
+          99,
+          160
+        ],
+        "penta": [
+          19,
+          33,
+          101,
+          42,
+          45
+        ],
+        "raw_score": 0.5635416666666667,
+        "elo_estimate": 44.4,
+        "score_ci95": [
+          0.5270833333333333,
+          0.5989583333333334
+        ],
+        "elo_ci95": [
+          18.8,
+          69.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 8.0
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 37
+      },
+      "seed": 18198222805993786495,
+      "median_reported_nps": {
+        "Pandamizu": 7033866,
+        "Control": 7074627
+      }
+    },
+    "lmr-confirm": {
+      "starts": 134,
+      "finishes": 134,
+      "aborts": 0,
+      "stop": "sprt_h1",
+      "seconds": {
+        "real": 4248.9,
+        "user": 4163.45,
+        "sys": 93.31
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/lmr-confirm/argv.txt",
+          "sha256": "811c5964d157b7967d2ce65e070df6ad0166e9baa948cdf23e3456209b7e4ff3"
+        },
+        "audit.json": {
+          "path": ".local/session4/lmr-confirm/audit.json",
+          "sha256": "67c97f4d36ee20c9f0eb60b9ab5c3c318774c512302430bbefe0ff8b3be64497"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/lmr-confirm/events.jsonl",
+          "sha256": "7b4d4c512fba38501cddf6a069eabf5bc5ded137e88df89bcfc786025d014dc0"
+        },
+        "games.pgn": {
+          "path": ".local/session4/lmr-confirm/games.pgn",
+          "sha256": "7ebe372230d7b55f01034bf8f6bef2c74043f00b6fa6313e9e73e0c0617a5d0f"
+        },
+        "run.json": {
+          "path": ".local/session4/lmr-confirm/run.json",
+          "sha256": "7cdfefddcdd129ad34d52fddd2348e8e7554755747fbca64cca5f7926335726c"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/lmr-confirm/stdout.txt",
+          "sha256": "8fc8d432f394e53686d57743d57b2bbeb2a48109fbb2e4b266f63ca0096b82d0"
+        },
+        "time.txt": {
+          "path": ".local/session4/lmr-confirm/time.txt",
+          "sha256": "655760a1818d891fd8af8e99ad2aaaae2237d77712a47f9ae79d15848a02bda1"
+        },
+        "wire.log": {
+          "path": ".local/session4/lmr-confirm/wire.log",
+          "sha256": "68a55e705f987f990c001e4d32c5e0bd9e92ea77b0e66036458792dce49ba2e7"
+        }
+      },
+      "audit": {
+        "games": 134,
+        "plies": 15834,
+        "wdl": [
+          71,
+          33,
+          30
+        ],
+        "penta": [
+          2,
+          5,
+          25,
+          20,
+          15
+        ],
+        "raw_score": 0.6529850746268657,
+        "elo_estimate": 109.8,
+        "score_ci95": [
+          0.5932835820895522,
+          0.7126865671641791
+        ],
+        "elo_ci95": [
+          65.6,
+          157.8
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 8.0
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 37
+      },
+      "seed": 8852507166257462561,
+      "reported_last_llr": 2.97,
+      "sprt": {
+        "alpha": 0.05,
+        "beta": 0.05,
+        "elo0": 0.0,
+        "elo1": 20.0,
+        "model": "logistic",
+        "enabled": true
+      },
+      "median_reported_nps": {
+        "Pandamizu": 6646405,
+        "Control": 7051053
+      }
+    },
+    "lmr-screen": {
+      "starts": 64,
+      "finishes": 64,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 1019.01,
+        "user": 977.98,
+        "sys": 42.55
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/lmr-screen/argv.txt",
+          "sha256": "d38ffd4f54936699b392f598a82b34964c2c8561892b81ce404e170d3dc08c50"
+        },
+        "audit.json": {
+          "path": ".local/session4/lmr-screen/audit.json",
+          "sha256": "e4fa3217ba0bcd222390601e9a6660b93e1e161458fcce15c6e9c6ed3b6e2884"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/lmr-screen/events.jsonl",
+          "sha256": "4f734c7ffea454c8894cf0941cd7e4828932e2b3a85f6286fce05ed293cffcb2"
+        },
+        "games.pgn": {
+          "path": ".local/session4/lmr-screen/games.pgn",
+          "sha256": "e5b5bf6df99f2dd561354dad784a0a219f3ee39c6ef7ee3d799852375913ae28"
+        },
+        "run.json": {
+          "path": ".local/session4/lmr-screen/run.json",
+          "sha256": "8a1ebeafaab691a7771c7e39ec191ddaa065db8dffdcb225bda9fd637a832630"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/lmr-screen/stdout.txt",
+          "sha256": "d4afbfc2f7cd361b05be5ef1c3f2d95862204e85df4fab9defad618010874f70"
+        },
+        "time.txt": {
+          "path": ".local/session4/lmr-screen/time.txt",
+          "sha256": "f37403e145498dcfe6aed75112d4785e3460f12693ab6d445e6705bf001c1989"
+        },
+        "wire.log": {
+          "path": ".local/session4/lmr-screen/wire.log",
+          "sha256": "3fbc9bb4fe8b68ae36567a7d78674cbe4c0bc097beb4d0316ad78fa675c7c2b8"
+        }
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7201,
+        "wdl": [
+          36,
+          15,
+          13
+        ],
+        "penta": [
+          2,
+          3,
+          7,
+          10,
+          10
+        ],
+        "raw_score": 0.6796875,
+        "elo_estimate": 130.7,
+        "score_ci95": [
+          0.578125,
+          0.78125
+        ],
+        "elo_ci95": [
+          54.7,
+          221.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 7
+        },
+        "p50_game_s": 15.0,
+        "p90_game_s": 18
+      },
+      "seed": 13320920374077140151,
+      "median_reported_nps": {
+        "Pandamizu": 6722441,
+        "Control": 7124803
+      }
+    },
+    "null-confirm": {
+      "starts": 342,
+      "finishes": 342,
+      "aborts": 0,
+      "stop": "sprt_h1",
+      "seconds": {
+        "real": 11158.06,
+        "user": 10906.37,
+        "sys": 286.62
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/null-confirm/argv.txt",
+          "sha256": "3afe3afa4b949d88aa2ab878dea45ede765541f9bbaf5dbab9dffd7f004471ec"
+        },
+        "audit.json": {
+          "path": ".local/session4/null-confirm/audit.json",
+          "sha256": "852ae2c04e9157ec8c8f8ebe12f7ef94e145032da4469846f7cef52f9049c418"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/null-confirm/events.jsonl",
+          "sha256": "e7912961a908dc533bd76bf2c74b9b0f480221396cf03ef5e54e2ff018cc51a9"
+        },
+        "games.pgn": {
+          "path": ".local/session4/null-confirm/games.pgn",
+          "sha256": "6b535958366870785363e5f7e0e9cc8ebf16ded2f3dbbe10fad9669533a3d1ad"
+        },
+        "run.json": {
+          "path": ".local/session4/null-confirm/run.json",
+          "sha256": "07994085baea81210d8b48af480cde2a358165bae0bdd92e8e78902b84176c73"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/null-confirm/stdout.txt",
+          "sha256": "58a49d8daa1e843b3ef2d28043ec6e8ecd8fa5079825f4bea6eb3116976e77f2"
+        },
+        "time.txt": {
+          "path": ".local/session4/null-confirm/time.txt",
+          "sha256": "1b57e85b636aa73ada518777cf50a223392acd33715a4d23cdbd1864688562c0"
+        },
+        "wire.log": {
+          "path": ".local/session4/null-confirm/wire.log",
+          "sha256": "3764daf730e419b06279c7ff15be0d648dbde95ada1e31bd8f5f0b803d71db96"
+        }
+      },
+      "audit": {
+        "games": 342,
+        "plies": 43187,
+        "wdl": [
+          158,
+          79,
+          105
+        ],
+        "penta": [
+          19,
+          21,
+          54,
+          42,
+          35
+        ],
+        "raw_score": 0.577485380116959,
+        "elo_estimate": 54.3,
+        "score_ci95": [
+          0.5307017543859649,
+          0.6242690058479532
+        ],
+        "elo_ci95": [
+          21.4,
+          88.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 9
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 39
+      },
+      "seed": 3026736566327442397,
+      "reported_last_llr": 3.03,
+      "sprt": {
+        "alpha": 0.05,
+        "beta": 0.05,
+        "elo0": 0.0,
+        "elo1": 20.0,
+        "model": "logistic",
+        "enabled": true
+      },
+      "median_reported_nps": {
+        "Pandamizu": 6306665,
+        "Control": 6350824
+      }
+    },
+    "null-screen": {
+      "starts": 64,
+      "finishes": 64,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 1048.54,
+        "user": 1006.62,
+        "sys": 45.65
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/null-screen/argv.txt",
+          "sha256": "3e5b263d37289ae6c0f8ffa71b22e6a312d5ffe4ce6737babdb5b6a784003826"
+        },
+        "audit.json": {
+          "path": ".local/session4/null-screen/audit.json",
+          "sha256": "251ef3f7023ea95d581b533b41257141b0995bafdc12860b9eab69199fa344d2"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/null-screen/events.jsonl",
+          "sha256": "da9c019017d74d3da7ecd8e5cd4fdf65ee63cf3d2a02fc3ef4085aa1b08d2c9f"
+        },
+        "games.pgn": {
+          "path": ".local/session4/null-screen/games.pgn",
+          "sha256": "e0f2c0ceba50e8f0eab73dffcecf94dba73098533171001bf376b6c71776a863"
+        },
+        "run.json": {
+          "path": ".local/session4/null-screen/run.json",
+          "sha256": "e70faa46bd3d42f0ee00e1418351046e7c7833d7aaefca297316b1d9e17aeb07"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/null-screen/stdout.txt",
+          "sha256": "6d047203d520ee03a1abdd41f97c6f75fc8de00195feaeae9323d7c06f08981b"
+        },
+        "time.txt": {
+          "path": ".local/session4/null-screen/time.txt",
+          "sha256": "e31b8bdfce50a55250fff5d380e7e7650cabe2584aadaaea2e2797681b2e4815"
+        },
+        "wire.log": {
+          "path": ".local/session4/null-screen/wire.log",
+          "sha256": "d16fc9156b485615cf404dc62d4f9259a617ff4672a276727e8b9f7edccb5879"
+        }
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7678,
+        "wdl": [
+          29,
+          16,
+          19
+        ],
+        "penta": [
+          1,
+          5,
+          13,
+          9,
+          4
+        ],
+        "raw_score": 0.578125,
+        "elo_estimate": 54.7,
+        "score_ci95": [
+          0.4921875,
+          0.6640625
+        ],
+        "elo_ci95": [
+          -5.4,
+          118.4
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8
+        },
+        "p50_game_s": 16.0,
+        "p90_game_s": 19
+      },
+      "seed": 6243893152027095809,
+      "median_reported_nps": {
+        "Pandamizu": 6443266,
+        "Control": 6481380
+      }
+    },
+    "pawn-confirm": {
+      "starts": 242,
+      "finishes": 242,
+      "aborts": 0,
+      "stop": "sprt_h1",
+      "seconds": {
+        "real": 7782.16,
+        "user": 7604.4,
+        "sys": 198.87
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/pawn-confirm/argv.txt",
+          "sha256": "c002332e3a07e350f7c7e9bfe0b12bd214ba1e63201ee5d6cfabb91c0c935903"
+        },
+        "audit.json": {
+          "path": ".local/session4/pawn-confirm/audit.json",
+          "sha256": "c58f68982d1ecae26c0c2341eef615dcae7f523b8695b4aa01cf83a8c4d64f93"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/pawn-confirm/events.jsonl",
+          "sha256": "53586f0a5f0790ca9e07339036e1af743457991da9869edb0b2a5c77e19789fd"
+        },
+        "games.pgn": {
+          "path": ".local/session4/pawn-confirm/games.pgn",
+          "sha256": "25a48829bb562acdf8b96309effbbda8fb449f8566ce894a7e6247971e12c3cf"
+        },
+        "run.json": {
+          "path": ".local/session4/pawn-confirm/run.json",
+          "sha256": "86e552c601a759d9ea6c84ca707ba927b7c3e20059f783ddad24ee6cf4f09b04"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/pawn-confirm/stdout.txt",
+          "sha256": "47c15e6e54d63f56cdbbb6cd78bd8d94d4d726fe46d75f5b6098d6f0d0ed7a39"
+        },
+        "time.txt": {
+          "path": ".local/session4/pawn-confirm/time.txt",
+          "sha256": "a9970b62da6a335730dd7ddc24467f883f1bad0aba06480023bd757d04942fac"
+        },
+        "wire.log": {
+          "path": ".local/session4/pawn-confirm/wire.log",
+          "sha256": "fc1e1829acbb736d22fbf80962ebf8ac7aa8335d0007af640d9ed9bc56c73059"
+        }
+      },
+      "audit": {
+        "games": 242,
+        "plies": 29546,
+        "wdl": [
+          126,
+          39,
+          77
+        ],
+        "penta": [
+          12,
+          9,
+          47,
+          24,
+          29
+        ],
+        "raw_score": 0.6012396694214877,
+        "elo_estimate": 71.3,
+        "score_ci95": [
+          0.5475206611570248,
+          0.6549586776859504
+        ],
+        "elo_ci95": [
+          33.1,
+          111.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 9.0
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 39
+      },
+      "seed": 3876514396505801827,
+      "reported_last_llr": 2.94,
+      "sprt": {
+        "alpha": 0.05,
+        "beta": 0.05,
+        "elo0": 0.0,
+        "elo1": 20.0,
+        "model": "logistic",
+        "enabled": true
+      },
+      "median_reported_nps": {
+        "Pandamizu": 6344843,
+        "Control": 6635753
+      }
+    },
+    "pawn-screen": {
+      "starts": 64,
+      "finishes": 64,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 1016.0,
+        "user": 974.5,
+        "sys": 43.91
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/pawn-screen/argv.txt",
+          "sha256": "0d174029de139dce7ffd6b9f9f37e430591b1f38740262cddf6f701633b7db14"
+        },
+        "audit.json": {
+          "path": ".local/session4/pawn-screen/audit.json",
+          "sha256": "53f09cdda682f1f454bb7d79c5fec07f8f300e6ef8028ecce8d3e8dd04167866"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/pawn-screen/events.jsonl",
+          "sha256": "ecb97e31897ec2a5fd920a8ce6b1f28907eb37081dd43cf910f4b80b0b296e7f"
+        },
+        "games.pgn": {
+          "path": ".local/session4/pawn-screen/games.pgn",
+          "sha256": "ccb4ad58f30b2121b83d2c0e6d2444173813387457c9a1023766b569779eaba4"
+        },
+        "run.json": {
+          "path": ".local/session4/pawn-screen/run.json",
+          "sha256": "875170b7bdd5612ecc504d0bd36cd12568681cb219e9a02e65b3d57b925ba25a"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/pawn-screen/stdout.txt",
+          "sha256": "16885f21d5d21d42df6d5f3f31f157ab790dc85a5aa84174060f820a2c041146"
+        },
+        "time.txt": {
+          "path": ".local/session4/pawn-screen/time.txt",
+          "sha256": "d569d130bffda8c0f03f8ccd83b3e0e679a00a353e0f253cae83b34954985131"
+        },
+        "wire.log": {
+          "path": ".local/session4/pawn-screen/wire.log",
+          "sha256": "c8252b79013714f424e83a6f7a4e73b109b3109607101ba98d067a4b012323e3"
+        }
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7315,
+        "wdl": [
+          36,
+          9,
+          19
+        ],
+        "penta": [
+          3,
+          3,
+          12,
+          2,
+          12
+        ],
+        "raw_score": 0.6328125,
+        "elo_estimate": 94.6,
+        "score_ci95": [
+          0.5234375,
+          0.7421875
+        ],
+        "elo_ci95": [
+          16.3,
+          183.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8.0
+        },
+        "p50_game_s": 15.0,
+        "p90_game_s": 19
+      },
+      "seed": 9181843663017404956,
+      "median_reported_nps": {
+        "Pandamizu": 6524550,
+        "Control": 6784129
+      }
+    },
+    "shelter-confirm": {
+      "starts": 384,
+      "finishes": 384,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 12622.56,
+        "user": 12334.9,
+        "sys": 327.46
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/shelter-confirm/argv.txt",
+          "sha256": "097357c6dbc07bc8ec02ae6632cde957e3c2b9f66a6d6bec1560f2fe696f15b6"
+        },
+        "audit.json": {
+          "path": ".local/session4/shelter-confirm/audit.json",
+          "sha256": "8933b45ce49ddaae620e38225277d3e557c11e901bd34ac4b52b576ff476acf5"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/shelter-confirm/events.jsonl",
+          "sha256": "a95cf5f5c5b52cdd4aa603220f40e11155643be24585fde56e1da75373ff8436"
+        },
+        "games.pgn": {
+          "path": ".local/session4/shelter-confirm/games.pgn",
+          "sha256": "a7cfe21fb12aea7d409b9908c5004a02e517d56b1a18496708542b1feb7a6d08"
+        },
+        "run.json": {
+          "path": ".local/session4/shelter-confirm/run.json",
+          "sha256": "2ee3fba59dec84b5e75b51acf1178c157622733fe0ba4672da7108e6335ce198"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/shelter-confirm/stdout.txt",
+          "sha256": "3f612c6cc698a7344139f91c6d6b95deef39bb1d4100712c9e2ec220238df70a"
+        },
+        "time.txt": {
+          "path": ".local/session4/shelter-confirm/time.txt",
+          "sha256": "40ca9dc49cbbc060979ea08a49aed43c813389b73967cb3a6b426921d7f24eac"
+        },
+        "wire.log": {
+          "path": ".local/session4/shelter-confirm/wire.log",
+          "sha256": "9e362f8635217e2bbd2ce618427bd05a8dce44ef83aedcfc8078f01abf1c063e"
+        }
+      },
+      "audit": {
+        "games": 384,
+        "plies": 49129,
+        "wdl": [
+          166,
+          85,
+          133
+        ],
+        "penta": [
+          23,
+          26,
+          71,
+          39,
+          33
+        ],
+        "raw_score": 0.54296875,
+        "elo_estimate": 29.9,
+        "score_ci95": [
+          0.5013020833333334,
+          0.5859375
+        ],
+        "elo_ci95": [
+          0.9,
+          60.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 9
+        },
+        "p50_game_s": 32.0,
+        "p90_game_s": 39
+      },
+      "seed": 6805652035524505595,
+      "reported_last_llr": 1.68,
+      "sprt": {
+        "alpha": 0.05,
+        "beta": 0.05,
+        "elo0": 0.0,
+        "elo1": 20.0,
+        "model": "logistic",
+        "enabled": true
+      },
+      "median_reported_nps": {
+        "Pandamizu": 5798800,
+        "Control": 6248256
+      }
+    },
+    "shelter-screen": {
+      "starts": 64,
+      "finishes": 64,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 1055.45,
+        "user": 1010.4,
+        "sys": 48.57
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/shelter-screen/argv.txt",
+          "sha256": "280ce03cf8a24ac2d48bace91984f583964735744257291301448a884e55af8e"
+        },
+        "audit.json": {
+          "path": ".local/session4/shelter-screen/audit.json",
+          "sha256": "dc29dd07c8b09d22393d8e45c2c536256ff9884e5c23c72ade89d02bea100520"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/shelter-screen/events.jsonl",
+          "sha256": "3949743707686741f08432534f1531e8066e515bea907fb667adf657e82c7742"
+        },
+        "games.pgn": {
+          "path": ".local/session4/shelter-screen/games.pgn",
+          "sha256": "c39461c82e50fc019872e55053871b14da1651fe78d20ee3df32c07565f1cb8e"
+        },
+        "run.json": {
+          "path": ".local/session4/shelter-screen/run.json",
+          "sha256": "08b628e56e8a2fe988f1f052454617da9f04b14241dc1a3d6a35681adf4db332"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/shelter-screen/stdout.txt",
+          "sha256": "553a7d44318b2fce3151d42da94cac72b543cb447451c64a95adf42df0ccfeb2"
+        },
+        "time.txt": {
+          "path": ".local/session4/shelter-screen/time.txt",
+          "sha256": "b85b6ccdeeb6ae6936b57fc81466b75d59d51306fc175f725c435acc07c1168b"
+        },
+        "wire.log": {
+          "path": ".local/session4/shelter-screen/wire.log",
+          "sha256": "61843f02a89a5be56b1cfcac14fd9686c387accb24b9556e576ea75090cd3aa3"
+        }
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7811,
+        "wdl": [
+          30,
+          13,
+          21
+        ],
+        "penta": [
+          4,
+          1,
+          15,
+          6,
+          6
+        ],
+        "raw_score": 0.5703125,
+        "elo_estimate": 49.2,
+        "score_ci95": [
+          0.4765625,
+          0.6640625
+        ],
+        "elo_ci95": [
+          -16.3,
+          118.4
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8.0
+        },
+        "p50_game_s": 15.0,
+        "p90_game_s": 20
+      },
+      "seed": 850964082947349308,
+      "median_reported_nps": {
+        "Pandamizu": 5844962,
+        "Control": 6298082
+      }
+    },
+    "transfer/fixed-nodes": {
+      "starts": 24,
+      "finishes": 24,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 38.22,
+        "user": 24.46,
+        "sys": 12.72
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/fixed-nodes/argv.txt",
+          "sha256": "ae729937a48629eb6f953e97bd36442f377b6ef5f2cfc9ce5b87d59aa4f4fc40"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/fixed-nodes/audit.json",
+          "sha256": "b06b7e2e465ac4f61c4e900d3fb3696a1e08fbd2945c885de5d0b407043d7007"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/fixed-nodes/events.jsonl",
+          "sha256": "1a170f72fee3ad8c8613d450e34e662f85d4b6ac9104ec94e2ff6502d8794b40"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/fixed-nodes/games.pgn",
+          "sha256": "be1ce16d1660a0416c46f4b29e07bc8e28fce592cd37efdb162293f8c70eb7bd"
+        },
+        "node-audit.json": {
+          "path": ".local/session4/transfer/fixed-nodes/node-audit.json",
+          "sha256": "342c4e8361c4d7b2a47f590f32667ba60e32a16850449fbcb585f14a9eb9442d"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/fixed-nodes/run.json",
+          "sha256": "3854c8590afc16be81977104a2a36aaa9f30414489a15b429173d0bb0228be65"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/fixed-nodes/stdout.txt",
+          "sha256": "b6b068095732e6b586ce0d0aa2be6a94ad6c2f62b98984d518d0956e8c85745e"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/fixed-nodes/time.txt",
+          "sha256": "7ffd63868a7e5eba5f67e91e97d7d1b244320c13645161daf53161ec3d45f189"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/fixed-nodes/wire.log",
+          "sha256": "065306e3386a0786d347f4bb773cb508ef5e71504ff50fde3d4053cac79c5960"
+        }
+      },
+      "audit": {
+        "games": 24,
+        "plies": 2439,
+        "wdl": [
+          14,
+          4,
+          6
+        ],
+        "penta": [
+          0,
+          2,
+          4,
+          2,
+          4
+        ],
+        "raw_score": 0.6666666666666666,
+        "elo_estimate": 120.4,
+        "score_ci95": [
+          0.5208333333333334,
+          0.8125
+        ],
+        "elo_ci95": [
+          14.5,
+          254.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 5,
+          "Control": 5.0
+        },
+        "p50_game_s": 1.0,
+        "p90_game_s": 1
+      },
+      "seed": 14532944233555248695,
+      "median_reported_nps": {
+        "Pandamizu": 7300000,
+        "Control": 7388666
+      }
+    },
+    "transfer/pandas/pandafish-v1.0": {
+      "starts": 120,
+      "finishes": 120,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 3396.58,
+        "user": 3227.46,
+        "sys": 78.44
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/argv.txt",
+          "sha256": "62e3195d157547836a0b0a4f54124f6e36447723b2f9435a7c7f61be7ee90d01"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/audit.json",
+          "sha256": "46e2b81611a680829399e7bd4e615f59a4b417fb9f9454726debd9330fb75d59"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/events.jsonl",
+          "sha256": "68b4df36759bd51c7878239f6b8fbf7fb41f30daaea2f06719c193590065a25b"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/games.pgn",
+          "sha256": "879a6a61517bafeecabd90a1c4afc5a886fd47ced35d2556048785b9e133a570"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/run.json",
+          "sha256": "631ad8321f694fd648505f5e7e95e8f774fd9ac5e0367bc99ba14acccb962b60"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/stdout.txt",
+          "sha256": "203ab76568fde4780310247b3a9fe0475e2307771e252fa6b9d5a6b934168812"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/time.txt",
+          "sha256": "98fad48ded4613d9692ec63fcede71f53ae0acb28abcffd8a2eb5a8b503c9d88"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/pandas/pandafish-v1.0/wire.log",
+          "sha256": "f04100328de5f53c601fff6e1cb65344cbb1f532504643865cafa43adaeba39c"
+        }
+      },
+      "audit": {
+        "games": 120,
+        "plies": 12561,
+        "wdl": [
+          100,
+          10,
+          10
+        ],
+        "penta": [
+          0,
+          0,
+          10,
+          10,
+          40
+        ],
+        "raw_score": 0.875,
+        "elo_estimate": 338.0,
+        "score_ci95": [
+          0.825,
+          0.9208333333333333
+        ],
+        "elo_ci95": [
+          269.4,
+          426.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "pandafish-v1.0": 7.0
+        },
+        "p50_game_s": 27.0,
+        "p90_game_s": 35
+      },
+      "seed": 6389859842990640055,
+      "median_reported_nps": {
+        "Pandamizu": 6737633
+      }
+    },
+    "transfer/pandas/pandatran-cp10": {
+      "starts": 120,
+      "finishes": 120,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 3354.57,
+        "user": 3100.59,
+        "sys": 119.39
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/argv.txt",
+          "sha256": "ae1680490a26068d122ac142352e24d59a468859893cd437896d65b613aa92f3"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/audit.json",
+          "sha256": "7312a9844c140a6ca9b48546039a9b22c7166b5944b73d70b012dfcc2c939ea6"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/events.jsonl",
+          "sha256": "973dde89f36c40455de9e67948d51309d9d9c7c9546baea9d2f2223a9bd9d5a4"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/games.pgn",
+          "sha256": "79d50ba61911eed2b254384e1b66bfc25097054a18714c2353d78617597f8d56"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/run.json",
+          "sha256": "d41624632417f9858a6773bd1d5086adfc89180c3a050c1dc85f7146c033edf1"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/stdout.txt",
+          "sha256": "84ce72c2503774500eb4c725765752e5523be267690c6a63dfa6bcb87df54ca6"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/time.txt",
+          "sha256": "8af5f9f2b95095ec790fc07136dfcb0d87a2ae813f85fd24ce25bbce20375a74"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/pandas/pandatran-cp10/wire.log",
+          "sha256": "9fc61f68a1e2cc73ec531124caa50957e0df2fbffe3eb1e12a2cbdd780109a73"
+        }
+      },
+      "audit": {
+        "games": 120,
+        "plies": 13671,
+        "wdl": [
+          76,
+          15,
+          29
+        ],
+        "penta": [
+          2,
+          4,
+          22,
+          9,
+          23
+        ],
+        "raw_score": 0.6958333333333333,
+        "elo_estimate": 143.8,
+        "score_ci95": [
+          0.625,
+          0.7666666666666667
+        ],
+        "elo_ci95": [
+          88.7,
+          206.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "pandatran-cp10": 7.0
+        },
+        "p50_game_s": 27.0,
+        "p90_game_s": 35
+      },
+      "seed": 6115795318573696968,
+      "median_reported_nps": {
+        "Pandamizu": 6854572
+      }
+    },
+    "transfer/slower-pandatran": {
+      "starts": 24,
+      "finishes": 24,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 2086.45,
+        "user": 1958.9,
+        "sys": 42.96
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/slower-pandatran/argv.txt",
+          "sha256": "15ce6fb0434b9332f64958199e101f8e2de27ea6fd816093c2e9c9c285ef86fa"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/slower-pandatran/audit.json",
+          "sha256": "ed813b71ccb8aec871720e91a660f1e3d605b05ce09209c64714a0fbe855a471"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/slower-pandatran/events.jsonl",
+          "sha256": "1b4f10c926559ef28bfded4d3c364d867d1164542141c0b7be765fb19ef0ad9e"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/slower-pandatran/games.pgn",
+          "sha256": "f67eefc7aa661df86d66fff2293fba524d5abaa29dcad3e7a20dece7267a0c67"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/slower-pandatran/run.json",
+          "sha256": "f516b4902501c6b826709e33106e2fa964021617cef28fefbd4a1f9dbc128675"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/slower-pandatran/stdout.txt",
+          "sha256": "dd7d2e98f20cb77435fa6a38245c2ab7d222e9fa0fd3c4ff37caf565d940aaf5"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/slower-pandatran/time.txt",
+          "sha256": "6dd7bb024bedf25c9797acb4b05133b7000d3c085afad2a497cef6a43f8e5671"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/slower-pandatran/wire.log",
+          "sha256": "1e40b6497b438569f0ded6ab3b7ae1e7f46913548268a1a2b71c0cb1b02a647f"
+        }
+      },
+      "audit": {
+        "games": 24,
+        "plies": 2953,
+        "wdl": [
+          12,
+          6,
+          6
+        ],
+        "penta": [
+          0,
+          1,
+          6,
+          3,
+          2
+        ],
+        "raw_score": 0.625,
+        "elo_estimate": 88.7,
+        "score_ci95": [
+          0.5416666666666666,
+          0.7083333333333334
+        ],
+        "elo_ci95": [
+          29.0,
+          154.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 10,
+          "pandatran-cp10": 7.0
+        },
+        "p50_game_s": 86.5,
+        "p90_game_s": 109
+      },
+      "seed": 14716496166545727642,
+      "median_reported_nps": {
+        "Pandamizu": 6695303
+      }
+    },
+    "transfer/slower-session3": {
+      "starts": 24,
+      "finishes": 24,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 2055.16,
+        "user": 2032.8,
+        "sys": 23.58
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/slower-session3/argv.txt",
+          "sha256": "bf62177593e587333af6830462064b1f3aa501cbcf2eca8850f8dd2f58e96d47"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/slower-session3/audit.json",
+          "sha256": "eb96084f435daf5b9c93b2fc7450eb80c08f0a5ea018de23ed4786ec5a9ff8ff"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/slower-session3/events.jsonl",
+          "sha256": "ea8e7443f7a5a870dfbcd0164f0e31f6ad087fe318dd2869a211fdcb30d7f35f"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/slower-session3/games.pgn",
+          "sha256": "dd7b1d631182e1d9c95ac85d41306f76a976cf0dca95b032055b6392095f20c3"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/slower-session3/run.json",
+          "sha256": "6710649699eccd9b1c94cc1812406ecce7cafd34963723790658ff07758bd76a"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/slower-session3/stdout.txt",
+          "sha256": "72e37204c8e24ccacc78dbcc7f92606fa3fa700fab5ed9321ca0b9848ead9017"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/slower-session3/time.txt",
+          "sha256": "f1b5c3bf215cc0a124983e0f40ce6f4a85fa5808971d159dfa1a4fe13fd2b0d8"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/slower-session3/wire.log",
+          "sha256": "963f62091054cf6c9c5a88176da9d178b6184f5bef32f6d9530b3ec6eabe78e4"
+        }
+      },
+      "audit": {
+        "games": 24,
+        "plies": 2480,
+        "wdl": [
+          21,
+          1,
+          2
+        ],
+        "penta": [
+          0,
+          0,
+          2,
+          1,
+          9
+        ],
+        "raw_score": 0.8958333333333334,
+        "elo_estimate": 373.8,
+        "score_ci95": [
+          0.7916666666666666,
+          0.9791666666666666
+        ],
+        "elo_ci95": [
+          231.9,
+          668.8
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 11,
+          "Control": 9
+        },
+        "p50_game_s": 89.0,
+        "p90_game_s": 107
+      },
+      "seed": 4089367104723232203,
+      "median_reported_nps": {
+        "Pandamizu": 6740116,
+        "Control": 7046517
+      }
+    },
+    "transfer/vs-session3": {
+      "starts": 72,
+      "finishes": 72,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 2246.7,
+        "user": 2191.18,
+        "sys": 54.88
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/vs-session3/argv.txt",
+          "sha256": "e33cd6b2c5a8203fd19dcd16d23bffd69aadae172335fa352cf14df2b53f1a45"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/vs-session3/audit.json",
+          "sha256": "76a5196d9837563c9a7081b604c01253e2d2d97b97d3af12a960e1eadb80958c"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/vs-session3/events.jsonl",
+          "sha256": "5d6725323e1ac47f2ad6e9fa5698e8d9ecb0836adc750a858080cdb3d38c04d4"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/vs-session3/games.pgn",
+          "sha256": "487c1cb34dbe2ffa043464f40b721e34bb4ed93caf62618bdd2a1a799c399caa"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/vs-session3/run.json",
+          "sha256": "89013db095b31c8b88e0b8fad353a10deb397fb2c5254bb6863d93e1837a0929"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/vs-session3/stdout.txt",
+          "sha256": "9878f6acf4da575899312be2bcb8e260d424cc596abd8e6655604239d2a35999"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/vs-session3/time.txt",
+          "sha256": "e35d44980659b42acbab1a55faf5d49e695d9823da918053e6786987d1ebdac6"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/vs-session3/wire.log",
+          "sha256": "171204402a11e2addf4e8ad42de84d94e578fddcc6b2df2c2672a5c8f8eb079e"
+        }
+      },
+      "audit": {
+        "games": 72,
+        "plies": 8174,
+        "wdl": [
+          56,
+          8,
+          8
+        ],
+        "penta": [
+          1,
+          0,
+          6,
+          8,
+          21
+        ],
+        "raw_score": 0.8333333333333334,
+        "elo_estimate": 279.6,
+        "score_ci95": [
+          0.75,
+          0.9027777777777778
+        ],
+        "elo_ci95": [
+          190.8,
+          387.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 8
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 34
+      },
+      "seed": 4374778091263448896,
+      "median_reported_nps": {
+        "Pandamizu": 6807509,
+        "Control": 7023215
+      }
+    },
+    "transfer/vs-v0": {
+      "starts": 72,
+      "finishes": 72,
+      "aborts": 0,
+      "stop": "completed",
+      "seconds": {
+        "real": 2249.94,
+        "user": 2194.56,
+        "sys": 55.59
+      },
+      "files": {
+        "argv.txt": {
+          "path": ".local/session4/transfer/vs-v0/argv.txt",
+          "sha256": "2c6b06ba5bdc4b24feed58ed205563ec79b009507cfc10c5e9c0cb7c7193f29f"
+        },
+        "audit.json": {
+          "path": ".local/session4/transfer/vs-v0/audit.json",
+          "sha256": "ff9d3748368e0a17061d8ab32b9c084c6a318a7c197a25666c504fe617574d5d"
+        },
+        "events.jsonl": {
+          "path": ".local/session4/transfer/vs-v0/events.jsonl",
+          "sha256": "5bb023c644af6ffe5a7d2b77928dfcdb9641679a8a8e17bf9c02500facbf5191"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/vs-v0/games.pgn",
+          "sha256": "bdaba65a3d8eb999051e4fdfc518c33fdf06c5df038088c4a91f5d72ad4637de"
+        },
+        "run.json": {
+          "path": ".local/session4/transfer/vs-v0/run.json",
+          "sha256": "91b21dc870f2ad03cd822ebbf1cf1798edc48a672c454487f4ff50a74fcfcb6b"
+        },
+        "stdout.txt": {
+          "path": ".local/session4/transfer/vs-v0/stdout.txt",
+          "sha256": "aa51a2477f4112686153e437491abdc8f524348ad8577108c507006d70a47dfe"
+        },
+        "time.txt": {
+          "path": ".local/session4/transfer/vs-v0/time.txt",
+          "sha256": "9985cf7969ec15e744dd19aa69cc2b526c742d72283948225c551639709642d2"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/vs-v0/wire.log",
+          "sha256": "478ae0d68c987578798f7d4b868c1afad43ab698ae0a8db002366c893bf4bc61"
+        }
+      },
+      "audit": {
+        "games": 72,
+        "plies": 8386,
+        "wdl": [
+          52,
+          7,
+          13
+        ],
+        "penta": [
+          1,
+          0,
+          11,
+          7,
+          17
+        ],
+        "raw_score": 0.7708333333333334,
+        "elo_estimate": 210.7,
+        "score_ci95": [
+          0.6875,
+          0.8472222222222222
+        ],
+        "elo_ci95": [
+          137.0,
+          297.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 8
+        },
+        "p50_game_s": 30.0,
+        "p90_game_s": 37
+      },
+      "seed": 16664191722479810885,
+      "median_reported_nps": {
+        "Pandamizu": 6786272,
+        "Control": 6983227
+      }
+    },
+    "transfer/Arasan-26.1-elo2050": {
+      "starts": 48,
+      "seconds": {
+        "real": 535.5471292920411,
+        "cpu": 344.72465800000003
+      },
+      "peak_child_rss_bytes": 68435968,
+      "audit": {
+        "games": 48,
+        "plies": 3769,
+        "wdl": [
+          35,
+          5,
+          8
+        ],
+        "penta": [
+          0,
+          0,
+          8,
+          5,
+          11
+        ],
+        "raw_score": 0.78125,
+        "elo_estimate": 221.1,
+        "score_ci95": [
+          0.6979166666666666,
+          0.8645833333333334
+        ],
+        "elo_ci95": [
+          145.5,
+          322.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Arasan-26.1-elo2050": 7.0
+        }
+      },
+      "files": {
+        "audit.json": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2050/audit.json",
+          "sha256": "75f1940a0d58ae663a89277752dcf0f7ab5ed682c448bfcebbfed0ab37523c6f"
+        },
+        "config.json": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2050/config.json",
+          "sha256": "4da5aea04e5a61e7275ada8f3e46122e5fc7ab7e2d0f65df2afa2faf185d6ec8"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2050/games.pgn",
+          "sha256": "b5d9423ee7161fb5a07dc9db6899bc087a7f61b38ee3705701498955eee1fb6d"
+        },
+        "timings.jsonl": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2050/timings.jsonl",
+          "sha256": "0a5b898b0faf0cfa64cca6ad94011908abb319cca472409dd755e304fb70e428"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2050/wire.log",
+          "sha256": "dcb139efd57a355eb57d9b875217f7878f5226f1b3c6d94e7ec62e843b07dca1"
+        }
+      }
+    },
+    "transfer/Arasan-26.1-elo2150": {
+      "starts": 48,
+      "seconds": {
+        "real": 535.5471292920411,
+        "cpu": 344.72465800000003
+      },
+      "peak_child_rss_bytes": 68435968,
+      "audit": {
+        "games": 48,
+        "plies": 3623,
+        "wdl": [
+          22,
+          7,
+          19
+        ],
+        "penta": [
+          4,
+          2,
+          9,
+          5,
+          4
+        ],
+        "raw_score": 0.53125,
+        "elo_estimate": 21.7,
+        "score_ci95": [
+          0.40625,
+          0.65625
+        ],
+        "elo_ci95": [
+          -65.9,
+          112.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Arasan-26.1-elo2150": 9
+        }
+      },
+      "files": {
+        "audit.json": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2150/audit.json",
+          "sha256": "9c37a64cb2730c6d78220fc29f99cafb9da944cc0ffd1f742eac3db8a3515096"
+        },
+        "config.json": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2150/config.json",
+          "sha256": "53ab022c05ac04d0dcbe04db05b897eae14bc152f10d31cafbaa62cb153cd625"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2150/games.pgn",
+          "sha256": "1fd6c59b4976f3c76e779f15a3e4bb8d47d39439f4dfb3d0437bf64c5647d7e3"
+        },
+        "timings.jsonl": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2150/timings.jsonl",
+          "sha256": "9358cbfc8d02a8c6d60f3ed5bb6c877931d9287c799533206ed5328925ae5df0"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/Arasan-26.1-elo2150/wire.log",
+          "sha256": "34d04933d8180e219b2afa21ae16b886da1199d7c350c2951950c9bfe80a8649"
+        }
+      }
+    },
+    "transfer/Stockfish-19-skill5": {
+      "starts": 48,
+      "seconds": {
+        "real": 693.5045009166934,
+        "cpu": 690.40025
+      },
+      "peak_child_rss_bytes": 413614080,
+      "audit": {
+        "games": 48,
+        "plies": 4943,
+        "wdl": [
+          16,
+          15,
+          17
+        ],
+        "penta": [
+          1,
+          8,
+          7,
+          7,
+          1
+        ],
+        "raw_score": 0.4895833333333333,
+        "elo_estimate": -7.2,
+        "score_ci95": [
+          0.40625,
+          0.5729166666666666
+        ],
+        "elo_ci95": [
+          -65.9,
+          51.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Stockfish-19-skill5": 12
+        }
+      },
+      "files": {
+        "audit.json": {
+          "path": ".local/session4/transfer/Stockfish-19-skill5/audit.json",
+          "sha256": "4934022e08f3d3b72ec4bf8b93e74d77a69dad4186e18d82b8a2379e5dfaf0a9"
+        },
+        "config.json": {
+          "path": ".local/session4/transfer/Stockfish-19-skill5/config.json",
+          "sha256": "7fe1036c4fa7f61d1e8fcaa60a60ae3d405ca8abf34dd9565568dd2eaea655df"
+        },
+        "games.pgn": {
+          "path": ".local/session4/transfer/Stockfish-19-skill5/games.pgn",
+          "sha256": "58dd33bf457c4a841146bf89fb7739b1539899a8c7f5cf706a7a96501c2a551f"
+        },
+        "timings.jsonl": {
+          "path": ".local/session4/transfer/Stockfish-19-skill5/timings.jsonl",
+          "sha256": "15d6e0cc754b65ef6d14d5c841d86776edfc2ee1581a82bf4aa2891e385ed5ae"
+        },
+        "wire.log": {
+          "path": ".local/session4/transfer/Stockfish-19-skill5/wire.log",
+          "sha256": "c3a750ddaf03bf91412734ca96dc986212281162b273d44e0590abc8773f0f9b"
+        }
+      }
+    }
+  },
+  "match_ledger": {
+    "starts": 2438,
+    "match_cpu_h": 19.9486,
+    "match_wall_h": 20.113,
+    "audited_games": 2438,
+    "replayed_plies": 287148,
+    "qualified_faults": 0,
+    "cpu_hours_charged": 21,
+    "active_host_hours_charged": 21,
+    "remaining": {
+      "games": 762,
+      "cpu_h": 27,
+      "active_host_h": 11
+    },
+    "ceilings": {
+      "games": 3200,
+      "cpu_h": 48,
+      "active_host_h": 32
+    }
+  }
+}

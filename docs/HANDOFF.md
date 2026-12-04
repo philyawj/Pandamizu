@@ -1,110 +1,74 @@
-# Session 3 handoff · advanced search, evaluation and UCI
+# Session 4 handoff · neutral strength
 
-Session 3 used the owner-specified GPT-6.2-Astra at High reasoning effort
-on `development/session-3`, branched from merged main `691b471`. The
-[original prompt](../PROMPTS.md), [Session 2 handoff](https://github.com/philyawj/Pandamizu/blob/691b471/docs/HANDOFF.md)
-and [Session 2 manifest](../benchmarks/neutral-v0-manifest.json) preserve
-the approved starting state.
+Session 4 used owner-specified GPT-6.2-Sol at High reasoning effort.
+The dedicated branch `development/session-4` began at `1b65d59` after
+the owner approved the Session 3 protocol checkpoint. The
+[exact starting prompt](../PROMPTS.md#session-4--neutral-strength-maximization)
+and [Session 3 handoff](https://github.com/philyawj/Pandamizu/blob/1b65d59/docs/HANDOFF.md)
+record that approval boundary.
 
-## Frozen control and measurement conditions
+## Selected Neutral engine
 
-Neutral v0 source `60db7c72ab0b7e6e4fbed488d9d8309493f47d92` rebuilt
-byte-for-byte on the Mac14,2 M2 using AppleClang 21.0.0, CMake 3.30.2,
-Release C++20, macOS SDK 27.0 and deployment target 26.6. Its executable
-SHA-256 is `58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41`.
-Both cold 32-position benchmarks reproduced the committed signature
-`8e4ad5978a87740264a6a8570781832c9b98cedae3819a47daaadcd3f28bda52`
-and 1,672,587 completed-iteration nodes. The historical panda, anchor and
-runner binaries, opening schedules and baseline PGNs matched their pins.
+Frozen source `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`.
+M2 binary `.local/session4/selected/build/pandamizu`, SHA-256
+`0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23`.
+AppleClang 21.0.0, CMake 3.30.2, SDK 27.0, Release C++20 and deployment
+target 26.6. Two separate builds matched byte-for-byte. Strength
+configuration uses Neutral, Threads=1, Hash=32, Move Overhead=75,
+Ponder=false, MultiPV=1, UCI_Chess960=false and no book. The engine
+still supports the previously qualified Chess960, MultiPV and 2T
+paths and opt-in real pondering.
 
-Single-thread strength lanes ran serially with equal clocks, 32 MiB where
-supported, pondering off, a 75 ms Pandamizu reserve and zero referee
-grace. Screens used 32 pairs at 5+0.05 and confirmations used 60 fresh
-pairs at 10+0.1. Both clocks are seconds plus increment in seconds.
-The predeclared promotion criterion required the lower paired 95% limit
-to exceed 50%. The [experiment register](EXPERIMENTS.md#s3-h1--quiet-cutoff-history)
-records the controls, interrupted games and independent replays.
+Both controls rebuilt byte-for-byte against their archived binaries,
+and their cold 100k signatures matched. [Neutral v0 manifest](../benchmarks/neutral-v0-manifest.json) ·
+[Session 3 manifest](../benchmarks/session-3-manifest.json)
 
-## Source and protocol work
+## Promotion evidence
 
-The branch history preserves quiet history (`f3cbccf`), legal SEE and
-capture staging (`faeca7e`), aspiration (`864d7c0`), guarded LMR
-(`366f3fb`), guarded null probes (`26deaa0`) and tapered passed pawns
-(`49ec3e4`). All are original C++ implementations. The NNUE investigation
-ended at the research and licensing assessment. Zen remains a later
-owner-gated experiment.
+| Change over its immediately preceding validated control | Games | Score | Elo estimate and paired interval | Decision |
+| --- | ---: | ---: | --- | --- |
+| Quiet cutoff history | 480 | 56.35% | +44.4 [+18.8, +69.7] | Fixed-size promotion |
+| Guarded late quiet reductions | 134 | 65.30% | +109.8 [+65.6, +157.8] | SPRT upper crossing |
+| Tapered pawn structure | 242 | 60.12% | +71.3 [+33.1, +111.3] | SPRT upper crossing |
+| Guarded null move | 342 | 57.75% | +54.3 [+21.4, +88.2] | SPRT upper crossing |
+| Tapered king shelter | 384 | 54.30% | +29.9 [+0.9, +60.3] | Capped SPRT, inconclusive |
 
-MultiPV returns up to 32 distinct legal root lines ranked at the same
-completed depth. Threads supports 1 or 2, default 1. Two search workers
-share a total node budget, a cancellation/ponder clock and disjoint
-ranges of one hash allocation. At Hash=32 the tested 1T/2T peak RSS
-was 35,684,352/36,241,408 bytes. In five alternating batches, two threads
-sped up four-line depth-five analysis across eight standard/960 positions
-by 1.67×, with matching ranked scores. One second of single-PV startpos
-search reached depth eight at 1T and seven at 2T. Two-thread match strength
-and Raspberry Pi throughput remain unmeasured.
+All primary confirmations used 10+0.1 on disjoint development
+families. For sequential lanes, the interval at stop is descriptive.
+The preregistered sequential boundary decides promotion. These
+incremental estimates have different controls and opening blocks.
+The direct transfer results measure the combined engine separately.
+See the [experiment register](EXPERIMENTS.md#s4-h1--confirm-quiet-cutoff-history-at-higher-power).
 
-The wrapper fixture calls the pinned production `create_engine` and
-`play_move` paths with synthetic games and a local submission stub.
-It exercises standard/960, first-move handling, actual ponderhit and miss,
-transport failure, reconnection and shutdown. Configuration and dependency
-pins are in [UCI](UCI.md#session-3-analysis-and-wrapper-tests).
+The quiescence optimization reduced fixed-depth search wall time by
+10.5% and the 300k-node test by 7.3% on the S3 profile while preserving
+per-position search output. The final selected build and its
+pre-optimization parent have the same cold signature, including
+2,041,748 completed nodes. The timing measurements are throughput
+evidence for the exact-work change. Direct match results characterize
+the full selected stack.
 
-## Selection and remaining strength gate
+The ray, pin-mask, incremental-key and board-only undo experiments
+were set aside after mixed or smaller exact-work results. Aspiration
+and SEE were deferred based on the Session 3 evidence and absent a
+new powered hypothesis. King shelter remains in the local experiment
+archive. The consecutive-miss counter ends at one. Four promotions
+from five ranked trials show further opportunity, with no established
+diminishing-returns plateau.
 
-The third unsuccessful confirmation triggered the approved stopping rule.
-The selected engine source is `618291c696e5ff5aebcce30db2c8bdcabf851072`.
-Its M2 executable at `.local/session3/neutral-protocol` has SHA-256
-`26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396`.
-The main checkout's cleanly linked Release binary matched the qualified
-copy. Cold 1T search reproduces v0. The best direct timed candidate, quiet
-history, scored 56/25/39 against v0, +49.6 Elo with a paired interval of
-−2.9 to +104.4. The exit requirement for a confirmed timed gain remains open.
-Guarded reductions and the passed-pawn prototype have no match-strength
-estimate. Further strength trials require the owner's next-session decision.
-
-The portable source is `b0887fe765592f0a1880786349ac28ca24ace44b`.
-The first hosted macOS build found that its libc++ lacked `std::jthread`.
-A scoped join using `std::thread` on those libraries fixed the dependency.
-The M2 Release build from this source still matches the match binary
-byte-for-byte. The source freeze above identifies the original match build.
-
-## Selected engine comparisons
-
-| Opponent and condition | Games | W/D/L | Score | Paired 95% interval |
-| --- | ---: | ---: | ---: | --- |
-| Frozen v0, 50,000 nodes per move | 24 | 10/4/10 | 50.00% | 10.79–89.21% |
-| Frozen v0, 30+0.3 | 8 | 3/0/5 | 37.50% | 12.50–50.00% |
-| Pandafish v1.0, 5+0.05 | 32 | 19/5/8 | 67.19% | 57.81–76.56% |
-| Pandatran cp10, 5+0.05 | 32 | 9/2/21 | 31.25% | 18.75–42.19% |
-| Stockfish 19 Skill 5, 5+0.05 | 24 | 4/7/13 | 31.25% | 22.92–39.58% |
-| Arasan 26.1 Elo 2050, 5+0.05 | 24 | 18/3/3 | 81.25% | 70.83–91.67% |
-
-At fixed nodes all 12 families split the points evenly. All 2,274
-requests carried the cap. The distribution-free interval is wide with
-12 pairs. The slower-clock check has only four pairs. The four external
-pilots used frozen development openings. Pandamizu led Pandafish and
-trailed Pandatran there. The held-out two-panda criterion remains open.
-The [Session 3 manifest](../benchmarks/session-3-manifest.json) records
-pair bins, relative Elo, within-family intervals, NPS, replay digests and
-runner paths. All 144 secondary games replayed without engine faults.
-
-## Reproduce the checkpoint
-
-From the repository root, use an empty output directory and the frozen
-wrapper checkout specified in [UCI](UCI.md#session-3-analysis-and-wrapper-tests).
+## Native correctness and protocol reproduction
 
 ```sh
-candidate="$PWD/build/pandamizu"
+out="$PWD/.local/replay-session4"
 oracle="$PWD/../lichess-bot/venv/bin/python"
-out="$PWD/.local/replay-session3"
 mkdir -p "$out"
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
-cmake --build build --parallel 2
-ctest --test-dir build --output-on-failure
-"$oracle" tests/differential.py "$candidate"
+cmake -S . -B "$out/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
+cmake --build "$out/build" --parallel 2
+candidate="$out/build/pandamizu"
+ctest --test-dir "$out/build" --output-on-failure
 "$oracle" tests/bench.py "$candidate" "$out/bench"
-cmp benchmarks/neutral-v0-signature.json "$out/bench/signature.json"
+cmp benchmarks/neutral-selected-signature.json "$out/bench/signature.json"
+"$oracle" tests/differential.py "$candidate"
 "$oracle" tests/protocol.py "$candidate" "$out/protocol"
 "$oracle" tests/wrapper.py "$candidate" .local/session3/wrapper "$out/wrapper.log"
 "$oracle" tests/clock_samples.py "$candidate" "$out/clock-sample"
@@ -117,46 +81,77 @@ for sanitizer in address,undefined thread; do
 done
 ```
 
-The native release checked 13,893 legal move sets, all 960 start divides and
-148 special divides. Standard startpos depth five and Kiwipete depth four
-returned 4,865,609 and 4,085,603. Release, ASan/UBSan and TSan passed core
-and 1,000-sequence pipe checks each. The forced knight promotion, shared
-node limits, changing Hash/Threads, legal ranked MultiPV, and retained
-ponder work at 1T and 2T are regression tests. The local python-chess game
-ended in checkmate after 23 plies. The pinned wrapper transcript is
-`.local/session3/selected-qa/wrapper.log`. The clock stress samples passed
-all 144 requests across six clocks with 20 ms simulated transport. Minimum
-observed time left was 44.7 ms. Active-search ping/stop p99 rounded to
-0.06 ms both idle and with one CPU competitor. Full-length bot games at
-those clocks and native Pi qualification remain later work.
+Release, ASan/UBSan and TSan passed core and 1,000-sequence protocol
+checks. The 32-position signature SHA-256 is
+`f8566ecd91be41c4279df743928ffb9af8f07e527b7415d9dda5aa8fecb5d5eb`.
+All 13,893 move-set and 1,108 divide checks passed. The pinned
+lichess-bot fixture passed offline. All 144 clock responses were legal
+and timely with the defined transport and contention settings. At
+32 MiB Hash, 1T/2T peak RSS was 35,635,200/36,159,488 bytes in the
+750 ms probe. [Full protocol results](UCI.md#session-4-requalification)
 
-## Resource ledger and owner decision
+## Direct transfer
 
-The match runners measured 4.7005 CPU-hours and 5.1558 wall-hours for 699
-starts. Of these, 696 games counted in the analyses. The two host sleeps
-account for the quarantined starts, including the unpaired draw. Add three
-completed local protocol games and 22 synthetic wrapper fixture starts
-(counting reconnections separately), for 724 local starts. The ledger
-reserves a further 16 starts for hosted smoke runs and reruns, charging
-740 of the approved 2,400. No final-reserve opening appeared in a match.
+| Opponent | Condition | Games | W/D/L | Score | Paired 95% interval |
+| --- | --- | ---: | ---: | ---: | --- |
+| Session 3 | 10+0.1 | 72 | 56/8/8 | 83.33% | 75.00%–90.28% |
+| Neutral v0 | 10+0.1 | 72 | 52/7/13 | 77.08% | 68.75%–84.72% |
+| Pandafish v1.0 | 10+0.1 | 120 | 100/10/10 | 87.50% | 82.50%–92.08% |
+| Pandatran cp10 | 10+0.1 | 120 | 76/15/29 | 69.58% | 62.50%–76.67% |
+| Session 3 | 30+0.3 | 24 | 21/1/2 | 89.58% | 79.17%–97.92% |
+| Pandatran cp10 | 30+0.3 | 24 | 12/6/6 | 62.50% | 54.17%–70.83% |
+| Neutral v0 | 50k nodes | 24 | 14/4/6 | 66.67% | 52.08%–81.25% |
+| Stockfish 19 Skill 5 | 5+0.05 | 48 | 16/15/17 | 48.96% | 40.62%–57.29% |
+| Arasan 26.1 Elo 2050 | 5+0.05 | 48 | 35/5/8 | 78.12% | 69.79%–86.46% |
+| Arasan 26.1 Elo 2150 | 5+0.05 | 48 | 22/7/19 | 53.12% | 40.62%–65.62% |
 
-Builds, replay and earlier probes did not all have CPU timers. Budget
-accounting charges 8 CPU-hours total, including a 3.2995-hour allowance
-above the measured runners, and 7 active host-hours for the four working
-windows, final checks and handoff. Those two charges are rounded allowances.
-Idle gaps between resumptions are excluded. The ceilings were 36 CPU-hours
-and 26 active host-hours. Two clamshell sleeps and the post-run shell error
-are documented in the [experiment register](EXPERIMENTS.md).
+The M2 games used one search thread, one game at a time, pondering
+off, matched actual clocks, and 32 MiB hash where supported.
+Clock notation is seconds plus seconds of increment. The 10+0.1
+panda matches used identical starts and both colors. At this
+profile the selected engine clears both development superiority
+thresholds, including against Pandatran. The 30+0.3 comparison
+also favors it on 12 fresh pairs, with correspondingly wider
+uncertainty. Session 6 still owns the sealed held-out qualification.
+Both controls were also beaten directly on separate opening blocks.
+Those blocks cannot compare their strength against each other.
 
-Session 3 stops at [PR #3](https://github.com/philyawj/Pandamizu/pull/3).
-The decision for the owner is whether to approve the protocol checkpoint
-with the strength exit criterion open. If authorized after merge, Session 4
-starts from the selected neutral engine. Quiet history has the strongest
-direct estimate but would need an independently budgeted confirmation.
-Guarded LMR reduced fixed-depth work and still lacks equal-time evidence.
-The sealed reserve remains available for its intended final comparison.
+The fixed-work match sent the 50,000-node cap on all 2,439
+requests. The external checks used their historical python-chess
+clock shape. Arasan Elo 2050 exceeded the calibration band, so
+the separately preregistered 2150 lane ran on fresh families.
+Both calibrated external comparisons have intervals covering
+even. Scoped peak transfer RSS was 37,175,296 bytes for Pandamizu
+and 413,581,312 for Stockfish. The HCE and external lanes stayed
+within their 64 MiB and 512 MiB envelopes.
 
-Hosted Ubuntu 24.04 and macOS 15 Release checks and both macOS sanitizer
-jobs passed on portable source `b0887fe`. The pinned wrapper ran on the
-native M2. GitHub required workflow-write scope for the optional dedicated
-wrapper job, so the checkpoint uses the existing hosted workflow. [CI run](https://github.com/philyawj/Pandamizu/actions/runs/47244785590)
+See [benchmark commands and allocation](BENCHMARKING.md#session-4-promotion-and-reserve-handling)
+and the [machine-readable evidence](../benchmarks/session-4-manifest.json).
+The latter has per-lane argv, timer, replay and artifact digests.
+Use an empty output directory to reproduce a lane. The local
+`.local/session4/transfer` directory holds the exact EPD and TSV slices.
+
+## Resource ledger and next decision
+
+The 19 lanes completed 2,438 tournament starts and all 287,148
+plies replayed legally. Zero flags, crashes, illegal moves, or
+aborted starts. The measured sample consumed 19.9486 CPU-hours
+and 20.1130 match wall-hours. Charge 21 CPU-hours and 21 active
+host-hours, including rounded allowances for builds, profiling,
+replay and handoff. Remaining approved capacity is 762 tournament
+starts, 27 CPU-hours and 11 active host-hours. The offline wrapper
+and local protocol fixtures are tracked separately from tournaments.
+The 60 original Session 6 reserve starts retain their prior hash.
+Their endpoints and four-ply families are disjoint from all S4
+schedules, including the external adjustment block.
+
+The selected engine is ready to serve as the fixed Neutral control
+in Session 5 after this PR is reviewed and merged and the owner
+explicitly starts the next context. Possible later neutral work
+includes cheaper threshold SEE for capture ordering, richer
+activity terms and a separately authorized compatible NNUE
+inference trial. The demonstrated handcrafted gains support
+keeping HCE as the reference. No NNUE training or integration
+was needed for the two-panda development result. Native Pi
+performance, real-clock soak testing, and formal held-out
+qualification remain open for Session 6.
