@@ -31,12 +31,14 @@ int unpackScore(int score, int ply) {
     return score;
 }
 
+using QuietHistory = std::array<std::array<int, 64>, 16>;
+
 struct OrderedMoves {
     MoveList list;
     std::array<int, 512> priority;
     std::size_t next = 0;
 
-    void reset(const Position& p, const MoveList& moves, Move hint = {}) {
+    void reset(const Position& p, const MoveList& moves, Move hint = {}, const QuietHistory* history = nullptr) {
         list = moves;
         next = 0;
         for (std::size_t i = 0; i < list.size; ++i) {
@@ -46,6 +48,7 @@ struct OrderedMoves {
             int order = victim != Empty
                 ? 4000 + 12 * material(victim) - material(typeOf(p.at(move.from())))/8 : 0;
             if (move.kind() == Promotion) order += 4000 + 4 * material(move.promotion());
+            if (history) order += (*history)[p.at(move.from())][move.to()];
             if (move == hint) order += 50000;
             priority[i] = order;
         }
@@ -85,6 +88,7 @@ private:
     SearchControl& control_;
     Table& table_;
     bool reference_;
+    QuietHistory history_{};
     bool aborted_ = false;
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
@@ -208,6 +212,12 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
             pv_[ply].prepend(move, pv_[ply + 1]);
             alpha = score;
         }
+        if (score >= beta && !reference_ && (move.kind() == Castle
+            || (move.kind() == Normal && !board_.at(move.to())))) {
+            int& weight = history_[board_.at(move.from())][move.to()];
+            const int bonus = std::min(256, depth * depth);
+            weight += bonus - bonus * weight / 4096;
+        }
         return score < beta;
     };
 
@@ -231,7 +241,8 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
         if (!more) break;
         if (stage == Stage::Quiet && !quietGenerated) quiet = board_.legalMoves(stage);
         auto& moves = ordered_[ply];
-        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet);
+        moves.reset(board_, stage == Stage::Tactical ? tactical : quiet, {},
+                    stage == Stage::Quiet && !reference_ ? &history_ : nullptr);
         while (Move move = moves.pick()) {
             if (move == hint) continue;
             more = play(move);

@@ -326,3 +326,49 @@ Pandatran on the development starts. All six secondary replays were clean.
 The [handoff table](HANDOFF.md#selected-engine-comparisons) gives each
 interval, and the [manifest](../benchmarks/session-3-manifest.json)
 preserves raw counts, digests and the resource ledger.
+
+## S4-H1 · confirm quiet cutoff history at higher power
+
+Preregistered before the first game on 3 December 2026. Session 4 starts
+its consecutive-miss count at zero. Reapply only the search diff from
+`f3cbccf` to merged main `1b65d59`. The identical quiet-history policy
+had two positive point estimates on independent S3 samples, including
++49.6 Elo on the 60 confirmation pairs. This trial isolates the policy
+on the qualified protocol engine and uses four times as many fresh pairs.
+The S3 screen is prior development evidence. No S3 result enters the S4
+interval. Keep its 10+0.1 primary clock and use a fixed 240 pairs. Promotion
+requires the lower two-sided stratified paired 95% bound above even, a
+point estimate of at least +10 Elo, and clean correctness and match replay.
+
+The runner is the pinned checkpoint-10 fastchess, single serial game, 1T,
+32 MiB, Ponder false, 75 ms overhead, zero grace, fresh engines and no
+adjudication. Selected S3 is the primary control. The v0 control remains
+frozen for direct transfer checks. Use the formerly conditional S3
+`rebase` and `confirm-4` through `confirm-6` blocks. Their four-ply
+families and endpoints are disjoint from each other, all used S3 blocks
+and the sealed S6 reserve. Concatenate the four TSVs in that order,
+shuffle with Python Random(2026120401), and extract the third TSV field
+as EPD. The shuffled TSV SHA-256 is
+`d91b301953ce8fe61c4c5f91d9d24afa64514606bd94ee61db5ee4c2e45a900e`.
+EPD SHA-256 is
+`07c6f611b1f4e85f3bea551141c23663f239d492a8d1930e4dc36fd5d6c1af94`.
+Each stratum has 80 pairs. This tests balanced generated development
+starts selected by v0 depth-five evaluation. Reserve `direct` and the
+three unused book screens for separate checks. The S6 reserve is
+`699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48`.
+
+Use the S3 bootstrap (20,000 within-stratum pair resamples, seed 20261202).
+A pair SD of 0.30 implies about 26 Elo half-width and 96% approximate
+power at +50 Elo, 71% at +30, 38% at +20. At the observed S3 H1 SD of
+about 0.30, a 10 Elo effect remains below practical resolution.
+At the measured 31.5 seconds/game, expect about 4.2 serial hours.
+Ceiling 8 wall-hours / 16 CPU-hours for this lane. Count every start
+and preserve the complete-pair prefix if there is a verified host sleep.
+Repeat only an affected incomplete pair with unchanged settings. Freeze
+candidate before play. AppleClang 21.0.0, Release C++20, SDK 27.0, target
+26.6. Candidate binary SHA-256
+`92d5891359384628e9c43fb365f83664564b4be2159936bf3896b9ecf4016cb0`.
+Selected control SHA-256
+`26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396`.
+Release core tests passed before play. Verify deterministic cold work and
+the protocol matrix before any promotion.
