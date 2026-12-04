@@ -83,6 +83,9 @@ public:
     bool hasLegalMove(Stage stage = Stage::All) const;
     void make(Move move, Undo& undo);
     void unmake(Move move, const Undo& undo);
+    State makeNull();
+    void unmakeNull(const State& before);
+    bool nullMaterial() const;
     void reserveSearchHistory() { history_.reserve(history_.size() + MaxPly + 1); }
 
     Color side() const { return side_; }

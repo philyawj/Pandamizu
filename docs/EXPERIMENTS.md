@@ -598,3 +598,18 @@ All 7,678 plies replayed legally and all games were fault-free.
 Candidate SHA-256
 `4ac018bf2febf3cec9a8aba41c65b42898811edcdfdcf0f6ad64da0f805cec20`.
 Advance to the independent confirmation, begun at 02:17 PST.
+
+### S4-N1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT stopped at LLR 3.03
+after 171 pairs at 10+0.1. W/D/L 158/79/105, score 57.75%,
+estimated +54.3 Elo over the validated pawn candidate. The
+descriptive interval at the stopping point was +21.4 to +88.2
+Elo. Pair bins 19/21/54/42/35. The audit replayed all 43,187 plies
+with zero engine faults. Total 11,158.06 s wall and 11,192.99 s CPU.
+PGN SHA-256
+`6b535958366870785363e5f7e0e9cc8ebf16ded2f3dbbe10fad9669533a3d1ad`.
+The consecutive-miss count remains zero. This independently
+qualifies the null-move prototype with selected LMR, history and
+pawn evaluation. The S4 king-shelter screen began at 05:23 PST
+against this same match binary.
