@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint: Session 2, Neutral v0.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 3 protocol qualified, timed strength gate open.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -27,6 +27,14 @@ Reference Kiwipete FEN is `r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K
 3. Add neutral pawn structure, mobility, phase-aware king safety/activity in isolated trials. Keep the rebuild evaluator. NNUE needs a separately approved experiment with matching format, offline rights/provenance, score parity and a realistic CPU budget. Stop tuning an unresponsive term.
 4. Complete required UCI functions and options, genuine MultiPV, Chess960 and ponder on real pipes. Qualify working optional Threads with actual cooperative work, board/TT isolation and cancellation tests before advertising; S6 requalifies scaling and contention. Exercise local wrapper at this stage, retain exact transcript.
 5. **Exit evidence.** Pass [protocol matrix](UCI.md), differential/sanitizer and forced-line suites with zero new correctness failures. Confirm a timed gain versus frozen S2 (predeclared SPRT or lower fixed-N interval above even), separate fixed-node and slower-clock checks. Report both pandas individually. If inconclusive, retain prior validated state and identify the failing gate at review.
+
+**Session 3 checkpoint, 3 December 2026.** Protocol implementation and
+local wrapper qualification reached the checkpoint. The three consecutive
+timed confirmations missed promotion. The selected engine at `618291c`
+keeps v0 search and evaluation. The confirmed-strength exit criterion
+remains open. Session 4 requires owner review, merge and explicit
+authorization in a fresh context. See the [handoff](HANDOFF.md) and
+[trial results](EXPERIMENTS.md#session-3-promotion-decision).
 
 ## 4 · Maximize neutral strength under a cap
 

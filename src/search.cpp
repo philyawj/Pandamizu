@@ -4,6 +4,8 @@
 #include <bit>
 #include <cstdlib>
 #include <new>
+#include <thread>
+#include <memory>
 
 namespace mizu {
 namespace {
@@ -67,10 +69,12 @@ public:
         board_.reserveSearchHistory();
     }
 
-    SearchResult run(const std::function<void(const Iteration&)>& report);
+    SearchResult run(const std::function<void(const Iteration&)>& report, Table* helperTable);
 
 private:
     bool enter(int ply);
+    SearchResult ranked(const MoveList& roots, const std::function<void(const Iteration&)>& report,
+                        Table* helperTable);
     int visit(int depth, int ply, int alpha, int beta);
     int quiescence(int ply, int alpha, int beta);
     bool quietClaim();
@@ -84,6 +88,7 @@ private:
     bool aborted_ = false;
     std::uint64_t nodes_ = 0;
     int seldepth_ = 0;
+    std::atomic<std::uint64_t>* remaining_ = nullptr;
     std::array<SearchLine, MaxPly> pv_{};
     // One move picker per ply, allocated once per search. Keeping these buffers
     // off the worker stack also leaves room for deep quiescence on macOS.
@@ -95,6 +100,15 @@ bool Search::enter(int ply) {
         || (!(nodes_ & 63) && control_.outOfTime(false, Clock::now()))) {
         aborted_ = true;
         return false;
+    }
+    if (remaining_) {
+        auto available = remaining_->load(std::memory_order_relaxed);
+        while (available && !remaining_->compare_exchange_weak(available, available - 1,
+                                                               std::memory_order_relaxed)) {}
+        if (!available) {
+            aborted_ = true;
+            return false;
+        }
     }
     ++nodes_;
     seldepth_ = std::max(seldepth_, ply);
@@ -231,7 +245,81 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     return best;
 }
 
-SearchResult Search::run(const std::function<void(const Iteration&)>& report) {
+// Full-window root scores can be ranked across independent workers. No worker
+// reads another worker's board, PV, history or table during a subtree search.
+SearchResult Search::ranked(const MoveList& roots, const std::function<void(const Iteration&)>& report,
+                            Table* helperTable) {
+    std::unique_ptr<Search> helper;
+    std::atomic<std::uint64_t> remaining(limits_.nodes);
+    if (helperTable && roots.size > 1) {
+        helperTable->nextGeneration();
+        helper = std::make_unique<Search>(board_, limits_, control_, *helperTable, reference_);
+        if (limits_.nodes != std::numeric_limits<std::uint64_t>::max())
+            remaining_ = helper->remaining_ = &remaining;
+    }
+    SearchResult result;
+    result.line.moves[0] = roots.moves[0];
+    result.line.length = 1;
+    std::vector<SearchLine> lines(roots.size);
+    for (int depth = 1; depth <= limits_.depth; ++depth) {
+        if (!enter(0)) break;
+        auto evaluateRoots = [&](Search& worker, std::size_t first, std::size_t stride) {
+            for (auto i = first; i < roots.size; i += stride) {
+                const Move move = roots.moves[i];
+                int score = worker.branch(move, depth - 1, 0, -Infinity, Infinity, false);
+                if (worker.aborted_) break;
+                lines[i].prepend(move, worker.pv_[1]);
+                lines[i].score = score;
+            }
+        };
+        if (helper) {
+#if defined(__cpp_lib_jthread)
+            std::jthread thread;
+#else
+            // Older Apple libc++ lacks jthread. Join before reading helper results.
+            std::thread thread;
+            struct JoinOnExit {
+                std::thread& worker;
+                ~JoinOnExit() { if (worker.joinable()) worker.join(); }
+            } joinOnExit{thread};
+#endif
+            try {
+                thread = decltype(thread)(evaluateRoots, std::ref(*helper), 1, 2);
+            } catch (const std::system_error&) {
+                // A host thread limit can force serial execution of this partition.
+                evaluateRoots(*helper, 1, 2);
+            }
+            evaluateRoots(*this, 0, 2);
+        } else {
+            evaluateRoots(*this, 0, 1);
+        }
+        result.nodes = nodes_ + (helper ? helper->nodes_ : 0);
+        if (aborted_ || (helper && helper->aborted_)) break;
+        std::stable_sort(lines.begin(), lines.end(), [](const SearchLine& a, const SearchLine& b) {
+            return a.score > b.score;
+        });
+        result.line = lines.front();
+        int count = std::min<int>(limits_.multiPV, lines.size());
+        auto elapsed = control_.elapsed();
+        int occupancy = table_.hashfull();
+        if (helper && helperTable->clusters()) {
+            auto total = table_.clusters() + helperTable->clusters();
+            occupancy = static_cast<int>((occupancy * table_.clusters()
+                + helperTable->hashfull() * helperTable->clusters()) / total);
+        }
+        for (int i = 0; i < count; ++i) {
+            auto line = lines[i];
+            if (board_.claimable()) line.score = std::max(0, line.score);
+            if (i == 0) result.line = line;
+            if (report) report({depth, std::max(seldepth_, helper ? helper->seldepth_ : 0),
+                                elapsed, result.nodes, occupancy, line, i + 1});
+        }
+        if (control_.outOfTime(true, Clock::now())) break;
+    }
+    return result;
+}
+
+SearchResult Search::run(const std::function<void(const Iteration&)>& report, Table* helperTable) {
     MoveList legal = board_.legalMoves();
     MoveList roots;
     for (Move move : legal)
@@ -247,10 +335,14 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report) {
         if (report) report({depth, seldepth_, control_.elapsed(), nodes_, table_.hashfull(), result.line});
     };
     if (!roots.size || board_.automaticDraw()) {
+        result.line.length = 0;
+        result.line.moves[0] = {};
         if (!legal.size && board_.inCheck()) result.line.score = -Mate;
         publish(0);
         return result;
     }
+
+    if (limits_.multiPV > 1 || helperTable) return ranked(roots, report, helperTable);
 
     for (int depth = 1; depth <= limits_.depth; ++depth) {
         if (!enter(0)) break;
@@ -282,19 +374,31 @@ static_assert(sizeof(Entry) == 32);
 
 bool Table::resize(unsigned mib) {
     std::size_t count = std::bit_floor(std::size_t{mib} * 1024 * 1024 / sizeof(Cluster));
-    if (count == clusters_.size()) {
+    if (count == storage_.size()) {
+        clusters_ = storage_;
         clear();
         return true;
     }
     // An empty table remains a valid search fallback if allocation fails.
-    std::vector<Cluster>().swap(clusters_);
+    clusters_ = {};
+    std::vector<Cluster>().swap(storage_);
     try {
-        clusters_.resize(count);
+        storage_.resize(count);
+        clusters_ = storage_;
     } catch (const std::bad_alloc&) {
         return false;
     }
     generation_ = 0;
     return true;
+}
+
+// The controller drains both workers and detaches helper before resizing
+// this allocation. Each worker can then mutate only its own cluster range.
+void Table::splitWith(Table& helper) {
+    const auto half = clusters_.size() / 2;
+    helper.clusters_ = clusters_.subspan(half);
+    helper.generation_ = generation_;
+    clusters_ = clusters_.first(half);
 }
 
 void Table::clear() {
@@ -398,9 +502,9 @@ void SearchLine::prepend(Move move, const SearchLine& child) {
 }
 
 SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
-                    const std::function<void(const Iteration&)>& report, bool reference) {
+                    const std::function<void(const Iteration&)>& report, bool reference, Table* helperTable) {
     table.nextGeneration();
-    return Search(std::move(root), limits, control, table, reference).run(report);
+    return Search(std::move(root), limits, control, table, reference).run(report, helperTable);
 }
 
 } // namespace mizu

@@ -72,7 +72,12 @@ private:
 
     bool chess960_ = false;
     bool debug_ = false;
-    int overhead_ = 20;
+    int overhead_ = 75;
+    int multiPV_ = 1;
+    unsigned hash_ = 32;
+    unsigned threads_ = 1;
+    Table helperTable_{0};
+    void resizeTables();
     Position board_ = *Position::fromFen(StartFen);
     Table table_;
     std::mutex output_;
@@ -128,6 +133,13 @@ void Controller::position(std::span<const std::string> tokens) {
     board_ = std::move(*candidate);
 }
 
+void Controller::resizeTables() {
+    helperTable_.resize(0);
+    if (!table_.resize(hash_))
+        std::cerr << "Pandamizu: Hash allocation failed, continuing without hash storage\n";
+    if (threads_ == 2) table_.splitWith(helperTable_);
+}
+
 void Controller::setOption(std::span<const std::string> tokens) {
     if (tokens.empty() || lower(tokens.front()) != "name") return diagnose("expected option name");
     tokens = tokens.subspan(1);
@@ -137,26 +149,33 @@ void Controller::setOption(std::span<const std::string> tokens) {
     auto n = numeric(value);
     if (name == "hash" && n && *n >= 1 && *n <= 128) {
         drain();
-        if (!table_.resize(static_cast<unsigned>(*n))) {
-            table_.resize(1);
-            std::cerr << "Pandamizu: Hash allocation failed, requested fallback of 1 MiB\n";
-        }
+        hash_ = static_cast<unsigned>(*n);
+        resizeTables();
+    } else if (name == "threads" && n && *n >= 1 && *n <= 2) {
+        drain();
+        threads_ = static_cast<unsigned>(*n);
+        resizeTables();
+    } else if (name == "multipv" && n && *n >= 1 && *n <= 32) {
+        drain();
+        multiPV_ = static_cast<int>(*n);
     } else if (name == "clear hash" && split == tokens.end()) {
         drain();
         table_.clear();
+        helperTable_.clear();
     } else if (name == "uci_chess960" && (value == "true" || value == "false")) {
         drain();
         if (chess960_ != (value == "true")) {
             chess960_ = value == "true";
             board_ = *Position::fromFen(StartFen, chess960_);
             table_.clear();
+            helperTable_.clear();
         }
     } else if (name == "move overhead" && n && *n <= 5000) {
         overhead_ = static_cast<int>(*n);
     } else if (name == "ponder" && (value == "true" || value == "false")) {
         // Pondering itself is initiated by the GUI with an explicit go ponder.
-    } else if ((name == "threads" && n && *n == 1) || (name == "style" && value == "neutral")) {
-        // Session 2 has a single advertised choice for these options.
+    } else if (name == "style" && value == "neutral") {
+        // Neutral is the only qualified style.
     } else {
         diagnose("unknown option or invalid value");
     }
@@ -173,6 +192,7 @@ void Controller::go(std::span<const std::string> tokens) {
     drain();
 
     Limits limits;
+    limits.multiPV = multiPV_;
     std::optional<std::int64_t> time, moveTime;
     std::int64_t increment = 0;
     std::int64_t movesToGo = 30;
@@ -248,7 +268,9 @@ void Controller::go(std::span<const std::string> tokens) {
             out << "info depth " << info.depth << " seldepth " << info.seldepth
                 << " time " << info.time << " nodes " << info.nodes << " nps "
                 << static_cast<std::uint64_t>(1000.0 * info.nodes / std::max<std::int64_t>(1, info.time))
-                << " hashfull " << info.hashfull << " score ";
+                << " hashfull " << info.hashfull;
+            if (limits.multiPV > 1) out << " multipv " << info.rank;
+            out << " score ";
             int score = info.line.score;
             if (std::abs(score) >= MateBand) {
                 int distance = (Mate - std::abs(score) + 1) / 2;
@@ -257,7 +279,7 @@ void Controller::go(std::span<const std::string> tokens) {
             if (info.line.length) out << " pv" << pvText(root, info.line);
             emit(id, out.str());
         };
-        auto result = search(root, limits, *control, table_, report);
+        auto result = search(root, limits, *control, table_, report, false, threads_ == 2 ? &helperTable_ : nullptr);
         control->waitForRelease();
         const auto& line = result.line;
         std::string output = "bestmove " + root.wire(line.moves[0]);
@@ -281,12 +303,13 @@ void Controller::run() {
         auto tail = std::span(tokens).subspan(1);
         if (command == "uci") {
             emit("id name Pandamizu\nid author philyawj and contributors\n"
-                 "option name Threads type spin default 1 min 1 max 1\n"
+                 "option name Threads type spin default 1 min 1 max 2\n"
+                 "option name MultiPV type spin default 1 min 1 max 32\n"
                  "option name Hash type spin default 32 min 1 max 128\n"
                  "option name Clear Hash type button\n"
                  "option name Ponder type check default false\n"
                  "option name UCI_Chess960 type check default false\n"
-                 "option name Move Overhead type spin default 20 min 0 max 5000\n"
+                 "option name Move Overhead type spin default 75 min 0 max 5000\n"
                  "option name Style type combo default Neutral var Neutral\nuciok");
         } else if (command == "isready") emit("readyok");
         else if (command == "setoption") setOption(tail);
@@ -294,6 +317,7 @@ void Controller::run() {
             drain();
             board_ = *Position::fromFen(StartFen, chess960_);
             table_.clear();
+            helperTable_.clear();
         } else if (command == "position") position(tail);
         else if (command == "go") go(tail);
         else if (command == "stop") drain();

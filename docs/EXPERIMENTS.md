@@ -112,3 +112,217 @@ confirmation. The 241 charged games include every interrupted start.
 The runners measured 0.843 CPU-hours and 0.936 wall-hours. Exact audits,
 engine and PGN identities, perft counts, and timing summaries are in the
 [Neutral v0 manifest](../benchmarks/neutral-v0-manifest.json).
+
+## S3-H1 · quiet cutoff history
+
+Against Neutral v0, give quiet moves that previously caused a beta cutoff
+priority within the quiet stage. Use a bounded piece/destination table per
+search. Expect better ordering in repeated middlegame positions. First
+require parity with shallow reference search, two equal cold signatures,
+and legal protocol output. Screen 32 fresh screen-1 pairs at 5+0.05 on
+the M2 with the S2 panda runner settings and both overheads at 75 ms.
+Advance on a positive score without faults. Confirm on the 60 S2 promotion
+pairs at 10+0.1 using the preregistered fixed-N stratified paired 95%
+interval, lower endpoint above even. Keep final families untouched.
+
+## S3-X1 · exchange ordering
+
+The original least-valuable-attacker evaluator refreshes sliding attacks
+after every capture and excludes attackers pinned to their king. It handles
+EP and promotion material explicitly. As in the Alexandria study, a losing
+capture can move behind quiet moves but remains available to search.
+The candidate also deprioritizes these captures in quiescence. Compare with
+its quiet-history parent on 32 independent screen-2 pairs at 5+0.05. Require
+positive score and zero faults to advance, then confirm on fresh families.
+The 32-position cold suite and shallow reference search are correctness
+preflights. This tests ordering only. No SEE-dependent pruning is authorized
+by an ordering win.
+
+## S3-A1 · aspiration preflight
+
+Center a 36 cp window on the last completed score from depth four. Double
+the margin on a failed bound, including mate-band failures, and search the
+whole iteration again. Only a completed exact iteration can replace the
+last PV. Use the previous search as control. First compare depth-6 node
+totals on the 32 cold positions and require score parity for this
+nonselective change. Reject on a node increase, any score discrepancy or
+loss of legal PV. Separately screen survivors on screen-3 under H1's
+equal-time conditions. Commission a timed confirmation only after a
+fault-free positive screen. Skip a timed lane for a failed preflight.
+
+H1 ran through 16 complete pairs. Game 33 overlapped M2 clamshell sleep at
+21:52:40 and another 252 s sleep at 22:09:25. Fastchess recorded the v0
+control taking 249280 ms on a move with 3189 ms left, aborted the game and
+exited. The original PGN, events and wire trace remain in .local/session3/h1.
+Count the start and the control timeout in the incident ledger. The replay
+starts at opening 17 in a new directory with both colors. No finished pair
+was discarded. Both binaries and settings are identical across lanes.
+
+A1 preflight versus X1 used 4,770,761 versus 4,961,827 nodes over 32 cold
+depth-six searches. All scores agreed. For X1 and later positive screens,
+allocate 60 fresh families per confirmation before play. Same clock and
+fixed-N criterion as H1. A failed or inconclusive component is removed
+from a promoted chain. Prototypes built atop one require fresh independent
+testing if rebased. Three consecutive unsuccessful trials end optimization.
+
+## S3-L1 · guarded late quiet reductions
+
+Reduce by one ply from the fifth legal move at non-PV scout nodes of depth
+at least three. Exclude checks, evasions, captures, promotions, castling,
+mate bands and positions with potential intended-move claims. A reduced
+alpha improvement requires full-depth verification. Development preflight
+used 2,860,396 nodes at depth six against A1's 4,770,761, with one changed
+score on 32 positions. Screen on screen-4 with the same conditions as H1
+if the preceding trials permit continuation. A1 and L1 builds and
+depth comparisons remain reproducible at their respective commits.
+
+## S3-N1 · null-move prototype
+
+Prototype a reduced null probe in scout nodes with depth ≥4, static score
+at beta or better, at least two friendly non-pawn pieces plus a pawn, no
+check, no immediate claim and a halfmove clock below 80. Suppress further
+null probes until return. Verify deep fail-highs on the actual board. The
+test saves/restores the entire state, severs repetition across the synthetic
+pass and expires EP. Pawn-only and minor-piece zugzwangs are ineligible.
+Reserve screen-5 against the corresponding LMR parent after earlier gates.
+
+## S3-P1 · passed pawns in the endgame
+
+Trial a tapered bonus for a frontmost pawn that has no opposing pawn ahead
+on its file or either adjacent file. The existing PSQT rewards advancement
+for all pawns. This term measures only the additional value of a clear
+corridor and reaches full weight only at zero phase. Cache the signed
+score on pawn changes and check it against FEN rebuilds, including EP and
+promotions. Screen on screen-6 versus its search-identical HCE parent if
+the plateau rule permits. Keep the original evaluator for frozen controls.
+
+The fixed-node secondary uses the first 12 pilot families with both colors,
+50,000 nodes and a generous 300+5 clock to keep time nonbinding. The slower
+secondary uses four reversed-color pilot pairs at 30+0.3. These repeated
+development starts measure transfer and are reported separately. The two
+panda comparisons repeat the 16 paired Session 2 development starts at
+5+0.05 to enable direct comparison of conditions. None of these secondary
+lanes establishes held-out superiority. Run these on the strongest eligible
+candidate after the primary trials close.
+
+The completed H1 development screen scored 31/10/23 (W/D/L), 56.25%,
+95% paired interval 46.09–65.63%, bins 4/1/15/7/5. The 64 replayed
+games contained 6,990 legal plies and zero faults. The extra sleep-aborted
+start is accounted separately above. Its positive screen enabled the
+predeclared promotion run. X1's control is c1fdec2 with MultiPV=1 and
+Threads=1, SHA-256 22a2f3cc2e190c36868d7666f3fff40c8d80d77019ef52dd5031b23fa09652aa.
+Its complete cold signature matched f3cbccf. Using the immediate source
+parent isolates SEE from the optional analysis machinery.
+
+### Mechanism checks on the prototype stack
+
+Apple Clang source-coverage counters on the 32 cold depth-six positions
+recorded 192 completed iterations, 16 aspiration retries, about 64,600
+captures deferred behind quiets and 71,200 quiet cutoff history updates.
+About 31,600 reduced scouts ran; 589 raised alpha and required full-depth
+verification. There were about 1,490 null probes. At depth six none needed
+the deep verification branch. Two separate 4M-node probes (startpos and
+Kiwipete, depth capped at ten) reached completed depths nine and eight,
+triggering 55 deep verifications. These instrumented runs diagnose activation;
+equal-time matches use the clean, frozen Release binaries. The local
+profiles and annotated counts are in .local/session3/profile.
+
+**H1 confirmation inconclusive.** The 60 fresh pairs at 10+0.1 finished
+56/25/39, 57.08%, +49.6 Elo (paired 95% −2.9 to +104.4), bins
+4/11/22/10/13, 13,964 legal plies, zero faults. The interval includes
+even. Retain v0 as validated strength control. The runner completed all
+120 games before its shell reported an error because the script file
+changed during execution. Independently replaying the PGN recovered the
+missing audit. Later secondary jobs use immutable local script copies.
+
+**2T allocation correction.** The first 32 MiB split used replacement
+allocations when switching from 1T to 2T. On the M2 the v0-search protocol
+build peaked at 35,667,968 bytes for 1T and 69,861,376 for 2T. Dividing
+one backing array into disjoint cluster ranges reduced the respective
+peaks to 35,684,352 and 36,241,408 bytes. On a one-second start-position
+request the workers used 0.93 and 1.83 CPU seconds, respectively, reaching
+depths 8 and 7. This shows actual parallel work and the cost of independent
+full-window roots on this input. Single-thread cold signatures were
+identical before and after the change.
+
+For the selected candidate also repeat the 12-pair S2 external checks against
+Stockfish 19 Skill 5 and Arasan v26.1 Elo 2050, on the S2 anchor schedule.
+Both binary identities and Arasan assets were verified before promotion.
+These use the external runner's separate clocks and 512 MiB RSS envelope.
+
+X1 screened 25/18/21, 53.125%, bins 0/11/11/5/5, on screen-2. The
+positive fault-free screen opened the 60-pair fixed-N confirm-2 lane.
+
+### Conditional promotion schedule locked before X1 confirmation
+
+If all first three trials miss their criteria, stop and qualify the
+protocol-only build with v0 search. Otherwise compose only positively
+confirmed X1/A1 changes onto v0 plus the qualified protocol work. Compare
+that rebased build directly against frozen v0 on 60 fresh pairs. Require
+the same lower paired 95% limit above even at 10+0.1. On a miss retain the
+last directly qualified build. Count each unsuccessful trial, including a
+failed rebase, toward the existing consecutive-failure limit. If the limit
+permits, screen L1, N1 and P1 individually on screen-4 through screen-6
+against the current validated parent. Confirm positive screens on distinct
+60-family blocks. For a final stack that changed after the direct comparison,
+repeat a direct fixed-N comparison against frozen v0 on a new block. Retain
+the strongest directly qualified build if that final check misses.
+
+After the book allocations, only 110 unused four-ply families remained,
+109 outside e4/d4. Conditional additional blocks therefore use original
+eight-ply development lines. Seed 6120304 generates legal pawn and minor
+piece development, captures and castles. Exclude four-ply families and
+endpoints in the entire original book and the archived Pandafish PGNs,
+deduplicate all new families and endpoints, and keep only positions that
+v0 scores within 85 cp at cold depth five. Each block has 20 e4, 20 d4 and
+20 c4/Nf3 starts and is shuffled before play. This selection conditions
+the population on v0's shallow evaluation. Results are specific to that
+population. Local generator fresh.py, input lines, filter scores, EPDs and
+ancestry TSVs are stored in .local/session3. The final S6 reserve stays
+untouched. The five blocks were generated before reading X1 confirmation.
+
+**X1 confirmation inconclusive.** The independent 120 games finished
+48/32/40 for exchange ordering, 53.33%, +23.2 Elo (paired 95% −26.1 to
++76.5), bins 7/9/22/13/9. All 15,167 plies replayed legally. The second
+consecutive trial missed the promotion gate.
+
+**A1 screen and interrupted confirmation.** The 64-game screen against
+X1 finished 26/18/20, 54.69%, +32.7 Elo (paired 95% −10.9 to +77.2),
+bins 0/4/20/6/2, 7,332 legal plies. During confirmation, game 32 overlapped
+the host's 235-second clamshell sleep at 09:16:23 PST on December 3.
+Fastchess charged the aspiration candidate 234674 ms on a legal move with
+6066 ms remaining. The wire log, timeout and original 31-game PGN are
+preserved. Retain the first 15 complete pairs. Re-run both sides of family
+16 and the remaining families on unchanged binaries/settings; count the
+original unpaired draw and the aborted timeout as starts.
+
+### Session 3 promotion decision
+
+The recovered A1 confirmation finished 43/30/47 (W/D/L), 48.33%,
+−11.6 Elo (paired 95% −46.6 to +20.3), bins 4/6/42/6/2. The audit
+replayed all 15,551 legal plies across the 60 scheduled pairs with zero
+engine faults. Three successive confirmations missed the decision threshold.
+The optimization loop closed at that point. The first three trials together
+used 555 starts for 552 scored games, including the quarantined results.
+
+| Isolated change | Screen W/D/L (64) | Confirmation W/D/L (120) | Score, paired 95% | Relative Elo, paired 95% |
+| --- | ---: | ---: | --- | --- |
+| Quiet cutoff history vs frozen v0 | 31/10/23 | 56/25/39 | 57.08% [49.58%, 64.58%] | +49.6 [−2.9, +104.4] |
+| SEE ordering vs history with protocol changes | 25/18/21 | 48/32/40 | 53.33% [46.25%, 60.83%] | +23.2 [−26.1, +76.5] |
+| Aspiration windows vs SEE | 26/18/20 | 43/30/47 | 48.33% [43.33%, 52.92%] | −11.6 [−46.6, +20.3] |
+
+Each row used its own independent confirmation. The relative estimates
+refer to different controls. The selected engine source is `618291c`;
+it retains v0 search and evaluation with the Session 3 protocol improvements.
+LMR, null move and passed pawns remain preflight-only prototypes. Their
+mechanism measurements are available above for review. They received zero
+promotion games. Continuation history, killers, futility and further
+positional terms did not reach a trial before the stopping rule.
+
+The selected build completed 24 fixed-node and eight slower-clock games
+against v0, 32 games against each panda, and 24 games against each frozen
+external anchor. It scored 67.19% against Pandafish and 31.25% against
+Pandatran on the development starts. All six secondary replays were clean.
+The [handoff table](HANDOFF.md#selected-engine-comparisons) gives each
+interval, and the [manifest](../benchmarks/session-3-manifest.json)
+preserves raw counts, digests and the resource ledger.

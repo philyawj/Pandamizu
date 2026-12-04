@@ -31,16 +31,21 @@ struct Entry {
 class Table {
 public:
     explicit Table(unsigned mib = 32) { resize(mib); }
+    Table(const Table&) = delete;
+    Table& operator=(const Table&) = delete;
     bool resize(unsigned mib);
+    void splitWith(Table& helper);
     void clear();
     void nextGeneration();
     Entry probe(const State& state) const;
     void store(const State& state, Move move, int depth, int score, Bound bound);
     int hashfull() const;
+    std::size_t clusters() const { return clusters_.size(); }
 
 private:
     using Cluster = std::array<Entry, 4>;
-    std::vector<Cluster> clusters_;
+    std::vector<Cluster> storage_;
+    std::span<Cluster> clusters_;
     std::uint16_t generation_ = 0;
 };
 
@@ -53,6 +58,7 @@ struct Limits {
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::int64_t softMs = UnlimitedMs;
     std::int64_t hardMs = UnlimitedMs;
+    int multiPV = 1;
     bool ponder = false;
     bool infinite = false;
     bool restricted = false;
@@ -95,6 +101,7 @@ struct Iteration {
     std::uint64_t nodes;
     int hashfull;
     SearchLine line;
+    int rank = 1;
 };
 
 struct SearchResult {
@@ -104,6 +111,7 @@ struct SearchResult {
 
 // Disabling PVS and TT provides a full-window alpha-beta test reference.
 SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
-                    const std::function<void(const Iteration&)>& report = {}, bool reference = false);
+                    const std::function<void(const Iteration&)>& report = {}, bool reference = false,
+                    Table* helperTable = nullptr);
 
 } // namespace mizu

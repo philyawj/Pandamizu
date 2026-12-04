@@ -47,6 +47,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--exclude-epd", nargs="+", type=Path, required=True)
     parser.add_argument("--exclude-pgn", nargs="+", type=Path, required=True)
+    parser.add_argument("--session3", action="store_true", help="also allocate fresh trial families")
     args = parser.parse_args()
 
     if sha256(args.archive.read_bytes()).hexdigest() != BOOK_SHA:
@@ -78,6 +79,11 @@ def main():
     seen_fen = excluded_fen.copy()
     seen_family = excluded_family.copy()
     groups = {"pilot": (6, 6, 4), "promotion-reserve": (20, 20, 20), "final-reserve": (20, 20, 20)}
+    if args.session3:
+        for trial in range(1, 7):
+            groups[f"screen-{trial}"] = (10, 10, 12)
+        groups["confirm-2"] = (18, 18, 24)
+        groups["confirm-3"] = (18, 11, 31)
     args.out.mkdir(parents=True, exist_ok=True)
     for lane, counts in groups.items():
         target = dict(zip(("e2e4", "d2d4", "other"), counts))

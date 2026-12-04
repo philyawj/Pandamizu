@@ -23,11 +23,11 @@ INC = 0.05
 CANDIDATE = "Pandamizu"
 
 
-def play(board, candidate_color, candidate, opponent, label, options, round_no):
+def play(board, candidate_color, candidate, opponent, label, options, round_no, event):
     game = chess.pgn.Game()
     game.setup(board)
     names = {candidate_color: CANDIDATE, not candidate_color: label}
-    game.headers.update(Event="Pandamizu Session 2 anchor pilot",
+    game.headers.update(Event=event,
                         White=names[chess.WHITE], Black=names[chess.BLACK],
                         Round=str(round_no), TimeControl="5+0.05")
     node = game
@@ -83,6 +83,7 @@ def main():
     parser.add_argument("openings", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--label", required=True)
+    parser.add_argument("--event", default="Pandamizu Session 2 anchor pilot")
     parser.add_argument("--skill", type=int)
     parser.add_argument("--option", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args()
@@ -107,7 +108,7 @@ def main():
         for index, epd in enumerate(rows):
             for color in (chess.WHITE, chess.BLACK):
                 game, seconds = play(chess.Board(epd + " 0 1"), color, args.candidate,
-                                     args.anchor, args.label, options, index + 1)
+                                     args.anchor, args.label, options, index + 1, args.event)
                 pgn.write(str(game) + "\n\n")
                 pgn.flush()
                 result = game.headers["Result"]

@@ -35,7 +35,7 @@ Test a hit trace with timestamped info before and after, an internal test observ
 
 The published Lichess guidance calls for serial API requests and a full minute of backoff after HTTP 429. Bot participation in an arena depends on the organizer enabling bots. These belong in deployment/client qualification. Engine integration uses offline fixtures throughout development. [Lichess API guidance](https://lichess.org/page/api-tips) · [Arena creation schema](https://github.com/lichess-org/api/blob/87b513327cf4b21bfd20fec6060e47f0914495f3/doc/specs/tags/arenatournaments/api-tournament.yaml) · [Fair-play rules](https://lichess.org/page/fair-play)
 
-Upstream wrapper 2026.11.22.1 differs from the available sibling checkout (2026.11.12.1). Pin the former in an isolated test directory with a compatible chess 1.11.x package (start with 1.11.2), lock exact dependency versions, then test the owner's deployed pin when known. python-chess manages Ponder, MultiPV, UCI_Variant and UCI_Chess960. A matching board alone is insufficient for a ponderhit; game identity, history and options matter. The wrapper disables pondering after the first move. Exercise hit/miss after that boundary. [Wrapper implementation](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/lib/engine_wrapper.py) · [python-chess protocol](https://github.com/niklasf/python-chess/blob/cc98e47c7f803d555528a2669e718ef38c16c07b/chess/engine.py)
+Upstream wrapper 2026.11.22.1 differs from the available sibling checkout (2026.11.12.1). Pin the former in an isolated test directory with a compatible chess 1.11.x package (start with 1.11.2), lock exact dependency versions, then test the owner's deployed pin when known. python-chess manages Ponder, MultiPV, UCI_Variant and UCI_Chess960. A matching board alone is insufficient for a ponderhit; game identity, history and options matter. The wrapper gives the bot's first move a fixed 10-second limit and suppresses pondering on that reply. Subsequent clocked moves honor the client's ponder setting. [Wrapper implementation](https://github.com/lichess-bot-devs/lichess-bot/blob/a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd/lib/engine_wrapper.py) · [python-chess protocol](https://github.com/niklasf/python-chess/blob/cc98e47c7f803d555528a2669e718ef38c16c07b/chess/engine.py)
 
 Token-free fragment to merge with the chosen wrapper's defaults for local testing. Owner sets challenge acceptance and production latency allowance.
 
@@ -48,7 +48,7 @@ engine:
   uci_options:
     Threads: 1
     Hash: 32
-    Move Overhead: 20
+    Move Overhead: 75
     Style: Neutral
 fake_think_time: false
 move_overhead: 2000
@@ -84,6 +84,61 @@ when a deeper iteration is interrupted. At a claimable position the displayed
 PV ends at the claim boundary for referee compatibility. Search still compares
 continuations with exercising the claim.
 
-Genuine MultiPV, helper threads, the full pinned-wrapper fixture, and larger
-protocol/time-control qualification remain on the Session 3 and 6 roadmap.
+Session 3 added genuine MultiPV, helper threads and the pinned-wrapper
+fixture described below. Sustained real-clock qualification belongs to Session 6.
 Use `tests/protocol.py` for the current raw UCI and python-chess entry points.
+
+## Session 3 analysis and wrapper tests
+
+Threads accepts 1 or 2 and MultiPV accepts 1–32. Both default to 1. With
+two workers, the allocated table splits into two equal, disjoint cluster
+ranges. The helper gets half the clusters even at Hash=1. Rank numbers start at 1 and the legal restricted
+root count caps the number of lines. The default Move Overhead is 75 ms,
+the fault-free Session 2 panda profile. Clients can override it. The wrapper also applies its separate transport reserve. A finished automatic draw emits bestmove 0000.
+Protocol continues to accept explicit go ponder with either thread count.
+
+Run tests/wrapper.py with the engine, an isolated public wrapper checkout
+at a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd and an output log path.
+The test constructs Configuration and Game objects, reconstructs each
+position through setup_board, and calls create_engine and play_move with
+a local move-submission stub. It covers the first-move clock exception,
+ponder hits and misses, process reuse across variants, a lost submission,
+process cleanup and reconnection. Fixture dependencies on this M2 were
+Python 3.12.4, chess 1.11.2, PyYAML 6.0.3, requests 2.34.2, backoff 2.2.1
+and rich 15.0.0. The engine has no Python runtime dependency.
+
+On the M2, the v0-search protocol build analyzed eight mixed standard/960
+positions at depth five and MultiPV=4. After warmup, five alternating
+timing batches took a median 1.688 s with one thread and 1.010 s with two
+threads (1.67× speedup). All four ranked scores agreed in every position
+and all PVs replayed legally. The two workers searched 10,589,071 nodes
+per batch versus 10,412,747 with one. An independent single-PV probe found
+less depth with the split-root implementation, so this analysis speedup
+has no implied match Elo. Two-thread idle and parked-ponder samples used
+0.0069 s and 0.0049 s of total process CPU over ten seconds, including setup.
+
+For the M2 clock stress sample run the following after timed matches have
+finished. Each of the six project clocks is sampled with 75, 150 and 500 ms
+left on the moving side, at both colors, on normal go and on a live ponderhit.
+The referee charges 10 ms before sending and 10 ms after receiving. Repeat
+with one runnable CPU competitor and measure 200 active-search pings and
+stops per condition. The output directory contains the timestamps and each
+request's observed wall time. Full games at these clocks belong to S6.
+
+```sh
+"$ORACLE" tests/clock_samples.py "$CANDIDATE" "$OUT/clock-sample"
+```
+
+Run the pinned wrapper fixture directly on a checkout with Python 3.12:
+
+```sh
+git clone https://github.com/lichess-bot-devs/lichess-bot .local/wrapper
+git -C .local/wrapper checkout --detach a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd
+.local/venv/bin/python -m pip install -r tests/wrapper-requirements.txt
+.local/venv/bin/python tests/wrapper.py build/pandamizu .local/wrapper .local/wrapper.log
+```
+
+The actual move and reconnect tests run offline. The proposed dedicated
+CI job is preserved in commit `f256438`. The repository credential lacked
+GitHub workflow-write scope, so the checkpoint uses the existing hosted
+jobs and qualifies the wrapper locally.

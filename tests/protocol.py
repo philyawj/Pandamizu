@@ -79,7 +79,7 @@ class Pipe:
 
 def replay_pv(board, line):
     assert re.match(r"info depth \d+ seldepth \d+ time \d+ nodes \d+ nps \d+ "
-                    r"hashfull \d+ score (cp|mate) -?\d+( pv |$)", line), line
+                    r"hashfull \d+(?: multipv \d+)? score (cp|mate) -?\d+( pv |$)", line), line
     if " pv " in line:
         child = board.copy(stack=False)
         for move in line.split(" pv ", 1)[1].split():
@@ -96,6 +96,23 @@ def exercises(engine, trace, repetitions):
     try:
         p.send("  uci  \r")
         p.recv("uciok")
+        # A depleted moving side must use its own clock, even with a large
+        # opponent clock/increment and a conflicting, longer movetime.
+        for board, position, clocks in (
+            (normal, "startpos", "wtime 75 btime 90000 winc 9000"),
+            (chess.Board(chess.STARTING_FEN.replace(" w ", " b ")),
+             "fen " + chess.STARTING_FEN.replace(" w ", " b "), "wtime 90000 btime 75 binc 9000"),
+        ):
+            p.send("position " + position)
+            started = p.send("go " + clocks + " movetime 90000 movestogo 1")
+            assert p.finish(board, clock_from=started) < .1
+        p.send("position fen 8/8/8/2k5/8/3K4/8/8 w - - 0 1")
+        p.send("go ponder depth 1")
+        p.recv("info depth 0 ")
+        p.send("isready")
+        p.recv("readyok")
+        p.send("stop")
+        p.finish(normal, "0000")
         p.send("debug on")
         p.send("setoption name hASh value 128")
         p.send("isready")
@@ -215,6 +232,66 @@ def exercises(engine, trace, repetitions):
                 p.send("ucinewgame")
                 p.finish(normal, "e2e4")
             p.send("stop")
+        p.send("go ponder depth 1 searchmoves g1f3")
+        p.recv("info ", normal)
+        p.send("stop")
+        p.finish(normal, "g1f3")
+        # Compare full-window candidates with three independent restricted searches.
+        p.send("setoption name MultiPV value 32")
+        roots = ["g1f3", "e2e4", "d2d4"]
+        for threads in (1, 2):
+            p.send(f"setoption name Threads value {threads}")
+            expected = {}
+            for move in roots:
+                p.send(f"go depth 3 searchmoves {move}")
+                _, line = p.recv("info depth 3 ", normal)
+                expected[move] = int(line.split("score cp ")[1].split()[0])
+                p.finish(normal, move)
+            p.send("go ponder depth 3 searchmoves " + " ".join(roots))
+            ordered = []
+            for rank in range(1, 4):
+                _, line = p.recv("info depth 3 ", normal)
+                assert f" multipv {rank} " in line
+                move = line.split(" pv ")[1].split()[0]
+                assert move not in ordered
+                assert expected[move] == int(line.split("score cp ")[1].split()[0])
+                ordered.append(move)
+            assert [expected[m] for m in ordered] == sorted(expected.values(), reverse=True)
+            p.send("ponderhit")
+            p.finish(normal, ordered[0])
+            for cap in (1, 7, 1234, 11111):
+                p.send(f"go nodes {cap}")
+                while True:
+                    _, line = p.lines.get(timeout=4)
+                    if line.startswith("bestmove "):
+                        normal.parse_uci(line.split()[1])
+                        break
+                    replay_pv(normal, line)
+                    assert int(line.split(" nodes ")[1].split()[0]) <= cap
+        p.send("setoption name Clear Hash")
+        p.send("go ponder wtime 9000 btime 9000 depth 12")
+        _, before = p.recv("info depth 2 ", normal)
+        hit = p.send("ponderhit")
+        _, after = p.recv("info depth 4 ", normal)
+        assert int(after.split(" nodes ")[1].split()[0]) > int(before.split(" nodes ")[1].split()[0])
+        assert p.finish(normal, clock_from=hit) < 1.1
+        p.send("setoption name UCI_Chess960 value true")
+        p.send("position fen " + variant.fen(shredder=True))
+        p.send("go ponder depth 3 searchmoves f1g1 f1e1")
+        ranks = [p.recv("info depth 3 ", variant)[1] for _ in range(2)]
+        assert {row.split(" pv ")[1].split()[0] for row in ranks} == {"f1e1", "f1g1"}
+        p.send("stop")
+        p.finish(variant, ranks[0].split(" pv ")[1].split()[0])
+        p.send("setoption name UCI_Chess960 value false")
+        p.send("position startpos")
+        p.send("go infinite")
+        p.recv("info depth 2 ", normal)
+        p.send("setoption name Hash value 3")
+        p.finish(normal)
+        p.send("go infinite")
+        p.recv("info depth 2 ", normal)
+        p.send("setoption name Threads value 1")
+        p.finish(normal)
         p.send("go ponder depth 1 searchmoves g1f3")
         p.recv("info ", normal)
         p.send("quit")

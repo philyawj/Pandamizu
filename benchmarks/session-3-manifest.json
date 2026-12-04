@@ -1,0 +1,1103 @@
+{
+  "host": "Mac14,2 Apple M2 arm64, macOS 26.6.2, AppleClang 21.0.0, CMake 3.30.2",
+  "build": "Release -O3 -DNDEBUG -std=c++20, deployment target 26.6",
+  "frozen_v0": {
+    "path": ".local/session2/pandamizu-neutral-v0-stack-safe",
+    "sha256": "58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41",
+    "source_commit": "60db7c72ab0b7e6e4fbed488d9d8309493f47d92"
+  },
+  "v0_signature": {
+    "path": ".local/session3/v0/signature.json",
+    "sha256": "8e4ad5978a87740264a6a8570781832c9b98cedae3819a47daaadcd3f28bda52"
+  },
+  "candidates": {
+    "history": {
+      "path": ".local/session3/history",
+      "sha256": "495d15470bb79e782546ffc4619c97724584fb4dbb27529c252ebe5f02699fe5",
+      "commit": "f3cbccf3fed4ba157b347f5686d44122bce324a6"
+    },
+    "ordering-control": {
+      "path": ".local/session3/ordering-control",
+      "sha256": "22a2f3cc2e190c36868d7666f3fff40c8d80d77019ef52dd5031b23fa09652aa",
+      "commit": "c1fdec2b38e2ccee9a9c5f0e3f01a0d43007eb40"
+    },
+    "see": {
+      "path": ".local/session3/see",
+      "sha256": "29acb92de8df65946afcb431deb612574e8c5df7664ba688b33e589333fbcd42",
+      "commit": "faeca7ec3372ab1db54c768d29e964374c4c816a"
+    },
+    "asp": {
+      "path": ".local/session3/asp",
+      "sha256": "4ef11d0e886371a7bf88d7c483333b8f4ec842b02c8ebddc5e316c600da17532",
+      "commit": "864d7c034c46cba0ad31d549037765e7d750197c"
+    },
+    "lmr": {
+      "path": ".local/session3/lmr",
+      "sha256": "9607d2335ac023884b842c39ac3c19247574a209c3a4e9584c435bec4ca205ab",
+      "commit": "366f3fb22eccd0fd44795902b7924ecf7646e60d"
+    },
+    "null": {
+      "path": ".local/session3/null",
+      "sha256": "e4a1ea7c54111477692d241337d9d9d6a4c99fd53f38d16592fb1200ff6ee0fb",
+      "commit": "26deaa02ba12af11bc57ae5bfa52b00783ef7147"
+    },
+    "passers": {
+      "path": ".local/session3/passers",
+      "sha256": "15896f9b14f87979f22468b22ccc7645549cfe10710e825c6c30828d266ebfee",
+      "commit": "49ec3e4a3b5930045b8f6f29bc34fac84b377865"
+    }
+  },
+  "inputs": {
+    "anchors.epd": "d2dee6330d46dea96028eb3b8759d47b1fe3e3bc80c040fa265177421ffa0f1e",
+    "confirm-2.epd": "8b8dc9eb7156e31b0940946e3e602690ed66133a21c3ec323e5774ba48ec01a5",
+    "confirm-3-recovery.epd": "4f316486a399a794c137b8a3085e20a7eab83393eb935e032c74b0029cf00a64",
+    "confirm-3.epd": "2b0f8c33457daee7856456254c7a3c2e981f7026c480c9ea654aeb3526f2f13a",
+    "final-reserve.epd": "699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48",
+    "pilot.epd": "789d1a4713b23e1d6e27187dff206dc61d4be321ff96037d11a22a3bb51bf7a0",
+    "promotion-reserve.epd": "49b84bb9f2e34d09b7417ee9dbccc4726baa9b28afee75972f692e8b45dee52a",
+    "screen-1.epd": "7a5669f8902fd64526708bc839f6b992ad3ae62747579a9933e4cb8093244a65",
+    "screen-2.epd": "eabb2ca2fd9ebedf09e43909ef6d61dbc2b0de3db62ed342e3d4c6dfbca935f1",
+    "screen-3.epd": "073ad46a506db8a0655e06feea1417140a8fbc92cd000ea28021d47ccc2d7e73",
+    "screen-4.epd": "ce6656d01001294aeb40cb2685bfb5a4a1e951a7ee9f1bcf56318f5fc33fa0f4",
+    "screen-5.epd": "14667970b996444cacaac5aad67e303913690d8331595f2625dd38c5f209427b",
+    "screen-6.epd": "1a94f589db2cdeb33fd22949d0b0abc82f3efd094603cbe04906979b22585b73"
+  },
+  "conditional_generated_inputs": {
+    "confirm-4.epd": "098fd2119ce3bbfd2367fd823fc312f50fce431557d8b1dedd6d5ba8c6972f84",
+    "confirm-5.epd": "abf94feff50c4ef4de12cf5db7daeb2817ff76b0aed18bdb9984f3a8e4ed32a4",
+    "confirm-6.epd": "10b1237acbd592f02beda43bc6217156ce1efd71e398bc7744ae3821e8bbc8c6",
+    "direct.epd": "5d0cf48b14e9de34f1a67a2b332da9cac5cdef40fb88a3d66a7b9b817eae536f",
+    "rebase.epd": "cc95174d25942471279430be34f2c43f98da09717df05db6729502b4f40985a6"
+  },
+  "pins": {
+    "wrapper": "a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd",
+    "fastchess": "3088af5fd26bcf2c1e470351a4e5a39f38464662c50ab5d17af73a22d3caa9c9",
+    "chess": "1.11.2"
+  },
+  "plan": "Serial paired matches, 32-pair screens and fresh fixed-size confirmations. Promotion requires a positive lower paired limit. Keep the final reserve sealed.",
+  "primary_screen_conditions": "5+0.05, zero grace, one game, one thread, 32 MiB, 75 ms overhead, reversed colors, no ponder, fresh processes, no score adjudication",
+  "primary_confirm_conditions": "10+0.1, same options, fixed 60 pairs, predeclared stratified paired 95% lower bound above 0.5",
+  "bootstrapping": "20,000 within-stratum resamples of whole pairs, seed 20261202; Hoeffding fallback for degenerate bootstrap",
+  "h1_recovered_screen": {
+    "pgn": {
+      "path": ".local/session3/h1-combined.pgn",
+      "sha256": "67280c927198b5d8db462e834c1e5b2147688e49d0cb51321e535f9bce094dd3"
+    },
+    "audit": {
+      "games": 64,
+      "plies": 6990,
+      "wdl": [
+        31,
+        10,
+        23
+      ],
+      "penta": [
+        4,
+        1,
+        15,
+        7,
+        5
+      ],
+      "raw_score": 0.5625,
+      "elo_estimate": 43.7,
+      "score_ci95": [
+        0.4609375,
+        0.65625
+      ],
+      "elo_ci95": [
+        -27.2,
+        112.3
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 7,
+        "Control": 7
+      },
+      "p50_game_s": 15.0,
+      "p90_game_s": 18
+    }
+  },
+  "lanes": {
+    "confirmation-2": {
+      "starts": 120,
+      "completed": 120,
+      "aborted": 0,
+      "seed": 6467228544094305624,
+      "seconds": {
+        "real": 3924.72,
+        "user": 3824.19,
+        "sys": 101.84
+      },
+      "artifacts": {
+        "wire.log": "1d86e30977853fe488575c858ab0a9d185c03a4104ee983c65a69022f721b285",
+        "stdout.txt": "6561515a6fb1988d45acc12404f984528c98abf755445cfcf3f913505fd73419",
+        "audit.json": "9f0b403c1040ee207c0b026fb7c8536cb8085254cb283e06b59116123e0e822b",
+        "games.pgn": "b72816869f91f515e9220ee605b7825bb668f66c03ce83b9adc5688db9d27a14",
+        "time.txt": "63aeb8be5919ce05f3a4e54c99943cafbfb147436a06e01c856c80c066f0f331",
+        "argv.txt": "fdb6ae0f25a415307d0240519287a37ca667445927a5e1b6fb4915bbcef91acc",
+        "events.jsonl": "3bca96b331d6e4048abf2e5e588b06ae1eac62ae7af2cbdabdeb80ded036ca60",
+        "run.json": "bdb13108ee89011edf70d0361a35cd6e3c515f141950e8b9032ed5291d89d016"
+      },
+      "audit": {
+        "games": 120,
+        "plies": 15167,
+        "wdl": [
+          48,
+          32,
+          40
+        ],
+        "penta": [
+          7,
+          9,
+          22,
+          13,
+          9
+        ],
+        "raw_score": 0.5333333333333333,
+        "elo_estimate": 23.2,
+        "score_ci95": [
+          0.4625,
+          0.6083333333333333
+        ],
+        "elo_ci95": [
+          -26.1,
+          76.5
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8.0
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 41
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 611031,
+          "nps": 6448239,
+          "depth": 8,
+          "time_ms": 122
+        },
+        "Control": {
+          "nodes": 636272.5,
+          "nps": 7019584.5,
+          "depth": 8.0,
+          "time_ms": 121.0
+        }
+      }
+    },
+    "confirmation-3": {
+      "starts": 32,
+      "completed": 31,
+      "aborted": 1,
+      "seed": 584384087848322181,
+      "seconds": {
+        "real": 1303.65,
+        "user": 1041.1,
+        "sys": 28.46
+      },
+      "artifacts": {
+        "wire.log": "c71fec54da336a44bf1e5c880ea6ad4b0666df4298e779abce6398446f6dda30",
+        "stdout.txt": "5ba8049315cbb7395bae95c1f6de3c02114756afcda307d804f306cbb771e91b",
+        "audit.json": "304a8a8d13be04de8b1a9b62da693a14987b784ee28aa6eb5371a84c71d6ce72",
+        "games.pgn": "4bd57fb5964d457b16138c1957c25cc0ec0c5d1c72fc4b3a9ceb0824d77865f6",
+        "time.txt": "2b6e8399f462dcbe4ce5561a89066d880cb0344be6791db99c3777b30f1a4117",
+        "argv.txt": "a5c965f3035a0b7840241269b6fd7c12bdc8cc910b951f03c6e6cfda68c12909",
+        "events.jsonl": "841bfcd436ef81d99b576c019d9ea6ff9457254c8c044d8fafc455c4b0a682c3",
+        "run.json": "d82262d0aaaea14c892e4453aeab5d66b1bcd7e8a0abda0bebb1b3492ffb4ee9"
+      },
+      "audit": {
+        "games": 120,
+        "plies": 15551,
+        "wdl": [
+          43,
+          30,
+          47
+        ],
+        "penta": [
+          4,
+          6,
+          42,
+          6,
+          2
+        ],
+        "raw_score": 0.48333333333333334,
+        "elo_estimate": -11.6,
+        "score_ci95": [
+          0.43333333333333335,
+          0.5291666666666667
+        ],
+        "elo_ci95": [
+          -46.6,
+          20.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 8
+        },
+        "p50_game_s": 32.0,
+        "p90_game_s": 39
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 547813,
+          "nps": 6443598,
+          "depth": 8,
+          "time_ms": 108
+        },
+        "Control": {
+          "nodes": 513199.0,
+          "nps": 6416670.0,
+          "depth": 8.0,
+          "time_ms": 105.0
+        }
+      }
+    },
+    "confirmation-3-recovery": {
+      "starts": 90,
+      "completed": 90,
+      "aborted": 0,
+      "seed": 3298302312142149748,
+      "seconds": {
+        "real": 2960.73,
+        "user": 2882.92,
+        "sys": 76.2
+      },
+      "artifacts": {
+        "wire.log": "c9d354f22c189a122f94444f070e3f721d05f9c45a4adba7a3fa82d946d32d56",
+        "stdout.txt": "8045cd61d676990a25073eef4659e44d8fadf1d9accce823f59b310ec82626a0",
+        "games.pgn": "b1bddeaa6b142cec7f54f5ca1da2b67331e86eeda7aee333043004fbd5ec95ac",
+        "time.txt": "c58a78e431ef04993625602e3b400a773b633bff0d87ea88ea04060418d34da1",
+        "argv.txt": "1a0fe160cc25efa12f754ce51022c2a281b3f430b1447c434eb64228d4bf2d6b",
+        "events.jsonl": "fb1fd41d0616d4e52d0b71378831c63af4338c1cc328ac2d75ab2f9700dbfe37",
+        "run.json": "91df139a3ca1f516dd71a8f80f7408f83abed1ce8943c7303c62ab1baf668dc5"
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 625610.5,
+          "nps": 6537549.0,
+          "depth": 8.0,
+          "time_ms": 120.0
+        },
+        "Control": {
+          "nodes": 612307.5,
+          "nps": 6515191.5,
+          "depth": 8.0,
+          "time_ms": 120.0
+        }
+      }
+    },
+    "h1": {
+      "starts": 33,
+      "completed": 32,
+      "aborted": 1,
+      "seed": 1738699279459412404,
+      "seconds": {
+        "real": 1755.78,
+        "user": 484.04,
+        "sys": 20.74
+      },
+      "artifacts": {
+        "wire.log": "ff04501df174a3d2b451f2405e69e43cee97c988ed669ea979e37c2f60c209b9",
+        "stdout.txt": "88d16a8fbe25548e9d4a86bc7959f07f79ac80553ea5143dc02cc605987dcc32",
+        "games.pgn": "adbafaeb7200ba1a75ed618b1de3671b01b4360b2f71fcf097ac888ae6710907",
+        "time.txt": "c9ad2b4ec58db8e732d5c10fa89ceb06704e55f105984e34fbdf6c816fbfd0ec",
+        "argv.txt": "07a234cf9fb9ad1b2a163527f8b71e11f79cb48f803c8e5ed06beaa17c9834c4",
+        "events.jsonl": "16ed3f6461e269bd9e759f71c33f7058380e3569ac385a43f83ebac77133855b",
+        "run.json": "cf3a505fc24b7f87e7394276ac1a20f22fbdffd87b756ef8e71c19f88258d010"
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 413364.0,
+          "nps": 7083817.5,
+          "depth": 7.0,
+          "time_ms": 90.0
+        },
+        "Control": {
+          "nodes": 389814,
+          "nps": 7090962,
+          "depth": 7,
+          "time_ms": 85
+        }
+      }
+    },
+    "h1-confirm": {
+      "starts": 120,
+      "completed": 120,
+      "aborted": 0,
+      "seed": 7910062411995820591,
+      "seconds": {
+        "real": 3778.12,
+        "user": 3690.47,
+        "sys": 93.08
+      },
+      "artifacts": {
+        "wire.log": "51db09b404d25a66a1ebd747246544200e6a18feeed70b46d34864fe5d00e9be",
+        "stdout.txt": "23bd1daa1d71b8e1bbf7e8fb7dd21c61238506b9aae3227efd306466904885a6",
+        "audit.json": "05359c1f70826726a22a9d19ae991ef7f3c8a88a12d7c82e0033f585ca2dc443",
+        "games.pgn": "a964ac93341092e3e28c3f851774ddacdc9c521f6159dbd474d4a236dd5f5374",
+        "time.txt": "e8ef4c40543d2725b9ebbe86de3c3853930bb21c8ae2481b47c7c334426114f8",
+        "argv.txt": "59d1e80a40d1115d265da24bfae0e4911ce15cdbf4d55c7e08f32abb14cdf0fd",
+        "events.jsonl": "a87f9b1386eb212aa25e1ac517e71f272ae81f32db22d92565c8b8f29fb2d827",
+        "run.json": "5f35ed824a999ff7ba8d491964cbe079ce132507f3c68ab17f797cc8cc974fa9"
+      },
+      "audit": {
+        "games": 120,
+        "plies": 13964,
+        "wdl": [
+          56,
+          25,
+          39
+        ],
+        "penta": [
+          4,
+          11,
+          22,
+          10,
+          13
+        ],
+        "raw_score": 0.5708333333333333,
+        "elo_estimate": 49.6,
+        "score_ci95": [
+          0.49583333333333335,
+          0.6458333333333334
+        ],
+        "elo_ci95": [
+          -2.9,
+          104.4
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8
+        },
+        "p50_game_s": 30.0,
+        "p90_game_s": 41
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 690769,
+          "nps": 7022404,
+          "depth": 8,
+          "time_ms": 138
+        },
+        "Control": {
+          "nodes": 692874,
+          "nps": 7086573,
+          "depth": 8,
+          "time_ms": 138
+        }
+      }
+    },
+    "h1-recovery": {
+      "starts": 32,
+      "completed": 32,
+      "aborted": 0,
+      "seed": 17162256841723645111,
+      "seconds": {
+        "real": 506.71,
+        "user": 485.92,
+        "sys": 20.57
+      },
+      "artifacts": {
+        "wire.log": "df13fcc7c395013c1837bb90f29752b297b0f5b5f48afe3d7e786a4e7d9dbdf7",
+        "stdout.txt": "e1fad871ad090442e97ad1a9ad24880ca9cd7f392a5b15568c8cab2323133578",
+        "games.pgn": "ea8cc1dfbe7d265d6ebe65d7b049c1b4f6eef16bf81a546078734f8057c83da7",
+        "time.txt": "84116f9db444829ab9adf8c59fa9f0a180bc0ab34f2cfd6dd2a3e94ef74e864a",
+        "argv.txt": "3e3dad09d44a0d9c19b71795853eb16b1993ba9fc9ad461ed1f10ff4d6fff25f",
+        "events.jsonl": "8c362038627496744ec89fcef3b0e426ce1ab1035942a589935fbf717fc56070",
+        "run.json": "8bff32e508f383b41eefd4e62f1d6cf937f8820d2f1c5963a035e88238f2b86a"
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 430859,
+          "nps": 7175600,
+          "depth": 7,
+          "time_ms": 85
+        },
+        "Control": {
+          "nodes": 442400.0,
+          "nps": 7233170.0,
+          "depth": 7.0,
+          "time_ms": 87.0
+        }
+      }
+    },
+    "secondary-neutral-protocol/nodes": {
+      "starts": 24,
+      "completed": 24,
+      "aborted": 0,
+      "seed": 1161630879113333937,
+      "seconds": {
+        "real": 36.33,
+        "user": 21.89,
+        "sys": 11.66
+      },
+      "artifacts": {
+        "wire.log": "d47e85092822bce0c0f71b04946fc1973b3a1e15db832be4378ee8b8f8ed0051",
+        "stdout.txt": "fac396e877026b7069847ff5127cb2793087521c5f8644a17f2e91c874b57c1c",
+        "audit.json": "4cca45c87f0e4346e51051dafe3984e8bdc1fa9957b9f6638e6e37dc74628f3a",
+        "games.pgn": "7a8502d261f9a998abcfd673e0920af102d58b865ba06a6d21581f0105b196d2",
+        "time.txt": "289a811df2db8dab561cf487abe8d2c4c83fc0ae36b608fdf37a5ac64e57cc78",
+        "argv.txt": "236df0ce3e85a14cd37e1988dbf40b5b5043cb6eb384553b632943f035018cb0",
+        "events.jsonl": "01e4cf06662b4cd5d8c88d62a46e1cef6c2c929d2df08903bafad96f723d7b86",
+        "run.json": "c1280f1b4950d958672d6cc6c236ac1303aaa8f2881acd3eaad2b912fecf4962"
+      },
+      "audit": {
+        "games": 24,
+        "plies": 2274,
+        "wdl": [
+          10,
+          4,
+          10
+        ],
+        "penta": [
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0.10794986215015728,
+          0.8920501378498427
+        ],
+        "elo_ci95": [
+          -366.9,
+          366.9
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 5,
+          "Control": 5
+        },
+        "p50_game_s": 1.0,
+        "p90_game_s": 1
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 21486,
+          "nps": 7736000,
+          "depth": 5,
+          "time_ms": 7
+        },
+        "Control": {
+          "nodes": 21486,
+          "nps": 7711000,
+          "depth": 5,
+          "time_ms": 7
+        }
+      }
+    },
+    "secondary-neutral-protocol/pandas/pandafish-v1.0": {
+      "starts": 32,
+      "completed": 32,
+      "aborted": 0,
+      "seed": 11478785739082021429,
+      "seconds": {
+        "real": 500.0,
+        "user": 454.45,
+        "sys": 19.69
+      },
+      "artifacts": {
+        "wire.log": "8f110fdc4919d700f4345cf18acebe39f2109e932a9e7648a980da053cca3d91",
+        "stdout.txt": "43bd38757a19ce7dc745c480b33368d8f70c181365858bbd248aed8fd247e32b",
+        "audit.json": "2289845b665fd743ad292771602871002cdd4af57957dca3391f1f375cf73cba",
+        "games.pgn": "e67cd29e95dda92f1bbafad4399493e6529433632c694d4ba16bad73ffdddcbd",
+        "time.txt": "ec386408119c74258daa0cbeae1dcb6c3decb02e80c449a7140b5d50a53ffc9e",
+        "argv.txt": "6b86527fd16ab9f3a15d3bdbd716f5dd1e543a12b0278d30b86737677be67841",
+        "events.jsonl": "18c94595907219fd0413c3a674e75dddabac6474ab7190a852a99d364c0fc38e",
+        "run.json": "f779c8316721dbf0dff160450b0f6fa5c46836f76c50dd759cfcb1db62466f84"
+      },
+      "audit": {
+        "games": 32,
+        "plies": 3669,
+        "wdl": [
+          19,
+          5,
+          8
+        ],
+        "penta": [
+          0,
+          2,
+          7,
+          1,
+          6
+        ],
+        "raw_score": 0.671875,
+        "elo_estimate": 124.5,
+        "score_ci95": [
+          0.578125,
+          0.765625
+        ],
+        "elo_ci95": [
+          54.7,
+          205.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7.0,
+          "pandafish-v1.0": 6
+        },
+        "p50_game_s": 14.0,
+        "p90_game_s": 19
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 377864.0,
+          "nps": 7131040.5,
+          "depth": 7.0,
+          "time_ms": 79.0
+        },
+        "pandafish-v1.0": {
+          "nodes": 179334,
+          "depth": 6,
+          "time_ms": 106
+        }
+      }
+    },
+    "secondary-neutral-protocol/pandas/pandatran-cp10": {
+      "starts": 32,
+      "completed": 32,
+      "aborted": 0,
+      "seed": 9820842693739915067,
+      "seconds": {
+        "real": 457.89,
+        "user": 413.32,
+        "sys": 24.03
+      },
+      "artifacts": {
+        "wire.log": "c77b33678fb466402f96144e626fe663f1a598c2df6b82fcd460e14f0cbc526c",
+        "stdout.txt": "5934a3e4fc121c5349c46d3480d63397d1f34e33ffa285870e3cebdbacc263b6",
+        "audit.json": "a6edb0aa7434e2eaad3f64f9f70430c92db88dada7b6762204bde24a253872ab",
+        "games.pgn": "6ba49fdcd6e51524981a1b5c5e4bd1b29620b384c61740d6f2ee90d2d457473a",
+        "time.txt": "511b0f5113c2ff648e310fdee71114480b9ea590b059ce0dbbae1a28b59a6be9",
+        "argv.txt": "78d2cada79004011680f48f1c047273562af5885e7ba093a634512405e236e75",
+        "events.jsonl": "3000355006b921bc843081d8d859eaecb83a2e057a6ea510857933774591bdde",
+        "run.json": "a927bec2145bcb0c2be7539ba85cda2e0bb4660d5c828aa65717d4f363c8f5eb"
+      },
+      "audit": {
+        "games": 32,
+        "plies": 3511,
+        "wdl": [
+          9,
+          2,
+          21
+        ],
+        "penta": [
+          6,
+          1,
+          8,
+          1,
+          0
+        ],
+        "raw_score": 0.3125,
+        "elo_estimate": -137.0,
+        "score_ci95": [
+          0.1875,
+          0.421875
+        ],
+        "elo_ci95": [
+          -254.7,
+          -54.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7.0,
+          "pandatran-cp10": 6
+        },
+        "p50_game_s": 13.0,
+        "p90_game_s": 16
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 383095.0,
+          "nps": 7155521.0,
+          "depth": 7.0,
+          "time_ms": 85.0
+        },
+        "pandatran-cp10": {
+          "nodes": 114364,
+          "depth": 6,
+          "time_ms": 87
+        }
+      }
+    },
+    "secondary-neutral-protocol/slow": {
+      "starts": 8,
+      "completed": 8,
+      "aborted": 0,
+      "seed": 14186524932938676831,
+      "seconds": {
+        "real": 712.66,
+        "user": 702.43,
+        "sys": 7.16
+      },
+      "artifacts": {
+        "wire.log": "17c71e804c98e099c4d4ba914cc5a5fe4981f1c63fadf70acb41dc3bd86e3f48",
+        "stdout.txt": "ccfbff94a3da01f99b351bf149769e0419b5e41ae514baea96ce33b945052686",
+        "audit.json": "0086d7c0a16231b2f7051cd77b9d0b486df6d54407b2bb5fad00a25a8b867b5d",
+        "games.pgn": "22d11fbfc70b7b79571105bad687cb2a6f0ece557db5fd21486c6e0f1ebabe92",
+        "time.txt": "956376c62cff999fb9de500b0571a9666981eb0f26b8bf9cc2be3433bf0c3955",
+        "argv.txt": "1d9f5b6dea4ee6bdb5226f400d3025d503fa43457162675f7d6c7df69db2707a",
+        "events.jsonl": "94959babf0378f310927d7c921e74722210b2e04eafad4a4d0c1b020794f9cb0",
+        "run.json": "a73e91bbf3c935954d1a66319342194fb0ca2e74769bcfa7c3aaf9a91b5c1ce4"
+      },
+      "audit": {
+        "games": 8,
+        "plies": 817,
+        "wdl": [
+          3,
+          0,
+          5
+        ],
+        "penta": [
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        "raw_score": 0.375,
+        "elo_estimate": -88.7,
+        "score_ci95": [
+          0.125,
+          0.5
+        ],
+        "elo_ci95": [
+          -338.0,
+          0.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 8
+        },
+        "p50_game_s": 84.5,
+        "p90_game_s": 101
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 2629104.5,
+          "nps": 6899777.0,
+          "depth": 8.0,
+          "time_ms": 625.5
+        },
+        "Control": {
+          "nodes": 2688276,
+          "nps": 6854107,
+          "depth": 8,
+          "time_ms": 591
+        }
+      }
+    },
+    "trial-2": {
+      "starts": 64,
+      "completed": 64,
+      "aborted": 0,
+      "seed": 15850907828542702545,
+      "seconds": {
+        "real": 998.65,
+        "user": 955.22,
+        "sys": 43.61
+      },
+      "artifacts": {
+        "wire.log": "cf23340a3c069d0aa2531af75d4da1b44b5848912212d4dc819f5ebeccbb4a6a",
+        "stdout.txt": "be7e3ec28123f19c9db7978a0fa869540c9c18f812e2865a114dfbd05e87ff26",
+        "audit.json": "55c7b4699d66128b50b2bf6a1053955be68a8b44a943464a5da6e187022a7983",
+        "games.pgn": "398688a026db9e0e8ae0b933553303bbf47026df7aae6844e207a37e8c976ff5",
+        "time.txt": "c287564d085e02b0df6799747fcff686bd40e1eb6e9bdf411cab182c5672fc84",
+        "argv.txt": "269c3c0643ea04370d3a1ae40dc53e15792b81493a7918edbf0ba33efb704182",
+        "events.jsonl": "1d1a5876ff0bbee956d6d632db077c3fb69a922a08d53270291a8f6fba158f8a",
+        "run.json": "0d5b1f6ae61b841fe547a999ff487a23c3c946d9a4d3aac483e440a30f2ecbb4"
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7025,
+        "wdl": [
+          25,
+          18,
+          21
+        ],
+        "penta": [
+          0,
+          11,
+          11,
+          5,
+          5
+        ],
+        "raw_score": 0.53125,
+        "elo_estimate": 21.7,
+        "score_ci95": [
+          0.4453125,
+          0.625
+        ],
+        "elo_ci95": [
+          -38.2,
+          88.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7,
+          "Control": 7.0
+        },
+        "p50_game_s": 15.0,
+        "p90_game_s": 18
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 390296,
+          "nps": 6520540,
+          "depth": 7,
+          "time_ms": 81
+        },
+        "Control": {
+          "nodes": 413049.0,
+          "nps": 7158157.5,
+          "depth": 7.0,
+          "time_ms": 79.0
+        }
+      }
+    },
+    "trial-3": {
+      "starts": 64,
+      "completed": 64,
+      "aborted": 0,
+      "seed": 6089019954891569437,
+      "seconds": {
+        "real": 1033.1,
+        "user": 991.19,
+        "sys": 42.56
+      },
+      "artifacts": {
+        "wire.log": "af109a3d4a1d30ed74a4192dbe247f27e46045e7bdb39ca41deb8b150ed6ce09",
+        "stdout.txt": "736be37f82f2fb951eba926c1ee0402b3656c7127df281695a0a24f0f698d57b",
+        "audit.json": "da10e4a992664e8ee98e64cdee087a92d58fcfedda4f49a6e6c4a9f9b137412a",
+        "games.pgn": "850d0a3eadc6d21d96b5b7699235b8d4082d5788c67b1734cef601ba3289ab8a",
+        "time.txt": "28a0d51a193aa2884be11c16b3245af79b03247380f537b91c7ae738ce8dce50",
+        "argv.txt": "0c33bf2add74f39e1ab85cd0ca99134e86c35a471d36252100ba2075cf94de11",
+        "events.jsonl": "ceaf68a1ad109db1c069e3e580da8620ae2a7631f979cd092df825946b86a658",
+        "run.json": "31cc10a734394faacc23e6884c6263870e122cebf2b75ab5c34db2e7516cf252"
+      },
+      "audit": {
+        "games": 64,
+        "plies": 7332,
+        "wdl": [
+          26,
+          18,
+          20
+        ],
+        "penta": [
+          0,
+          4,
+          20,
+          6,
+          2
+        ],
+        "raw_score": 0.546875,
+        "elo_estimate": 32.7,
+        "score_ci95": [
+          0.484375,
+          0.609375
+        ],
+        "elo_ci95": [
+          -10.9,
+          77.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7.0,
+          "Control": 7.0
+        },
+        "p50_game_s": 15.0,
+        "p90_game_s": 19
+      },
+      "move_telemetry_medians_per_physical_run": {
+        "Pandamizu": {
+          "nodes": 373361.0,
+          "nps": 6547703.5,
+          "depth": 7.0,
+          "time_ms": 84.0
+        },
+        "Control": {
+          "nodes": 376782.0,
+          "nps": 6558568.0,
+          "depth": 7.0,
+          "time_ms": 82.0
+        }
+      }
+    },
+    "secondary-neutral-protocol/Arasan-26.1-elo2050": {
+      "starts": 24,
+      "audit": {
+        "games": 24,
+        "plies": 1530,
+        "wdl": [
+          18,
+          3,
+          3
+        ],
+        "penta": [
+          0,
+          0,
+          3,
+          3,
+          6
+        ],
+        "raw_score": 0.8125,
+        "elo_estimate": 254.7,
+        "score_ci95": [
+          0.7083333333333334,
+          0.9166666666666666
+        ],
+        "elo_ci95": [
+          154.1,
+          416.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7,
+          "Arasan-26.1-elo2050": 7
+        }
+      },
+      "timings": {
+        "wdl": {
+          "W": 18,
+          "D": 3,
+          "L": 3
+        },
+        "wall_seconds": 247.46893420862034,
+        "cpu_seconds": 147.233806,
+        "max_child_rss_native_units": 68599808,
+        "p50_game_s": 9.72784339566715,
+        "p90_game_s": 13.859017833136022
+      },
+      "pgn": {
+        "path": ".local/session3/secondary-neutral-protocol/Arasan-26.1-elo2050/games.pgn",
+        "sha256": "1ad629314b5ae81507ea7c75119162d87b8aec840b4b528261860b57ebeee311"
+      },
+      "config": {
+        "path": ".local/session3/secondary-neutral-protocol/Arasan-26.1-elo2050/config.json",
+        "sha256": "9c4c4e62ad99c87be60c4e577b6aa68572af7ba7009c364558a5001db093ac44"
+      }
+    },
+    "secondary-neutral-protocol/Stockfish-19-skill5": {
+      "starts": 24,
+      "audit": {
+        "games": 24,
+        "plies": 2614,
+        "wdl": [
+          4,
+          7,
+          13
+        ],
+        "penta": [
+          2,
+          6,
+          3,
+          1,
+          0
+        ],
+        "raw_score": 0.3125,
+        "elo_estimate": -137.0,
+        "score_ci95": [
+          0.22916666666666666,
+          0.3958333333333333
+        ],
+        "elo_ci95": [
+          -210.7,
+          -73.5
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 7,
+          "Stockfish-19-skill5": 12
+        }
+      },
+      "timings": {
+        "wdl": {
+          "L": 13,
+          "D": 7,
+          "W": 4
+        },
+        "wall_seconds": 345.028163457755,
+        "cpu_seconds": 337.677607,
+        "max_child_rss_native_units": 413712384,
+        "p50_game_s": 13.379411520436406,
+        "p90_game_s": 20.131663999985904
+      },
+      "pgn": {
+        "path": ".local/session3/secondary-neutral-protocol/Stockfish-19-skill5/games.pgn",
+        "sha256": "734fc388ed8780f00755154b6b62c9fa954ebe95409b52dbcf398ac56bfbd724"
+      },
+      "config": {
+        "path": ".local/session3/secondary-neutral-protocol/Stockfish-19-skill5/config.json",
+        "sha256": "f932654e86609ceb26345418f4b909766c8f0155adb7897ca8a0f1b2dd674c61"
+      }
+    }
+  },
+  "recovered_pgns": {
+    "h1-combined.pgn": {
+      "path": ".local/session3/h1-combined.pgn",
+      "sha256": "67280c927198b5d8db462e834c1e5b2147688e49d0cb51321e535f9bce094dd3"
+    },
+    "aspiration-combined.pgn": {
+      "path": ".local/session3/aspiration-combined.pgn",
+      "sha256": "109dab56f689a50a4ea63eaf881f49d669d373ea20d43a9dae4b4d83e8519fd0"
+    }
+  },
+  "match_ledger": {
+    "starts": 699,
+    "measured_cpu_h": 4.7005,
+    "measured_wall_h": 5.1558,
+    "completed_local_games": [
+      ".local/session3/neutral-qa/protocol-release/local.pgn",
+      ".local/session3/passers-protocol/local.pgn",
+      ".local/session3/selected-qa/protocol-release/local.pgn"
+    ],
+    "wrapper_fixtures": {
+      ".local/session3/neutral-protocol-wrapper.log": 4,
+      ".local/session3/neutral-qa/wrapper.log": 4,
+      ".local/session3/qualified-wrapper.log": 4,
+      ".local/session3/selected-qa/wrapper.log": 4,
+      ".local/session3/test-wrapper-2.log": 4,
+      ".local/session3/wrapper.log": 2
+    },
+    "charged_local_starts": 724,
+    "ceiling_games": 2400,
+    "ceiling_cpu_h": 36,
+    "ceiling_active_host_h": 26,
+    "analyzed_match_games": 696,
+    "hosted_smoke_start_allowance": 16,
+    "charged_starts_including_allowance": 740,
+    "cpu_hours_charged_including_unmetered_allowance": 8,
+    "active_host_hours_charged_rounded": 7,
+    "accounting": "Measured CPU and wall refer to local match runners. Rounded budget charges include build, replay, clock tests, CI and finalization. Active host time omits gaps between resumptions."
+  },
+  "opponent_sha256": {
+    "pandafish-v1.0": "085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3",
+    "pandatran-cp10": "d43220c05a75e8ff7a9968446efc4bd41a5a4355801d0fbcc5cad09b721d219b",
+    "sacrifice-0.2.0": "5c2c63f19ff6f8be65aaa127a7cbe884f6cb52d7c4daee6967b1da7a7f8fa0e5",
+    "sacrifice-Tal.pgn": "da7d473f53ac933c3a14ca4aff872bc50fe64385234f3635094cc500c0b0ad59",
+    "stockfish-19": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+    "arasan-26.1-dmg": "a35de22c6653e5ba94cae7c54111ccabaf654cf80a2babff4ab870844c228189",
+    "arasanx-64-neon": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+    "arasanv8-20261005.nnue": "1f98bc6c1ac615646d66d409e138225c56765ad0c1065f1ce20a22a56c631927",
+    "arasan.rc": "a53d28442b62766e1b33744869a7a203ce1a8ba1583750de8b6ceb42b29341f1"
+  },
+  "selected": {
+    "binary": {
+      "path": ".local/session3/neutral-protocol",
+      "sha256": "26515a99c2d7100ae7309e12661dbed121b3fece112c50bb43885047a0655396"
+    },
+    "signature": {
+      "path": ".local/session3/selected-qa/bench/signature.json",
+      "sha256": "8e4ad5978a87740264a6a8570781832c9b98cedae3819a47daaadcd3f28bda52"
+    },
+    "source_commit": "b0887fe765592f0a1880786349ac28ca24ace44b",
+    "first_three_decision": {
+      "consecutive_unsuccessful": 3
+    },
+    "options": {
+      "Threads": 1,
+      "MultiPV": 1,
+      "Hash": 32,
+      "Ponder": false,
+      "Move Overhead": 75,
+      "Style": "Neutral"
+    },
+    "original_match_source": "618291c696e5ff5aebcce30db2c8bdcabf851072"
+  },
+  "qualification": {
+    "release_sanitizers": {
+      "path": ".local/session3/selected-qa.log",
+      "sha256": "fe918b2d810dca4b9711d232314d85f18d17114a568aaa69e55b27b66f21c664"
+    },
+    "wrapper_transcript": {
+      "path": ".local/session3/selected-qa/wrapper.log",
+      "sha256": "6d4a1f0b4c8f9cf7a4cb7b2e9530eaa0ab23bd358371161918c2ece14095f6b2"
+    },
+    "clock_samples": {
+      "path": ".local/session3/clock-sample/samples.json",
+      "sha256": "895fc449e0b6fe78cc44261faf1a9494c5e5737285357769c6d6edb798f98062"
+    },
+    "clock_run": {
+      "path": ".local/session3/clock-sample.log",
+      "sha256": "8f590d51e9670cfc0d73ac908adc7e4a3d5fad4dc6607534341a9a72ca78a5aa"
+    },
+    "local_game": {
+      "path": ".local/session3/selected-qa/protocol-release/local.pgn",
+      "sha256": "b33af3525712ca1ae3440e0f017c7342142a2ed38074fcf665f66278708e26f6"
+    },
+    "multipv_speed": {
+      "path": ".local/session3/multipv-speed.json",
+      "sha256": "1e526baa69dbeb54fd6b48237a3708ae0229a1eaedc0e29b9b23c6ce29e08b9d"
+    },
+    "protocol_memory": {
+      "path": ".local/session3/neutral-protocol-tt-rss.jsonl",
+      "sha256": "b1d02e833a52fc6aa13dea2fe85474e332012a127e87199df402da68583e9c7b"
+    },
+    "idle_parked_cpu": {
+      "path": ".local/session3/park-results.jsonl",
+      "sha256": "07eff3dc448f67a4654d1ecff0f49ce3501e9f22bcf4d8f2c1078263a940b741"
+    },
+    "node_budget_verification": {
+      "node_limit": 50000,
+      "requests": 2274,
+      "recorded_legal_moves": 2274
+    },
+    "clock_summary": [
+      {
+        "sample": "idle",
+        "pings": 200,
+        "stops": 200,
+        "ping_p99_ms": 0.06045820191502571,
+        "ping_max_ms": 0.08479133248329163,
+        "stop_p99_ms": 0.06087496876716614,
+        "stop_max_ms": 0.06683263927698135,
+        "clock_requests": 72,
+        "min_residual_ms": 44.7
+      },
+      {
+        "sample": "loaded",
+        "pings": 200,
+        "stops": 200,
+        "ping_p99_ms": 0.05570799112319946,
+        "ping_max_ms": 0.06291689351201057,
+        "stop_p99_ms": 0.05850009620189667,
+        "stop_max_ms": 0.08108280599117279,
+        "clock_requests": 72,
+        "min_residual_ms": 44.81
+      }
+    ]
+  },
+  "recovery": {
+    "h1": "32 completed opening games in h1, game 33 sleep-aborted, remaining 32 games in h1-recovery. h1_recovered_screen audits the combined PGN.",
+    "confirmation-3": "Original first 30 games retained. Game 31 unpaired draw quarantined with game 32 sleep abort. 90 games in confirmation-3-recovery complete the 120-game combined PGN. Audit under confirmation-3 is for the combination.",
+    "h1-confirm": "All 120 games completed before a shell error. The saved PGN passed the independent replay and coverage audit."
+  },
+  "host_sample": [
+    "Thu Dec  3 21:03:15 UTC 2026",
+    "Now drawing from 'AC Power'",
+    " -InternalBattery-0 (id=22151267)\t60%; discharging; 2:00 remaining present: true",
+    "Error:Failed to get thermal warning level with error code 0xe00002bc",
+    "Error: Failed to get performance warning level with error code 0xe00002bc",
+    "Error: No CPU power status with error code 0xe00002bc"
+  ],
+  "final_reserve_match_starts": 0
+}

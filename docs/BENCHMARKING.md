@@ -144,3 +144,50 @@ and `--option UCI_Elo=2050`. Stockfish Skill 5's original calibration
 used the immediately preceding search-equivalent build. Its result stands
 as calibration under the Session 2 game ceiling. See the
 [frozen identities and results](../benchmarks/neutral-v0-manifest.json).
+
+## Session 3 reproduction
+
+Use the Session 2 opening command with the same book and exclusions, an
+empty output directory and --session3. This reproduces the original pilot
+and reserves first, then allocates additional disjoint four-ply families
+for the new screens and confirmations. The final reserve stays sealed.
+The local directory .local/session3 contains binaries, PGNs, wire logs,
+runner argv, per-lane time output and audited replay summaries. A screen is
+run with the following argument order. Use the correct frozen paths and a
+new output directory for every lane.
+
+```sh
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+  "$EPD" 5+0.05 32 "$OUT"
+"$ORACLE" tools/audit_matches.py "$OUT/games.pgn" "$EPD"
+```
+
+For the 60-pair fixed-N confirmation pass 10+0.1 and 60. On macOS the
+runner may be wrapped in caffeinate -i for the duration of a lane. Closing
+the lid can still suspend the machine. Preserve runner events and reconcile
+the wall-clock gap against the host sleep log before replaying an affected
+pair. Count every start, including infrastructure losses, in the ledger.
+
+For the selected build, replay the fixed-node and slower-clock transfer
+lanes with the first 12 and 4 pilot families, respectively. These development
+families also appear in the historical panda pilots. Set `FAMILIES` to the
+generated Session 3 schedule directory and `OUT` to an empty directory.
+The TSV preserves the strata used by the paired interval calculation.
+
+```sh
+for suffix in epd tsv; do
+    head -n 12 "$FAMILIES/pilot.$suffix" > "$OUT/nodes.$suffix"
+    head -n 4 "$FAMILIES/pilot.$suffix" > "$OUT/slow.$suffix"
+done
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+    "$OUT/nodes.epd" 300+5 12 "$OUT/fixed" 50000
+sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$CONTROL" \
+    "$OUT/slow.epd" 30+0.3 4 "$OUT/slower"
+"$ORACLE" tools/audit_matches.py "$OUT/fixed/games.pgn" "$OUT/nodes.epd"
+"$ORACLE" tools/audit_matches.py "$OUT/slower/games.pgn" "$OUT/slow.epd"
+```
+
+Use the same candidate with the Session 2 panda and anchor commands above.
+The Stockfish skill selector is stochastic. The local wire traces retain
+individual decisions. Run the synthetic wrapper fixture, full protocol
+suite and CPU-contention samples separately from these timed matches.
