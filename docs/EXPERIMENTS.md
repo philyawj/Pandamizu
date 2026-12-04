@@ -586,3 +586,15 @@ point was +33.1 to +111.3 Elo. Pair bins 12/9/47/24/29. All
 `25a48829bb562acdf8b96309effbbda8fb449f8566ce894a7e6247971e12c3cf`.
 The consecutive-miss count remains zero. N1 began at 01:59 PST on
 the same accepted pawn candidate.
+
+### S4-N1 screen disposition
+
+On the accepted history/LMR/pawn parent, guarded null reduced sampled
+depth-six work from 2,933,808 to 2,842,153 nodes (3.1%), with scores equal
+on all 32 positions. The smaller gain than on S3 illustrates
+interaction with the selected search. The screen scored 29/16/19
+over 32 book pairs, 57.81% with paired 95% interval 49.22–66.41%.
+All 7,678 plies replayed legally and all games were fault-free.
+Candidate SHA-256
+`4ac018bf2febf3cec9a8aba41c65b42898811edcdfdcf0f6ad64da0f805cec20`.
+Advance to the independent confirmation, begun at 02:17 PST.
