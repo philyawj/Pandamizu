@@ -113,3 +113,16 @@ mechanism measurements remain in the [experiment register](EXPERIMENTS.md#sessio
 The default 32 MiB TT is one allocation split into disjoint ranges when a
 second worker is requested; switching thread count at the same hash size
 clears and repartitions the existing allocation.
+
+## Session 4 exact-work quiescence path
+
+Quiescence uses its generated tactical list as proof that a legal move
+exists on the continuation path. If the list is empty and the king is
+safe, an early quiet probe distinguishes a live position from stalemate.
+In check the generated list includes every evasion. Stand-pat and maximum
+ply exits still require a legal-move probe. Automatic draws can return
+without generation when the king is safe, and require mate precedence
+when checked. This changes no move list, ordering, evaluation, repetition
+rule or search window. The 32-position fixed-depth and fixed-node
+comparisons preserve visited work and PV. A restricted depth-one fixture
+forces stalemate and mate to occur specifically inside quiescence.

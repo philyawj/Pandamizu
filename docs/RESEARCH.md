@@ -105,3 +105,76 @@ The neutral evaluation trial used passed pawns. The Arasan weight footprint,
 format parity work and the Willow training-data scale still require a
 separate NNUE decision. No network or engine source was imported into the
 playing binary.
+
+## Session 4 strength diagnosis
+
+The S3 experiments asked different questions against different controls.
+Quiet history had the largest direct estimate and an independent positive
+screen. Its 60-pair interval just crossed zero. With pair SD near 0.30,
++50 Elo has about 46% two-sided power at 60 pairs and 96% at 240.
+The new fixed-size test uses the protocol-qualified parent and independent
+starts at the same clock. A cold depth-six rebase visited 5,085,822
+instead of 5,960,534 nodes (14.7% less) with all scores equal. The
+ordering signal comes from quiet cutoffs over one search. It has neither
+a negative history update nor context beyond piece and destination.
+
+SEE ordering's positive estimate came against the history build.
+Pandamizu's prototype simulates legal recaptures and computes negative
+exchange information for ordering, including at qsearch. Extra work per
+node can erode the benefit of a smaller tree, and the effect can depend
+on quiet ordering. Alexandria stages deferred captures behind quiets
+and uses a cheaper threshold query to decide whether a move belongs in
+that stage. Those differences motivate measuring exchange activation and
+cost on a validated search before reconsidering it. Aspiration had 16
+retries over 192 instrumented iterations and a negative 10+0.1
+confirmation point estimate. The fixed-depth reduction in work had
+limited value under a clock when a failed iteration had to widen.
+[Alexandria move picker](https://github.com/PGG106/Alexandria/blob/1c48e415cf55ab6a7579ae323ec800da28a0b044/src/movepicker.cpp)
+
+The standalone S3 LMR rebase removes 33.0% of depth-six work. With
+history, the incremental saving is 37.5%. The strongest observed
+mechanism does not need SEE or aspiration. The early move ordering
+assumption still needs a timed test. Arasan uses depth, move index,
+history, and PV context when choosing a reduction. Stockfish gives
+quiet histories signed feedback and couples reductions to several
+search signals. Pandatran's one-ply guarded LMR saved work but posted
+only a 55% score across five internal pairs. Its first null probe
+increased work. These are reasons to measure simple guarded reductions
+and null separately on a known parent before adopting broader tuning.
+[Arasan search](https://github.com/jdart1/arasan-chess/blob/11b467f245dd9f00db2c476b780ed6269335b6b5/src/search.cpp) · [Stockfish search](https://github.com/official-stockfish/Stockfish/blob/96b1f64ec4b4bf725e6e5443fe99d14bac003f81/src/search.cpp) · [Pandatran development trace](https://github.com/philyawj/Pandatran/blob/9e7c4e976be2e3f3ba96eb03fcf416cc13f181b1/benchmarks/README.md)
+
+The selected S3 engine reported median depth seven versus Pandatran's
+six in their development pilot, yet scored 31.25%. Different engines'
+reported depth has different meaning under selective search. To locate
+testable failures, inspect each of the 21 losses through ply 71 with
+the frozen full-skill Stockfish 19 artifact. Compare unrestricted against
+forced actual move at 20,000 nodes. Take the first decision whose
+unrestricted score is at least −125 cp and drops at least 100 cp on the
+forced move at both 20,000 and 100,000 nodes. All 21 supplied a case.
+Re-search those positions with S3 at 3M nodes. One selected a move
+within 70 cp of the anchor's best and improved over the original choice
+by more than 40 cp. Twenty did not meet that diagnostic threshold.
+Boards, choices, scores and filters are in
+`.local/session4/pandatran-diagnosis.jsonl`.
+Many cases involve pawn advances in front of a king or quiet improvements
+available to the opponent. These selected losses are development probes,
+the anchor's scores are estimates, and 3M nodes often buys only one
+iteration or less. The evidence supports testing both selectivity and
+richer handcrafted evaluation. It cannot isolate an evaluator ceiling.
+
+The M2 sample attributed about half the active leaf samples to staged
+move generation and attack checks. Position make/unmake and state-key
+construction were also prominent. Static evaluation rarely appeared
+at the top of stack because its material and PSQT work is incremental.
+The strongest isolated exact-work optimization removes a redundant
+legality probe on the quiescence continuation path. The two cold timing
+profiles and their preserved work are recorded as S4-QW.
+Neither static evaluation cost nor NPS measures positional quality.
+
+NNUE remains an authorization decision. The diagnostic suggests checking
+king shelter and activity after the pawn-structure trial if the budget
+and stopping counter permit. The existing Arasan-compatible format and
+memory caveats still apply. An inference pilot would need an identified
+redistributable weight, a separately funded feature parity test and
+a fair equal-clock comparison with the best frozen HCE, including Pi RSS.
+Large original training has no measured cost or strength case here.

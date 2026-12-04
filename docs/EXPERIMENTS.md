@@ -466,3 +466,19 @@ if it advances, null-confirm.epd
 with the L1 rules. Aspiration stays out of the queue. Its smaller
 fixed-depth tree and positive initial screen did not transfer to the
 independent timed confirmation.
+
+The independent S3 null rebase used 5,362,159 versus 5,960,534 nodes
+at depth six (10.0% less), with all 32 scores equal. It restored the
+legal EP, FEN and repetition state on unmake and passed core and the
+1,000-sequence protocol test. Clear the verification search's temporary
+PV when returning to the original ply. A subordinate scout bound cannot
+supply the resumed normal search's line. The entry gate uses a fresh
+repeat of this comparison on the parent selected after P1.
+
+The pawn rebase at depth six visited 5,873,323 versus 5,960,534 nodes
+and changed 19 scores. The deterministic 100k signature was
+`83b1621c8254bfc0508acf0b3b2e1cf22328b213f4ade95ecf4586423ad993d3`.
+The mirrored score, isolated, doubled, blocked passer and native
+make/unmake tests passed. The 1,000 protocol sequences passed.
+These are implementation checks. Promotion requires the planned clocked
+comparison.
