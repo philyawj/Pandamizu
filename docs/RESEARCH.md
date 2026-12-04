@@ -178,3 +178,15 @@ memory caveats still apply. An inference pilot would need an identified
 redistributable weight, a separately funded feature parity test and
 a fair equal-clock comparison with the best frozen HCE, including Pi RSS.
 Large original training has no measured cost or strength case here.
+
+Rechecking the 21 loss positions at a 3M-engine-node budget and
+300k reference nodes per unrestricted or forced line shows a small
+mechanism shift. The S3 engine, quiet history, history plus LMR, and
+the pawn prototype on S3 chose moves within 70 reference cp of best
+on 2, 1, 5 and 4 positions, respectively. Median reference loss was
+161, 180, 155 and 155 cp. Median relative reported depth was seven
+except for LMR at eight. This selected diagnostic favors neither a
+claim of strength from history alone on Pandatran nor an evaluation
+ceiling. The independent timed comparisons decide both promotion
+and external transfer. Data are in
+`.local/session4/diagnostic-transfer.jsonl`.

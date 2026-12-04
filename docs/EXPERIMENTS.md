@@ -503,3 +503,15 @@ The full audit and referee argv, configuration and events are under
 `.local/session4/history-confirm`. The server recovered during the
 match. The same referee process completed all 480 scheduled starts.
 L1 began at 22:01 PST against the exact history match binary.
+
+### S4-L1 screen disposition
+
+The guarded LMR build on accepted history scored 36/15/13 over 32
+disjoint reversed-color book pairs at 5+0.05. Score 67.97% with paired
+95% interval 57.81–78.13%. The audit replayed 7,201 legal plies with
+zero engine faults. Candidate/control median reported depths were
+eight/seven. Its binary SHA-256 is
+`ff77c148c0be292e13ec607fe2d8db23404870e67c400ea2f8a8f912a8b8eeca`.
+Advance to the preregistered SPRT on `lmr-confirm.epd`; it began at
+22:18 PST. The screen has no promotion role in the SPRT. Keep the
+two outcomes separate.
