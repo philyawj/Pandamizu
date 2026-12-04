@@ -255,3 +255,16 @@ python-chess anchor clock. Use the first 24 of 36 slower families,
 describe distinct development match lanes. In particular, the
 against-panda comparisons do not substitute for S6's held-out test
 or its four-cell confidence requirement.
+
+The frozen Arasan Elo 2050 profile remains a transfer comparison to S3.
+If the selected S4 engine scores outside the 25–75% calibration band
+against it, run one additional descriptive 24-pair Arasan comparison at
+Elo 2150 if the original score exceeds 75%, or Elo 2000 if it falls
+below 25%. Keep both results. Other options, clock and runner stay fixed.
+Use the separate `anchor-adjust.epd` schedule with SHA-256
+`8828d1abf9ab340f9df478deba6e87c5bb8dcf777e4a302982fc86c53841308f`.
+Generate with the same archive and exclusions above, add all six S4
+schedule TSVs to the excluded families, and pass seed 2026120403 and
+`--block anchor-adjust=24` to a new output directory. Use the original
+Stockfish Skill 5 conditions for its lane. No skill value serves as an
+absolute engine rating or a promotion input.
