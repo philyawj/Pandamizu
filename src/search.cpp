@@ -153,16 +153,22 @@ int Search::branch(Move move, int depth, int ply, int alpha, int beta, bool scou
 int Search::quiescence(int ply, int alpha, int beta) {
     if (!enter(ply)) return 0;
     bool check = board_.inCheck();
-    // An early exit avoids constructing the noisy list on stand-pat cutoffs.
-    if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
-    if (board_.automaticDraw()) return 0;
+    if (board_.automaticDraw())
+        return check && !board_.hasLegalMove() ? -Mate + ply : 0;
     int best = check ? -Infinity : board_.evaluate();
     if (best < 0 && (board_.claimable() || (!check && quietClaim()))) best = 0;
-    if (ply == MaxPly - 1) return std::max(best, board_.evaluate());
-    if (best >= beta) return best;
+    // Stand pat and the ply cap can return before generating tactical moves,
+    // so they still need a legal-move probe for mate and stalemate.
+    if (ply == MaxPly - 1 || best >= beta) {
+        if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
+        return ply == MaxPly - 1 ? std::max(best, board_.evaluate()) : best;
+    }
     alpha = std::max(alpha, best);
     auto& moves = ordered_[ply];
-    moves.reset(board_, board_.legalMoves(check ? Stage::All : Stage::Tactical));
+    auto legal = board_.legalMoves(check ? Stage::All : Stage::Tactical);
+    if (!legal.size && (check || !board_.hasLegalMove(Stage::Quiet)))
+        return check ? -Mate + ply : 0;
+    moves.reset(board_, legal);
     while (Move move = moves.pick()) {
         int score = branch(move, 0, ply, alpha, beta, false);
         if (aborted_) return 0;

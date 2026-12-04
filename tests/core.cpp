@@ -89,6 +89,19 @@ int main() {
     CHECK(run(from("7k/8/5KQ1/8/8/8/8/8 w - - 149 1"), 2, table).line.score == Mate - 1);
     CHECK(run(from("7k/5Q2/6K1/8/8/8/8/8 b - - 150 1"), 2, table).line.score == 0);
     CHECK(run(from("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"), 2, table).line.score == 0);
+    // Force the terminal position to occur at a quiescence leaf.
+    for (auto fen : {"7k/8/5KQ1/8/8/8/8/8 w - - 0 1", "7k/8/5KQ1/8/8/8/8/8 w - - 149 1"}) {
+        auto board = from(fen);
+        for (auto [wire, score] : {std::pair{"g6f7", 0}, std::pair{"g6g7", Mate - 1}}) {
+            Limits leaf;
+            leaf.depth = 1;
+            leaf.restricted = true;
+            leaf.roots = {move(board, wire)};
+            SearchControl control(leaf, Clock::now());
+            auto result = search(board, leaf, control, table);
+            CHECK(result.line.score == score && result.line.moves[0] == leaf.roots.front());
+        }
+    }
     CHECK(from("7k/8/8/8/2B5/8/8/3BK3 w - - 0 1").automaticDraw());
     CHECK(!from("7k/8/8/8/8/8/8/1N1NK3 w - - 0 1").automaticDraw());
     auto winning = from("4k3/8/8/8/8/8/3Q4/4K3 w - - 0 1");
