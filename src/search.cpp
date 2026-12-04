@@ -273,9 +273,18 @@ SearchResult Search::ranked(const MoveList& roots, const std::function<void(cons
             }
         };
         if (helper) {
+#if defined(__cpp_lib_jthread)
             std::jthread thread;
+#else
+            // Older Apple libc++ lacks jthread. Join before reading helper results.
+            std::thread thread;
+            struct JoinOnExit {
+                std::thread& worker;
+                ~JoinOnExit() { if (worker.joinable()) worker.join(); }
+            } joinOnExit{thread};
+#endif
             try {
-                thread = std::jthread(evaluateRoots, std::ref(*helper), 1, 2);
+                thread = decltype(thread)(evaluateRoots, std::ref(*helper), 1, 2);
             } catch (const std::system_error&) {
                 // A host thread limit can force serial execution of this partition.
                 evaluateRoots(*helper, 1, 2);
