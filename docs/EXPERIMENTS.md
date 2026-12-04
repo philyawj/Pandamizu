@@ -573,3 +573,16 @@ and independent EPD SHA-256
 The S4 opening generator used seed 2026120404, block arguments
 shelter-screen=33 and shelter-confirm=192, and the same archive and
 exclusions as the adjustment schedule plus anchor-adjust.tsv.
+
+### S4-P1 confirmation disposition
+
+**Accepted.** The paired logistic SPRT stopped at its upper boundary
+after 121 pairs at 10+0.1. Final reported LLR 2.94 (rounded).
+W/D/L 126/39/77, score 60.12%, estimated +71.3 Elo over validated
+quiet history and LMR. The descriptive interval at the stopping
+point was +33.1 to +111.3 Elo. Pair bins 12/9/47/24/29. All
+29,546 plies replayed legally with zero engine faults. Time was
+7,782.16 s wall and 7,803.27 s CPU. PGN SHA-256
+`25a48829bb562acdf8b96309effbbda8fb449f8566ce894a7e6247971e12c3cf`.
+The consecutive-miss count remains zero. N1 began at 01:59 PST on
+the same accepted pawn candidate.

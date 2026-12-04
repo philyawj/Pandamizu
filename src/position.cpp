@@ -38,6 +38,7 @@ struct Tables {
     std::array<std::array<Bits, 64>, 16> keys{};
     std::array<std::array<Bits, 64>, 4> rights{};
     std::array<Bits, 8> ep{};
+    std::array<std::array<Bits, 64>, 2> passedMask{};
     Bits black;
     std::array<std::array<int, 64>, 16> mg{}, eg{};
     static constexpr int dx[] = {0, 1, 0, -1, 1, -1, 1, -1};
@@ -72,6 +73,9 @@ struct Tables {
                 for (int x : {-1, 1})
                     if (inside(f + x, r + advance))
                         pawns[color][sq] |= bit(8 * (r + advance) + f + x);
+                for (int y = r + advance; y >= 0 && y < 8; y += advance)
+                    for (int x = f - 1; x <= f + 1; ++x)
+                        if (inside(x, y)) passedMask[color][sq] |= bit(8 * y + x);
                 int rr = color == White ? r : 7 - r;
                 int sign = color == White ? 1 : -1;
                 int center = 14 - absInt(2 * f - 7) - absInt(2 * r - 7);
@@ -216,6 +220,7 @@ std::optional<Position> Position::fromFen(std::string_view fen, bool chess960) {
         || p.attacked(p.king(opposite(p.side_)), p.side_, p.colors_[White] | p.colors_[Black]))
         return std::nullopt;
     p.state_.key ^= p.stateKey();
+    p.updatePawnStructure();
     p.pushHistory(true);
     return p;
 }
@@ -474,6 +479,8 @@ void Position::make(Move move, Undo& undo) {
     if (typeOf(man) == King)
         state_.rooks[2 * side_] = state_.rooks[2 * side_ + 1] = NoSquare;
 
+    if (typeOf(man) == Pawn || typeOf(undo.captured) == Pawn)
+        updatePawnStructure();
     bool reset = typeOf(man) == Pawn || undo.captured;
     state_.halfmove = reset ? 0 : increment(state_.halfmove);
     if (side_ == Black) state_.fullmove = increment(state_.fullmove);
@@ -521,9 +528,41 @@ bool Position::automaticDraw() const {
     return !knights && (!(bishops & light) || !(bishops & ~light));
 }
 
+void Position::updatePawnStructure() {
+    constexpr int passedBonus[] = {0, 3, 6, 12, 22, 40, 68, 0};
+    constexpr Bits aFile = 0x0101010101010101ULL;
+    constexpr Bits hFile = aFile << 7;
+    state_.pawnMg = state_.pawnEg = 0;
+    for (Color color : {White, Black}) {
+        const Bits friendly = pieces_[piece(color, Pawn)];
+        const Bits enemy = pieces_[piece(opposite(color), Pawn)];
+        const int sign = color == White ? 1 : -1;
+        const Bits adjacent = ((friendly & ~aFile) >> 1) | ((friendly & ~hFile) << 1);
+        Bits pawns = friendly;
+        while (pawns) {
+            const int sq = pop(pawns);
+            const Bits ownFile = aFile << file(sq);
+            const Bits ahead = tables.passedMask[color][sq];
+            if (!(adjacent & ownFile)) {
+                state_.pawnMg -= sign * 12;
+                state_.pawnEg -= sign * 8;
+            }
+            if (ahead & ownFile & friendly) {
+                state_.pawnMg -= sign * 12;
+                state_.pawnEg -= sign * 16;
+            } else if (!(ahead & enemy)) {
+                const int bonus = passedBonus[color == White ? rank(sq) : 7 - rank(sq)];
+                state_.pawnMg += sign * (bonus / 4);
+                state_.pawnEg += sign * bonus;
+            }
+        }
+    }
+}
+
 int Position::evaluate() const {
     int phase = std::min(state_.phase, 24);
-    int white = (phase * state_.mg + (24 - phase) * state_.eg) / 24;
+    int white = (phase * (state_.mg + state_.pawnMg)
+        + (24 - phase) * (state_.eg + state_.pawnEg)) / 24;
     return side_ == White ? white : -white;
 }
 

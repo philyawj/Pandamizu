@@ -84,6 +84,14 @@ int main() {
     CHECK(repeat.occurrences() == 5 && repeat.automaticDraw());
     CHECK(repeat.state().context != from(repeat.fen()).state().context);
 
+    auto passer = from("7k/8/1P6/8/8/8/8/K7 w - - 0 1");
+    auto doubled = from("7k/8/1P6/8/1P6/8/8/K7 w - - 0 1");
+    auto blocked = from("7k/p7/1P6/8/8/8/8/K7 w - - 0 1");
+    auto switched = from("k7/8/8/8/8/1p6/8/7K b - - 0 1");
+    CHECK(passer.state().pawnMg == -2 && passer.state().pawnEg == 32);
+    CHECK(doubled.state().pawnMg == -26 && doubled.state().pawnEg == 8);
+    CHECK(blocked.state().pawnMg == 0 && blocked.state().pawnEg == 0);
+    CHECK(passer.evaluate() == switched.evaluate());
     Table table(1);
     CHECK(run(from("7k/6Q1/5K2/8/8/8/8/8 b - - 150 1"), 2, table).line.score == -Mate);
     CHECK(run(from("7k/8/5KQ1/8/8/8/8/8 w - - 149 1"), 2, table).line.score == Mate - 1);
