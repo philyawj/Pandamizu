@@ -613,3 +613,15 @@ The consecutive-miss count remains zero. This independently
 qualifies the null-move prototype with selected LMR, history and
 pawn evaluation. The S4 king-shelter screen began at 05:23 PST
 against this same match binary.
+
+### S4-K1 screen disposition
+
+Tapered king shelter on the four-change validated parent scored
+30/13/21, 57.03% across 64 games. The paired 95% interval was
+47.66–66.41%. Zero faults and 7,811 legal replayed plies. Both
+players' median reported depth was eight. Repeated cold runs
+matched signature
+`368813d43821c303f1b0607b730c40090d3da6566b52e39fe0116b0b358e58b8`.
+The benchmark binary SHA-256 is
+`d58a5d1a9ea3076b442a5bd71ebef4c8fec22725c25a4663fd89bb3b9b2e60b1`.
+The positive screen opened the independent 10+0.1 SPRT at 05:41 PST.
