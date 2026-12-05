@@ -28,8 +28,17 @@ def main():
     parser.add_argument("openings", type=Path)
     parser.add_argument("--paired-prefix", action="store_true",
                         help="accept a complete opening prefix from a stopped sequential match")
+    parser.add_argument("--chess960", action="store_true",
+                        help="require Chess960 PGNs and compare canonical file-letter rights")
     args = parser.parse_args()
-    expected = [chess.Board(epd + " 0 1").epd() for epd in args.openings.read_text().splitlines()]
+
+    def opening_key(board):
+        return board.epd(shredder=args.chess960)
+
+    def opening_board(epd):
+        return chess.Board(epd + " 0 1", chess960=args.chess960)
+
+    expected = [opening_key(opening_board(epd)) for epd in args.openings.read_text().splitlines()]
     pairs = defaultdict(dict)
     wdl = Counter()
     faults = Counter()
@@ -40,7 +49,8 @@ def main():
         while (game := chess.pgn.read_game(stream)) is not None:
             assert not game.errors, game.errors
             board = game.board()
-            start = board.epd()
+            assert board.chess960 == args.chess960, game.headers
+            start = opening_key(board)
             candidate_white = game.headers["White"] == "Pandamizu"
             assert "Pandamizu" in (game.headers["White"], game.headers["Black"])
             assert start in expected and candidate_white not in pairs[start]
@@ -80,8 +90,8 @@ def main():
     strata_path = args.openings.with_suffix(".tsv")
     if not strata_path.exists():
         strata_path = args.openings.with_name("pilot.tsv")
-    strata = {end: kind for kind, _, end in (line.split("\t")
-                                           for line in strata_path.read_text().splitlines())}
+    strata = {opening_key(opening_board(end)): kind for kind, _, end in (
+        line.split("\t") for line in strata_path.read_text().splitlines())}
     grouped = defaultdict(list)
     for start, value in zip(expected, samples):
         grouped[strata[start]].append(value)

@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 4 Neutral frozen after confirmed strength gains.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 4B competitive handcrafted strength.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | 2 · Sol High | Approved plan and merged S1 | Runnable original portable neutral baseline, rule oracle and harness. Freeze version 0 with binary/position signatures. |
 | 3 · Astra High | Frozen baseline and reliable paired runner | Verify search improvements, evaluation and full protocol incl. 960, real ponder and MultiPV. Freeze measured improvement or report missed gate. |
 | 4 · Sol High | Qualified single-thread neutral candidate | Bounded optimization and profiling. Freeze strongest validated neutral release candidate and publish a local benchmark report. |
+| 4B · Sol High | Merged Session 4 and separate owner approval | Bounded conventional search and handcrafted evaluation, direct comparisons with frozen Session 4 and both pandas, calibrated independent-opponent ladder, qualification and a new Neutral freeze. |
 | 5 · Astra High | Frozen neutral, reserved style probes and match budget | Select or defer Zen and adaptive clock policy. Compare nondominated choices if evidence is mixed. |
 | 6 · Sol High | Frozen candidates, qualification hosts and owner decisions | Held-out tournament report, reproducible builds, safe bot dry run, deployment/rollback material and release decision. |
 
@@ -50,11 +51,27 @@ and both pandas, including a slower Pandatran check. King shelter
 reached its sequential cap without promotion. The three-miss trigger
 did not fire. The planned ranked queue is complete. Preserve the Session
 6 holdout and wait for owner approval before Session 5.
-[Handoff](HANDOFF.md) · [Match manifest](../benchmarks/session-4-manifest.json)
+[Session 4 handoff](https://github.com/philyawj/Pandamizu/blob/1fa8a63aed6faf4693d46d84d4612bb4f48fb925/docs/HANDOFF.md) · [Match manifest](../benchmarks/session-4-manifest.json)
+
+## 4B · Extend competitive neutral strength
+
+Use Session 4 as the immutable primary control and preserve the panda lead
+as a regression criterion. Continue staged, independently confirmed
+handcrafted development within 3,200 game starts, 48 CPU-hours and 32
+active host-hours. Preserve the separate Session 6 opening reserve.
+Calibrate stronger external rungs and report equal-clock, slower-clock,
+fixed-node and Chess960 transfer separately. Use original code and end at
+the 4B PR review. See [Benchmarking](BENCHMARKING.md#session-4b-competitive-development).
+
+A further neutral strength session is optional and needs separate owner
+authorization after review. The owner may choose additional handcrafted
+development, a separately scoped neural-evaluation study, or Session 5.
+The existing Zen strength, style and clock gates and the Session 6
+qualification requirements continue to apply.
 
 ## 5 · Select personality and clock policy
 
-1. Freeze the S4 neutral control, fixed referee, matched game schedule and probe labels. Run opportunity/activation analysis, then compare neutral, neutral with extra root work, and Zen shortlist selection. Preserve a deterministic mode selector. Report paired tactical and endgame regressions immediately.
+1. Use the latest approved Neutral freeze as control, then freeze the referee, matched game schedule and probe labels. Run opportunity/activation analysis, then compare neutral, neutral with extra root work, and Zen shortlist selection. Preserve a deterministic mode selector. Report paired tactical and endgame regressions immediately.
 2. Compare simple clock to instability-aware soft stops at identical hard limits. Inspect saved/lost iteration completions, forced-move time, time usage under unstable PV, critical-position outcomes, low-clock excursions and forfeits. Trial ponder on/off separately at equal wall clocks; report extra CPU and hit rates. Never spend the opponent’s clock in the non-ponder strength lane.
 3. **Exit evidence.** Meet the primary style and noninferiority criteria in [Personality](PERSONALITY.md), quantify conversion, defense and draw behavior, show no new mandatory tactical failures. Pass zero flags/crashes in clock safety sample, report sample size and p99/max latency. Include both predecessors. Otherwise present the measured frontier and keep the decision open.
 

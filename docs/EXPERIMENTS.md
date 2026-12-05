@@ -323,7 +323,7 @@ The selected build completed 24 fixed-node and eight slower-clock games
 against v0, 32 games against each panda, and 24 games against each frozen
 external anchor. It scored 67.19% against Pandafish and 31.25% against
 Pandatran on the development starts. All six secondary replays were clean.
-The [handoff table](HANDOFF.md#selected-engine-comparisons) gives each
+The [Session 3 handoff table](https://github.com/philyawj/Pandamizu/blob/1b65d59/docs/HANDOFF.md#selected-engine-comparisons) gives each
 interval, and the [manifest](../benchmarks/session-3-manifest.json)
 preserves raw counts, digests and the resource ledger.
 
@@ -651,3 +651,201 @@ A clean build from the repository reproduced it byte-for-byte.
 The exact search source is `380a1c3380fc58bbe4ed9ca0a5ebe5ce1ddb2591`.
 The stronger engine and the two historical references each retain
 their own build identities and content signatures.
+
+## Session 4B · competitive handcrafted strength
+
+The primary parent is frozen Session 4 at `380a1c3` (binary SHA-256
+`0fef6d25f14208adaa8919aca6d06589943d62a2088f37ceac62cd5871e1fc23`).
+Start the consecutive miss count at zero. No more than 3,200 starts,
+48 CPU-hours or 32 active host-hours. Run one game at a time on M2
+with 1T, 32 MiB, Neutral, 75 ms overhead, pondering off and zero
+referee grace. Fresh process per game, reversed colors, no score or
+move-count adjudication. Use pinned fastchess d7b47e8. Screen 32
+fresh pairs at 5+0.05. Advance only with a score above even and zero
+faults after independent replay. Confirm at 10+0.1 on a separate
+block of up to 255 pairs, 8 wall-hours or 16 CPU-hours, whichever
+comes first. Use logistic paired SPRT 0 vs +20 Elo at α=β=.05 and
+require the upper boundary plus an estimate of at least +10 Elo.
+Keep the immediate validated parent on any miss. Do not reinterpret
+a capped test using its descriptive paired interval. Three consecutive
+misses end ranked trials. Reserve final transfer capacity before
+starting any confirmation.
+
+At opening pair SD 0.30, a 255-pair fixed-N analogue has roughly
+33% two-sided power at +20 Elo and 97% at +50 Elo. The sequential
+threshold is different. At equal play and a game duration around
+32 s, even all 510 games cost roughly 4.5 wall-hours. Treat a
+confirmation as a test for substantial gain. An inconclusive outcome
+at this scale leaves smaller gains unresolved.
+
+### S4B-M1 · tapered piece mobility
+
+The selected evaluation has square and pawn-structure terms, so it can
+assign the same marginal value to a bishop on the same square with
+different pawn walls. Count knight, bishop, rook and queen reach off
+friendly squares and enemy pawn attacks. Use the existing occupied rays
+and smaller queen weights for overlapping reach. Apply symmetric
+midgame/endgame weights (N 5/3, B 5/4, R 3/4, Q 1/2 cp per square).
+This tests the developed piece's options on the current board. The
+mask is a positional heuristic and can include pinned destinations.
+Evaluation recomputes mobility from the bitboards, with zero added
+per-ply state. Expect useful signal on trapped minors and inactive
+rooks and a measurable cost at quiescence stand-pat. Require native
+core, repeated cold signature and protocol before play. Measure timed
+depth and NPS to account for that cost.
+
+Opening seed 2026120405. Screen on the first 32 rows of mobility-screen
+(source 33-row EPD SHA-256 `017f23cb6b6ffa3ce416219bc29048b91a4131df43ea6132e294b3a7b8f36321`).
+Confirmation EPD SHA-256 `a94f4f24ee944e76fb90d2cf94f270917e0b292777d41ec207c150514f940630`.
+See [mobility and pawn-controlled squares](https://www.chessprogramming.org/Mobility).
+
+
+### S4B-M1 screen disposition
+
+Mobility advanced at 31/15/18 W/D/L, 60.16%, paired 95%
+52.34–67.97% (+71.6 Elo, +16.3 to +130.7). Penta 2/3/12/10/5.
+Replay checked all 8,173 plies with zero faults. The fixed-node
+signature repeated at `01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125`.
+Core and 1,000 UCI sequences passed. The candidate's SHA-256
+is `63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01`.
+The 32-pair EPD SHA-256 is
+`debb7f27b808a77fc6df934b3e2cf90e00b5942482e26f2bfe44d0848a63d276`.
+The 17.94-minute screen establishes eligibility only. Independent
+10+0.1 SPRT started 15:33 PST against the same frozen Session 4 binary.
+In the screen, median reported NPS was 5.32M versus 6.80M for S4
+(21.9% lower), and both sides' median reported depth was 8.
+Effective work and the added information are both reflected in
+the timed score. There is no speed claim for this evaluator.
+
+### S4B-M1 confirmation disposition
+
+**Accepted.** At 10+0.1, the upper paired logistic SPRT boundary
+crossed after 66 pairs at LLR 2.98. M1 finished 79/30/23 W/D/L,
+71.21%, with estimated relative Elo +157.3. The paired interval at
+stop was 64.77–77.65%, or +105.8 to +216.4 Elo, descriptive under
+the sequential design. Pair bins 3/3/17/21/22. All 16,544 plies
+replayed legally with zero engine faults. The lane used 4,282.74 s
+wall and 4,296.22 s CPU. The consecutive-miss count is zero.
+R1's parent is the frozen M1 match binary.
+
+### S4B-R1 · guarded reverse futility
+
+Shallow fail-high scouts at depths 1–3 cannot use Session 4's
+depth-4-plus null probe. In those scouts only, return beta when
+evaluation exceeds it by 120/210/300 cp respectively. Require the
+existing null material guard, no check, no null subtree, less than
+80 halfmoves, no draw claim and a non-mate window. Run after terminal
+checks. The mechanism removes proof work on clearly favorable shallow
+nodes and risks false fail-highs when static advantage conceals a
+tactical threat. Gate on a reduction in 32 cold depth-six node totals
+against the then-validated parent, legal deterministic signatures
+and core/reference and protocol qualification. Use the common screen
+rules on the first 32 rfp-screen rows (source EPD SHA-256
+`c567d78be708cdb081b1ddf63b20954699796db5cff7d64921c9877cd6f90045`).
+The independent confirmation EPD SHA-256 is
+`312d011d4e9c0f86e0f0e0ca613801b2ba11f9012c51ebc11d6604c435a107ac`.
+[Futility method](https://www.chessprogramming.org/Reverse_Futility_Pruning)
+
+### S4B-R1 screen disposition
+
+**Did not advance.** At 5+0.05 on 32 fresh pairs, the reverse
+futility candidate scored 25/12/27 W/D/L, 48.44%. Paired 95%
+range 40.63–56.25%, estimated −10.9 Elo [−65.9, +43.7]. Penta
+3/5/17/5/2. All 7,242 plies replayed with zero faults. Wall time
+1,023.11 s and CPU 1,025.34 s. Median depth rose from 8 to 9.
+Cold depth-six work fell from 3,176,761 to 1,782,071 nodes (43.9%),
+with four score changes and a maximum absolute change of 82 cp.
+Core, the deterministic signature and 1,000 UCI sequences passed.
+The small screen leaves the strength effect uncertain. The candidate
+missed the advancement rule and received no confirmation games.
+Its SHA-256 is `376da2e20f6c7e9ad550f53fcb8ab9ba68b2115adf7e77872198928afbe59075`.
+Preserve the R1 source and match under `.local/session4b`. The
+consecutive-miss count is one. H1 runs against confirmed M1.
+
+### S4B-H1 · signed quiet cutoff history
+
+Session 4's table only rewards a cutoff. A move which worked early
+can stay ahead of useful moves even after repeated misses. When a
+quiet move cuts off, give the existing depth-squared reward to it
+and apply equal signed feedback to earlier searched quiets in that
+node. Use gravity toward ±4096. This excludes unsearched moves and
+leaves captures, LMR thresholds and TT unchanged. Record candidates
+in the existing per-ply heap picker. The mechanism should reduce
+unproductive early quiets without growing the history table.
+
+Use the first 32 rows of history-screen (33-row EPD SHA-256
+`5a23046580a9388d3a591ae462c73ff9175b2ffbbf2a842dfb80a75020385fc4`).
+The independent confirmation EPD SHA-256 is
+`73e68002e0f70f6c3ec5a1ee2d8cb171e4d657292c0a6a3e1fa2d5f3722215f5`.
+
+### S4B-H1 screen disposition
+
+Signed quiet history scored 27/15/22 W/D/L over 64 games, 53.91%,
+with a paired 95% interval of 42.97–64.06%. Estimated +27.2 Elo
+[−49.2, +100.4], penta 4/6/9/7/6. Both sides reported median depth
+8 and replay found zero faults in 7,411 plies. The cold signature
+repeated at `0cda65fa4edf4d0c0610d188732277d6c50e1a407e5466b880465c2d432f7a08`.
+Core and 1,000 UCI sequences passed. Binary SHA-256
+`a189a347a84094fcd5f91e60ff16fd3e9e50f9b35a3d12f3f087a38eb76cfdaf`.
+The screen met the advancement rule. The independent 10+0.1 SPRT
+started at 17:19 PST against the confirmed mobility parent.
+
+### S4B-H1 confirmation disposition
+
+**Inconclusive at cap.** At 10+0.1, the candidate finished
+206/128/176 W/D/L across 510 games, a 52.94% score and an estimate
+of +20.5 Elo. Paired 95% at stop 49.22–56.67%, or −5.5 to +46.6 Elo.
+The final LLR was 1.21, inside ±2.944. Penta 28/48/84/56/39.
+All 64,286 plies replayed legally with zero faults. The runner
+used 16,654.66 s wall and 16,684.82 s CPU. Keep M1 selected.
+The consecutive-miss count is two.
+
+### S4B-X1 · threshold-based capture staging
+
+S3's full-score exchange prototype failed to confirm and spent work
+simulating legal recaptures in both main search and quiescence.
+This trial asks only whether an ordinary capture breaks even on its
+destination. Use a cheap material gate and alternate least valuable
+attackers with occupancy refreshed after each recapture. Stop when
+either side can secure its preferred threshold result by declining
+another exchange. Account for recapture promotion and defended king
+recaptures. Other pins are approximated in this ordering heuristic.
+Keep the preferred hash move first, promotions and en passant in
+the normal tactical stage, and losing exchanges in their prior
+relative order after quiets. Evasions and quiescence retain their
+existing order. Every candidate move remains available to search.
+This tests the effect of substantially lower exchange cost and
+staging on the stronger, selectively searched Session 4 parent.
+Use the shared correctness gates plus direct classifier fixtures.
+
+Screen on the first 32 rows of exchange-screen (33-row source
+SHA-256 `77e95b68a907184399d2d67225e0a7de1ef6a23e7e24b44ba7b56416e627d45b`).
+Independent confirmation EPD SHA-256
+`011a5620ec209520a9c01d7fd76b584f953391cfc0ac783f7bafffd29b211aa7`.
+[Threshold SEE](https://www.chessprogramming.org/Static_Exchange_Evaluation)
+
+The initial X1 core fixture put the opposing king in check in a
+White-to-move FEN. The parser correctly rejected it. Move the fixture's
+king off that diagonal and rerun the preflight. A restart of the local
+driver now recognizes the already completed first screen. No X1 games
+started before the recovery. The corrected fixture, core, repeated cold
+signature and UCI preflight all passed with the same playing code.
+
+### S4B-X1 screen disposition
+
+**Did not advance.** At 5+0.05 on 32 fresh pairs, the capture
+staging candidate scored 26/11/27 W/D/L, 49.22%. Paired 95%
+38.28–60.16%, estimated −5.4 Elo [−83.0, +71.6]. Penta 6/4/13/3/6.
+Both sides' median depth was 8, and all 7,875 plies replayed
+legally with zero faults. Wall time 1,058.42 s and CPU 1,062.63 s.
+Candidate SHA-256
+`e3fc49789b31105eeb0cc1b90651bb41889ddf1d4aebb2d49e1fa574c8d8fbd6`.
+The classifier's ordering effect remains uncertain. It received
+no confirmation games. Preserve this exact candidate and its logs.
+
+The consecutive-miss count reached three after R1, H1 and X1.
+Close strength optimization. Transfer uses only the previously
+qualified M1 engine. The four ranked trials consumed 898 starts
+and replay passed every game. The stopping rule covers this trial
+queue. It leaves the broader handcrafted ceiling open after M1's
+large independent gain.

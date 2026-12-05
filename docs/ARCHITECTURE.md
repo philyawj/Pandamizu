@@ -163,3 +163,22 @@ captures rebuild the signed cache, and Undo restores it. The movement
 term remains in the original PSQT. The work-preserving quiescence
 path and these promoted changes run through the existing serial and
 split-root entry points.
+
+## Session 4B neutral mobility
+
+Evaluation extends the cached material, square and pawn terms with
+tapered piece mobility. Count the reachable destinations for each
+knight, bishop, rook and queen using the existing leaper masks and
+occupied sliding rays. Exclude friendly occupancy and squares enemy
+pawns attack. A piece's pinned status and non-pawn attacks do not
+enter this positional count. Search continues to verify legal moves
+and tactical safety. Midgame/endgame weights in centipawns per
+destination are 5/3 for knights, 5/4 for bishops, 3/4 for rooks and
+1/2 for queens.
+
+The evaluator computes reach from the current position. State and Undo
+carry no additional mobility fields, and both worker modes call the
+same symmetric tapered score. This increases per-node cost, especially
+at quiescence stand-pat. A future attack-derived term can reuse the same
+reach calculation. A cache or a faster ray representation would need
+exact per-position score parity and measured timing benefit on ARM.

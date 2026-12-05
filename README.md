@@ -1,7 +1,7 @@
 # Pandamizu
 
 Pandamizu is an original C++20 UCI chess engine for the OneZenPanda project.
-It plays standard chess and Chess960 with an incremental handcrafted
+It plays standard chess and Chess960 with a tapered handcrafted
 evaluation and a configurable hash table. Neutral analysis supports up to
 32 distinct root lines through MultiPV and one or two search threads.
 It runs offline and supports real pondering when the UCI client requests it.
@@ -32,8 +32,8 @@ python3 -m venv .local/venv
 cmp benchmarks/neutral-selected-signature.json .local/bench/signature.json
 ```
 
-Session 4 retained quiet cutoff history, guarded late-move reductions,
-tapered pawn structure, and guarded null move after independent confirmations. See the [handoff](docs/HANDOFF.md) for measured results,
-[protocol notes](docs/UCI.md) for UCI coverage, and the
-[roadmap](docs/ROADMAP.md) for the remaining qualification stages.
+Session 4B independently confirmed tapered piece mobility on the frozen
+Session 4 search and pawn evaluator. See the [handoff](docs/HANDOFF.md)
+for measured results, [protocol notes](docs/UCI.md) for UCI coverage, and
+the [roadmap](docs/ROADMAP.md) for the remaining qualification stages.
 Original engine code is available under the [MIT license](LICENSE).
