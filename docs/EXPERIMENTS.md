@@ -746,6 +746,22 @@ The independent confirmation EPD SHA-256 is
 `312d011d4e9c0f86e0f0e0ca613801b2ba11f9012c51ebc11d6604c435a107ac`.
 [Futility method](https://www.chessprogramming.org/Reverse_Futility_Pruning)
 
+### S4B-R1 screen disposition
+
+**Did not advance.** At 5+0.05 on 32 fresh pairs, the reverse
+futility candidate scored 25/12/27 W/D/L, 48.44%. Paired 95%
+range 40.63–56.25%, estimated −10.9 Elo [−65.9, +43.7]. Penta
+3/5/17/5/2. All 7,242 plies replayed with zero faults. Wall time
+1,023.11 s and CPU 1,025.34 s. Median depth rose from 8 to 9.
+Cold depth-six work fell from 3,176,761 to 1,782,071 nodes (43.9%),
+with four score changes and a maximum absolute change of 82 cp.
+Core, the deterministic signature and 1,000 UCI sequences passed.
+The small screen leaves the strength effect uncertain. The candidate
+missed the advancement rule and received no confirmation games.
+Its SHA-256 is `376da2e20f6c7e9ad550f53fcb8ab9ba68b2115adf7e77872198928afbe59075`.
+Preserve the R1 source and match under `.local/session4b`. The
+consecutive-miss count is one. H1 runs against confirmed M1.
+
 ### S4B-H1 · signed quiet cutoff history
 
 Session 4's table only rewards a cutoff. A move which worked early
@@ -761,6 +777,28 @@ Use the first 32 rows of history-screen (33-row EPD SHA-256
 `5a23046580a9388d3a591ae462c73ff9175b2ffbbf2a842dfb80a75020385fc4`).
 The independent confirmation EPD SHA-256 is
 `73e68002e0f70f6c3ec5a1ee2d8cb171e4d657292c0a6a3e1fa2d5f3722215f5`.
+
+### S4B-H1 screen disposition
+
+Signed quiet history scored 27/15/22 W/D/L over 64 games, 53.91%,
+with a paired 95% interval of 42.97–64.06%. Estimated +27.2 Elo
+[−49.2, +100.4], penta 4/6/9/7/6. Both sides reported median depth
+8 and replay found zero faults in 7,411 plies. The cold signature
+repeated at `0cda65fa4edf4d0c0610d188732277d6c50e1a407e5466b880465c2d432f7a08`.
+Core and 1,000 UCI sequences passed. Binary SHA-256
+`a189a347a84094fcd5f91e60ff16fd3e9e50f9b35a3d12f3f087a38eb76cfdaf`.
+The screen met the advancement rule. The independent 10+0.1 SPRT
+started at 17:19 PST against the confirmed mobility parent.
+
+### S4B-H1 confirmation disposition
+
+**Inconclusive at cap.** At 10+0.1, the candidate finished
+206/128/176 W/D/L across 510 games, a 52.94% score and an estimate
+of +20.5 Elo. Paired 95% at stop 49.22–56.67%, or −5.5 to +46.6 Elo.
+The final LLR was 1.21, inside ±2.944. Penta 28/48/84/56/39.
+All 64,286 plies replayed legally with zero faults. The runner
+used 16,654.66 s wall and 16,684.82 s CPU. Keep M1 selected.
+The consecutive-miss count is two.
 
 ### S4B-X1 · threshold-based capture staging
 
@@ -785,3 +823,29 @@ SHA-256 `77e95b68a907184399d2d67225e0a7de1ef6a23e7e24b44ba7b56416e627d45b`).
 Independent confirmation EPD SHA-256
 `011a5620ec209520a9c01d7fd76b584f953391cfc0ac783f7bafffd29b211aa7`.
 [Threshold SEE](https://www.chessprogramming.org/Static_Exchange_Evaluation)
+
+The initial X1 core fixture put the opposing king in check in a
+White-to-move FEN. The parser correctly rejected it. Move the fixture's
+king off that diagonal and rerun the preflight. A restart of the local
+driver now recognizes the already completed first screen. No X1 games
+started before the recovery. The corrected fixture, core, repeated cold
+signature and UCI preflight all passed with the same playing code.
+
+### S4B-X1 screen disposition
+
+**Did not advance.** At 5+0.05 on 32 fresh pairs, the capture
+staging candidate scored 26/11/27 W/D/L, 49.22%. Paired 95%
+38.28–60.16%, estimated −5.4 Elo [−83.0, +71.6]. Penta 6/4/13/3/6.
+Both sides' median depth was 8, and all 7,875 plies replayed
+legally with zero faults. Wall time 1,058.42 s and CPU 1,062.63 s.
+Candidate SHA-256
+`e3fc49789b31105eeb0cc1b90651bb41889ddf1d4aebb2d49e1fa574c8d8fbd6`.
+The classifier's ordering effect remains uncertain. It received
+no confirmation games. Preserve this exact candidate and its logs.
+
+The consecutive-miss count reached three after R1, H1 and X1.
+Close strength optimization. Transfer uses only the previously
+qualified M1 engine. The four ranked trials consumed 898 starts
+and replay passed every game. The stopping rule covers this trial
+queue. It leaves the broader handcrafted ceiling open after M1's
+large independent gain.
