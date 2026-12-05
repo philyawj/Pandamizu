@@ -609,3 +609,441 @@ Stop at the Session 4B boundary.
 
 Do not merge the PR or proceed to another session without my explicit approval.
 ```
+
+## Session 4C — Handcrafted Evaluation, Search Efficiency and Competitive Strength
+
+- Model: GPT-6.2-Sol
+- Reasoning effort: High
+- Started: 2026-12-05
+
+### Initial Prompt
+
+```text
+Read AGENTS.md and all project documentation in its entirety, particularly docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/PERSONALITY.md, docs/UCI.md and docs/HANDOFF.md.
+
+This is a fresh Codex context for Pandamizu Session 4C, using GPT-6.2-Sol at High reasoning effort.
+
+Sessions 1–4B have been reviewed, approved and merged into main.
+
+I explicitly authorize another neutral playing-strength development session before beginning Zen personality development.
+
+# Session 4C — Handcrafted Evaluation, Search Efficiency and Competitive Strength
+
+## 1. Project objective
+
+Continue developing Pandamizu into the strongest practical original C++ chess engine we can reasonably achieve while maintaining efficiency, portability and suitability for Raspberry Pi deployment.
+
+Our original objective of convincingly outperforming Pandafish and Pandatran has been achieved in development testing. Both predecessors now primarily serve as regression opponents.
+
+Our broader ambition is to develop a genuinely competitive independent chess engine, inspired by the strength and individuality of engines such as Patricia and Willow.
+
+Continue maximizing Neutral playing strength before introducing personality-specific behavior.
+
+Do not pursue an arbitrary rating target, sacrifice experimental rigor or compromise the original implementation and licensing objectives to achieve stronger benchmark results.
+
+## 2. Session 4B evidence
+
+Session 4B retained tapered pawn-safe piece mobility as its sole playing-strength improvement.
+
+The independent promotion test demonstrated an estimated +157.3 local Elo over 132 games.
+
+The separate 240-game direct comparison against frozen Session 4 demonstrated +120.4 Elo, with a paired 95% interval of +82.6 to +159.4.
+
+The frozen Session 4B engine achieved:
+
+- 66.67% against Session 4 at 10+0.1 over 240 games.
+- 77.78% against Session 4 at 30+0.3 over 36 games.
+- 71.88% against Session 4 at 50,000 nodes over 48 games.
+- 66.67% against Session 4 in Chess960 over 48 games.
+- 92.92% against Pandafish v1.0 over 120 games.
+- 75.42% against Pandatran cp10 over 120 games.
+- 53.13% against Stockfish 19 Skill 5 over 48 games.
+- 35.42% against Stockfish 19 Skill 7 over 48 games.
+- 76.04% against Arasan 26.1 Elo 2150 over 48 games.
+- 8.33% against Arasan 26.1 Elo 2250 over 48 games.
+
+The matched Arasan Elo 2250 comparison against frozen Session 4 did not establish a meaningful difference.
+
+Stockfish Skill 7 represents a closer independent competitive target.
+
+Mobility reduced median reported NPS by 21.3%, from 6.72M to 5.29M, while producing a substantial timed playing-strength improvement. Both engines reached median reported depth nine in their primary direct comparison.
+
+All 1,750 Session 4B tournament starts completed with zero engine faults.
+
+Reverse futility and threshold capture staging missed their respective screens. Signed quiet history remained inconclusive after 510 games, with an estimated +20.5 Elo and a paired interval of −5.5 to +46.6.
+
+The three-miss stopping rule correctly ended Session 4B's ranked experiment queue.
+
+This establishes diminishing returns for that particular queue, not a demonstrated ceiling for handcrafted evaluation or conventional search.
+
+Use these findings to inform Session 4C rather than simply repeating Session 4B with different parameters.
+
+## 3. Initial assessment
+
+Begin by verifying the merged Session 4B checkpoint, frozen source, binary identity, selected signature, configuration, benchmark infrastructure, historical artifacts and opening reserves.
+
+Preserve Session 4B as the primary immutable strength and correctness control.
+
+Thoroughly review the accumulated experimental history, particularly the Session 4B handoff, research conclusions, mobility implementation, profiling results and unsuccessful search experiments.
+
+Investigate where the current engine loses playing strength against stronger independent opponents.
+
+Use diagnostic positions, representative losses, search instrumentation and profiling where useful.
+
+Distinguish between:
+
+- Insufficient positional understanding.
+- Tactical or search-selectivity weaknesses.
+- Inefficient acquisition of evaluation information.
+- Excessive per-node computational cost.
+- Move-ordering limitations.
+- Transposition-table and state-management limitations.
+- Time-control-dependent effects.
+
+Prioritize the opportunities with the highest expected practical playing-strength return.
+
+Avoid unnecessarily repeating research or implementation work from previous sessions.
+
+## 4. Primary development priorities
+
+Session 4C should emphasize richer handcrafted evaluation and computational efficiency, while remaining open to justified search improvements.
+
+### Priority A — Attack-weighted king danger
+
+Investigate the Session 4B recommendation to evaluate coordinated attacking force and king vulnerability using the existing piece-reach calculation.
+
+Consider relevant mechanisms such as:
+
+- Attacks into the opposing king's surrounding region.
+- Number and types of attacking pieces.
+- Coordinated attacking force.
+- King exposure and available defensive resources.
+- Open or vulnerable lines near the king.
+- Middlegame and endgame phase dependence.
+- Appropriate nonlinear weighting of multiple attacking pieces.
+
+These are potential mechanisms, not mandatory implementation requirements.
+
+Prefer a coherent, computationally economical initial approach.
+
+Reuse existing attack and mobility calculations where practical rather than introducing redundant expensive work.
+
+The Session 4 pawn-shelter experiment remained inconclusive. Do not simply repeat that experiment. Attack-weighted king danger should test a distinct and specifically justified evaluation mechanism.
+
+Establish correctness, symmetry, tactical safeguards, evaluation cost and independently confirmed timed strength before retaining any change.
+
+### Priority B — Mobility and evaluation efficiency
+
+Investigate ways to reduce the computational cost of the successful Session 4B mobility evaluator without sacrificing its positional understanding.
+
+Profile the actual evaluation workload before selecting an optimization strategy.
+
+Potential opportunities include:
+
+- Reuse of attack calculations.
+- More efficient sliding-piece attack generation.
+- Compact lookup structures.
+- Exact evaluation caching.
+- Incremental calculation of suitable evaluation components.
+- Reduced redundant work between evaluation and search.
+- Improved memory locality.
+- Portable ARM64-friendly implementations.
+
+Consider memory footprint, cache behavior and portability as well as raw speed.
+
+Require exact score and fixed-work search parity when claiming a semantics-preserving optimization.
+
+If an optimization intentionally changes search or evaluation behavior, qualify it as a playing-strength experiment rather than treating it as a pure performance improvement.
+
+Measure performance under representative conditions, not solely synthetic microbenchmarks.
+
+Raspberry Pi remains the intended deployment platform. Investigate ARM-relevant performance opportunities, but do not claim native Raspberry Pi performance improvements without actual native measurements.
+
+Do not perform unapproved production deployment or interfere with existing Raspberry Pi services.
+
+### Priority C — Additional handcrafted positional knowledge
+
+Investigate other high-value evaluation mechanisms where supported by profiling, loss analysis and prior research.
+
+Potential opportunities include:
+
+- Piece coordination and activity.
+- Bishop-pair evaluation.
+- Knight outposts.
+- Rook activity and open files.
+- Weak squares and pawn weaknesses.
+- Space and positional pressure.
+- Threat evaluation.
+- Passed-pawn support and blockades.
+- Endgame-specific knowledge.
+- Improved tapered evaluation weights.
+- Systematic handcrafted parameter tuning.
+
+Avoid adding numerous evaluation terms merely because established engines use them.
+
+Select a small number of promising, well-motivated hypotheses and independently qualify their practical contribution.
+
+Consider interactions with the existing pawn structure, mobility and search mechanisms.
+
+### Priority D — Context-aware search improvements
+
+Search development remains within scope, but prioritize it according to expected value and the evidence from previous sessions.
+
+Investigate compact continuation history or another context-aware move-ordering mechanism if justified by the current implementation and search diagnostics.
+
+Consider interactions between ordering quality, selective depth, late-move reductions and re-search policies.
+
+Other conventional search improvements remain permissible when supported by a credible hypothesis.
+
+Do not blindly repeat:
+
+- Session 4B's signed quiet-history experiment.
+- Guarded reverse futility.
+- Threshold capture staging.
+- Earlier SEE implementations.
+- Aspiration-window experiments.
+- Other previously unsuccessful or inconclusive trials.
+
+A renewed trial must have a specifically justified new mechanism, corrected implementation, materially changed validated baseline or improved experimental design.
+
+Do not repeatedly tune unsuccessful mechanisms in an attempt to circumvent the established stopping rules.
+
+## 5. Autonomous prioritization
+
+The priorities above reflect the Session 4B evidence and the current project direction.
+
+They are not a mandatory implementation checklist or rigid experiment order.
+
+You are authorized to determine the most productive sequence of research, implementation, profiling and testing.
+
+Remain open to discoveries that suggest a better approach.
+
+Prioritize substantial improvements over marginal parameter tuning.
+
+Where techniques have compelling technical dependencies or share expensive intermediate calculations, a coherent combined candidate may be investigated with an explicit hypothesis, appropriate controls and subsequent isolation or ablation where useful.
+
+Do not accumulate unvalidated playing changes.
+
+The objective is the strongest independently validated engine, not the largest number of implemented features.
+
+## 6. Explicit exclusion of neural evaluation
+
+Session 4C remains exclusively a handcrafted evaluation and conventional search-development session.
+
+Do not:
+
+- Implement or integrate NNUE.
+- Import pretrained neural network weights into Pandamizu.
+- Generate neural training datasets.
+- Train neural networks.
+- Introduce neural search or neural evaluation dependencies.
+- Undertake a dedicated NNUE feasibility or implementation project.
+
+Existing external benchmark opponents may continue using their own neural evaluation implementations.
+
+NNUE remains a possible future development direction, subject to separate owner authorization.
+
+If normal Session 4C development provides evidence that handcrafted evaluation is approaching a practical ceiling, or that neural evaluation may offer substantially better returns, document that evidence for the next checkpoint.
+
+Do not divert substantial resources toward neural evaluation research during this session.
+
+## 7. Competitive benchmarking
+
+Continue developing the independent-opponent benchmark ladder established in Session 4B.
+
+The primary strength-development control is frozen Session 4B.
+
+Preserve historical benchmark configurations and reproducible artifacts.
+
+Stockfish 19 Skill 7 is currently a useful nearer competitive target. Investigate progress against this configuration and stronger appropriate rungs as justified.
+
+Continue using suitable Arasan configurations. Consider an intermediate calibrated rung between Elo 2150 and Elo 2250 if useful, rather than repeatedly spending substantial tournament resources on a heavily one-sided matchup.
+
+Consider additional independent engines where their inclusion materially improves the benchmark ladder.
+
+Euwe is a particularly interesting potential handcrafted evaluation reference identified during Session 4B.
+
+Patricia and Willow remain relevant longer-term competitive references.
+
+Investigate native-source builds and small calibration pilots where appropriate, but do not require all of these engines to participate.
+
+Select opponents according to benchmark usefulness, reproducibility, portability, availability, licensing and computational cost.
+
+Avoid optimizing Pandamizu specifically to exploit particular opponents.
+
+Use Pandafish and Pandatran as regression opponents to verify that previously established advantages remain intact.
+
+Maintain clear distinctions between configured engine Elo, local match-derived Elo, external rating-list ratings and Lichess ratings.
+
+Do not claim a Lichess-equivalent rating from local benchmark results.
+
+## 8. Experimental methodology
+
+Continue using the established automated benchmark and qualification infrastructure.
+
+Improve or consolidate scripts where doing so materially increases reliability, reproducibility or resource efficiency.
+
+Preserve single-threaded Neutral play with pondering disabled as the primary strength-development profile.
+
+Maintain the established default comparison configuration unless a documented experimental requirement justifies a change.
+
+Preserve qualified support for:
+
+- Standard chess.
+- Chess960.
+- UCI.
+- MultiPV.
+- Optional multithreading.
+- Genuine pondering.
+- Lichess-bot compatibility.
+- Portable C++20 builds.
+- Efficient Raspberry Pi deployment.
+
+Use independent opening families, paired games, reversed colors, comparable conditions and preregistered acceptance criteria.
+
+Preserve the sealed Session 6 opening reserve. Do not inspect, tune against or consume it.
+
+Generate or acquire additional development opening families through the established reproducible methodology where necessary.
+
+Maintain separation between screening, confirmation, transfer and final qualification openings.
+
+Estimate statistical power and expected experimental value before committing substantial resources to confirmations.
+
+Recognize that Session 4B's 510-game signed-history confirmation demonstrated the high cost and limited statistical power of detecting modest improvements on the current hardware.
+
+Prioritize hypotheses with credible prospects of meaningful gains.
+
+Retain established promotion standards. Do not weaken acceptance criteria after observing results.
+
+Distinguish an unsuccessful screen from a statistically established strength regression. Likewise, distinguish an inconclusive confirmation from evidence that a technique cannot work.
+
+Evaluate performance and strength together. A reduction in nodes, increase in reported depth or improvement in NPS does not independently establish a playing-strength improvement.
+
+Evaluate the final selected engine directly against frozen Session 4B.
+
+Include appropriate slower-clock, fixed-node, Chess960 and independent-opponent transfer comparisons.
+
+Record all accepted, rejected, inconclusive and deferred experiments.
+
+## 9. Resource budgets and diminishing returns
+
+I authorize a fresh Session 4C experimental budget with the following ceilings:
+
+- 3,200 tournament game starts.
+- 48 CPU-hours.
+- 32 active host-hours.
+
+These are independent Session 4C ceilings, not a transfer of unused Session 4B resources.
+
+They are maximums, not targets that must be exhausted.
+
+Reserve sufficient resources for final regression, transfer and qualification work before launching additional confirmations.
+
+Preserve the established hardware safety and concurrency constraints unless measured qualification supports a justified adjustment.
+
+Begin a new Session 4C consecutive-trial stopping counter.
+
+Previous experimental outcomes remain relevant evidence and must inform prioritization.
+
+Follow the established optimization stopping rules, including stopping after three consecutive high-priority strength trials fail to establish worthwhile gains.
+
+Successful strength promotions reset the consecutive-miss counter under the established rules.
+
+Semantics-preserving performance improvements may be retained when independently justified, but do not automatically reset the strength-trial stopping counter.
+
+Do not use minor optimizations, renamed experiments or repeated parameter changes to circumvent stopping conditions.
+
+If the practical handcrafted strength ceiling appears to be approaching, stop and report the evidence rather than continuing indefinitely.
+
+Do not automatically consume resources intended for a future session.
+
+## 10. Autonomy and scope boundaries
+
+Work autonomously throughout Session 4C.
+
+Do not interrupt me for routine implementation, experiment selection, benchmark configuration, profiling or research decisions.
+
+Maintain the original implementation and MIT licensing objectives of Pandamizu.
+
+Do not copy incompatible third-party engine implementations or introduce unapproved dependencies.
+
+Do not begin:
+
+- Neural network implementation or training.
+- Zen personality development.
+- Session 5 adaptive time-management development.
+- Production deployment.
+- Session 6 final held-out qualification.
+- Any subsequent development session.
+
+Session 4C is an independent decision checkpoint, not a commitment to another handcrafted session, neural evaluation or Zen development.
+
+## 11. Version control and documentation
+
+Create a dedicated development/session-4c branch from merged main.
+
+Append this exact starting prompt to PROMPTS.md as the historical Session 4C record.
+
+Make logical commits as appropriate.
+
+Preserve historical frozen controls, manifests, benchmark signatures and reproducible experiment artifacts.
+
+Update all relevant research, architecture, benchmarking, experiment, roadmap, UCI, README and handoff documentation.
+
+Clearly distinguish Session 4C from the completed Session 4 and Session 4B checkpoints.
+
+Preserve all previously established acceptance criteria for eventual Zen development and final release qualification unless the owner explicitly approves a future revision.
+
+Ensure experimental artifacts and unsuccessful candidates remain available for future investigation.
+
+## 12. Final checkpoint and PR
+
+At the conclusion of Session 4C, freeze the strongest independently validated Neutral engine and its configuration.
+
+If no additional playing-strength candidate qualifies, preserve the strongest previously validated engine rather than promoting an inconclusive candidate.
+
+Perform the appropriate full correctness, regression, protocol, sanitizer and reproducibility qualification.
+
+Open a PR against main.
+
+Provide a concise but comprehensive completion report covering:
+
+- All implemented and retained improvements.
+- Individual confirmed strength gains and statistical uncertainty.
+- Direct full-stack strength comparison against frozen Session 4B.
+- King-danger and additional positional evaluation findings.
+- Evaluation performance, search efficiency and memory footprint.
+- Progress toward recovering mobility's computational cost.
+- Regression comparisons against Pandafish and Pandatran.
+- Results against historical and stronger independent opponents.
+- Competitive benchmark ladder and remaining strength gaps.
+- Slower-clock, fixed-node and Chess960 transfer evidence.
+- Correctness, protocol and portability qualification.
+- ARM64 performance findings and any remaining native Pi uncertainties.
+- Rejected, inconclusive and deferred experiments.
+- Computational resources consumed and remaining budget.
+- Current consecutive-miss count.
+- Whether meaningful handcrafted strength opportunities remain.
+- Whether diminishing returns have been established.
+- Any newly identified architectural limitations.
+- Whether NNUE warrants separate future consideration.
+- The most promising remaining development opportunities, ranked by expected value.
+- Readiness for Zen personality development.
+
+Conclude with an evidence-based recommendation among the following possible next directions:
+
+1. Session 4D — additional handcrafted strength development.
+2. Session 4D — separately authorized neural evaluation research or development.
+3. Session 5 — Zen personality development.
+4. Another justified direction identified through the evidence.
+
+Explain the expected benefits, costs, risks and remaining uncertainties of the recommended direction.
+
+Do not assume that any subsequent direction has already been authorized.
+
+The owner will review the Session 4C PR and determine the next development stage separately.
+
+Stop at the Session 4C boundary.
+
+Do not merge the PR or proceed to another session without my explicit approval.
+```

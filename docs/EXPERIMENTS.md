@@ -849,3 +849,109 @@ qualified M1 engine. The four ranked trials consumed 898 starts
 and replay passed every game. The stopping rule covers this trial
 queue. It leaves the broader handcrafted ceiling open after M1's
 large independent gain.
+
+## Session 4C · handcrafted evaluation and efficiency
+
+The primary immutable parent is Session 4B source `bdfa20c`, as
+merged at `6bc0af5`, binary SHA-256
+`63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01`.
+Track ceilings of 3,200 starts, 48 CPU-hours and 32 active host-hours
+independently, starting at zero misses. Use the established single-game
+concurrency, 1T, 32 MiB, Neutral, 75 ms overhead, no ponder, zero grace
+and fresh processes. Use fastchess at 5+0.05 on 32 fresh opening pairs
+per screen. Advance strictly above even after a fault-free independent
+replay. At 10+0.1 use fresh families, at most 255 pairs (8 elapsed
+hours or 16 CPU-hours) and paired logistic SPRT 0 vs +20 Elo,
+α=β=.05. Require the upper boundary and at least +10 Elo to promote.
+A capped confirmation is inconclusive. Stop after three consecutive
+misses; exact speed improvements carry the count forward. At paired
+SD 0.30, the 255-pair fixed-N analogue has about 33% power at +20
+Elo and 97% at +50 Elo at two-sided 5%. Use about five serial hours
+as the planning upper estimate for an ordinary capped confirmation.
+Reserve 9.5 host-hours for transfer and qualification. Up to 1,722
+starts cover three screens plus confirmations and up to 804 starts
+cover final direct, transfer, Panda and matched independent lanes.
+
+### S4C-K1 · coordinated king pressure
+
+Use each non-pawn piece's existing pawn-safe reach to count targets
+in the enemy king's adjacent ring. For the king term only, also count
+contact with defending pieces on the ring; the mobility mask already
+excludes the attacker's own pieces. Count the number of pieces with
+any contact, and sum targets weighted N/B/R/Q 3/3/4/6. Add
+`min(120, units * max(0, attackers - 1) / 2)` to the midgame score
+before tapering, signed by attacker color. A single attacker produces
+zero; phase and saturation protect sparse and promoted-material
+positions. The design tests coordinated live piece contact. It shares
+the occupied rays, preserves the opponent pawn cover filter and
+adds no pawn-shield measurement or check/pin legality claims.
+Search verifies captures and mates. Before play, check color symmetry,
+isolated versus coordinated contact, protected squares, mate and rule
+fixtures, repeated cold signatures and normal UCI. Measure wall time
+on equal node limits separately from the timed Elo decision.
+
+Seed 2026120501. Screen uses the first 32 rows of the source EPD
+`bd1c1f0d87bef93b2fb44bff5ca4a8281017cc53eaa4d7ef3680fc8c570fd751`.
+Confirmation EPD SHA-256
+`bc112b97f9479cd884cbfce1a8016bc6ba826dd24821dde6013165d7382ac1b8`.
+
+### S4C-E1 · portable sliding-attack cost
+
+The archived profile of the identical 4B binary counts 2.65M
+evaluations on the cold depth-six suite, with roughly 24.1M calls
+from the evaluator to four-direction slider kernels and 30.6M
+from attack queries. Use an independent geometric walker over all
+same-line occupancies to qualify two implementations of the same
+attack contract. Compare the original four clipped rays, four rays
+with a branchless far-corner sentinel, and a 2 KiB representation
+using unsigned subtraction on files/diagonals and a rank lookup.
+Only consider retaining a variant with exact static scores and
+search parity, including fixed depth and nodes, and a repeatable
+representative speed benefit. This is a semantics-preserving
+experiment and does not enter the promotion counter.
+[Sliding-line arithmetic](https://www.chessprogramming.org/Hyperbola_Quintessence)
+
+### S4C-P1 · minor-piece complementarity
+
+The material and square terms treat every bishop pair equally and
+reward central knights independently of whether a pawn can dislodge
+them. Test a single minor-piece activity package using original scores.
+A bishop on each square color is worth 24/30 mg/eg cp per side.
+Pawn-supported minors on relative ranks four through six are worth
+24/12 cp for a knight and 10/6 for a bishop where no enemy pawn
+ahead on an adjacent file can challenge the square. Enemy pawn
+presence is a conservative structural veto even if the pawn looks
+blocked. Two same-color bishops from promotion do not get a pair
+bonus. Use existing passed-pawn corridors and pawn attack shifts.
+The package measures structural activity alongside existing current
+mobility, with tests for color symmetry, pawn challenges and
+promoted bishops. Qualification is for the package. A positive
+result would leave separate feature strength unresolved without
+an ablation match.
+
+Use the first 32 rows of activity-screen (33-row source SHA-256
+`39b04faa7e5b833e26ba148c9ae3691c50390683e30544edc4845c9408382a78`).
+The independent confirmation EPD SHA-256 is
+`d52e7748d884dfa63df49b4ae217bcbcb669d7ad02033ee127b3676168ee65fb`.
+
+### S4C-H1 · compact one-ply continuation ordering
+
+Try a distinct context mechanism after the 4B signed global-history
+trial. Key by previous moving piece and a 2×2 destination region,
+then responding piece type and exact destination. Add the bounded
+positive continuation score to the existing positive quiet score.
+Update it only for a quiet beta cutoff, using the existing bonus
+and a separate 2,048 saturation. At a root, on a null transition,
+or after castling, provide no prior context. Underpromotion uses
+the resulting piece type, and ordinary captures can provide context
+without changing tactical ordering. Allocate 144 KiB per worker in
+one contiguous, private table, once per search. Leave LMR eligibility
+and retry rules intact so the trial isolates the ordering change.
+Earlier useful quiets should avoid a forced full-depth re-search
+after a late reduced scout. Inspect cutoff ordering, fixed-depth work
+and timing. Timed Elo is the promotion gate.
+
+Use the first 32 rows of continuation-screen (33-row source
+SHA-256 `b5b8276184acf2fc7a8889174983e6f133aa562fd93beed38269adea9fa907d6`).
+The confirmation EPD SHA-256 is
+`9e760734e8de43158e0a87623eb2cced0abb2f46dc8c2e30b0d7d8ed3c418157`.
