@@ -1,0 +1,29 @@
+--- a/src/position.cpp
++++ b/src/position.cpp
+@@ -599 +599 @@
+-        for (Type type : {Knight, Bishop, Rook, Queen}) {
++        const auto scoreMobility = [&]<Type type>() {
+@@ -604,9 +604,7 @@
+-                Bits reach = 0;
+-                switch (type) {
+-                case Knight: reach = tables.knights[sq]; break;
+-                case Bishop: reach = diagonal(sq, occupied); break;
+-                case Rook: reach = straight(sq, occupied); break;
+-                case Queen: reach = diagonal(sq, occupied) | straight(sq, occupied); break;
+-                default: break;
+-                }
+-                mobility += std::popcount(reach & area);
++                Bits reach;
++                if constexpr (type == Knight) reach = tables.knights[sq];
++                if constexpr (type == Bishop) reach = diagonal(sq, occupied);
++                if constexpr (type == Rook) reach = straight(sq, occupied);
++                if constexpr (type == Queen) reach = diagonal(sq, occupied) | straight(sq, occupied);
++                const Bits safeReach = reach & area;
++                mobility += std::popcount(safeReach);
+@@ -616 +614,5 @@
+-        }
++        };
++        scoreMobility.operator()<Knight>();
++        scoreMobility.operator()<Bishop>();
++        scoreMobility.operator()<Rook>();
++        scoreMobility.operator()<Queen>();

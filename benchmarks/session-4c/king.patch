@@ -1,0 +1,71 @@
+diff --git a/src/position.cpp b/src/position.cpp
+index 8ae3f5b..c4f529d 100644
+--- a/src/position.cpp
++++ b/src/position.cpp
+@@ -587,6 +587,7 @@ void Position::updatePawnStructure() {
+ int Position::evaluate() const {
+     constexpr int midWeight[] = {0, 0, 5, 5, 3, 1};
+     constexpr int endWeight[] = {0, 0, 3, 4, 4, 2};
++    constexpr int attackWeight[] = {0, 0, 3, 3, 4, 6};
+     const Bits occupied = colors_[White] | colors_[Black];
+     int mg = state_.mg + state_.pawnMg;
+     int eg = state_.eg + state_.pawnEg;
+@@ -595,10 +596,15 @@ int Position::evaluate() const {
+         Bits pawnThreats = ((enemyPawns & ~AFile) >> 1) | ((enemyPawns & ~HFile) << 1);
+         pawnThreats = color == White ? pawnThreats >> 8 : pawnThreats << 8;
+         const Bits area = ~(colors_[color] | pawnThreats);
++        const int enemyKing = std::countr_zero(pieces_[piece(opposite(color), King)]);
++        const Bits kingRing = tables.kings[enemyKing];
+         const int sign = color == White ? 1 : -1;
++        int attackers = 0;
++        int attackUnits = 0;
+         for (Type type : {Knight, Bishop, Rook, Queen}) {
+             Bits men = pieces_[piece(color, type)];
+             int mobility = 0;
++            int targets = 0;
+             while (men) {
+                 const int sq = pop(men);
+                 Bits reach = 0;
+@@ -609,11 +615,18 @@ int Position::evaluate() const {
+                 case Queen: reach = diagonal(sq, occupied) | straight(sq, occupied); break;
+                 default: break;
+                 }
+-                mobility += std::popcount(reach & area);
++                const Bits safeReach = reach & area;
++                mobility += std::popcount(safeReach);
++                const Bits contact = safeReach & kingRing;
++                attackers += contact != 0;
++                targets += std::popcount(contact);
+             }
+             mg += sign * midWeight[type] * mobility;
+             eg += sign * endWeight[type] * mobility;
++            attackUnits += attackWeight[type] * targets;
+         }
++        // King pressure needs cooperating pieces and fades with material phase.
++        mg += sign * std::min(120, attackUnits * std::max(0, attackers - 1) / 2);
+     }
+     const int phase = std::min(state_.phase, 24);
+     const int white = (phase * mg + (24 - phase) * eg) / 24;
+diff --git a/tests/core.cpp b/tests/core.cpp
+index de827a8..2aa64c9 100644
+--- a/tests/core.cpp
++++ b/tests/core.cpp
+@@ -101,6 +101,18 @@ int main() {
+     const int end = evaluated.eg + evaluated.pawnEg + 7 * 3;
+     CHECK(mobility.evaluate() == (mid + 23 * end) / 24);
+     CHECK(mobility.evaluate() == mobilityMirror.evaluate());
++
++    auto loneAttack = from("6k1/8/8/7Q/8/8/8/K7 w - - 0 1");
++    const auto& lone = loneAttack.state();
++    CHECK(loneAttack.evaluate() == (4 * (lone.mg + 21) + 20 * (lone.eg + 42)) / 24);
++    auto combinedAttack = from("6k1/R7/8/7Q/8/8/8/K7 w - - 0 1");
++    auto attackMirror = from("k7/8/8/8/7q/8/r7/6K1 b - - 0 1");
++    const auto& combined = combinedAttack.state();
++    // The rook and queen each contact three ring squares, for 15 mg cp.
++    const int attackMid = combined.mg + 3 * 13 + 21 + 15;
++    const int attackEnd = combined.eg + 4 * 13 + 2 * 21;
++    CHECK(combinedAttack.evaluate() == (6 * attackMid + 18 * attackEnd) / 24);
++    CHECK(combinedAttack.evaluate() == attackMirror.evaluate());
+     for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
+         State initial = pos.state();
+         std::string fen = pos.fen();

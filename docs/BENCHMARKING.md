@@ -407,9 +407,9 @@ more confirmations. [Trial register](EXPERIMENTS.md#session-4c--handcrafted-eval
 
 Generate fresh development families with seed 2026120501 and the
 4B generation inputs and historical exclusions, adding all 14 Session
-4B family TSVs. Use the same pinned v0 depth-five filter. The twelve-ply
-and later game follow-up used for diagnosing old losses never enters
-the generator or promotion inputs. The sealed Session 6 reserve stays
+4B family TSVs. Use the same pinned v0 depth-five filter. The sampled
+positions from older losses stay out of the generator and promotion
+inputs. The sealed Session 6 reserve stays
 unopened. Excluding the full book excludes its development and reserved
 families. Run a second generation into an empty directory and compare
 the EPDs, ancestry and filter-score records byte-for-byte.

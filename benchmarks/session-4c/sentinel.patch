@@ -1,0 +1,18 @@
+--- a/src/position.cpp
++++ b/src/position.cpp
+@@ -114,8 +114,7 @@
+-    Bits reach = tables.rays[Direction][square];
+-    Bits blockers = reach & occupied;
+-    if (blockers) {
+-        constexpr int step = Tables::dy[Direction] * 8 + Tables::dx[Direction];
+-        int nearest = step > 0 ? std::countr_zero(blockers) : 63 - std::countl_zero(blockers);
+-        reach ^= tables.rays[Direction][nearest];
+-    }
+-    return reach;
++    constexpr int step = Tables::dy[Direction] * 8 + Tables::dx[Direction];
++    // The far corner has an empty ray in every direction with this sign.
++    constexpr Bits sentinel = step > 0 ? bit(63) : bit(0);
++    const Bits reach = tables.rays[Direction][square];
++    const Bits blockers = (reach & occupied) | sentinel;
++    const int nearest = step > 0 ? std::countr_zero(blockers) : 63 - std::countl_zero(blockers);
++    return reach ^ tables.rays[Direction][nearest];

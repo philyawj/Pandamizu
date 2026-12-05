@@ -967,3 +967,63 @@ faster batches at both depth six and 300k nodes. Choose the
 largest smaller-of-two speed ratios when multiple variants pass.
 If a playing candidate has already qualified, repeat the exact
 gate on that immediate evaluator before combining the changes.
+
+### S4C-K1 screen disposition
+
+The isolated king-pressure candidate scored 25/15/24 over 64 games,
+50.78%, with a paired 95% interval of 40.63%–60.16%. Its relative
+estimate was +5.4 Elo [−65.9, +71.6], and the five bins were
+4/5/12/8/3. All 8,150 plies replayed with zero faults. Both sides
+reported median depth eight. The candidate cleared the predeclared
+above-even screen and started the independent 255-pair-capped
+confirmation. The screen's wide interval leaves the effect unresolved.
+
+Core fixtures covered lone versus coordinated ring contact and
+mirrored score. Core and 1,000 UCI sequences passed. Two cold
+signatures matched at
+`13dfe3492550e8606a53d21334fc4e3a9320fbe71218246db69d004c01d1e379`.
+The match binary SHA-256 was
+`dfaa869899d0fa58a5bfaf9223391dd74e649eb41b92c6242577be3aa5736acc`.
+
+### S4C-K1 confirmation disposition
+
+**Inconclusive at cap.** The independent 10+0.1 lane finished
+187/136/187 over 510 games, 50.00%, +0.0 relative Elo with a
+descriptive paired 95% interval of −24.6 to +24.6. The final LLR
+was −1.25 inside ±2.944. Penta 31/47/100/45/32. All 64,949
+plies replayed cleanly. Both engines reported median depth nine.
+The runner used 16,727.74 s wall and 16,779.17 s CPU. Retain the
+4B evaluation. The consecutive miss count is one. Relative to
+4B, K1 took 4.2% more wall time on the depth-six batch and 3.6%
+more at 300k requested nodes. The depth-six node total changed
+from 3,176,761 to 3,178,947. These timings include an altered
+tree and should not be treated as isolated evaluation overhead.
+
+### S4C-E1 timing disposition
+
+**Retain the compact line arithmetic.** All score probes matched
+4B at 16,706 generated standard and Chess960 positions. Both
+replacement attack kernels matched an independent coordinate
+walker for 2,239,488 cases each, covering all blocker subsets of
+the four rook or four bishop rays on each square with the board
+outside those rays empty and filled. All three alternatives
+matched 4B's 32-position cold signature and preserved every
+recorded depth, completed node count, score and PV in five
+alternating batches at each limit.
+
+| M2 Release variant | Median depth-six wall | Median 300k-node wall | Decision |
+| --- | ---: | ---: | --- |
+| Frozen 4B | 0.68747 s | 1.85182 s | Control |
+| Sentinel rays | 0.63394 s | 1.74224 s | Qualified speed, slower than selected |
+| File/diagonal arithmetic and rank lookup | 0.60088 s | 1.67012 s | Selected |
+| Compile-time mobility piece types | 0.66518 s | 1.80390 s | Below speed gate |
+
+The selected implementation saved 12.6% and 9.8% of elapsed
+time with identical work, or 1.144× and 1.109× throughput. Its
+binary SHA-256 is
+`7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca`.
+The per-search size of the new tables is zero. The shared
+read-only arrays total 2,048 bytes. The 2 KiB layout costs less
+memory than a full occupancy-to-attack table and needs no
+CPU-specific lookup instruction. The consecutive miss count
+is still one. P1 uses this binary as its immediate parent.
