@@ -19,6 +19,8 @@ constexpr int kingTarget(Color side, bool shortSide) { return home(side) + (shor
 constexpr int rookTarget(Color side, bool shortSide) { return home(side) + (shortSide ? 5 : 3); }
 constexpr bool inside(int f, int r) { return f >= 0 && f < 8 && r >= 0 && r < 8; }
 constexpr int absInt(int x) { return x < 0 ? -x : x; }
+constexpr Bits AFile = 0x0101010101010101ULL;
+constexpr Bits HFile = AFile << 7;
 int pop(Bits& bits) {
     int sq = std::countr_zero(bits);
     bits &= bits - 1;
@@ -555,18 +557,16 @@ bool Position::automaticDraw() const {
 
 void Position::updatePawnStructure() {
     constexpr int passedBonus[] = {0, 3, 6, 12, 22, 40, 68, 0};
-    constexpr Bits aFile = 0x0101010101010101ULL;
-    constexpr Bits hFile = aFile << 7;
     state_.pawnMg = state_.pawnEg = 0;
     for (Color color : {White, Black}) {
         const Bits friendly = pieces_[piece(color, Pawn)];
         const Bits enemy = pieces_[piece(opposite(color), Pawn)];
         const int sign = color == White ? 1 : -1;
-        const Bits adjacent = ((friendly & ~aFile) >> 1) | ((friendly & ~hFile) << 1);
+        const Bits adjacent = ((friendly & ~AFile) >> 1) | ((friendly & ~HFile) << 1);
         Bits pawns = friendly;
         while (pawns) {
             const int sq = pop(pawns);
-            const Bits ownFile = aFile << file(sq);
+            const Bits ownFile = AFile << file(sq);
             const Bits ahead = tables.passedMask[color][sq];
             if (!(adjacent & ownFile)) {
                 state_.pawnMg -= sign * 12;
@@ -585,9 +585,38 @@ void Position::updatePawnStructure() {
 }
 
 int Position::evaluate() const {
-    int phase = std::min(state_.phase, 24);
-    int white = (phase * (state_.mg + state_.pawnMg)
-        + (24 - phase) * (state_.eg + state_.pawnEg)) / 24;
+    constexpr int midWeight[] = {0, 0, 5, 5, 3, 1};
+    constexpr int endWeight[] = {0, 0, 3, 4, 4, 2};
+    const Bits occupied = colors_[White] | colors_[Black];
+    int mg = state_.mg + state_.pawnMg;
+    int eg = state_.eg + state_.pawnEg;
+    for (Color color : {White, Black}) {
+        const Bits enemyPawns = pieces_[piece(opposite(color), Pawn)];
+        Bits pawnThreats = ((enemyPawns & ~AFile) >> 1) | ((enemyPawns & ~HFile) << 1);
+        pawnThreats = color == White ? pawnThreats >> 8 : pawnThreats << 8;
+        const Bits area = ~(colors_[color] | pawnThreats);
+        const int sign = color == White ? 1 : -1;
+        for (Type type : {Knight, Bishop, Rook, Queen}) {
+            Bits men = pieces_[piece(color, type)];
+            int mobility = 0;
+            while (men) {
+                const int sq = pop(men);
+                Bits reach = 0;
+                switch (type) {
+                case Knight: reach = tables.knights[sq]; break;
+                case Bishop: reach = diagonal(sq, occupied); break;
+                case Rook: reach = straight(sq, occupied); break;
+                case Queen: reach = diagonal(sq, occupied) | straight(sq, occupied); break;
+                default: break;
+                }
+                mobility += std::popcount(reach & area);
+            }
+            mg += sign * midWeight[type] * mobility;
+            eg += sign * endWeight[type] * mobility;
+        }
+    }
+    const int phase = std::min(state_.phase, 24);
+    const int white = (phase * mg + (24 - phase) * eg) / 24;
     return side_ == White ? white : -white;
 }
 

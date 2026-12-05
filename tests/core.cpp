@@ -92,6 +92,15 @@ int main() {
     CHECK(doubled.state().pawnMg == -26 && doubled.state().pawnEg == 8);
     CHECK(blocked.state().pawnMg == 0 && blocked.state().pawnEg == 0);
     CHECK(passer.evaluate() == switched.evaluate());
+    // The d6 pawn removes c5 from the knight's eight destinations.
+    auto mobility = from("7k/8/3p4/8/4N3/8/8/K7 w - - 0 1");
+    auto mobilityMirror = from("k7/8/8/4n3/8/3P4/8/7K b - - 0 1");
+    const auto& evaluated = mobility.state();
+    CHECK(evaluated.phase == 1);
+    const int mid = evaluated.mg + evaluated.pawnMg + 7 * 5;
+    const int end = evaluated.eg + evaluated.pawnEg + 7 * 3;
+    CHECK(mobility.evaluate() == (mid + 23 * end) / 24);
+    CHECK(mobility.evaluate() == mobilityMirror.evaluate());
     for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
         State initial = pos.state();
         std::string fen = pos.fen();
