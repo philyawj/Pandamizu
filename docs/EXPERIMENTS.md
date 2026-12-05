@@ -323,7 +323,7 @@ The selected build completed 24 fixed-node and eight slower-clock games
 against v0, 32 games against each panda, and 24 games against each frozen
 external anchor. It scored 67.19% against Pandafish and 31.25% against
 Pandatran on the development starts. All six secondary replays were clean.
-The [handoff table](HANDOFF.md#selected-engine-comparisons) gives each
+The [Session 3 handoff table](https://github.com/philyawj/Pandamizu/blob/1b65d59/docs/HANDOFF.md#selected-engine-comparisons) gives each
 interval, and the [manifest](../benchmarks/session-3-manifest.json)
 preserves raw counts, digests and the resource ledger.
 

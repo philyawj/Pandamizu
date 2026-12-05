@@ -274,3 +274,26 @@ into the Pandamizu engine or its packaging.
 [Euwe repository](https://github.com/JoostHouben/Euwe-chess-engine) ·
 [Euwe release](https://github.com/JoostHouben/Euwe-chess-engine/releases/tag/v2.1.0) ·
 [CCRL pool](https://computerchess.org.uk/4040/index.html)
+
+### Interpretation after qualification
+
+Mobility's 21.3% median reported NPS cost in the direct match
+coexisted with comparable reported depth and +120.4 Elo
+[+82.6, +159.4] on 120 fresh pairs. The position-dependent information
+was useful enough to overcome its compute cost on the M2. The result
+also transferred at 30+0.3, at fixed nodes, and in Chess960.
+Static branch-count and speed proxies would have favored reverse
+futility, which reduced sampled depth-six work 43.9% but missed the
+clocked screen. Signed history's capped +20.5 estimate leaves smaller
+search gains unresolved. Cheaper exchange ordering was near even
+in its screen and did not earn a confirmation.
+
+Skill 7 is a credible nearer outside target. The 2250 Arasan rung was
+much harder than the 2150 rung in this setup, and the matched
+comparison shows an unresolved change near its score floor. These
+lanes use distinct opening schedules across strength settings. Choose
+any future intermediate rung through a fresh calibration before
+committing tournament resources. The new handcrafted gain supports
+another focused HCE session if competitive strength remains the next
+priority. Network inference remains a separate owner decision.
+[Complete comparisons](HANDOFF.md#match-qualification)

@@ -371,3 +371,25 @@ Resample the matched opening-level difference in points per game
 within strata using 20,000 replicates and seed 2026120407. This
 estimates transfer on the same schedule without equating Arasan's
 configured Elo to a pool rating.
+
+The selected scope completed all 17 planned lanes for which it was
+eligible. A second generation pass reproduced every EPD, TSV and
+ancestry record byte-for-byte. The 4B manifest includes exact lane
+argv, binary, schedule and artifact SHA-256 values, paired audits,
+CPU, wall time and selected signature. The recorded S4 binary and
+signature rebuilt byte-identically before play. Reproduce the
+standard direct lane with the two frozen executables and an empty
+output directory.
+
+```sh
+GOMAXPROCS=1 sh tools/neutral_match.sh "$FASTCHESS" "$CANDIDATE" "$S4" \
+  "$FAMILIES/direct.epd" 10+0.1 120 "$OUT"
+"$ORACLE" tools/audit_matches.py "$OUT/games.pgn" "$FAMILIES/direct.epd"
+```
+
+Run the same command with `slow.epd`, 30+0.3 and 18 pairs, or
+`nodes.epd`, 300+5, 24 pairs and a final argument of `50000`.
+Use the generated Chess960 schedule with 10+0.1, 24 pairs and
+`--chess960` as the last argument to both the runner and auditor.
+The panda and external lanes use the commands recorded in the
+manifest. [4B manifest](../benchmarks/session-4b-manifest.json)

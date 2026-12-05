@@ -164,3 +164,28 @@ left. Active-search ping/stop p99 was 0.06/0.06 ms idle and
 RSS was 35,635,200 bytes at 1T and 36,159,488 at 2T for a 750 ms
 startpos probe. Full real-clock games and native Pi measurements
 remain Session 6 qualification items.
+
+## Session 4B requalification
+
+The frozen mobility build passed core tests and 1,000 raw-pipe
+sequences each in Release, ASan/UBSan and TSan. The release fixture
+also completed a 23-ply python-chess game. The offline wrapper
+pinned to `a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd` passed both
+variants, reconstruction, ponder hit and miss, reconnect and clean
+shutdown. The upstream versioning file at this checkout reports
+2026.11.22.1. The UCI options and clock policy match Session 4.
+
+Differential replay covered 13,893 legal sets and 1,108 divides,
+including all 960 starting arrangements. The timed Chess960
+development match replayed 48 games and 45 legal castles. The 50k
+match wire log carried the node cap in all 5,594 search requests.
+
+All 144 release clock requests across the six sampled controls
+returned legal moves on time, with 20 ms simulated transport and
+at least 44.70 ms remaining after each response. Active-search
+ping/stop p99 was 0.05/0.06 ms idle and 0.05/0.08 ms under the
+defined CPU competitor. The worst ping and stop were under 0.09 ms
+in both conditions. At Hash=32, the 750 ms start-position RSS probe
+peaked at 35,635,200 bytes (1T) and 36,175,872 (2T). Native Pi and
+full real-clock qualification remain Session 6 tasks.
+[Commands and artifacts](HANDOFF.md#correctness-performance-and-reproduction)
