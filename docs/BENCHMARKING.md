@@ -294,7 +294,7 @@ and 32 active host-hours. Single-game serial scheduling and the
 Session 4 default match profile remain in force. Four ranked trials
 reserve at most 2,296 starts (four 64-game screens and four
 510-game confirmations). Direct/transfer qualification reserves up to
-804 starts. The other 100 starts cover verified infrastructure retries.
+852 starts. The other 52 starts cover verified infrastructure retries.
 Plan around a 7.5-hour transfer allowance and reserve two hours for
 full build and correctness verification. The three-miss stopping
 rule starts at zero. See the [trial register](EXPERIMENTS.md#session-4b--competitive-handcrafted-strength).
@@ -354,8 +354,20 @@ respective point estimate is at least 25%, run 24 further pairs on a
 new slice of `stronger` at Skill 7 or Elo 2250. Preserve the old
 2050 comparison, binary identity, exact options and clock semantics.
 The stronger rung is descriptive calibration, including if it
-falls outside the 25–75% band. Record historical and current
-opening populations explicitly. Direct score differences across
-different opening families are descriptive comparisons. Positions
-for the 960 check are new, with verified file-letter rights and both
+falls outside the 25–75% band. If an engine change qualifies and the
+Arasan 2250 lane runs, repeat that exact lane with frozen S4. Resample
+the two engines' score differences jointly by paired opening family.
+This matched comparison checks external transfer with one unchanged
+opponent. Record historical and current opening populations explicitly.
+Direct score differences across different opening families are
+descriptive comparisons. The Chess960 check uses Python
+`Random(2026120406).sample` over indices 0–959 excluding orthodox
+index 518. Store all 24 indices and file-letter EPDs, and play both
 colors on each start.
+
+If the Elo 2250 lane runs and 4B promoted a new engine, play the
+frozen S4 engine versus that same rung on the identical 24 pairs.
+Resample the matched opening-level difference in points per game
+within strata using 20,000 replicates and seed 2026120407. This
+estimates transfer on the same schedule without equating Arasan's
+configured Elo to a pool rating.

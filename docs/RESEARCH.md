@@ -258,8 +258,8 @@ The implementations and weights are original Pandamizu code.
 | --- | --- | --- |
 | Arasan v26.1, official pinned NEON build, MIT | Elo 2050 and 2150 at 5+0.05. The latter was near even with frozen S4. Elo 2250 previously exceeded v0's practical challenge band. | Try 2250 on fresh paired families if the selected engine remains competitive against 2150. Retain 2050 as a historical lower rung. |
 | Stockfish 19, pinned M2 build, GPLv3 | Skill 5 at 5+0.05 nearly even with frozen S4. | Try Skill 7 on fresh starts if the selected engine remains competitive at Skill 5. Skill can sample a legal move outside its displayed PV. |
-| Patricia 5.1 and Willow 4.0.0.1, MIT | No local calibrated lanes. The official tagged asset lists have Linux/Windows builds, with no macOS ARM64 artifact. | Consider native-source builds in a later calibrated pilot. They are both much higher in the external pool than the limited-strength local profiles suggest, and that pool supplies no local score. |
-| Euwe v2.1.0, C++ under Apache-2.0 | An additional HCE reference with automatically tuned terms. The tagged binaries are Linux/Windows. | Useful candidate for a separately pinned native build and calibration as a third family. No source or build parity qualified in 4B. |
+| Patricia 5.1 and Willow 4.0.0.1, MIT | No local calibrated lanes. The official tagged asset lists have Linux/Windows builds, with no macOS ARM64 artifact. | Consider native-source builds and small calibration pilots. The public pool shows competitive full-strength programs and does not predict a score against Pandamizu. |
+| Euwe v2.1.0, C++ under Apache-2.0, `47accc63724e7487b13475510dddad801f780e3c` | An additional HCE reference with automatically tuned terms. The tagged binaries are Linux/Windows. | Candidate for a separately pinned native build and calibration as a third family. No source or build parity qualified in 4B. |
 
 Each ladder rung is identified by its clock, options, binary and
 referee. Configured Elo, unrated local match Elo and public pool

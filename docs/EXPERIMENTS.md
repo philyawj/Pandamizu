@@ -699,6 +699,35 @@ Opening seed 2026120405. Screen on the first 32 rows of mobility-screen
 Confirmation EPD SHA-256 `a94f4f24ee944e76fb90d2cf94f270917e0b292777d41ec207c150514f940630`.
 See [mobility and pawn-controlled squares](https://www.chessprogramming.org/Mobility).
 
+
+### S4B-M1 screen disposition
+
+Mobility advanced at 31/15/18 W/D/L, 60.16%, paired 95%
+52.34–67.97% (+71.6 Elo, +16.3 to +130.7). Penta 2/3/12/10/5.
+Replay checked all 8,173 plies with zero faults. The fixed-node
+signature repeated at `01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125`.
+Core and 1,000 UCI sequences passed. The candidate's SHA-256
+is `63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01`.
+The 32-pair EPD SHA-256 is
+`debb7f27b808a77fc6df934b3e2cf90e00b5942482e26f2bfe44d0848a63d276`.
+The 17.94-minute screen establishes eligibility only. Independent
+10+0.1 SPRT started 15:33 PST against the same frozen Session 4 binary.
+In the screen, median reported NPS was 5.32M versus 6.80M for S4
+(21.9% lower), and both sides' median reported depth was 8.
+Effective work and the added information are both reflected in
+the timed score. There is no speed claim for this evaluator.
+
+### S4B-M1 confirmation disposition
+
+**Accepted.** At 10+0.1, the upper paired logistic SPRT boundary
+crossed after 66 pairs at LLR 2.98. M1 finished 79/30/23 W/D/L,
+71.21%, with estimated relative Elo +157.3. The paired interval at
+stop was 64.77–77.65%, or +105.8 to +216.4 Elo, descriptive under
+the sequential design. Pair bins 3/3/17/21/22. All 16,544 plies
+replayed legally with zero engine faults. The lane used 4,282.74 s
+wall and 4,296.22 s CPU. The consecutive-miss count is zero.
+R1's parent is the frozen M1 match binary.
+
 ### S4B-R1 · guarded reverse futility
 
 Shallow fail-high scouts at depths 1–3 cannot use Session 4's
