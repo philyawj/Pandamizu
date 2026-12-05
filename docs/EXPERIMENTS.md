@@ -955,3 +955,15 @@ Use the first 32 rows of continuation-screen (33-row source
 SHA-256 `b5b8276184acf2fc7a8889174983e6f133aa562fd93beed38269adea9fa907d6`).
 The confirmation EPD SHA-256 is
 `9e760734e8de43158e0a87623eb2cced0abb2f46dc8c2e30b0d7d8ed3c418157`.
+
+Before timing E1, inspect the AppleClang 4B machine code. It
+still selects the piece type and loads the scalar weights inside
+the mobility function. Add a third exact alternative that fixes
+the four types at compile time and retains the existing slider
+kernels. The E1 gate is exact per-position score parity, exact
+depth, completed nodes, score and PV in every fixed-work batch,
+and at least 1.05× median throughput with at least four of five
+faster batches at both depth six and 300k nodes. Choose the
+largest smaller-of-two speed ratios when multiple variants pass.
+If a playing candidate has already qualified, repeat the exact
+gate on that immediate evaluator before combining the changes.

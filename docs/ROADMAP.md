@@ -69,6 +69,19 @@ development, a separately scoped neural-evaluation study, or Session 5.
 The existing Zen strength, style and clock gates and the Session 6
 qualification requirements continue to apply.
 
+## 4C · Improve handcrafted evaluation and reduce search cost
+
+Use frozen Session 4B as the primary control. Test attack-weighted
+king pressure, reduce the cost of mobility, and evaluate a short
+queue of other justified positional and search changes. Require exact
+scores and fixed search work for speed-only changes. Retain the prior
+screen and independent timed promotion gates for playing changes.
+Cap the session at 3,200 starts, 48 CPU-hours and 32 active host-hours.
+Preserve the Session 6 reserve. Freeze a Neutral candidate for review
+with direct, Panda, external, fixed-work, slower-clock and Chess960
+evidence. Any 4D work or the start of Session 5 requires a separate
+owner decision. [Session 4C benchmark design](BENCHMARKING.md#session-4c-competitive-development)
+
 ## 5 · Select personality and clock policy
 
 1. Use the latest approved Neutral freeze as control, then freeze the referee, matched game schedule and probe labels. Run opportunity/activation analysis, then compare neutral, neutral with extra root work, and Zen shortlist selection. Preserve a deterministic mode selector. Report paired tactical and endgame regressions immediately.

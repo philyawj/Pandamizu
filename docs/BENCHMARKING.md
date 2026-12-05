@@ -393,3 +393,55 @@ Use the generated Chess960 schedule with 10+0.1, 24 pairs and
 `--chess960` as the last argument to both the runner and auditor.
 The panda and external lanes use the commands recorded in the
 manifest. [4B manifest](../benchmarks/session-4b-manifest.json)
+
+## Session 4C competitive development
+
+Use the exact 4B match profile and promotion criteria. Primary control
+is `bdfa20cc862614a16f22e308dc7572585a7fb8a8` and its archived M2 binary.
+Archive a copy of the 4B selected signature before any new freeze and
+keep the historical match manifests intact. The 3,200 starts, 48
+CPU-hours and 32 active host-hours are independent 4C ceilings.
+Run one timed lane at a time, with no concurrent profiling or other QA.
+Allow 9.5 host-hours for transfer and qualification before launching any
+more confirmations. [Trial register](EXPERIMENTS.md#session-4c--handcrafted-evaluation-and-efficiency)
+
+Generate fresh development families with seed 2026120501 and the
+4B generation inputs and historical exclusions, adding all 14 Session
+4B family TSVs. Use the same pinned v0 depth-five filter. The twelve-ply
+and later game follow-up used for diagnosing old losses never enters
+the generator or promotion inputs. The sealed Session 6 reserve stays
+unopened. Excluding the full book excludes its development and reserved
+families. Run a second generation into an empty directory and compare
+the EPDs, ancestry and filter-score records byte-for-byte.
+
+```text
+king-screen=33           king-confirm=255
+activity-screen=33       activity-confirm=255
+continuation-screen=33   continuation-confirm=255
+direct=120  panda=60  slow=18  nodes=24  anchors=48
+```
+
+Freeze the final candidate before playing the fresh 120-pair 10+0.1
+direct comparison against 4B. When the selected binary is identical to
+4B, use the historical 16-pair identity check instead and report the
+sampling interval. Diagnose a direct upper 95% endpoint below even
+before selection. Use a fresh 18-pair 30+0.3 lane, 24 pairs at 50,000
+nodes with 300+5 nonbinding clocks, and 24 fresh Chess960 start pairs
+at 10+0.1. Generate 960 with Python `Random(2026120502)` from unplayed
+indices, excluding orthodox index 518 and the archived 4B schedule.
+Replay and report castles and verify per-move fixed-node requests.
+Repeat the 60-pair standard 10+0.1 schedule against each frozen panda
+and apply the development threshold of 55% with lower 95% endpoint
+above 50%. The eventual Session 6 criterion is separate.
+
+Use the existing `anchor_matches.py` clock and runner for 24 fresh
+pairs against Stockfish 19 Skill 7 and a distinct 24 against Arasan
+26.1 with configured Elo 2200, our midpoint calibration. If the
+selected binary differs from 4B, run frozen 4B on the same pairs for
+each of those rungs. Bootstrap differences jointly by opening within
+ancestry strata with 20,000 draws and seed 2026120503. Preserve
+historical Skill 5 and Arasan 2050/2150/2250 as provenance, and
+describe the new 2200 score as a calibration of a configured setting.
+Allocate up to 804 starts for final lanes including both matched
+controls. The public release and native-build status of optional
+outside engines are separate from the measured ladder.
