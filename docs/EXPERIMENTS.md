@@ -1255,3 +1255,110 @@ below the starting material balance. None finished within 60
 played plies. None of six draws ended three material points ahead.
 These descriptors and the published counts for all lanes have
 limited precision. They cannot establish a shift in personality.
+
+## Session 5B preregistration · supported activity
+
+Frozen 4C at `02a206b81d8e11ca99d387a11b819de8dca05c04` is the
+control. The owner authorized evaluation throughout the tree, conventional
+search experiments, and separate ceilings of 2,400 starts, 40 CPU-hours
+and 30 active host-hours. Use the M2, serial matches, one search thread,
+32 MiB, Fixed, 75 ms overhead and Ponder=false. Preserve Session 5 options
+and artifacts. Session 6 inputs stay sealed.
+
+Test one symmetric middlegame hypothesis at two fixed intensities.
+Reward joint control of central and forward squares free of opponent
+pawn attack, and developed nonqueen pieces supported there by another
+piece or pawn. Reuse the slider reach already computed for mobility.
+Neutral mobility counts destinations per piece. This term distinguishes
+shared access and occupied footholds. It carries no material, move-type,
+draw or root-color preference. Score one or two times a maximum 20 cp
+per side before standard phase tapering. Preserve legal search, rule and
+mate handling, and isolate evaluator-specific TT entries. Search order
+and bounds may change through ordinary static scores and cutoffs.
+Risk includes overconcentration, ignoring multi-purpose flank play, and
+a static supported square appearing useful when a pinned defender
+cannot recapture. Test both intensities against the zero-term ablation
+at equal fixed work. Do not fit constants to final observations.
+
+**Corpus and primary endpoint.** Draw from played 4C development games,
+excluding every Session 5 probe source family. Draw one position per
+opening family by seeded selection, uniformly over live positions after
+six played plies with at least five plies remaining in the archive.
+Assign each family to development or validation by stable seeded order.
+The first 120 of each split's shuffled positions form the natural
+sample, subject to availability. Keep the two halves disjoint.
+Enrich separately from the remaining families plus unused natural
+families in that same split after the natural allocation, screening
+with no candidate outputs. If available, include distinct 960 start
+families in the sampling frame. Match/position inferences refer to
+these archived game populations and tested node limits.
+
+Use the pinned full-strength Stockfish 19, Hash=32, Threads=1, cold per
+request, four PVs at 100k and then 400k total nodes for provisional
+opportunities. Require exact unflagged scores, absolute best score at
+most 150 cp, and both contrasting quiet moves within 25 referee cp of
+best at both budgets. A quiet move is noncapture/nonpromotion and does
+not give check. At plies 1, 3 and 5 of each independent PV, count up to
+four empty or enemy-occupied squares beyond the center line reachable
+by each nonking, nonpawn own piece which itself is backed by another
+own piece. Exclude destinations covered by an enemy pawn and use
+geometric piece attacks with occupied rays. Average the three
+snapshots. High moves must exceed the same low move by at least two
+destinations per snapshot on average at both budgets. Use a unique
+high move (highest common qualifying mean at the deep budget, break
+ties by UCI text). This measures persistent access by supported pieces,
+including flank activity, and is separate from the candidate's static
+joint-control score. It remains a PV proxy for one line of resistance.
+Only enrich outside the natural sample. Freeze eligible families and
+the high/low labels before candidate replay. Keep all prelisted
+families and report outside-shortlist decisions separately.
+
+The primary style measure is the absolute change in the proportion of
+independent enriched positions selecting that high move. Report favorable
+and reverse discordances, an exact two-sided sign/McNemar p-value at
+5%, and a paired 95% family bootstrap (20,000 samples, seed 20261205).
+Use a bounded-mean interval for degenerate bootstrap. Require at least
+40 validation opportunities, +10 pp observed and the interval lower
+endpoint above zero. For scale, at N=40 a 0.30 discordance probability
+and true +0.15 effect yields only about 41% approximate two-sided power;
+at N=100 about 82%. An inadequate pool cannot qualify; changes remain
+descriptive. Natural recognition requires ≥15% different moves at
+100k and ≥10% at 300k on untouched validation FENs. Report Wilson 95%
+intervals, same-depth/phase breakdowns and the historical immediate
+checking-reply proxy as exploratory. Label changed choices by cold
+independent restricted single-PV analysis at 100k and 400k, with
+unrestricted 400k context. Report score losses and outliers; investigate
+persistent adverse differences greater than 50 cp. Require zero new
+failures in the historical rule fixtures and additional forced
+tactical/endgame checks. A loss of a confirmed mate, only defense, or
+draw resource is disqualifying. No global claim of tactical equivalence
+follows from the finite suite.
+
+**Advancement and spend.** Compare both intensities on development at
+100k/300k. Advance only with ≥15% and ≥10% disagreement respectively,
+at least +5 pp on a development pool of ≥20 enriched opportunities,
+zero new mandatory failures, and median fixed-node wall cost ≤15%.
+Choose the lower intensity if both pass. Freeze one finalist before
+validation outputs. Do not use validation to retune. If neither passes,
+stop this mechanism. A new mechanism would require a different
+testable hypothesis and independent validation families, with at most
+three consecutive unsuccessful high-priority trials. Separate
+root-policy and ordering work are deferred unless the diagnostics
+show a specific need.
+
+If the development and final style/safety gates pass, run a 32-pair
+fresh 5+0.05 gross-harm screen, require ≥45% and zero faults, then
+1,024 games on independently generated 512 pairs at 10+0.1.
+Use a fixed-N one-sided 95% stratified bootstrap lower bound above
+−20 local Elo, seed 20261202, 20,000 draws. Pair SD 0.30 gives about
+70% power at true even; estimate again from the screen without revising
+the floor. Allocate 1,024 starts and up to 13 host/16 CPU-hours to
+this lane before starting secondary tournaments. If the style gate
+fails with substantial activation and clean safety, permit one 32-pair
+descriptive direct lane for the development-frontier candidate and
+24 pairs per Panda as a regression diagnostic. No credentials, live
+or production hardware use. Preserve exact match and probe inputs
+locally with committed hashes. If confirmation qualifies, test 60
+fresh 10+0.1 pairs per Panda, each ≥55% with paired 95% lower bound
+above 50%, plus slower/960/fixed-node and independent transfer
+as budget allows. No use of the Session 6 reserve.
