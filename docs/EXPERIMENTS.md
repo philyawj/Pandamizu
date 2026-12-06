@@ -1420,3 +1420,50 @@ access squares on average at both budgets. Retain the first verified
 pair per family and at most 60 enriched families per split. Stop R2
 or advance using the same sample sizes, magnitude, disagreement, safety,
 cost and tournament gates as R1. Make a single fixed-intensity trial.
+
+### Supplementary adversarial replay
+
+Replay the 40 archived Session 5 tactical-stratum positions at 300k
+nodes with all four scoring settings. The original sample contains
+tactical indications, not 40 proven forced moves. Independently label
+a mandatory move only when the referee identifies the same sole legal
+root or the same unflagged leader over the next move by at least 100
+referee cp, at both 100k and 400k MultiPV=3. Cross-check changed moves by
+the same cold restricted single-PV procedure as natural play. Count a
+mandatory regression when Neutral finds the labelled move and Zen
+misses it. Preserve both positive and adverse cases as diagnostics.
+
+Both candidates missed the 100k natural-frequency development
+threshold. Resilience changed 11/120 decisions at 100k and 12/120 at
+300k. Keep both profiles and report one descriptive validation replay
+for each at its locked expressive setting. Spend no direct or transfer
+match games. The independent 512-pair and Session 6 reserves remain
+unused. The development rates are too low to justify a third
+evaluation trial against the same scientific objective with another
+nearby set of static weights. No candidate-specific validation
+results may alter these decisions.
+
+The referee's final UCI update can be a bound. For objective-quality
+diagnostics only, additionally replay changed moves and capture the
+last unflagged completed iteration within each of the same 100k and
+400k budgets. Preserve final-bound outputs from the original run.
+Report exact depths, and separately list matched-depth differences.
+This supplementary quality replay does not change opportunity labels
+or any advancement threshold.
+
+### Session 5B disposition
+
+Supported activity reached 52 enriched validation families after
+expansion. Intensity 2 produced three favorable and two reverse
+discordances, +1.9 pp [−5.8, +9.6]. Both intensities missed the same
+mandatory tactical defense. King resilience reached 13 validation
+families and produced zero directional discordances despite five
+changed choices. Its natural validation rate was 8/120 at both node
+caps. Neither evaluation passed the preregistered gates.
+
+The 512-pair lane, Panda regressions and independent-opponent matches
+remain unplayed. Preserve frozen Neutral and the opt-in experiments.
+The [personality report](PERSONALITY.md#session-5b--in-tree-personality-experiments)
+contains annotated cases and secondary measurements. The
+[Session 5B manifest](../benchmarks/session-5b/manifest.json) records
+identity, exact samples, intervals, artifact hashes and budget use.

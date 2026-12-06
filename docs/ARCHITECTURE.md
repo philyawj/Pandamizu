@@ -240,3 +240,40 @@ root, otherwise 125%, clamped to the original hard limit.
 
 These options remain experimental. The independently selected Neutral
 binary and fixed policy remain at `02a206b`.
+
+## Session 5B experimental evaluation domains
+
+The controller snapshots the scoring domain in `Limits` before starting
+a worker. Neutral and the historical Session 5 root modes use the 4C
+evaluation. Supported activity uses one of two strengths. King
+resilience snapshots the root mover as the defended color. Each worker
+uses the same domain in quiescence stand pat, at the ply cap and for
+the existing guarded null-move eligibility test. Search controls, move
+generation, move ordering rules, reductions, mate values and draw
+semantics are the same. There is no new ordering or pruning policy.
+
+The evaluator shares the existing piece reach calculations. Supported
+activity counts shared access on c–f, relative ranks 4–7, excluding
+friendly occupancy and enemy pawn control. It counts defended knights,
+bishops and rooks in that zone. It adds two middlegame cp per shared
+square and four per defended foothold capped together at 20 cp per side.
+Intensity 2 doubles that adjustment. Both sides contribute and the
+phase taper controls the effect in sparse endings.
+
+King resilience considers the king file and adjacent files on the next
+two ranks toward the opponent. Friendly pawns and their attacks close
+these approach squares. With an enemy queen or two enemy nonpawn,
+nonking pieces, the adjustment charges three middlegame cp per open
+square, five additional cp when reached by an enemy minor or major,
+and three more with a heavy piece or shared enemy reach. The charge
+is capped at 48 cp before phase taper. These are geometric scores.
+The existing search decides legality and tactical consequences.
+
+Each TT shard clears on a scoring-domain change, including when the
+defended color changes. Same-domain searches retain the customary
+ordering hints and eligible bounds. The history signature, halfmove
+checks and TT entry layout carry over. Each worker starts fresh search
+history as before. There is no extra evaluator cache, per-position or
+per-ply state, or network. Score-sensitive search can change despite
+identical rule handling. The mode tests exercise active cancellation,
+ordinary re-use at 1T/2T, MultiPV, and a warm return to frozen Neutral.

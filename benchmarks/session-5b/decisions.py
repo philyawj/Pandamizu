@@ -34,13 +34,27 @@ def choice(engine, board, nodes):
                 score=info["score"].relative.score(mate_score=31000), pv=[m.uci() for m in pv])
 
 
-def quality(engine, board, moves):
+def exact_iteration(engine, board, limit, roots):
+    exact = {}
+    with engine.analysis(board, limit, root_moves=roots, game=object()) as analysis:
+        for info in analysis:
+            if ("score" in info and info.get("pv")
+                    and not (info.get("lowerbound") or info.get("upperbound"))):
+                exact = info
+    if not exact:
+        raise ValueError(f"No exact iteration at {limit.nodes} nodes for {board.fen()}")
+    return exact
+
+
+def quality(engine, board, moves, *, completed=False):
     limits = (100_000, 400_000)
     evidence = {}
     for name, roots in [("best", None)] + [(m, [board.parse_uci(m)]) for m in sorted(moves)]:
         evidence[name] = {}
         for nodes in limits:
-            info = engine.analyse(board, chess.engine.Limit(nodes=nodes), root_moves=roots, game=object())
+            limit = chess.engine.Limit(nodes=nodes)
+            info = (exact_iteration(engine, board, limit, roots) if completed
+                    else engine.analyse(board, limit, root_moves=roots, game=object()))
             pv = info["pv"]
             child = board.copy(stack=False)
             child.push(pv[0])

@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 4C handcrafted evaluation and search efficiency.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 5B expressive personality experiments.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | 4B · Sol High | Merged Session 4 and separate owner approval | Bounded conventional search and handcrafted evaluation, direct comparisons with frozen Session 4 and both pandas, calibrated independent-opponent ladder, qualification and a new Neutral freeze. |
 | 4C · Sol High | Merged Session 4B and separate owner approval | Test handcrafted evaluation and exact-work efficiency, requalify Neutral against 4B, both pandas and independent opponents, and end at a separate decision checkpoint. |
 | 5 · Astra High | Frozen neutral, reserved style probes and match budget | Select or defer Zen and adaptive clock policy. Compare nondominated choices if evidence is mixed. |
+| 5B · Sol High | Merged Session 5 and separate owner approval | Test original handcrafted positional preferences with independent natural and enriched probes, then qualify strength only for surviving candidates. |
 | 6 · Sol High | Frozen candidates, qualification hosts and owner decisions | Held-out tournament report, reproducible builds, safe bot dry run, deployment/rollback material and release decision. |
 
 ## 2 · Build the reference engine
@@ -118,3 +119,14 @@ on the fixed-position pilot; its playing-strength case remains open.
 The personality and direct noninferiority gates remain open. Owner
 review determines whether to authorize a new independent personality
 experiment, change the acceptance target, or qualify Neutral alone.
+
+## Session 5B checkpoint
+
+The owner authorized original in-tree handcrafted personality
+evaluation and separate development resources. Neutral remains the
+competitive control. The Session 5 narrow verifier and Adaptive
+experiment remain reproducible. The Session 5B criteria distinguish
+activation, direction on independently verified alternatives, safety and
+direct strength. Review the [handoff](HANDOFF.md) before deciding
+whether to pursue further personality development or to qualify Neutral
+in Session 6. The Session 6 holdout remains reserved.
