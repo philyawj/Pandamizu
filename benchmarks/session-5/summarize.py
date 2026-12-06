@@ -81,10 +81,18 @@ def main():
     summary['artifacts']={name:digest(OUT/name) for name in
         ('development.jsonl','final.jsonl','feasibility.jsonl','clock.jsonl','ponder.jsonl',
          'qa-replay.log','safeguards.log','wrapper.log','openings.log')}
+    summary['label_audit']=rows(OUT/'label-check.jsonl')
+    summary['performance']=[{k:v for k,v in row.items() if k!='trials'} for row in rows(OUT/'performance.jsonl')]
+    summary['outcomes']=rows(OUT/'outcomes.jsonl')
     summary['matches']={}
     for name in ('direct','clock-match','fish','tran'):
         lane=OUT/name
         info=json.loads((lane/'audit.json').read_text())
+        events=rows(lane/'events.jsonl')
+        info['starts']=sum(e['event']=='game_started' for e in events)
+        assert info['starts']==info['games']==sum(e['event']=='game_finished' for e in events)
+        with (lane/'wire.log').open() as trace:
+            assert not any('<--- go ponder' in line for line in trace)
         info['digests']={p:digest(lane/p) for p in ('games.pgn','events.jsonl','wire.log','argv.txt')}
         info['seconds']={k:float(v) for k,v in (line.split() for line in (lane/'time.txt').read_text().splitlines()
                                                 if line.startswith(('real ','user ','sys ')))}

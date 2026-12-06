@@ -21,4 +21,4 @@ for sanitizer in address,undefined thread; do
     "$oracle" tests/protocol.py "$dir/pandamizu" "$out/protocol-$sanitizer" --skip-game
     "$oracle" benchmarks/session-5/decisions.py "$dir/pandamizu" dev "$out/decisions-$sanitizer.jsonl"
 done
-"$oracle" .local/session4b/rss.py "$bin"
+"$oracle" benchmarks/session-5/rss.py "$bin"

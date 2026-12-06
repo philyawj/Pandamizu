@@ -212,3 +212,38 @@ ping or stop latency in these two clock samples was 0.085 ms.
 The 750 ms RSS probe at Hash=32 measured 35,651,584 bytes at
 1T and 36,192,256 at 2T. Native Pi clock, memory and soak
 qualification remain Session 6 work.
+
+## Session 5 experimental options
+
+| Option | Values and effect |
+| --- | --- |
+| Style | Neutral (default), Verify, Zen. Verify attempts the Zen re-search and returns its objective iteration winner. Zen may select a verified alternative. |
+| Time Policy | Fixed (default), Adaptive. Adaptive adjusts the single-PV, one-worker soft stop on side-clock requests. Movetime keeps its existing interpretation. |
+| debug on | Single-worker ordinary search emits a UCI info string named search_stats with total nodes, completed and attempted depth, verifier attempts and completions, verifier nodes, and qualifying substitutions across iterations. Use iteration info for ranked searches. |
+
+Set either option while idle. Changes drain an active request. Standard
+and Chess960 use the same root checks; searchmoves limits both choices.
+Fixed-node and fixed-depth requests are deterministic in cold
+single-thread play. MultiPV and two-thread searches keep their objective
+ranking and fixed stops. Infinite and ponder requests skip personality
+verification. Ponderhit retains the search and starts the charge clock.
+Adaptive soft stops may operate after a hit with side-clock limits.
+Ponder remains disabled in the shared deployment profile. Scores and
+ponder moves come from the actual reported line.
+
+The candidate passed release, ASan/UBSan and TSan core and 1,000
+raw sequences per build. Cold candidate Neutral reproduced the
+historical signature twice. All 13,893 differential legal sets and
+1,108 divides matched, including every 960 start. The python-chess
+endgame reached mate at ply 23. The pinned public wrapper reconstructed
+both variants offline and exercised ponder hit, miss and shutdown.
+Zen/Adaptive produced 144/144 legal, on-time replies with transport
+delay across the six idle/loaded clock controls. Idle stop p99/max
+was 0.072/0.080 ms; loaded was 0.058/0.067 ms. The worst reply,
+including simulated transport, was 454.87 ms in the 500 ms clock
+tier. Six dedicated cold rule fixtures matched 4C, including the
+only allowed stalemate, saving repetition, rook underpromotion and
+mate before an automatic draw. Sixteen three-PV comparisons at one
+and two threads also matched. Native M2 child RSS was 35,684,352
+bytes at one thread and 36,241,408 bytes at two in the Neutral RSS
+fixture. These measurements apply to the tested host.

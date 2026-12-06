@@ -202,3 +202,41 @@ on Arm64 and x86-64 with Clang/GCC. C++20 shifts and masks provide
 the fallback. Session 4B's evaluation weights and piece reach
 semantics carry over exactly. See the
 [fixed-work evidence](EXPERIMENTS.md#s4c-e1-timing-disposition).
+
+## Session 5 experimental root and time policies
+
+Source `e4610b9` keeps the 4C evaluator and TT entry layout. The
+one-worker, single-PV root loop maintains separate objective and
+reported lines. Objective iteration winners seed move ordering even
+after a style substitution. While scanning the root it retains one
+hint from the previous completed iteration. A scout result can nominate
+that move but cannot qualify it. A fresh worker with its own history,
+the same board history, stop control and objective TT searches the
+child at the same depth with a full window. Verify and Zen perform the
+same extra search. Only Zen may return its PV at its objective score.
+
+Verification starts at depth four or later, with an unchanged best
+move, an iteration score change of at most 20 cp, and an objective
+score in the nonzero ±150 band. The neutral PV must contain a
+noncapturing, nonpromoting, nonchecking root move followed by a
+checking reply. The alternative requires a quiet root and a nonchecking
+reply, a nonzero score of the same sign, and an exact deficit of 0–8 cp.
+Replay checks reject repeated positions, potential claims and automatic
+draws throughout both lines. Root check, single legal or allowed moves,
+and short PVs bypass the intervention. A credible check here means the
+opponent chose it on the searched PV. Other equally strong checking
+replies can go undetected.
+
+Cumulative verification nodes are capped at one tenth of ordinary
+nodes already searched and charged to the original request. Clocked
+verification also draws on a tenth of ordinary elapsed time, subject
+to the shared hard deadline and 64-node poll granularity. The 30 ms
+minimum soft allowance and a 1 ms minimum verifier slice avoid work
+at very short clocks. Unfinished verifier work contributes objective
+TT entries. Verify measures its effect on later iterations. The
+adaptive soft stop checks at complete iterations, spending 75% of the
+fixed soft allowance after two stable transitions or with one allowed
+root, otherwise 125%, clamped to the original hard limit.
+
+These options remain experimental. The independently selected Neutral
+binary and fixed policy remain at `02a206b`.
