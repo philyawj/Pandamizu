@@ -1362,3 +1362,21 @@ locally with committed hashes. If confirmation qualifies, test 60
 fresh 10+0.1 pairs per Panda, each ≥55% with paired 95% lower bound
 above 50%, plus slower/960/fixed-node and independent transfer
 as budget allows. No use of the Session 6 reserve.
+
+### Pre-candidate enrichment expansion
+
+The first referee-only pass found too few stable labels on development
+for the registered gate. Before running any candidate replay, expand
+referee screening within the existing enrichment families. Retain each
+verified initial label. In families without a label, revisit the same
+archived source game and screen up to 20 more live positions, one
+randomized pass per family, after the first six played plies and with at
+least five plies remaining. Screen only positions with at least four
+total nonpawn, nonking pieces and an immediate geometric access spread
+of at least two squares between legal quiet candidates. Use the same
+two referee budgets and contrast rule. Keep the first verified position
+per family, never sample a natural family, and stop after 60 eligible
+families per split or exhaustion. Record the full original screen and
+supplement separately. This expands the search for opportunities using
+only independent evidence. The endpoint and advancement thresholds
+remain as registered above.
