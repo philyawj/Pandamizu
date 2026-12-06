@@ -81,6 +81,8 @@ private:
     int visit(int depth, int ply, int alpha, int beta);
     int quiescence(int ply, int alpha, int beta);
     bool quietClaim();
+    bool safeLine(const SearchLine& line, bool checkingReply);
+    Clock::time_point verifyDeadline_ = Clock::time_point::max();
     int branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce = false);
 
     Position board_;
@@ -102,7 +104,8 @@ private:
 
 bool Search::enter(int ply) {
     if (control_.cancelled() || nodes_ >= limits_.nodes
-        || (!(nodes_ & 63) && control_.outOfTime(false, Clock::now()))) {
+        || (!(nodes_ & 63) && (control_.outOfTime(false, Clock::now())
+            || (verifyDeadline_ != Clock::time_point::max() && Clock::now() >= verifyDeadline_)))) {
         aborted_ = true;
         return false;
     }
@@ -358,6 +361,24 @@ SearchResult Search::ranked(const MoveList& roots, const std::function<void(cons
     return result;
 }
 
+// Inspect the actual opponent reply on a completed PV. A legal check
+// unrelated to that reply is insufficient evidence of exposure.
+bool Search::safeLine(const SearchLine& line, bool checkingReply) {
+    if (line.length < 3) return false;
+    Move root = line.moves[0];
+    if (root.kind() == Promotion || root.kind() == EnPassant ||
+        (root.kind() != Castle && board_.at(root.to()) != Empty)) return false;
+    Position replay = board_;
+    for (int i = 0; i < line.length; ++i) {
+        Undo undo;
+        replay.make(line.moves[i], undo);
+        if (replay.occurrences() > 1 || replay.mayClaimByMove() || replay.automaticDraw()) return false;
+        if (i == 0 && replay.inCheck()) return false;
+        if (i == 1 && replay.inCheck() != checkingReply) return false;
+    }
+    return true;
+}
+
 SearchResult Search::run(const std::function<void(const Iteration&)>& report, Table* helperTable) {
     MoveList legal = board_.legalMoves();
     MoveList roots;
@@ -383,26 +404,83 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
 
     if (limits_.multiPV > 1 || helperTable) return ranked(roots, report, helperTable);
 
+    SearchLine objective = result.line;
+    Move shortlist;
+    std::uint64_t verificationNodes = 0;
+    auto verificationTime = Clock::duration::zero();
+    const auto started = Clock::now();
+    const bool compare = limits_.policy != RootPolicy::Neutral && !limits_.ponder && !limits_.infinite
+        && roots.size > 1 && !board_.inCheck() && board_.occurrences() == 1
+        && !board_.mayClaimByMove() && limits_.softMs >= 30;
+    int stable = 0;
     for (int depth = 1; depth <= limits_.depth; ++depth) {
+        result.attemptedDepth = depth;
         if (!enter(0)) break;
         auto& picker = ordered_[0];
-        picker.reset(board_, roots, result.line.moves[0]);
+        picker.reset(board_, roots, objective.moves[0]);
+        Move nextShortlist;
+        int hint = -Infinity;
         SearchLine line;
         line.score = -Infinity;
         while (Move move = picker.pick()) {
             int score = branch(move, depth - 1, 0, line.score, Infinity, line.length != 0);
             if (aborted_) break;
             if (score > line.score) {
+                if (compare && line.length) {
+                    nextShortlist = line.moves[0];
+                    hint = line.score;
+                }
                 line.prepend(move, pv_[1]);
                 line.score = score;
+            } else if (compare && score > hint) {
+                // Scout bounds order candidates only.
+                hint = score;
+                nextShortlist = move;
             }
         }
         if (aborted_) break;
         if (board_.claimable()) line.score = std::max(line.score, 0);
+        stable = line.moves[0] == objective.moves[0] && std::abs(line.score - objective.score) <= 20
+            ? stable + 1 : 0;
+        objective = line;
         result.line = line;
+        if (compare && depth >= 4 && stable >= 1 && shortlist && shortlist != line.moves[0]
+            && std::abs(line.score) <= 150 && line.score != 0
+            && safeLine(line, true) && !control_.outOfTime(true, Clock::now())) {
+            auto now = Clock::now();
+            auto allowance = (nodes_ - verificationNodes) / 10;
+            auto timeLeft = (now - started - verificationTime) / 10 - verificationTime;
+            const bool timed = limits_.hardMs != UnlimitedMs;
+            if (allowance > verificationNodes && (!timed || timeLeft > Millis(1))) {
+                ++result.probes;
+                Limits checkLimits = limits_;
+                checkLimits.nodes = std::min(limits_.nodes - nodes_, allowance - verificationNodes);
+                Search verifier(board_, checkLimits, control_, table_, false);
+                if (timed) verifier.verifyDeadline_ = now + timeLeft;
+                int score = verifier.branch(shortlist, depth - 1, 0, -Infinity, Infinity, false);
+                nodes_ += verifier.nodes_;
+                verificationNodes += verifier.nodes_;
+                if (!verifier.aborted_) ++result.verified;
+                verificationTime += Clock::now() - now;
+                if (!verifier.aborted_ && line.score - 8 <= score && score <= line.score
+                    && score != 0 && (score > 0) == (line.score > 0)) {
+                    SearchLine alternative;
+                    alternative.prepend(shortlist, verifier.pv_[1]);
+                    alternative.score = score;
+                    if (safeLine(alternative, false)) {
+                        ++result.substitutions;
+                        if (limits_.policy == RootPolicy::Zen) result.line = alternative;
+                    }
+                }
+            }
+        }
+        result.completedDepth = depth;
+        shortlist = nextShortlist;
         publish(depth);
-        if (std::abs(line.score) >= MateBand || control_.outOfTime(true, Clock::now())) break;
+        if (std::abs(line.score) >= MateBand || control_.outOfTime(true, Clock::now(),
+                limits_.adaptive ? (stable >= 2 || roots.size == 1 ? 75 : 125) : 100)) break;
     }
+    result.verificationNodes = verificationNodes;
     result.nodes = nodes_;
     return result;
 }
@@ -523,9 +601,10 @@ void SearchControl::waitForRelease() {
     release_.wait(lock, [&] { return cancelled() || !holding(); });
 }
 
-bool SearchControl::outOfTime(bool soft, Clock::time_point now) const {
+bool SearchControl::outOfTime(bool soft, Clock::time_point now, int softPercent) const {
     auto start = chargeStart_.load(std::memory_order_relaxed);
     auto budget = soft ? softMs_ : hardMs_;
+    if (soft && softPercent != 100 && budget != UnlimitedMs) budget = std::min(hardMs_, budget * softPercent / 100);
     return start != Pondering && budget != UnlimitedMs && tick(now) - start >= budget;
 }
 

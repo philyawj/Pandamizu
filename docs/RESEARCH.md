@@ -377,3 +377,42 @@ the available experimental power. The older mobility gain, the
 conservative history check on TT bounds and the continuing cost
 of leaves all leave credible opportunities for later work.
 [Full match results](HANDOFF.md#direct-and-transfer-results)
+
+## Session 5 · opportunity frequency and the meaning of 8 cp
+
+Patricia's path-sensitive incentives motivated testing whether an original
+root preference could be observed independently of tree scoring. The
+4C PVS loop made this distinction consequential. Most trailing moves
+only carry bounds. A good-looking returned score at alpha often says
+little about the cost of choosing the move.
+
+To estimate the scale of the proposed gate, fit a local linear outcome
+slope over mover scores between −100 and +100 in the independent 4C
+direct games. The units below are percentage points of game score per
+eight HCE cp. Intervals resample whole opening families, 2,000 draws.
+
+| Nonpawn phase | Positions | Families | Change, pp [95%] |
+| --- | ---: | ---: | --- |
+| Early (17–24) | 8,096 | 118 | 1.07 [0.43, 1.74] |
+| Middle (9–16) | 2,656 | 95 | 1.79 [0.78, 2.83] |
+| Late (0–8) | 2,876 | 69 | 1.65 [0.51, 2.97] |
+
+These observational slopes mix future play and position difficulty.
+They give no guarantee of ≤1 pp loss on individual move substitutions.
+The full-window feasibility replay of 120 development FENs at fixed
+depth six found 50 positions with a top-three move within eight cp.
+Thirteen contained both a checking and a nonchecking best reply, and
+only four had a checking reply to the top choice and an eligible
+nonchecking alternative. The median unrestricted three-line search
+cost 630,526 nodes. This diagnoses two distinct obstacles for the
+bounded design: expensive exact alternatives and a rare directional
+opportunity even when more alternatives are available.
+
+If the owner authorizes another personality investigation, first build
+a larger independent collection of *verified opportunities* using a
+prespecified pool and acceptance rule. Retain a separate natural-frequency
+sample to estimate recognizability in ordinary play. Evaluate an objective
+narrow-window alternative search on development data and include checks
+that retain compensation over several replies. Compare against the same
+additional-work control. A broader pressure or resilient-defense rubric
+would need its own independent referee agreement and promotion test.

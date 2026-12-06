@@ -38,3 +38,10 @@ same scores and fixed-node search with lower cost on Apple Silicon.
 See the [handoff](docs/HANDOFF.md), [protocol results](docs/UCI.md),
 and [roadmap](docs/ROADMAP.md) for measured results and qualification.
 Original engine code is available under the [MIT license](LICENSE).
+
+Session 5 adds experimental `Style` values `Zen` and `Verify` and
+an experimental `Time Policy` value `Adaptive`. Zen and Neutral chose
+identical moves on the 240-position style probe. The recommended
+configuration remains `Style=Neutral`, `Time Policy=Fixed`, one thread,
+32 MiB hash and pondering off. See [personality measurements](docs/PERSONALITY.md)
+and the [UCI options](docs/UCI.md#session-5-experimental-options).

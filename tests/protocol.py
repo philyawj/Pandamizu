@@ -78,6 +78,9 @@ class Pipe:
 
 
 def replay_pv(board, line):
+    if line.startswith("info string search_stats "):
+        assert re.fullmatch(r"info string search_stats(?: \d+){7}", line), line
+        return
     assert re.match(r"info depth \d+ seldepth \d+ time \d+ nodes \d+ nps \d+ "
                     r"hashfull \d+(?: multipv \d+)? score (cp|mate) -?\d+( pv |$)", line), line
     if " pv " in line:

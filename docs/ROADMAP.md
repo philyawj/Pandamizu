@@ -106,3 +106,15 @@ ready to serve as the Neutral control for Session 5 after review.
 3. Run four frozen held-out panda match cells, independent controls and slower-clock transfer within budget. Freeze results even if a superiority or style gate fails. Report uncertainty separately by mode, opponent and hardware. Do not retune on these openings.
 4. Deliver binaries/checksums and rebuild instructions on the available toolchains, README, attribution and the MIT license for original code, changelog, compatibility matrix, token-free config, deployment and rollback guide. Offline rollback rehearsal replaces candidate with known-good binary/config and replays a game. Shared profile 1T/32 MiB/ponder off, dedicated profile still opt-in. Owner authorizes any eventual publication/deployment.
 5. **Exit decision.** Verified legal/protocol/sanitizer performance, explicit qualification or limitation for each platform, no unexplained flags, complete game and style report, matching artifact identities. Unmet strength, native hardware or safety criteria appear as unresolved items; no release or deployment claim is implied by producing a build.
+
+## Session 5 checkpoint
+
+Zen's first root verifier and the four-cell clock pilot are implemented
+and measured. The zero-activation development stop fired. The final
+probe contained a single verified opportunity and zero substitutions.
+The strongest qualified engine remains the 4C Neutral freeze with
+Fixed time management. Adaptive redistributed clock time as intended
+on the fixed-position pilot; its playing-strength case remains open.
+The personality and direct noninferiority gates remain open. Owner
+review determines whether to authorize a new independent personality
+experiment, change the acceptance target, or qualify Neutral alone.

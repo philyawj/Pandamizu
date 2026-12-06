@@ -30,3 +30,59 @@ For matches use the same openings and color assignments for each mode vs each fi
 ## Provisional promotion criteria approved for development
 
 Require zero new failures on forced wins, only defenses, stalemate and perpetual checks. Report regression in conversion or defense with interval even if style metric improves. Independently require the predeclared direct lower bound above −20 Elo and the held-out panda leads in [Benchmarking](BENCHMARKING.md). Do not infer equivalence from an inconclusive match. If both objectives cannot be established, present Neutral alongside each nondominated Zen candidate with paired style change, direct strength interval, clock losses and compute spent. Owner selects a tradeoff or keeps Neutral as default. An insufficient sample is a reason to reserve judgment, not to silently expand the budget.
+
+## Session 5 observations
+
+**Retain Neutral.** Z1 changed zero decisions relative to Verify and
+Neutral in each 120-position half at 100,000 nodes. Every half contains
+20 positions per stratum, 60 per moving color and 12 Chess960 positions.
+Each FEN comes from a different archived development opening. Strata
+are sampling indications from played moves and scores. Only the
+independent analysis establishes an opportunity. In particular, the
+historic draw label alone cannot establish a sole saving move.
+
+The primary exposure definition required an immediate best checking
+reply on a close referee PV, with agreement at 200k and 1M nodes;
+disputed standard positions required agreement with Arasan. Disputed
+960 labels were excluded because the pinned Arasan has no UCI_Chess960.
+The resulting pool contained one verified mixed opportunity per half.
+Final exposed choices were 1/1 Neutral, 1/1 Verify and 1/1 Zen. The
+paired observed reduction was 0 pp with zero discordances. One family
+cannot give an informative population interval (the conservative
+possible range is −100 to +100 pp). The ≥10 pp target with an interval
+excluding zero was missed. The sample permits very little inference
+about other definitions of practical king danger.
+
+* In development game 316 (activity confirmation), after White's
+  **40.Kc3**, Black has **40...Rc1+**. The referee gave **40.Ke4**
+  equality as well. All three modes chose Ke4. Neutral already avoided
+  the exposed choice.
+* In validation game 460 (same tournament, independent family),
+  **68.Re3** allows **68...Rd8+**, while **68.Re6** allows **68...Kg5**.
+  Both scored −3 Stockfish cp at 1M nodes. All three modes chose Re3.
+  This was a genuine missed opportunity under the primary definition.
+
+Since the moves were identical, all action-conditioned secondary
+differences were zero on these FENs. On validation, 79/120 chosen
+moves had a top-three referee PV. Among eligible quiet/pressure lines
+with four reported own turns, 2/12 kept an advanced passed pawn or
+advanced open-file rook throughout. The 21 pawn moves created no new
+doubled or isolated pawns. Seven of ten reviewed advantageous exchange
+positions started with a capture and recapture. Nine of 65 sufficiently
+long lines had a material deficit of at least one pawn sustained for
+four plies relative to the root. Eight of those nine started within
+10 referee cp of best. These are limited PV proxies. Backward pawns,
+sacrifice compensation beyond the PV and save/conversion causality
+remain unresolved. The tactical sampling stratum had 0/40 changes
+across both halves. No observed move illustrates a successful style
+substitution.
+
+The first color-reversed direct match pair illustrates the difference
+between game divergence and a verified style decision. The two games
+followed the same 38 plies. In the shared position
+`2r1kb2/6r1/Q1p1bp2/3q4/3P1p2/1P3N2/PB3RpP/2R3K1 w - - 0 20`,
+Zen/Fixed played **20.Re1** (+35 at depth 7), while frozen Neutral
+played **20.Nh4** (+25 at depth 6). White lost the first game and drew
+the second. The players completed different depths with different
+search histories. The paired game scores alone cannot attribute this
+divergence to the root preference.

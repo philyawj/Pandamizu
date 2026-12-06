@@ -1120,3 +1120,138 @@ The forced C++20 shift-and-mask fallback independently matched
 the same 2,239,488-case reach oracle. The final exact-work timing
 repeat and both independent-opponent replication results are in the
 [handoff](HANDOFF.md) and [4C manifest](../benchmarks/session-4c-manifest.json).
+
+## Session 5 preregistration · before candidate decisions
+
+Use the immutable 4C binary and clock. Freeze 240 previously unscored
+probe positions drawn from separate development game families (including
+960), 20 per stratum per half, one position per family, equal moving
+colors. Use archived play to sample real decisions, with material,
+phase and source recorded. Sampling strata are indications from the game,
+subject to independent verification. Independently analyse the top three
+with the pinned full-strength Stockfish 19 at 200k nodes, one thread,
+32 MiB cold hash. Primary opportunities have at least two lines within
+10 referee cp, including one checking best reply and one nonchecking
+reply. Confirm these at 1M nodes and seek Arasan 26.1 at 200k for
+disagreements. An unlabelled choice remains unknown. Require complementary
+verified choices for a positive transition. Baseline incidence is unknown.
+Six favorable discordances with no reversals could exclude zero by an
+exact paired test; with 12 eligible positions even two changes have
+large uncertainty. Use the final half once. Report by source family.
+
+Z1 uses one plausible previous-iteration alternative, an exact
+same-depth verification and the specified 8 internal cp limit. Protect
+tactical PVs, claims, unstable scores and low clocks. A credible checking
+reply on the exact neutral PV is the initial exposure signal. Record
+Neutral, identical search with objective selection, and Zen on identical
+cold positions. At most one bounded verification per iteration, with
+aggregate verifier nodes <=10% of ordinary work and original hard stop.
+If development produces no preference activations, discontinue this
+mechanism before spending independent match resources. Examine opportunity
+frequency and report any architectural alternative for owner review.
+If activated, require zero new mandatory failures before final matches.
+
+T1 tests unchanged hard limits with a shorter soft budget for a stable
+PV and modest extension after a best-move change. Compare four cells
+at the same clock on probe positions, and check low-clock, stop and hit
+paths. Retain Fixed absent evidence of a safe playing advantage.
+Reserve 512 independent reversed pairs at 10+0.1 for the locked Zen
+configuration against 4C. At pair SD .30, true even score has approx.
+70% probability of clearing the one-sided -20 Elo threshold (score
+.47125). Use stratified paired bootstrap fifth percentile, 20k draws.
+Reserve 240 more starts per mode for both pandas, 96 for screening,
+and headroom for pilots/clock and faults within 2400 starts, 40 CPU-h,
+30 active host-h. Serial timed play. At 30 seconds per game the primary
+lane costs ~8.5 hours. Skip final tournament expenditure for a candidate
+that fails development gates. No release-reserve access.
+
+### S5 development disposition and safety lanes
+
+At 100,000 cold nodes, Z1 made zero substitutions in the 120
+development decisions. All 15 additional searches exhausted their
+local allowance before verification. Neutral, Verify and Zen returned
+the same 120 moves. The primary labels contained only one verified
+mixed opportunity per split. Stop Z1 development, lock the binary
+and Fixed for the descriptive final replay. An additional development-only
+oracle with uncapped full-window root lines will distinguish the
+cost of verification from the rarity of close king-exposure choices.
+Keep the initial implementation available for reproduction. No constants
+will be fitted to final results.
+
+Use the 12-family pilot at 5+0.05 for a descriptive direct comparison
+of Zen/Fixed with frozen 4C, then the same families to screen Neutral/
+Adaptive against 4C. A small pilot cannot independently qualify either
+policy. Use 24 pairs per predecessor from the separate fresh panda block
+at 5+0.05 for regression only. Run serially and audit all starts.
+The 512-pair primary confirmation remains unspent under the preregistered
+zero-activation rule. Keep Fixed and pondering off for these comparisons.
+
+### Z1 and T1 measurements
+
+Z1 consumed 21,511 additional verification nodes out of 12M total
+development nodes and 23,788/12M validation nodes (0.18% and 0.20%).
+Failed work was charged against the original cap. In validation two of
+eight attempts completed. Neither qualified for substitution. Even
+the extra-work control lost one completed iteration in aggregate in
+validation, with no changed moves. Mean response times on the 120
+validation positions were 15.70 ms Neutral, 15.75 ms Verify and
+15.71 ms Zen. Timing differences of this size are unresolved. Release,
+ASan/UBSan and TSan produced identical moves, scores/PVs and work
+counters on all 360 development requests.
+
+| Clock pilot, 30 positions | Mean ms | Completed depths, summed | Abandoned iterations | Nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Neutral / Fixed | 159.16 | 275 | 1 | 30,429,735 |
+| Neutral / Adaptive | 161.61 | 272 | 3 | 30,888,942 |
+| Zen / Fixed | 158.33 | 275 | 1 | 30,430,852 |
+| Zen / Adaptive | 162.62 | 272 | 3 | 30,813,003 |
+
+Classifying stability from the separate 100k-node Neutral trace,
+Adaptive saved a mean 14.5 ms on the 12 stable positions and spent
+13.7 ms more on the 18 less stable positions in Neutral. In Zen
+the differences were −11.3 and +14.7 ms. This supports the intended
+direction of allocation. Three fewer completed plies in aggregate
+and more abandoned iterations give no basis for claiming better search
+quality. Retain Fixed pending independent strength evidence.
+
+On 15 recorded standard-game continuations where the engine found
+the played move and predicted a reply, eight predictions hit and
+seven missed. Replaying with a 40 ms simulated opponent turn and
+50 ms movetime after hit used 1.955 child CPU seconds for the full
+on batch versus 1.200 off (+63%). The timer granularity on this host
+made actual simulation intervals longer in some cases. On completed
+iterations the next-move mean depth rose from 7.60 to 8.27, with
+mean completed nodes increasing from 162,127 to 354,661. Maximum
+miss cancellation was 0.472 ms and maximum post-turn response was
+50.18 ms. These conditional observations measure real work reuse;
+strength and Raspberry Pi service impact remain unresolved. No
+opponent time was available to the match engines.
+
+All four clock-pilot cells chose the same root move on each of the
+30 positions. The completed-depth and allocation differences had no
+measurable decision effect on that sample.
+
+The direct 12-pair diagnostic ended 10/6/8 (+29.0 local Elo, paired
+two-sided 95% interval −43.7 to +104.4). Median game duration was
+16 seconds, p90 19 seconds. The result leaves substantial uncertainty.
+The locked 512-pair noninferiority test was not entered.
+
+### Session 5 match disposition
+
+Retain 4C Neutral/Fixed. Neutral/Adaptive finished 7/5/12 against 4C
+over the matched 12 pilot pairs, −73.5 local Elo [−154.1, +14.5].
+Zen/Fixed scored 43/3/2 against Pandafish and 34/10/4 against
+Pandatran (24 pairs each). All 144 starts replayed legally without
+faults or forfeits. The direct style pilot's descriptive one-sided
+95% lower bound was −29.0 Elo. The larger independent noninferiority
+test was deferred by the development gate.
+
+In the direct games, Zen/Fixed converted 6/9 referee advantages
+and saved 4/9 inferior positions at the fixed 16-ply landmark.
+The family bootstrap 95% intervals were 33–100% and 11–78%.
+Median played lengths were 114 plies for wins, 126.5 for draws
+and 112 for losses. Four of ten wins involved at least four plies
+below the starting material balance. None finished within 60
+played plies. None of six draws ended three material points ahead.
+These descriptors and the published counts for all lanes have
+limited precision. They cannot establish a shift in personality.

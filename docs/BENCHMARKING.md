@@ -492,3 +492,97 @@ that location with the first command's reproduced families before
 running the second. Exact runner arguments for the slower, 960,
 fixed-node, Panda and external lanes are in the
 [Session 4C manifest](../benchmarks/session-4c-manifest.json).
+
+## Session 5 · disjoint style replay and diagnostics
+
+Use the pinned 4C manifest binaries, AppleClang release flags and local
+python-chess environment. Z1/T1 source is `e4610b9`. The referee
+generator requires the historical 4C development PGNs on disk. The
+committed 240 FENs and referee labels allow decision replay without
+those PGNs. Each split has 20 positions per stratum. All 216 orthodox
+positions come from distinct four-ply families, checked against the
+4C allocation TSVs. The 24 Chess960 positions come from distinct start
+arrays. Minority 960 representation varies from two to seven per stratum.
+Dev has 3–32 pieces (median 19), final has 4–30 (median 20).
+Aggregate material distributions are similar; there are no exact
+phase-by-stratum quotas. Position reconstruction starts at the recorded
+FEN, so historical repetitions before the FEN are absent. Separate
+protocol tests replay draw history.
+
+Generate in a fresh local output directory or clean checkout. The
+historical opening source and binary hashes are in the 4C manifest.
+The six-stratum position selection and independent labels preceded
+all candidate observations. The public referee files are evidence
+from this trial and cannot serve as a blind test of a later redesign.
+
+```sh
+py=../lichess-bot/venv/bin/python
+out=.local/session5
+mkdir -p "$out"
+cmake -S . -B "$out/a" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
+cmake --build "$out/a" --parallel 2
+bash benchmarks/session-5/openings.sh "$out/families"
+"$py" benchmarks/session-5/decisions.py "$out/a/pandamizu" dev "$out/development.jsonl"
+"$py" benchmarks/session-5/decisions.py "$out/a/pandamizu" clock "$out/clock.jsonl"
+"$py" benchmarks/session-5/decisions.py "$out/a/pandamizu" final "$out/final.jsonl"
+"$py" benchmarks/session-5/feasibility.py > "$out/feasibility.jsonl"
+"$py" benchmarks/session-5/calibrate.py > "$out/calibration.jsonl"
+"$py" benchmarks/session-5/secondary.py > "$out/secondary.jsonl"
+"$py" benchmarks/session-5/safeguards.py > "$out/safeguards.log"
+bash benchmarks/session-5/qualify.sh > "$out/qa-replay.log" 2>&1
+"$py" benchmarks/session-5/ponder.py > "$out/ponder.jsonl"
+bash benchmarks/session-5/matches.sh
+```
+
+Fixed-work replay uses 100,000 nodes total with cold hash. The clock
+pilot randomizes the four cells on every fourth development position
+(30 families) under 3 seconds remaining and 30 moves to go. The
+additional-work control and Zen independently reproduce the same
+verification work. The primary validation endpoint has one eligible
+family and zero discordances. A degenerate zero-width bootstrap
+would grossly overstate precision. Across 120 validation FENs, zero
+substitutions gives an illustrative one-sided binomial upper bound of
+2.47% assuming independent, exchangeable draws. Stratified selection
+limits generalization to ordinary games.
+
+The fresh paired match schedules exclude the whole source book and
+prior development families. The generated 513-family direct allocation
+allows selection of the first 512 when divisible-by-three generation
+is required. This allocation was left unused. The smaller game lanes
+are descriptive diagnostics under the development stop. The committed
+manifest ties primitive identities and compact results to their raw
+UCI, PGN, timing and event artifacts.
+
+For descriptive outcome analysis, take the first position after 16
+played plies of every diagnostic game that reaches it. The independent
+Stockfish referee runs cold at 200k nodes. For a candidate advantage
+of ≥150 cp count wins, for a deficit of ≤−150 count wins and draws.
+Resample whole opening families within the qualifying subgroup for
+exploratory 95% intervals. Endpoint selection is independent of mode
+choices. Report the candidate's median played plies by result. Also
+count wins within 60 played plies, wins with at least four consecutive
+plies one or more material points below the starting material balance,
+and draws ending three points ahead. These are descriptive components.
+A lost pawn can qualify as a material investment. No official EAS rating
+or sound-sacrifice award follows from these counts.
+
+After the match lanes, reproduce the evidence audit and compact
+manifest from the repository root:
+
+```sh
+py=../lichess-bot/venv/bin/python
+out=.local/session5
+"$py" benchmarks/session-5/control.py
+"$py" benchmarks/session-5/check-labels.py > "$out/label-check.jsonl"
+"$py" benchmarks/session-4c/performance.py "frozen=$PWD/.local/session4c/final/release-a/pandamizu" "neutral=$PWD/$out/a/pandamizu" > "$out/performance.jsonl"
+"$py" benchmarks/session-5/outcomes.py > "$out/outcomes.jsonl"
+"$py" benchmarks/session-5/summarize.py > benchmarks/session-5/manifest.json
+```
+
+The five alternating M2 batches matched the frozen search work on
+every position. Median depth-six time was 0.578 s frozen and 0.579 s
+candidate Neutral; median 300k-node batch time was 1.650 s and 1.651 s.
+No throughput advantage was established. The two independently eligible
+label cases replayed with equal completed depth across the competing
+moves and no bound flags at either referee budget (development 17/23,
+validation 14/18).

@@ -1,0 +1,776 @@
+{
+  "frozen_source": "02a206b81d8e11ca99d387a11b819de8dca05c04",
+  "candidate_source": "e4610b9",
+  "candidate_sha256": "c1463647ccfc6d2ccbba00a4308322e5a325c82035f3f168a4b2e654cd8526ef",
+  "neutral_signature": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+  "opening_files": {
+    "direct.epd": "fd15c8cc4675e64c140ec1a5d94b95543f410d1c28be461ecd734d79bae9e496",
+    "pandas.epd": "c3aad095c471a5cdd8c700384398018052039f7a9969e2c71ad8fe956f002535",
+    "pilot.epd": "b049f012cef5f81983064060e4fc3ccedbf586a50f45f44fa20c17ec93e71ac6"
+  },
+  "probe_sha256": "a9482995f476c62841a7f470c6b554ed6f56b9db749b0a2fb32a164eb20a2c65",
+  "labels_sha256": "7b062c2f49f72802c24c446f5a692bee78f03ae685dd43af6e63a632924419e7",
+  "modes": {
+    "development Zen Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        735,
+        855,
+        15,
+        0,
+        21511,
+        0
+      ],
+      "mean_ms": 15.88990002637729,
+      "choices": "0a3b40dbc3a1c340007cd5281cecdfb7421fb75574b4cc0a3de761cf793c1d89"
+    },
+    "development Neutral Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        735,
+        855,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_ms": 15.914993383921683,
+      "choices": "8d77c56b4e335412a4311ce6445b41768f7a40c715501a4050d4812d681acfab"
+    },
+    "development Verify Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        735,
+        855,
+        15,
+        0,
+        21511,
+        0
+      ],
+      "mean_ms": 15.950785387152186,
+      "choices": "0a3b40dbc3a1c340007cd5281cecdfb7421fb75574b4cc0a3de761cf793c1d89"
+    },
+    "final Zen Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        726,
+        846,
+        8,
+        2,
+        23788,
+        0
+      ],
+      "mean_ms": 15.713971907583376,
+      "choices": "3056a7e68f16a1ae544eaf543228066a842a3a489796882b4f42e56e0245a146"
+    },
+    "final Neutral Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        727,
+        847,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_ms": 15.703830545923362,
+      "choices": "f2e3e88d9cb2e8eddecdf715cba0a171ae43fa5f2ba4080a82bfe13beeaa734f"
+    },
+    "final Verify Fixed": {
+      "positions": 120,
+      "totals": [
+        12000000,
+        726,
+        846,
+        8,
+        2,
+        23788,
+        0
+      ],
+      "mean_ms": 15.751951723359525,
+      "choices": "3056a7e68f16a1ae544eaf543228066a842a3a489796882b4f42e56e0245a146"
+    },
+    "clock Zen Fixed": {
+      "positions": 30,
+      "totals": [
+        30430852,
+        275,
+        276,
+        1,
+        0,
+        16576,
+        0
+      ],
+      "mean_ms": 158.3294860087335,
+      "choices": "b04f5a33368837722f06491ce4c9688e35c887004a5f2c7b078dee13ae672d79"
+    },
+    "clock Neutral Adaptive": {
+      "positions": 30,
+      "totals": [
+        30888942,
+        272,
+        275,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_ms": 161.60508611549935,
+      "choices": "1f38a885cf0efe01fe3242f71b8cd333b2fa245c80dd68c67b431e3e5d37c19c"
+    },
+    "clock Neutral Fixed": {
+      "positions": 30,
+      "totals": [
+        30429735,
+        275,
+        276,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_ms": 159.164434686924,
+      "choices": "f34098b866fc0a2b1859df85d3d7d02078edb397a3bacecad6e7629e0aad949e"
+    },
+    "clock Zen Adaptive": {
+      "positions": 30,
+      "totals": [
+        30813003,
+        272,
+        275,
+        1,
+        0,
+        16576,
+        0
+      ],
+      "mean_ms": 162.61842641979456,
+      "choices": "927be227d9c7f03fb73ed088180814ff887ca18f05c48a7e8010bd6a2ddb42a1"
+    }
+  },
+  "clock_ms_difference_by_fixed_work_stability": {
+    "Zen False": {
+      "n": 18,
+      "mean": 14.684196923755938
+    },
+    "Neutral False": {
+      "n": 18,
+      "mean": 13.714078606830704
+    },
+    "Zen True": {
+      "n": 12,
+      "mean": -11.303944357981285
+    },
+    "Neutral True": {
+      "n": 12,
+      "mean": -14.469489338807762
+    }
+  },
+  "low_clock": [
+    {
+      "sample": "idle",
+      "pings": 200,
+      "stops": 200,
+      "ping_p99_ms": 0.05024997517466545,
+      "ping_max_ms": 0.05029095336794853,
+      "stop_p99_ms": 0.07245922461152077,
+      "stop_max_ms": 0.07954193279147148,
+      "max_reply_ms": 454.84,
+      "requests": 72
+    },
+    {
+      "sample": "loaded",
+      "pings": 200,
+      "stops": 200,
+      "ping_p99_ms": 0.04766695201396942,
+      "ping_max_ms": 0.0510411337018013,
+      "stop_p99_ms": 0.05787517875432968,
+      "stop_max_ms": 0.06720796227455139,
+      "max_reply_ms": 454.87,
+      "requests": 72
+    }
+  ],
+  "ponder": {
+    "on": {
+      "cases": 15,
+      "hits": 8,
+      "max_ms": 50.17154198139906,
+      "cpu_s": 1.955336,
+      "max_cancel_ms": 0.4719169810414314
+    },
+    "off": {
+      "cases": 15,
+      "hits": 8,
+      "max_ms": 50.061707850545645,
+      "cpu_s": 1.199541,
+      "max_cancel_ms": 0.0011669471859931946
+    }
+  },
+  "calibration": [
+    {
+      "phase": "early",
+      "families": 118,
+      "positions": 8096,
+      "pp_per_8cp": 1.0749226445505395,
+      "ci95": [
+        0.43136865581433836,
+        1.7401511763798732
+      ]
+    },
+    {
+      "phase": "late",
+      "families": 69,
+      "positions": 2876,
+      "pp_per_8cp": 1.6547147664392152,
+      "ci95": [
+        0.5136795051117841,
+        2.9669175312246856
+      ]
+    },
+    {
+      "phase": "middle",
+      "families": 95,
+      "positions": 2656,
+      "pp_per_8cp": 1.7919084979170683,
+      "ci95": [
+        0.7800680299892283,
+        2.8300022324919922
+      ]
+    }
+  ],
+  "secondary": [
+    {
+      "split": "dev",
+      "counts": {
+        "chosen move referee top three": 92,
+        "sacrifice classifiable": 67,
+        "advantage >=150, two plies": 13,
+        "first capture and recapture": 9,
+        "four own turns observed": 16,
+        "activity all four": 3,
+        "pawn moves": 30,
+        "new doubled": 6,
+        "new isolated": 6,
+        "sustained investment": 8,
+        "investment within 10 referee cp": 6
+      }
+    },
+    {
+      "split": "final",
+      "counts": {
+        "chosen move referee top three": 79,
+        "sacrifice classifiable": 65,
+        "sustained investment": 9,
+        "investment within 10 referee cp": 8,
+        "pawn moves": 21,
+        "new doubled": 0,
+        "new isolated": 0,
+        "four own turns observed": 12,
+        "activity all four": 2,
+        "advantage >=150, two plies": 10,
+        "first capture and recapture": 7
+      }
+    }
+  ],
+  "artifacts": {
+    "development.jsonl": "194d38826134814b537ed9d8aa8007376b7300cb98c5ea1908a3381fb4381d40",
+    "final.jsonl": "6dc9fc4b3e49a2b8437c2cf73805552ae59f8f431f523d7aa6f6ab5ad56395e1",
+    "feasibility.jsonl": "c3bf2d39bb29623fc35b86810ae901dc29df2799ea1181797a6975353fefedc3",
+    "clock.jsonl": "75ec093fefef0f90561344f5eb2576f8369aac89ab3747aff099a00830d49016",
+    "ponder.jsonl": "7d5c3a6edcc2126583cce6704f8b369e1c94215437a94964edbc73ac2f2e4681",
+    "qa-replay.log": "1bb9238f30b483f28f430b9289c2432da82731d51cf83f14de85a890436894d0",
+    "safeguards.log": "81bde9a67608d01fcbced4001af5b4474d82b77fab66e31cc6952bf6d2121af2",
+    "wrapper.log": "3df3759111dac49f6a36601c71f79e0bd3089395d504ca5f38b9afa616d04549",
+    "openings.log": "858236ed77f7f574badbf9dfcc942400cc837855490c8c9f78cdc45ec3d218e3"
+  },
+  "label_audit": [
+    {
+      "split": "dev",
+      "fen": "8/3bk3/2p5/p1P5/R2K1p2/1P1B4/P7/3r4 w - - 0 40",
+      "nodes": 200000,
+      "lines": [
+        {
+          "move": "d4c3",
+          "depth": 17,
+          "cp": 0,
+          "bounded": false
+        },
+        {
+          "move": "d4e4",
+          "depth": 17,
+          "cp": 0,
+          "bounded": false
+        },
+        {
+          "move": "d4c4",
+          "depth": 17,
+          "cp": -8,
+          "bounded": false
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "fen": "8/3bk3/2p5/p1P5/R2K1p2/1P1B4/P7/3r4 w - - 0 40",
+      "nodes": 1000000,
+      "lines": [
+        {
+          "move": "d4c3",
+          "depth": 23,
+          "cp": 3,
+          "bounded": false
+        },
+        {
+          "move": "d4e4",
+          "depth": 23,
+          "cp": 0,
+          "bounded": false
+        },
+        {
+          "move": "d4c4",
+          "depth": 23,
+          "cp": 0,
+          "bounded": false
+        }
+      ]
+    },
+    {
+      "split": "final",
+      "fen": "7r/8/1p3k2/p1pKR3/P7/1P1P1p1p/7P/8 w - - 22 68",
+      "nodes": 200000,
+      "lines": [
+        {
+          "move": "e5e6",
+          "depth": 14,
+          "cp": -6,
+          "bounded": false
+        },
+        {
+          "move": "e5e3",
+          "depth": 14,
+          "cp": -9,
+          "bounded": false
+        }
+      ]
+    },
+    {
+      "split": "final",
+      "fen": "7r/8/1p3k2/p1pKR3/P7/1P1P1p1p/7P/8 w - - 22 68",
+      "nodes": 1000000,
+      "lines": [
+        {
+          "move": "e5e6",
+          "depth": 18,
+          "cp": -3,
+          "bounded": false
+        },
+        {
+          "move": "e5e3",
+          "depth": 18,
+          "cp": -3,
+          "bounded": false
+        }
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "limit": "Limit(depth=6)",
+      "summary": {
+        "frozen": {
+          "median_seconds": 0.5779418721795082,
+          "all_seconds": [
+            0.5739588346332312,
+            0.5751962517388165,
+            0.5830911234952509,
+            0.5779418721795082,
+            0.5813723322935402
+          ],
+          "completed_nodes": 3176761,
+          "relative_speed": 1.0,
+          "faster_batches": 0,
+          "fixed_work_parity": true
+        },
+        "neutral": {
+          "median_seconds": 0.5791011271066964,
+          "all_seconds": [
+            0.5783817074261606,
+            0.5751246251165867,
+            0.5810079611837864,
+            0.5791011271066964,
+            0.5797140002250671
+          ],
+          "completed_nodes": 3176761,
+          "relative_speed": 0.9979981822294492,
+          "faster_batches": 3,
+          "fixed_work_parity": true
+        }
+      }
+    },
+    {
+      "limit": "Limit(nodes=300000)",
+      "summary": {
+        "frozen": {
+          "median_seconds": 1.6496403333730996,
+          "all_seconds": [
+            1.6534779998473823,
+            1.6535897059366107,
+            1.6371185816824436,
+            1.6496403333730996,
+            1.644114003982395
+          ],
+          "completed_nodes": 5719282,
+          "relative_speed": 1.0,
+          "faster_batches": 0,
+          "fixed_work_parity": true
+        },
+        "neutral": {
+          "median_seconds": 1.6505548786371946,
+          "all_seconds": [
+            1.6551712527871132,
+            1.6398910786956549,
+            1.6461767931468785,
+            1.6726485877297819,
+            1.6505548786371946
+          ],
+          "completed_nodes": 5719282,
+          "relative_speed": 0.9994459164757671,
+          "faster_batches": 1,
+          "fixed_work_parity": true
+        }
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "lane": "direct",
+      "game_lengths": {
+        "loss": 112.0,
+        "draw": 126.5,
+        "win": 114.0
+      },
+      "descriptive": {
+        "draws": 6,
+        "draws finishing up 3 material points": 0,
+        "wins": 10,
+        "wins within 60 played plies": 0,
+        "wins after four-ply material investment": 4
+      },
+      "landmarks": {
+        "converted": {
+          "n": 9,
+          "success": 6,
+          "families": 9,
+          "interval": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        "saved": {
+          "n": 9,
+          "success": 4,
+          "families": 9,
+          "interval": [
+            0.1111111111111111,
+            0.7777777777777778
+          ]
+        }
+      }
+    },
+    {
+      "lane": "clock-match",
+      "game_lengths": {
+        "draw": 103,
+        "win": 110,
+        "loss": 116.5
+      },
+      "descriptive": {
+        "draws": 5,
+        "draws finishing up 3 material points": 1,
+        "wins": 7,
+        "wins within 60 played plies": 0,
+        "wins after four-ply material investment": 4
+      },
+      "landmarks": {
+        "converted": {
+          "n": 8,
+          "success": 4,
+          "families": 8,
+          "interval": [
+            0.125,
+            0.875
+          ]
+        },
+        "saved": {
+          "n": 8,
+          "success": 2,
+          "families": 8,
+          "interval": [
+            0.0,
+            0.625
+          ]
+        }
+      }
+    },
+    {
+      "lane": "fish",
+      "game_lengths": {
+        "win": 90,
+        "loss": 63.5,
+        "draw": 245
+      },
+      "descriptive": {
+        "wins": 43,
+        "wins within 60 played plies": 3,
+        "wins after four-ply material investment": 13,
+        "draws": 3,
+        "draws finishing up 3 material points": 0
+      },
+      "landmarks": {
+        "converted": {
+          "n": 17,
+          "success": 15,
+          "families": 16,
+          "interval": [
+            0.6875,
+            1.0
+          ]
+        },
+        "saved": {
+          "n": 7,
+          "success": 5,
+          "families": 7,
+          "interval": [
+            0.42857142857142855,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "lane": "tran",
+      "game_lengths": {
+        "draw": 88.5,
+        "win": 99.0,
+        "loss": 89.0
+      },
+      "descriptive": {
+        "draws": 10,
+        "draws finishing up 3 material points": 1,
+        "wins": 34,
+        "wins within 60 played plies": 4,
+        "wins after four-ply material investment": 8
+      },
+      "landmarks": {
+        "converted": {
+          "n": 18,
+          "success": 17,
+          "families": 18,
+          "interval": [
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        "saved": {
+          "n": 6,
+          "success": 4,
+          "families": 6,
+          "interval": [
+            0.3333333333333333,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "matches": {
+    "direct": {
+      "games": 24,
+      "plies": 2878,
+      "wdl": [
+        10,
+        6,
+        8
+      ],
+      "penta": [
+        0,
+        2,
+        7,
+        2,
+        1
+      ],
+      "raw_score": 0.5416666666666666,
+      "elo_estimate": 29.0,
+      "score_ci95": [
+        0.4375,
+        0.6458333333333334
+      ],
+      "elo_ci95": [
+        -43.7,
+        104.4
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 9.0,
+        "pandamizu-control": 9.0
+      },
+      "p50_game_s": 16.0,
+      "p90_game_s": 19,
+      "starts": 24,
+      "digests": {
+        "games.pgn": "511527f760a65d4db06bee0005faa8ab1e792d4e8f91ce2186297ea0c9b86dc4",
+        "events.jsonl": "e987da299249d64b6c907214b6f6392a90286a0e72fe186259043919ab9953d0",
+        "wire.log": "c5ee9651d5a957464416b1953d4ae43f0acefafcf0e389aaeaa99a94715ac6ee",
+        "argv.txt": "a469444ece62ac5a02fbbfc8b7a9143ddc7c437cfe3c2e57713fbbae291d7a18"
+      },
+      "seconds": {
+        "real": 394.93,
+        "user": 379.03,
+        "sys": 17.09
+      }
+    },
+    "clock-match": {
+      "games": 24,
+      "plies": 2845,
+      "wdl": [
+        7,
+        5,
+        12
+      ],
+      "penta": [
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "raw_score": 0.3958333333333333,
+      "elo_estimate": -73.5,
+      "score_ci95": [
+        0.2916666666666667,
+        0.5208333333333334
+      ],
+      "elo_ci95": [
+        -154.1,
+        14.5
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 8.0,
+        "pandamizu-control": 8
+      },
+      "p50_game_s": 15.0,
+      "p90_game_s": 17,
+      "starts": 24,
+      "digests": {
+        "games.pgn": "6c22cfad5d386a3e881fbb0f18c912f7a6c96305f839c47e1df9011a31ceb8fd",
+        "events.jsonl": "477b81fd61b2f365be09c0ff19191d115356a535d8117195511a298347d26888",
+        "wire.log": "23402cc15d4b9a4480d3e3a60a7b6bbc6073b88611b381c8b64f61874d33a66f",
+        "argv.txt": "5fe395d5ee161481209010e4af3bbd2dd6a18390063e3e4d01666b2d4f56512d"
+      },
+      "seconds": {
+        "real": 394.89,
+        "user": 378.84,
+        "sys": 16.54
+      }
+    },
+    "fish": {
+      "games": 48,
+      "plies": 5038,
+      "wdl": [
+        43,
+        3,
+        2
+      ],
+      "penta": [
+        0,
+        1,
+        1,
+        2,
+        20
+      ],
+      "raw_score": 0.9270833333333334,
+      "elo_estimate": 441.7,
+      "score_ci95": [
+        0.84375,
+        0.9895833333333334
+      ],
+      "elo_ci95": [
+        293.0,
+        791.1
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 8,
+        "pandafish-v1.0-control": 6
+      },
+      "p50_game_s": 13.5,
+      "p90_game_s": 19,
+      "starts": 48,
+      "digests": {
+        "games.pgn": "ed2429e9eb9a1fd669ccc49965ed43d81790b83884937be2ccb95e888566c4d3",
+        "events.jsonl": "d3d0152da1d7e755ebfb7fb900e0f1e754bb7b4599d2a08e428d092eda6a5ec7",
+        "wire.log": "5e3c10f3632df94dff2bd02303db4b2c4c1ae6860f470723a1023e9847d39bbd",
+        "argv.txt": "99342774b50fb06356f5ed54a9e27764343abd125569de4bc58e25aea39a79ca"
+      },
+      "seconds": {
+        "real": 715.36,
+        "user": 653.09,
+        "sys": 26.65
+      }
+    },
+    "tran": {
+      "games": 48,
+      "plies": 4761,
+      "wdl": [
+        34,
+        10,
+        4
+      ],
+      "penta": [
+        0,
+        1,
+        4,
+        7,
+        12
+      ],
+      "raw_score": 0.8125,
+      "elo_estimate": 254.7,
+      "score_ci95": [
+        0.7291666666666666,
+        0.8854166666666666
+      ],
+      "elo_ci95": [
+        172.0,
+        355.2
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "median_reported_depth": {
+        "Pandamizu": 8,
+        "pandatran-cp10-control": 6.0
+      },
+      "p50_game_s": 13.0,
+      "p90_game_s": 16,
+      "starts": 48,
+      "digests": {
+        "games.pgn": "05682a1f7bdbfbd098cfc43ec34520b5374e840ac591fab176e6be06aa2216b0",
+        "events.jsonl": "7912934bb7651523cc4eb0b70f6888f72313e1dce64afda90c7aaec3c8e4267f",
+        "wire.log": "4219f9eeca8bb1792aef67b5183ae7394b040afb9ee5b090fdfdca297fa302a2",
+        "argv.txt": "6df0af93d3ae0d29a4c9682e3666eab0a8a30e0de78ebb9a389bd22d11b6f9c8"
+      },
+      "seconds": {
+        "real": 648.68,
+        "user": 589.59,
+        "sys": 31.89
+      }
+    }
+  }
+}
