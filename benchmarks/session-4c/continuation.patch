@@ -1,0 +1,50 @@
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -34,0 +35,3 @@
++using ReplyHistory = std::array<std::array<std::uint16_t, 64>, 6>;
++constexpr int ReplyRegions = 16;
++constexpr int ReplyContexts = 12 * ReplyRegions;
+@@ -35,0 +39,6 @@
++int replyContext(Piece mover, int square) {
++    const int pieceIndex = colorOf(mover) * 6 + typeOf(mover) - Pawn;
++    const int region = (square / 16) * 4 + (square % 8) / 2;
++    return pieceIndex * ReplyRegions + region;
++}
++
+@@ -41 +50,2 @@
+-    void reset(const Position& p, const MoveList& moves, Move hint = {}, const QuietHistory* history = nullptr) {
++    void reset(const Position& p, const MoveList& moves, Move hint = {},
++               const QuietHistory* history = nullptr, const ReplyHistory* reply = nullptr) {
+@@ -51,0 +62 @@
++            if (reply) order += (*reply)[typeOf(p.at(move.from())) - Pawn][move.to()];
+@@ -72,0 +84,2 @@
++        replyAtPly_.fill(-1);
++        if (!reference_) replies_.resize(ReplyContexts);
+@@ -91,0 +105,2 @@
++    std::array<int, MaxPly> replyAtPly_;
++    std::vector<ReplyHistory> replies_;
+@@ -136,0 +152,10 @@
++    // Only nodes that reach main search consume the previous move context.
++    if (depth > 0 && !reference_) {
++        int context = -1;
++        if (move.kind() != Castle) {
++            const Piece mover = move.kind() == Promotion ? piece(board_.side(), move.promotion())
++                                                        : board_.at(move.from());
++            context = replyContext(mover, move.to());
++        }
++        replyAtPly_[ply + 1] = context;
++    }
+@@ -209,0 +235 @@
++        replyAtPly_[ply + 1] = -1;
+@@ -220,0 +247,2 @@
++    const int context = replyAtPly_[ply];
++    ReplyHistory* reply = context >= 0 ? &replies_[context] : nullptr;
+@@ -247,0 +276,4 @@
++            if (reply) {
++                auto& continuation = (*reply)[typeOf(board_.at(move.from())) - Pawn][move.to()];
++                continuation += bonus - bonus * continuation / 2048;
++            }
+@@ -273 +305,2 @@
+-                    stage == Stage::Quiet && !reference_ ? &history_ : nullptr);
++                    stage == Stage::Quiet && !reference_ ? &history_ : nullptr,
++                    stage == Stage::Quiet ? reply : nullptr);

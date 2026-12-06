@@ -1027,3 +1027,63 @@ read-only arrays total 2,048 bytes. The 2 KiB layout costs less
 memory than a full occupancy-to-attack table and needs no
 CPU-specific lookup instruction. The consecutive miss count
 is still one. P1 uses this binary as its immediate parent.
+
+### S4C-P1 screen and confirmation disposition
+
+The minor-piece package screened 29/15/20, 57.03% on 64 games
+(+49.2 Elo, paired 95% −10.9 to +112.3). The independent
+confirmation reached its cap at 199/133/178, 52.06% on 510
+games. The estimate is +14.3 relative Elo, descriptive paired
+95% −10.2 to +39.0. Final LLR 0.55, inside ±2.944, with penta
+29/39/100/56/31. Both engines reported median depth nine in
+confirmation. The audits covered 8,567 and 69,124 legal plies
+with zero faults. **Inconclusive.** Keep the exact-work E1
+build with 4B evaluation. The consecutive miss count is two.
+
+Static score probes showed +12 cp for the supported stable
+knight and zero when an enemy pawn could dislodge it. Opposite
+color bishops earned +29 cp in the two-bishop fixture while
+same-color bishops earned zero. Mirrored positions agreed.
+Core, the repeated cold suite and 1,000 UCI sequences passed.
+The trial binary SHA-256 is
+`8fbf631e7cd9ac07ffce74c12d4915883855c91ce5d96eba78daa866ac65d152`.
+Its signature is
+`e3b060a89bfecf31741aed92488f4407fe842177f51bb7f4b626f0518bcb3495`.
+The result establishes neither the package nor either component
+individually. H1 uses the unchanged E1 parent.
+
+### S4C-H1 screen disposition
+
+Continuation ordering screened 30/14/20 over 64 games, 57.81%,
++54.7 relative Elo with paired 95% −10.9 to +124.5. Pair bins
+2/4/14/6/6. The audit replayed 8,784 plies with zero faults. Both
+engines reported median depth eight. Release core, 1,000 UCI
+sequences and repeated cold signature
+`b9a823bbaf422a033deeaf2fae6c6453bedd05c2daee2a6e3a8d663163aa7976`
+passed. Binary SHA-256
+`4f49b7e25a0bab57805d1ed16678531aed77766151bf37eceaf01ed8f3169565`.
+The positive screen opened the independent 10+0.1 confirmation.
+
+### S4C-H1 confirmation disposition
+
+**Rejected by the promotion SPRT.** The independent 10+0.1 lane
+crossed the lower boundary at LLR −3.00 after 220 pairs.
+W/D/L 156/104/180, score 47.27%, relative estimate −19.0 Elo.
+The descriptive paired 95% interval is −46.1 to +7.9 Elo.
+The result favors the 0 Elo hypothesis over +20 under this design,
+and the interval leaves the size and direction of a true
+difference versus even uncertain. Penta 29/52/78/36/25.
+All 56,586 plies replayed cleanly. Both sides reported median
+depth nine. The runner used 14,448.75 s wall and 14,490.61 s CPU.
+Retain E1 with the 4B evaluation and search. The consecutive
+miss count reached three and closed ranked trials.
+
+Review the original candidate sources outside the playing build.
+In a scratch checkout of `bdfa20c`, apply `king.patch` using
+`git apply`, or `sentinel.patch` and `types.patch` individually
+with `git apply --unidiff-zero`. The minor activity and continuation
+patches are each based on E1 at `02a206b` and also use
+`--unidiff-zero`. The compact [replay files](../benchmarks/session-4c)
+contain original Pandamizu trial code. The local archive preserves
+the exact match source snapshots, selected and unsuccessful binaries,
+traces, opening maps and referee inputs.

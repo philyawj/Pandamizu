@@ -296,7 +296,7 @@ any future intermediate rung through a fresh calibration before
 committing tournament resources. The new handcrafted gain supports
 another focused HCE session if competitive strength remains the next
 priority. Network inference remains a separate owner decision.
-[Complete comparisons](HANDOFF.md#match-qualification)
+[Complete 4B comparisons](https://github.com/philyawj/Pandamizu/blob/6bc0af53bb1a7947d6b24eaea262df77a60263c3/docs/HANDOFF.md#match-qualification)
 
 ## Session 4C · isolating weaknesses and cost
 
