@@ -17,6 +17,7 @@ def main():
     parser.add_argument("engine", type=Path)
     parser.add_argument("wrapper", type=Path)
     parser.add_argument("transcript", type=Path)
+    parser.add_argument("--zen-intensity", type=int, choices=(1, 2))
     args = parser.parse_args()
     assert subprocess.check_output(["git", "-C", args.wrapper, "rev-parse", "HEAD"], text=True).strip() == PIN
     sys.path.insert(0, str(args.wrapper.resolve()))
@@ -30,6 +31,8 @@ def main():
     binary = args.engine.resolve()
     raw = {"engine": {"name": binary.name, "dir": str(binary.parent), "protocol": "uci",
                       "uci_options": {"Threads": 1, "Hash": 32, "go_commands": {"depth": 5}}}}
+    if args.zen_intensity is not None:
+        raw["engine"]["uci_options"].update({"Style": "Zen Eval", "Zen Intensity": args.zen_intensity})
     insert_default_values(raw)
     cfg = Configuration(raw)
     zero = timedelta()

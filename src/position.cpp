@@ -21,6 +21,11 @@ constexpr bool inside(int f, int r) { return f >= 0 && f < 8 && r >= 0 && r < 8;
 constexpr int absInt(int x) { return x < 0 ? -x : x; }
 constexpr Bits AFile = 0x0101010101010101ULL;
 constexpr Bits HFile = AFile << 7;
+
+constexpr Bits pawnAttackMask(Bits pawns, Color color) {
+    const Bits adjacent = ((pawns & ~AFile) >> 1) | ((pawns & ~HFile) << 1);
+    return color == White ? adjacent << 8 : adjacent >> 8;
+}
 int pop(Bits& bits) {
     int sq = std::countr_zero(bits);
     bits &= bits - 1;
@@ -623,18 +628,21 @@ void Position::updatePawnStructure() {
     }
 }
 
-int Position::evaluate() const {
+template <bool Supported>
+int Position::evaluateWithActivity(int weight) const {
     constexpr int midWeight[] = {0, 0, 5, 5, 3, 1};
     constexpr int endWeight[] = {0, 0, 3, 4, 4, 2};
     const Bits occupied = colors_[White] | colors_[Black];
     int mg = state_.mg + state_.pawnMg;
     int eg = state_.eg + state_.pawnEg;
     for (Color color : {White, Black}) {
-        const Bits enemyPawns = pieces_[piece(opposite(color), Pawn)];
-        Bits pawnThreats = ((enemyPawns & ~AFile) >> 1) | ((enemyPawns & ~HFile) << 1);
-        pawnThreats = color == White ? pawnThreats >> 8 : pawnThreats << 8;
+        const Color enemy = opposite(color);
+        const Bits pawnThreats = pawnAttackMask(pieces_[piece(enemy, Pawn)], enemy);
         const Bits area = ~(colors_[color] | pawnThreats);
         const int sign = color == White ? 1 : -1;
+        Bits controlled = 0;
+        Bits shared = 0;
+        if constexpr (Supported) controlled = pawnAttackMask(pieces_[piece(color, Pawn)], color);
         for (Type type : {Knight, Bishop, Rook, Queen}) {
             Bits men = pieces_[piece(color, type)];
             int mobility = 0;
@@ -649,14 +657,37 @@ int Position::evaluate() const {
                 default: break;
                 }
                 mobility += std::popcount(reach & area);
+                if constexpr (Supported) {
+                    shared |= reach & controlled;
+                    controlled |= reach;
+                }
             }
             mg += sign * midWeight[type] * mobility;
             eg += sign * endWeight[type] * mobility;
+        }
+        if constexpr (Supported) {
+            // Files c–f and relative ranks four through seven.
+            const Bits forwardCenter = color == White ? 0x003c3c3c3c000000ULL : 0x0000003c3c3c3c00ULL;
+            const Bits activePieces = pieces_[piece(color, Knight)] | pieces_[piece(color, Bishop)]
+                | pieces_[piece(color, Rook)];
+            const Bits safeCenter = forwardCenter & ~pawnThreats;
+            const int access = std::popcount(shared & safeCenter & ~colors_[color]);
+            const int footholds = std::popcount(controlled & safeCenter & activePieces);
+            mg += sign * weight * std::min(20, 2 * access + 4 * footholds);
         }
     }
     const int phase = std::min(state_.phase, 24);
     const int white = (phase * mg + (24 - phase) * eg) / 24;
     return side_ == White ? white : -white;
+}
+
+int Position::evaluate() const {
+    return evaluateWithActivity<false>(0);
+}
+
+int Position::evaluate(Evaluation evaluation) const {
+    if (evaluation == Evaluation::Neutral) return evaluate();
+    return evaluateWithActivity<true>(evaluation == Evaluation::SupportedActivity ? 1 : 2);
 }
 
 bool Position::verify() const {

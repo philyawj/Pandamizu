@@ -162,13 +162,13 @@ int Search::quiescence(int ply, int alpha, int beta) {
     bool check = board_.inCheck();
     if (board_.automaticDraw())
         return check && !board_.hasLegalMove() ? -Mate + ply : 0;
-    int best = check ? -Infinity : board_.evaluate();
+    int best = check ? -Infinity : board_.evaluate(limits_.evaluation);
     if (best < 0 && (board_.claimable() || (!check && quietClaim()))) best = 0;
     // Stand pat and the ply cap can return before generating tactical moves,
     // so they still need a legal-move probe for mate and stalemate.
     if (ply == MaxPly - 1 || best >= beta) {
         if (!board_.hasLegalMove()) return check ? -Mate + ply : 0;
-        return ply == MaxPly - 1 ? std::max(best, board_.evaluate()) : best;
+        return ply == MaxPly - 1 ? std::max(best, board_.evaluate(limits_.evaluation)) : best;
     }
     alpha = std::max(alpha, best);
     auto& moves = ordered_[ply];
@@ -208,7 +208,7 @@ int Search::visit(int depth, int ply, int alpha, int beta) {
     if (board_.automaticDraw()) return 0;
     if (!reference_ && nullAllowed_ && depth >= 4 && beta == alpha + 1
         && std::abs(beta) < MateBand - 1 && board_.nullMaterial() && !board_.inCheck()
-        && state.halfmove < 80 && !board_.mayClaimByMove() && board_.evaluate() >= beta) {
+        && state.halfmove < 80 && !board_.mayClaimByMove() && board_.evaluate(limits_.evaluation) >= beta) {
         nullAllowed_ = false;
         State before = board_.makeNull();
         int score = -visit(depth - 3, ply + 1, -beta, 1 - beta);
@@ -523,6 +523,12 @@ void Table::clear() {
     generation_ = 0;
 }
 
+void Table::selectEvaluation(Evaluation evaluation) {
+    if (evaluation_ == evaluation) return;
+    clear();
+    evaluation_ = evaluation;
+}
+
 void Table::nextGeneration() {
     if (++generation_ == 0) {
         clear();
@@ -621,6 +627,8 @@ void SearchLine::prepend(Move move, const SearchLine& child) {
 
 SearchResult search(Position root, const Limits& limits, SearchControl& control, Table& table,
                     const std::function<void(const Iteration&)>& report, bool reference, Table* helperTable) {
+    table.selectEvaluation(limits.evaluation);
+    if (helperTable) helperTable->selectEvaluation(limits.evaluation);
     table.nextGeneration();
     return Search(std::move(root), limits, control, table, reference).run(report, helperTable);
 }

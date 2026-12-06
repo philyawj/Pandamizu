@@ -1380,3 +1380,43 @@ families per split or exhaustion. Record the full original screen and
 supplement separately. This expands the search for opportunities using
 only independent evidence. The endpoint and advancement thresholds
 remain as registered above.
+
+### S5B-R2 · defend access to the king
+
+The supported-activity candidate changed 6/120 and 13/120 natural
+development moves at 100k nodes, below the registered 15% threshold
+at either intensity. Its validation cannot qualify it. Preserve the
+candidate and run its locked higher intensity once on validation for
+descriptive evidence. Use an independent archived 4B sampling frame for
+a second mechanism with a different chess hypothesis and endpoint.
+
+R2 penalizes weak access lanes around the root mover's king only. A
+forward two-rank gateway on the king's file or its neighbors is exposed
+when uncovered by a friendly pawn and accessible by an opponent
+nonpawn piece. The evaluator weights open pawn lanes and convergence
+by multiple pieces or a heavy piece. It caps the penalty at 48 cp
+before the existing phase taper. It leaves the opponent's king under
+the 4C valuation, avoiding a direct incentive to chase king attacks.
+A quiet preventive move or a blocking piece should help alongside
+active counterplay that removes the relevant attacker. The risks are
+overvaluing geometric exposure, disfavoring trades that make sense under
+calculation, and suppressing necessary sacrifices near the king. Use no
+extra attack generation in the search. The TT domain includes the root
+mover for this mode. Keep all established tactical and rule gates.
+
+Use 4B's history confirmation, mobility confirmation and selected
+transfer games, in that order, with seed 202612054, excluding every
+Session 5 and 5B-R1 family and variant endpoint if shared. Draw the
+natural corpus and first enrichment position as in R1. For each spare
+family screen up to 20 additional positions where legal quiet moves
+produce a spread of at least two immediate risk units. The independent
+primary label uses the R1 fixed referee settings and same-score band.
+At plies 1, 3 and 5 on the referee PV, measure distinct reachable
+destinations of *legal nonpawn opponent moves* within two squares of
+the root mover's current king, excluding mover pawn-controlled squares.
+This measures a larger legal access zone and varied reply types,
+including quiet approaches. The favorable move has at least two fewer
+access squares on average at both budgets. Retain the first verified
+pair per family and at most 60 enriched families per split. Stop R2
+or advance using the same sample sizes, magnitude, disagreement, safety,
+cost and tournament gates as R1. Make a single fixed-intensity trial.
