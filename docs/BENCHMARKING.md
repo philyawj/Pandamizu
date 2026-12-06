@@ -445,3 +445,25 @@ describe the new 2200 score as a calibration of a configured setting.
 Allocate up to 804 starts for final lanes including both matched
 controls. The public release and native-build status of optional
 outside engines are separate from the measured ladder.
+
+### Replicate the independent-opponent transfer
+
+The primary matched Stockfish and Arasan lanes moved in opposite
+directions and each descriptive paired interval excluded even.
+Before any replication starts, reserve 288 additional transfer
+games within the authorized 4C ceilings. Keep both engine
+builds, both opponent configurations, the 5+0.05 clock and the
+existing serial referee. Use 36 entirely fresh standard pairs
+per opponent and per build. Run frozen 4B first within each
+opponent pair of lanes, reversing the first comparison's order.
+The purpose is to see if the opposing transfer effects recur.
+
+Generate two disjoint 36-family blocks, `stockfish-replay` and
+`arasan-replay`, with seed 2026120601 and every 4C standard block
+added to the historical exclusions. Apply the matched-pair
+bootstrap to the new lanes independently. Treat a signed effect
+as reproduced if its interval excludes zero in the same direction.
+Keep the original and replication results separate. The selected
+engine, main direct interval and ranked decision criteria stay
+frozen. This post-result diagnostic is external transfer, so it
+does not restart ranked strength trials or change their miss count.
