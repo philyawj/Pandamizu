@@ -12,7 +12,7 @@ import chess
 from protocol import Pipe, percentile
 
 
-def sample(engine, out, loaded):
+def sample(engine, out, loaded, style, policy):
     label = "loaded" if loaded else "idle"
     rows = []
     pings = []
@@ -22,6 +22,8 @@ def sample(engine, out, loaded):
         try:
             pipe.send("uci")
             pipe.recv("uciok")
+            pipe.send(f"setoption name Style value {style}")
+            pipe.send(f"setoption name Time Policy value {policy}")
             for minutes, increment in ((1, 0), (1, 1), (3, 0), (3, 2), (10, 5), (30, 10)):
                 for remaining in (75, 150, 500):
                     for black in (False, True):
@@ -70,12 +72,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine")
     parser.add_argument("out", type=Path)
+    parser.add_argument("--style", default="Neutral")
+    parser.add_argument("--policy", default="Fixed")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
-    results = [sample(args.engine, args.out, False)]
+    results = [sample(args.engine, args.out, False, args.style, args.policy)]
     with subprocess.Popen([sys.executable, "-c", "while True: pass"]) as competitor:
         try:
-            results.append(sample(args.engine, args.out, True))
+            results.append(sample(args.engine, args.out, True, args.style, args.policy))
         finally:
             competitor.terminate()
     (args.out / "samples.json").write_text(json.dumps(results, indent=2) + "\n")

@@ -53,7 +53,11 @@ using Clock = std::chrono::steady_clock;
 using Millis = std::chrono::milliseconds;
 constexpr auto UnlimitedMs = std::numeric_limits<std::int64_t>::max();
 
+enum class RootPolicy { Neutral, Verify, Zen };
+
 struct Limits {
+    RootPolicy policy = RootPolicy::Neutral;
+    bool adaptive = false;
     int depth = MaxPly / 2;
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::int64_t softMs = UnlimitedMs;
@@ -72,7 +76,7 @@ public:
     bool hit(Clock::time_point now);
     void waitForRelease();
     bool cancelled() const { return stopped_.load(std::memory_order_relaxed); }
-    bool outOfTime(bool soft, Clock::time_point now) const;
+    bool outOfTime(bool soft, Clock::time_point now, int softPercent = 100) const;
     std::int64_t elapsed() const;
     bool holding() const;
 
@@ -105,6 +109,12 @@ struct Iteration {
 };
 
 struct SearchResult {
+    int completedDepth = 0;
+    int attemptedDepth = 0;
+    int verified = 0;
+    int probes = 0;
+    int substitutions = 0;
+    std::uint64_t verificationNodes = 0;
     SearchLine line;
     std::uint64_t nodes = 0;
 };
