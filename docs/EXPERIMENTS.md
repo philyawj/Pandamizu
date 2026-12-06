@@ -1120,3 +1120,47 @@ The forced C++20 shift-and-mask fallback independently matched
 the same 2,239,488-case reach oracle. The final exact-work timing
 repeat and both independent-opponent replication results are in the
 [handoff](HANDOFF.md) and [4C manifest](../benchmarks/session-4c-manifest.json).
+
+## Session 5 preregistration · before candidate decisions
+
+Use the immutable 4C binary and clock. Freeze 240 previously unscored
+probe positions drawn from separate development game families (including
+960), 20 per stratum per half, one position per family, equal moving
+colors. Use archived play to sample real decisions, with material,
+phase and source recorded. Sampling strata are indications from the game,
+subject to independent verification. Independently analyse the top three
+with the pinned full-strength Stockfish 19 at 200k nodes, one thread,
+32 MiB cold hash. Primary opportunities have at least two lines within
+10 referee cp, including one checking best reply and one nonchecking
+reply. Confirm these at 1M nodes and seek Arasan 26.1 at 200k for
+disagreements. An unlabelled choice remains unknown. Require complementary
+verified choices for a positive transition. Baseline incidence is unknown.
+Six favorable discordances with no reversals could exclude zero by an
+exact paired test; with 12 eligible positions even two changes have
+large uncertainty. Use the final half once. Report by source family.
+
+Z1 uses one plausible previous-iteration alternative, an exact
+same-depth verification and the specified 8 internal cp limit. Protect
+tactical PVs, claims, unstable scores and low clocks. A credible checking
+reply on the exact neutral PV is the initial exposure signal. Record
+Neutral, identical search with objective selection, and Zen on identical
+cold positions. At most one bounded verification per iteration, with
+aggregate verifier nodes <=10% of ordinary work and original hard stop.
+If development produces no preference activations, discontinue this
+mechanism before spending independent match resources. Examine opportunity
+frequency and report any architectural alternative for owner review.
+If activated, require zero new mandatory failures before final matches.
+
+T1 tests unchanged hard limits with a shorter soft budget for a stable
+PV and modest extension after a best-move change. Compare four cells
+at the same clock on probe positions, and check low-clock, stop and hit
+paths. Retain Fixed absent evidence of a safe playing advantage.
+Reserve 512 independent reversed pairs at 10+0.1 for the locked Zen
+configuration against 4C. At pair SD .30, true even score has approx.
+70% probability of clearing the one-sided -20 Elo threshold (score
+.47125). Use stratified paired bootstrap fifth percentile, 20k draws.
+Reserve 240 more starts per mode for both pandas, 96 for screening,
+and headroom for pilots/clock and faults within 2400 starts, 40 CPU-h,
+30 active host-h. Serial timed play. At 30 seconds per game the primary
+lane costs ~8.5 hours. Skip final tournament expenditure for a candidate
+that fails development gates. No release-reserve access.

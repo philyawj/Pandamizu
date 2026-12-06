@@ -1047,3 +1047,507 @@ Stop at the Session 4C boundary.
 
 Do not merge the PR or proceed to another session without my explicit approval.
 ```
+
+## Session 5 — Zen Personality and Productive Patience
+
+Read AGENTS.md and all project documentation in its entirety, particularly docs/PERSONALITY.md, docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/UCI.md and docs/HANDOFF.md.
+
+This is a fresh Codex context for Pandamizu Session 5, using GPT-6.2-Astra at High reasoning effort.
+
+Sessions 1–4C have been reviewed, approved and merged into main.
+
+I explicitly authorize Session 5 of the approved roadmap: Zen personality development, adaptive time management and associated strength, style and protocol qualification.
+
+# Session 5 — Zen Personality and Productive Patience
+
+## 1. Project vision
+
+Chop wood. Carry water. Play chess.
+
+Pandamizu is an original C++ chess engine inspired by water, patience, restraint, adaptability and quiet strength.
+
+We have invested substantial resources into developing a strong Neutral engine before introducing personality-specific behavior.
+
+The defining objective of Session 5 is to give Pandamizu a genuinely recognizable Zen playing personality while preserving as much of its established competitive strength as possible.
+
+I want an engine that demonstrates:
+
+- Patience without passivity.
+- Defensive awareness without excessive fear.
+- Positional understanding and gradual improvement.
+- Persistent, controlled pressure.
+- Sound judgment regarding risk.
+- Resilience when defending difficult positions.
+- A willingness to simplify when genuinely advantageous.
+- Tactical decisiveness when the position demands it.
+
+The desired personality should emerge from meaningful chess decisions, not artificial delays, arbitrary restrictions or deliberately weakened play.
+
+Patricia is an inspiration for demonstrating that a strong independent engine can possess a recognizable playing personality. Pandamizu should pursue its own distinct philosophy rather than reproduce Patricia's implementation or simply invert its aggressive preferences.
+
+The intended result is quiet strength, not weakness disguised as restraint.
+
+## 2. Frozen Neutral foundation
+
+Use the approved Session 4C engine at source commit 02a206b as the immutable primary Neutral control.
+
+Verify its source, binary identity, selected signature, configuration, benchmark infrastructure, historical artifacts and opening reserves before beginning.
+
+Session 4C retains the independently qualified search and evaluation improvements from Sessions 4 and 4B, together with the exact-work-preserving compact sliding-attack optimization.
+
+Its latest development results include:
+
+- 95.83% against Pandafish v1.0 over 120 games.
+- 76.67% against Pandatran cp10 over 120 games.
+- A 12.6% reduction in median fixed-depth search time relative to Session 4B.
+- A 9.8% reduction in median 300,000-node search time.
+- Identical fixed-node move sequences across all 24 color-swapped comparison pairs against Session 4B.
+
+Across Sessions 4, 4B and 4C, Pandamizu completed 6,932 tournament games with zero engine faults.
+
+Recent handcrafted strength experiments have demonstrated diminishing returns at the available test power.
+
+Do not interpret Session 5 as authorization to resume general neutral strength maximization.
+
+Preserve the established Neutral search and evaluation behavior as an independently selectable mode.
+
+## 3. Initial research and design assessment
+
+Thoroughly review the existing personality specification and relevant research from earlier sessions.
+
+In particular, review docs/PERSONALITY.md as the primary approved design and acceptance specification.
+
+Investigate how a distinct playing personality can emerge from choosing among objectively competitive moves rather than deliberately changing the engine's understanding of material or tactical correctness.
+
+Review relevant prior research concerning Patricia, root-move selection, score uncertainty, risk-aware decisions, positional preferences, alternative principal variations and time management.
+
+Use additional research where it materially improves the design.
+
+Identify the most promising practical implementation approach within Pandamizu's existing architecture, computational budget and Raspberry Pi deployment constraints.
+
+Avoid unnecessary architectural complexity.
+
+Before beginning substantial implementation, establish a documented experimental plan, including:
+
+- Candidate personality mechanisms.
+- Expected observable behavioral differences.
+- Tactical and strategic risks.
+- Estimated computational overhead.
+- Strength and style measurement methodology.
+- Independent development and validation sets.
+- Preregistered promotion criteria.
+- Expected statistical power and resource consumption.
+
+Execute the plan autonomously without interrupting me for routine decisions.
+
+## 4. Zen personality implementation
+
+Begin with the conservative root-level preference mechanism described in docs/PERSONALITY.md.
+
+The initial design should preserve the Neutral evaluator and search as the source of objective chess-strength judgments.
+
+Investigate whether Pandamizu can consistently choose a more patient, positionally sound or defensively resilient alternative when multiple moves are genuinely close in objective quality.
+
+Follow the approved initial design principles:
+
+- Begin from the completed Neutral principal variation.
+- Shortlist at most one additional plausible alternative during the initial intervention.
+- Verify alternatives at comparable completed search depths and with meaningful exact scores or sufficiently tight proven bounds.
+- Do not treat a failed scout search or an unverified bound as a reliable alternative-move evaluation.
+- Start with the documented 8 internal centipawn eligibility window and calibrate its practical meaning before relying on it.
+- Initially cap additional root-search work at 10% of the normal node or time allowance.
+- Fall back to the Neutral choice whenever the comparison is insufficiently reliable or the available time is inadequate.
+- Keep personality preferences deterministic.
+- Keep style bonuses out of transposition-table scores and reported objective centipawn evaluations.
+
+The initial style mechanism should investigate preference for alternatives that preserve objective strength while reducing verified forcing threats against Pandamizu's own king.
+
+Where justified, investigate additional mechanisms involving:
+
+- Stability of evaluations across completed search iterations.
+- Persistent positional pressure.
+- Productive quiet moves.
+- Preservation of useful piece activity.
+- Improved pawn-structure decisions.
+- Controlled simplification when ahead.
+- Resilient defense and preservation of counterplay when behind.
+- Sound transitions into favorable or defensible endgames.
+
+These are candidate directions, not a mandatory implementation checklist.
+
+Prefer coherent, measurable and computationally economical mechanisms.
+
+Test preferences independently where practical. Do not accumulate numerous unvalidated personality biases.
+
+If the initial root-level approach proves ineffective, investigate justified alternatives consistent with the approved personality specification.
+
+Do not introduce global contempt, asymmetric material valuation, deliberately weakened tactical search or arbitrary preferences for draws, exchanges, long games or quiet moves.
+
+Any substantial departure from the approved personality architecture must be explicitly documented as an unresolved proposal rather than silently changing the project philosophy or acceptance requirements.
+
+## 5. Tactical integrity and productive patience
+
+Zen must remain capable of decisive tactical play.
+
+The personality mechanism must not discourage necessary sacrifices, forcing wins, only defenses, perpetual checks, sound repetitions or other objectively necessary moves.
+
+When a sacrifice is the only winning continuation, Pandamizu should play it.
+
+When an active defense is necessary, Pandamizu should defend actively.
+
+When a position is lost without counterplay, Pandamizu should seek sound practical resources rather than merely prolong the game.
+
+When a quiet move is objectively inferior, it should not be selected simply because it appears more consistent with the personality.
+
+Preserve the documented safeguards concerning:
+
+- Forced wins and mate sequences.
+- Only defensive moves.
+- Tactical sacrifices.
+- Stalemate and perpetual-check resources.
+- Underpromotion and endgame correctness.
+- Verified tablebase outcomes where available.
+- Draw claims and repetition.
+- Unstable or incomplete search results.
+- Insufficient remaining clock.
+- Meaningful objective score differences.
+
+Require zero new mandatory tactical failures relative to the approved Neutral control.
+
+A distinctive style is not sufficient justification for compromising tactical correctness.
+
+## 6. Independent personality measurement
+
+Personality must be demonstrated through reproducible evidence rather than subjective impressions or selected example games.
+
+Follow the measurement design in docs/PERSONALITY.md.
+
+Establish the documented 240-position style probe before selecting or tuning personality constants.
+
+Use the six established strata:
+
+- Equal positions with quiet alternatives.
+- Positions with pressure but no forcing win.
+- Advantages with optional exchanges.
+- Inferior positions with drawing resources.
+- Tactical sacrifices and only-move positions.
+- Defensive king threats.
+
+Balance moving color, material and phase.
+
+Include independent Chess960 positions where feasible.
+
+Separate development and final style-validation positions by source game or opening family.
+
+Freeze independent referee identities, analysis settings, score interpretation and opportunity labels before observing final candidate decisions.
+
+Use deeper independent analysis, with secondary referee review where appropriate, to distinguish genuine alternatives from superficially similar engine scores.
+
+Compare decisions from identical positions under Neutral and Zen.
+
+Include the additional-search Neutral control described in the personality specification so that extra root-search work can be distinguished from the effect of the personality preference itself.
+
+Measure and report:
+
+- Personality activation frequency.
+- Eligible opportunity counts.
+- Discordant choices between modes.
+- Verified forcing threats against the engine's own king.
+- Persistent pressure and productive activity.
+- Pawn-structure decisions.
+- Simplification choices and conversion outcomes.
+- Sound and unsound sacrifice selection.
+- Defensive resources and drawing opportunities.
+- Tactical and endgame regressions.
+- Outcome distributions and game lengths.
+- Additional computational and clock costs.
+
+The primary style target remains at least a 10-percentage-point reduction in exposed-king choices among the preregistered eligible opportunities, with a paired interval excluding zero.
+
+Preserve the approved secondary measurements and report them transparently.
+
+Where practical, calculate the documented EAS-style external measurements as descriptive comparisons, but do not optimize directly for a low aggression score.
+
+A lower aggression score, more draws or longer games does not independently establish successful Zen behavior.
+
+Avoid tuning against final style-validation positions.
+
+If the eligible sample is too small or the measured personality differences are inconclusive, report that explicitly.
+
+## 7. Strength preservation and noninferiority
+
+Maintain the approved strength-preservation requirements.
+
+The primary direct comparison is Zen against the approved Neutral reference under comparable conditions.
+
+Require the preregistered one-sided 95% lower confidence bound to exceed −20 local Elo.
+
+Do not interpret a point estimate above −20 Elo, an interval containing zero or an inconclusive superiority test as proof of noninferiority.
+
+Estimate the required sample size and likely statistical power before launching the independent comparison.
+
+Use the established paired-game methodology, reversed colors, independent opening families and preregistered analysis.
+
+Reserve sufficient resources for the planned direct Zen-versus-Neutral comparison, with the existing allocation of up to 512 fresh opening pairs.
+
+Where personality and time-management changes interact, distinguish their individual effects and test the final combined configuration against the appropriate Neutral controls.
+
+Include meaningful regression comparisons against both Pandafish and Pandatran.
+
+Preserve the independent-opponent benchmark ladder established during Sessions 4B and 4C where useful and affordable.
+
+Include slower-clock, fixed-node and Chess960 comparisons where justified.
+
+Avoid spending substantial resources on redundant benchmark lanes when they would compromise the primary style or noninferiority tests.
+
+Do not use Pandamizu's established superiority over the predecessor engines as a substitute for direct Zen-versus-Neutral strength qualification.
+
+If the strength-preservation and style-distinctiveness requirements cannot both be established, preserve Neutral and report the measured tradeoffs for owner review.
+
+Do not silently weaken the acceptance criteria.
+
+## 8. Adaptive time management
+
+Develop and evaluate the adaptive time-management mechanisms already authorized in the approved roadmap.
+
+The objective is to spend computational resources intelligently according to the needs of the position, without sacrificing clock safety.
+
+Investigate practical signals such as:
+
+- Principal-variation stability.
+- Changes in the best move between completed iterations.
+- Evaluation instability.
+- Root-move search effort distribution.
+- Forced-move situations.
+- Critical or unusually uncertain positions.
+- Remaining clock and increment.
+- Search interruption and iteration completion costs.
+
+These are candidate signals rather than mandatory implementation requirements.
+
+Prefer a straightforward, measurable time-management design before introducing complex adaptive behavior.
+
+Compare the existing fixed policy against an instability-aware soft-stop policy while preserving appropriate hard limits.
+
+Measure:
+
+- Completed and abandoned search iterations.
+- Time saved in stable positions.
+- Time allocated to critical positions.
+- Search quality and playing-strength effects.
+- Low-clock behavior.
+- Stop latency and deadline compliance.
+- Worst-case response times.
+- Time forfeits and clock losses.
+
+Do not equate the Zen personality with thinking slowly or unnecessarily consuming clock.
+
+Use the factorial comparison described in docs/PERSONALITY.md to distinguish the effects of personality and time management:
+
+- Neutral with fixed time management.
+- Neutral with adaptive time management.
+- Zen with fixed time management.
+- Zen with adaptive time management.
+
+Use development pilots to select promising configurations and reserve independent confirmation resources for the final choices.
+
+Preserve the historical frozen Session 4C engine and clock policy as an immutable reference.
+
+Select and freeze the final clock policy before independent final qualification.
+
+## 9. Pondering and deployment-oriented efficiency
+
+Pandamizu already supports genuine UCI pondering.
+
+Preserve and requalify this capability under the selected personality and clock-management architecture.
+
+Investigate the practical value of pondering on versus off using separate controlled comparisons where justified.
+
+Record:
+
+- Ponder hit and miss rates.
+- Additional CPU consumption.
+- Search reuse.
+- Playing-strength effects.
+- Ponderhit transition behavior.
+- Cancellation and stop latency.
+- Low-clock safety.
+- Resource implications for shared Raspberry Pi workloads.
+
+Preserve pondering disabled as the primary non-ponder strength-testing condition.
+
+Do not use opponent clock time in the non-ponder comparison lanes.
+
+Do not automatically enable pondering in the shared deployment configuration.
+
+Maintain the lightweight design and original Raspberry Pi suitability objectives.
+
+Native Raspberry Pi performance, thermal behavior and sustained service-load qualification remain Session 6 requirements unless separately authorized.
+
+Do not interfere with existing production services or deploy the engine to live bot accounts during Session 5.
+
+## 10. Correctness, reproducibility and compatibility
+
+Preserve all previously qualified engine functionality:
+
+- Standard chess.
+- Chess960.
+- Portable C++20 builds.
+- UCI compatibility.
+- Independently selectable Neutral and Zen modes.
+- MultiPV.
+- Optional multithreading.
+- Genuine pondering.
+- Lichess-bot compatibility.
+- Safe interruption and cancellation.
+- Deterministic behavior under controlled fixed-work conditions.
+- Correct draw and repetition handling.
+
+Document the personality selector and any new time-management options in the UCI specification and README.
+
+Ensure that personality-specific behavior does not contaminate Neutral evaluation, transposition-table semantics, reported objective scores or unrelated analysis modes.
+
+Define and qualify how personality interacts with MultiPV, pondering, multiple threads, searchmoves and fixed-node or fixed-depth requests.
+
+Run appropriate core, perft, differential, tactical, endgame, protocol, sanitizer and wrapper tests.
+
+Reproduce selected binaries and benchmark signatures using clean builds.
+
+Preserve the historical Session 4C signature and establish separate signatures for any selected new behavior.
+
+Require zero unexplained engine faults in qualification.
+
+## 11. Experimental methodology and resource budgets
+
+Continue using the established automated benchmark and qualification infrastructure.
+
+Improve or consolidate scripts where doing so materially increases reproducibility, reliability or resource efficiency.
+
+Use single-threaded play with pondering disabled as the primary controlled strength-development profile.
+
+Preserve established hardware safety and concurrency constraints.
+
+I authorize the existing Session 5 resource ceilings:
+
+- 2,400 tournament game starts.
+- 40 CPU-hours.
+- 30 active host-hours.
+
+These are independent Session 5 ceilings, not a transfer of unused resources from earlier sessions.
+
+They are maximums, not targets that must be exhausted.
+
+Account for style probes, diagnostics, implementation, screening, confirmation, clock experiments, regression matches and final qualification work in the resource allocation.
+
+Prioritize the primary personality and strength-preservation objectives.
+
+Estimate statistical power, opportunity frequency, runtime and expected value before launching expensive experiments.
+
+Avoid distributing the available budget across numerous underpowered candidate comparisons.
+
+Follow the existing experimental stopping rules where applicable. Define appropriate preregistered stopping and selection criteria for personality and time-management experiments.
+
+Record all accepted, rejected, inconclusive and deferred candidates.
+
+Do not repeatedly rename or retune unsuccessful mechanisms to circumvent stopping conditions.
+
+If a budget-limited experiment cannot establish its acceptance criterion, report the limitation rather than silently extending the budget or weakening the standard.
+
+Preserve the sealed Session 6 opening reserve. Do not inspect, tune against or consume it.
+
+Use fresh independent development and validation families through the established reproducible methodology.
+
+## 12. Explicit scope boundaries
+
+Session 5 is dedicated to personality development, adaptive time management and associated qualification.
+
+Do not begin:
+
+- Additional general handcrafted strength-maximization sessions.
+- NNUE implementation or integration.
+- Neural network training.
+- Neural evaluation feasibility projects.
+- Production deployment.
+- Session 6 final held-out qualification.
+- Release packaging or publication.
+- Any subsequent development session.
+
+Further competitive-strength development and neural evaluation remain possible future directions requiring separate owner authorization.
+
+Maintain Pandamizu's original implementation and MIT licensing objectives.
+
+Do not copy incompatible third-party implementations or introduce unapproved dependencies.
+
+## 13. Autonomy, version control and documentation
+
+Work autonomously throughout Session 5.
+
+Do not interrupt me for routine research, implementation, experiment selection, benchmark configuration or statistical-analysis decisions.
+
+Create a dedicated development/session-5 branch from merged main.
+
+Append this exact starting prompt to PROMPTS.md as the historical Session 5 record.
+
+Make logical commits as appropriate.
+
+Preserve historical frozen controls, manifests, benchmark signatures, candidate implementations and reproducible experiment artifacts.
+
+Update all relevant documentation, especially:
+
+- docs/PERSONALITY.md
+- docs/RESEARCH.md
+- docs/ARCHITECTURE.md
+- docs/BENCHMARKING.md
+- docs/EXPERIMENTS.md
+- docs/ROADMAP.md
+- docs/UCI.md
+- docs/HANDOFF.md
+- README.md
+
+Document actual behavior and measured results rather than describing intended behavior as though it has already been established.
+
+Preserve the original project philosophy and distinguish experimental personality candidates from independently validated configurations.
+
+## 14. Final checkpoint and PR
+
+At the conclusion of Session 5, freeze the strongest appropriately validated Neutral configuration and the most promising qualified Zen configuration, if one qualifies.
+
+If no Zen candidate satisfies the approved requirements, preserve Neutral and present the strongest remaining candidates and their measured tradeoffs for owner review.
+
+Do not promote an unqualified personality or clock policy simply to complete the roadmap.
+
+Open a PR against main.
+
+Provide a concise but comprehensive completion report covering:
+
+- Implemented personality mechanisms.
+- The observable characteristics of the selected Zen personality.
+- Personality activation frequency and eligible opportunity counts.
+- Primary style measurements and statistical uncertainty.
+- Secondary style measurements.
+- Representative annotated positions and games demonstrating meaningful differences between Neutral and Zen.
+- Tactical, defensive and endgame safeguards.
+- Direct Zen-versus-Neutral playing-strength results.
+- Whether the −20 Elo noninferiority criterion was established.
+- Regression comparisons against Pandafish and Pandatran.
+- Independent-opponent, slower-clock, fixed-node and Chess960 results where tested.
+- Adaptive time-management experiments and selected policy.
+- Pondering behavior, benefits and computational costs.
+- Clock safety, stop latency and forfeits.
+- Search overhead, throughput and memory footprint.
+- Correctness, protocol, sanitizer and reproducibility qualification.
+- Rejected and inconclusive candidates.
+- Computational resources consumed and remaining budget.
+- Any unresolved personality, strength or hardware limitations.
+- Recommended default personality and clock configuration, with supporting evidence.
+- Readiness for Session 6 final qualification.
+
+Include a clear account of whether Pandamizu has achieved a genuinely distinctive Zen playing personality without an unacceptable loss of strength.
+
+If both objectives cannot be established, report the measured frontier and provide an evidence-based recommendation concerning the appropriate next step.
+
+The owner will review the Session 5 PR and determine whether to proceed to Session 6, authorize further personality development or revise the project direction.
+
+Stop at the Session 5 boundary.
+
+Do not merge the PR, deploy Pandamizu or proceed to Session 6 without my explicit approval.
