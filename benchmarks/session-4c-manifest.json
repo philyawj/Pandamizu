@@ -1,0 +1,2121 @@
+{
+  "frozen_source": "02a206b81d8e11ca99d387a11b819de8dca05c04",
+  "merge_base": "6bc0af53bb1a7947d6b24eaea262df77a60263c3",
+  "primary_control_source": "bdfa20cc862614a16f22e308dc7572585a7fb8a8",
+  "primary_control_sha256": "63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01",
+  "selection": {
+    "stack": [
+      "lines"
+    ],
+    "binary": ".local/session4c/lines-candidate/build/pandamizu",
+    "sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca",
+    "consecutive_misses": 3
+  },
+  "signature_sha256": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+  "session_model": "GPT-6.2-Sol, High",
+  "host": "Mac14,2 Apple M2 arm64, 8 cores, 16 GiB RAM, macOS 26.6.2 (25G83), AC present",
+  "toolchain": {
+    "cmake": "3.30.2",
+    "sdk": "27.0",
+    "deployment_target": "26.6",
+    "build_type": "Release",
+    "standard": "C++20",
+    "secondary_compiler": "GCC 14.1"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "opponent_digests_relative_to_project_parent": {
+    "Pandatran/.local/checkpoint-10/engine/pandafish-v1.0": "085346c77e8d4e0040a9002e4182714a9ff3cab950b6ed4e88b654ffa01624e3",
+    "Pandatran/.local/checkpoint-10/engine/pandatran-cp10": "d43220c05a75e8ff7a9968446efc4bd41a5a4355801d0fbcc5cad09b721d219b",
+    "Pandatran/.local/stockfish-calibration-01/engine/stockfish-19": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+    "Pandamizu/.local/session2/arasan-26.1/arasanx-64-neon": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+    "Pandamizu/.local/session2/arasan-26.1/arasanv8-20261005.nnue": "1f98bc6c1ac615646d66d409e138225c56765ad0c1065f1ce20a22a56c631927",
+    "Pandamizu/.local/session2/arasan-26.1/arasan.rc": "a53d28442b62766e1b33744869a7a203ce1a8ba1583750de8b6ceb42b29341f1",
+    "Pandatran/.local/checkpoint-10/fastchess": "3088af5fd26bcf2c1e470351a4e5a39f38464662c50ab5d17af73a22d3caa9c9"
+  },
+  "settings": {
+    "Threads": 1,
+    "Hash": 32,
+    "Move Overhead": 75,
+    "MultiPV": 1,
+    "Ponder": false,
+    "Style": "Neutral",
+    "UCI_Chess960": false
+  },
+  "reserve": {
+    "opened_directly": false,
+    "tournament_starts": 0,
+    "recorded_session6_epd_sha256": "699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48"
+  },
+  "opening_inputs": {
+    "activity-confirm.epd": "d52e7748d884dfa63df49b4ae217bcbcb669d7ad02033ee127b3676168ee65fb",
+    "activity-confirm.lines.tsv": "6cf9958d78df3c7301542d981ccb8800d53b85c927291d1d041cefc10aa7cf64",
+    "activity-confirm.tsv": "2753ff01cadb8dfe93b42b1e4f43e257384f897fe2ea18187936871be406f62f",
+    "activity-screen.epd": "39b04faa7e5b833e26ba148c9ae3691c50390683e30544edc4845c9408382a78",
+    "activity-screen.lines.tsv": "f6dbdc3d9d2d7b769a79adb7dfaff0266563f499d1e87cba06f940b8207e954b",
+    "activity-screen.tsv": "cda0c60c5a4e7a7e67270ebb2cba0341a7766b52e895dfee175f9199eff4aec9",
+    "anchors.epd": "0715fe37ab4fe2b0428ad5cf1abf20ff54dabd536eab314bb9cfab94762133ce",
+    "anchors.lines.tsv": "8702a6d0e38d4c304ac8f6f2b609b417b69d3d04e899802427eb30476c98afdd",
+    "anchors.tsv": "e1a08ac50308cc8365fad7a9b4f871f33b851c2763081b37fdaa8c0b30dc6f84",
+    "continuation-confirm.epd": "9e760734e8de43158e0a87623eb2cced0abb2f46dc8c2e30b0d7d8ed3c418157",
+    "continuation-confirm.lines.tsv": "4ebd1595faab5c16731f0f4ae38c00961d240bb757d243b8658453d3f91d400c",
+    "continuation-confirm.tsv": "0ba61575e4038896b34d6fdc8ce5774c36fbca86c885b12049572f4dd052e3bd",
+    "continuation-screen.epd": "b5b8276184acf2fc7a8889174983e6f133aa562fd93beed38269adea9fa907d6",
+    "continuation-screen.lines.tsv": "dd1862deba4a80e5fcf24a600d9a093d46ae9ff7a78d92b77b1789de1fa37ff7",
+    "continuation-screen.tsv": "b87da646cb991272546e463ab7fec14f960ab0bed35ec1509b718685a49054e0",
+    "direct.epd": "04652417fa5ff30f71eb6c35d8f00bb09d7019554fa1beb88ec7e3cc71da0bf4",
+    "direct.lines.tsv": "67dd37340d85caf18d1ff9fdd06e4f70aec46c7f820d572bb00ec3b8e9555813",
+    "direct.tsv": "81c73c82622135aa31510c61f9dbda7169b9da33f385d9a20774a2c16c34ae2d",
+    "king-confirm.epd": "bc112b97f9479cd884cbfce1a8016bc6ba826dd24821dde6013165d7382ac1b8",
+    "king-confirm.lines.tsv": "963b584728eae03788ddc20b5b3fd03fad2839bdc6770049a93bcef9b0697840",
+    "king-confirm.tsv": "0cf814e30c77d80c1ab5facb7925a812f62b32e06c2c72dfc309e7d78e7af094",
+    "king-screen.epd": "bd1c1f0d87bef93b2fb44bff5ca4a8281017cc53eaa4d7ef3680fc8c570fd751",
+    "king-screen.lines.tsv": "2f9276d3a2a78bcf35f95ae7b2cb2da8a0ccc9447f81d61da79163b9847c98ff",
+    "king-screen.tsv": "c5232d8b44edb1fdbb3c3fedd0b6732a74018731ffd1d3dc4829081dcb2f0339",
+    "nodes.epd": "b4db64dab848e6e3d7860a256bf9838bb84727581d51897b0292ce7328950ed7",
+    "nodes.lines.tsv": "43b3d7e5b49e470b79dda68214bf5eed2eed4408d2dd76667c39a8bb72e1dcb2",
+    "nodes.tsv": "b64c8316cdbeb256cf8c774800d9a8942def2a9272ecbd264b601d6e1aac71c4",
+    "panda.epd": "8c08427df810e50831a4c8e78b894cf46adfb2b6cc3cee7ac0a415c0b4ad09d5",
+    "panda.lines.tsv": "aff575278175c595135e65f1d442f87bb2d8214ad2c22d4696de12e42f97d6bb",
+    "panda.tsv": "3cc92004873c61d15fd506982ad6ecfbb5bf8549d08949c8a69c115ef76e51ff",
+    "slow.epd": "e95cf0ae6eb716c21b82d77a47d71004330ed5a64c876c94c04bb58ea4faabae",
+    "slow.lines.tsv": "cce8658d6ce78b207e385e33c4f2a4fe78733a3dccf9a3efdcdf4d1fb3bcdd5f",
+    "slow.tsv": "1e6344b95064ba6395bf3566ccfe9fe99931849917795bbc528c5ab7eaa6d9df"
+  },
+  "replication_opening_inputs": {
+    "arasan-replay.epd": "16b23315329f2d24016eab4f545360eb2c7ee623aef3f89d29fc9b9caf7839d9",
+    "arasan-replay.lines.tsv": "72029149449201e06c9adac3f387dfa066634959111a90353931e34a560059da",
+    "arasan-replay.tsv": "b8e091238182931a0a1822366b4bce5f73e459fde783616913f4a7345bc77be8",
+    "stockfish-replay.epd": "a3df114a3b18f312bba5c11744542e9db0e58642f8d5500824ced0bf0910322e",
+    "stockfish-replay.lines.tsv": "9db5fc09b54676d06ff31973b884bd785e355d8e50e32e944493014d08fc5b0a",
+    "stockfish-replay.tsv": "949daea82f15d9cec86a9a3d848070fc61e7759b3558ad309ffe7f3071c85427"
+  },
+  "trial_patches": {
+    "continuation.patch": "d7c47e909851f5f9ca9e07b511e47a645d2009857cd63cca69e90c3376c1e7cd",
+    "sentinel.patch": "e227d0ce545368a1d82ea2809cc2e78ad4c7c7a23ef2b36b0d1604efb5dc0cc7",
+    "lines.patch": "8e2d736aaae33592b089c94f4babfa90dc893d0ecb22be4d7292298a28d79ee6",
+    "types.patch": "ae5490889b48f4ce078a8f8ea4a97b55a2d9e8d4d6ca2536033ea042fd5f337b",
+    "activity.patch": "bf398454057bc240e068c45601011460dfdeefd5d8733feb25379c2b968427de",
+    "king.patch": "53281c2973fd86dda63b4f97b946103f9f26747c869dd00f33a20ae94ff7f48c"
+  },
+  "repo_replay_sha256": {
+    "activity.patch": "f2b83f68f74dea098a2c90ffc21334b797718f2ed2f4019793d2970bba7efbcd",
+    "continuation.patch": "33c0cecd37bce68987247b90ca3c4fd8a50c1125bc8e403c8481cd843911afbf",
+    "king.patch": "53281c2973fd86dda63b4f97b946103f9f26747c869dd00f33a20ae94ff7f48c",
+    "minor-fixtures.py": "12984b64fb9f8a46e99694a5344247ea007c59757bf87b8d00a4f39e3ee08480",
+    "openings.sh": "a5cb4aa329466c9b300ad0688cf98c1c47a5e17a2a2a87e26b6614f778fae7c2",
+    "performance.py": "781f21871f98c594fba1901df319f3a91867cb85329cc700394f7db641490cd4",
+    "position-scores.cpp": "94e5fa4281ae234d4f21ef92903e13d130c9a58e85994b54a8abf32ee315caec",
+    "rays-check.cpp": "e953916ce3afde592d619d2654e70900588ecaea14d958feb516f2e346b96cb4",
+    "score-inputs.py": "cb1d4594797603c048d45e660382dbdc2e696322f92e840a6130607b8b31d905",
+    "sentinel.patch": "facf6b0519da5252b7dcf2268c6270ee2032578af9817ffa2b7e23c81572c2dd",
+    "types.patch": "e8042f609e48bdbb4f9c96e4188e2d6269e6b7edb74ddd411810736ebf6f508d"
+  },
+  "trials": {
+    "activity": {
+      "candidate": ".local/session4c/activity-candidate/build/pandamizu",
+      "candidate_sha256": "8fbf631e7cd9ac07ffce74c12d4915883855c91ce5d96eba78daa866ac65d152",
+      "parent": ".local/session4c/lines-candidate/build/pandamizu",
+      "parent_sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca",
+      "screen_path": "activity-screen",
+      "retained": false,
+      "reason": "completed",
+      "confirm_path": "activity-confirm",
+      "misses": 2
+    },
+    "continuation": {
+      "candidate": ".local/session4c/continuation-candidate/build/pandamizu",
+      "candidate_sha256": "4f49b7e25a0bab57805d1ed16678531aed77766151bf37eceaf01ed8f3169565",
+      "parent": ".local/session4c/lines-candidate/build/pandamizu",
+      "parent_sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca",
+      "screen_path": "continuation-screen",
+      "retained": false,
+      "reason": "sprt_h0",
+      "confirm_path": "continuation-confirm",
+      "misses": 3
+    },
+    "efficiency": {
+      "retained": "lines",
+      "binary_sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca"
+    },
+    "king": {
+      "candidate": ".local/session4c/king-candidate/build/pandamizu",
+      "candidate_sha256": "dfaa869899d0fa58a5bfaf9223391dd74e649eb41b92c6242577be3aa5736acc",
+      "parent": ".local/session4b/bin/mobility",
+      "parent_sha256": "63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01",
+      "screen_path": "king-screen",
+      "retained": false,
+      "reason": "completed",
+      "confirm_path": "king-confirm",
+      "misses": 1
+    }
+  },
+  "matched_anchor_comparisons": {
+    "Arasan-26.1-elo2200-matched": {
+      "pairs": 24,
+      "score_difference": 0.21875,
+      "paired_ci95": [
+        0.020833333333333332,
+        0.4166666666666667
+      ],
+      "bootstrap_seed": 2026120503
+    },
+    "Arasan-26.1-elo2200-replication-matched": {
+      "pairs": 36,
+      "score_difference": 0.013888888888888888,
+      "paired_ci95": [
+        -0.1111111111111111,
+        0.14583333333333334
+      ],
+      "bootstrap_seed": 2026120503
+    },
+    "Stockfish-19-skill7-matched": {
+      "pairs": 24,
+      "score_difference": -0.19791666666666666,
+      "paired_ci95": [
+        -0.3125,
+        -0.08333333333333333
+      ],
+      "bootstrap_seed": 2026120503
+    },
+    "Stockfish-19-skill7-replication-matched": {
+      "pairs": 36,
+      "score_difference": 0.11805555555555555,
+      "paired_ci95": [
+        -0.020833333333333332,
+        0.2569444444444444
+      ],
+      "bootstrap_seed": 2026120503
+    }
+  },
+  "qualification_sha256": {
+    "history-check.log": "9b8a7a1e7180b6b53a16fdadb242d38c91de7da8ffe118c3db21d957771b4035",
+    "openings.log": "1ffe58c95829213a8b8092a362f6a4eef4fd8c6935810729a80e254c5ea486f9",
+    "openings.sh": "c8cabb3198cd80379d944af263bd6b9ae950bf21685afc61cf84cf2aaca33ee4",
+    "campaign.py": "fbc4d138a0028c9ef115541e1e2e74b448cd25486a879015dd1068effd094dfb",
+    "transfer.py": "e2493b6773414b09198597b95bece15a2062db0102f182f28a853b3dd0c870f0",
+    "qualify.sh": "6c4edd5293ae9c0bad286d57ae2bb823faaabf70119c8e8f157f6ac14409142f",
+    "openings-replay.log": "1ffe58c95829213a8b8092a362f6a4eef4fd8c6935810729a80e254c5ea486f9",
+    "qa.log": "c2700b9554ab27ff3d330f98834f6935cd9d7f96567b8b00fc4aacd955df7bef",
+    "efficiency.log": "1c91e4fce8dc91cfda3f6cf2e344119539dacce9ec52b55b17e79b5fb8750fb6",
+    "efficiency.jsonl": "e2dda92600cd045b8d6c1eb844666b8eafd5b15930cf6f4a84e5482d5cf4b7cd",
+    "profile.log": "bcd7e880614e2f77db0c6b9a4b4cd65631616bdb26376dbbd7f8c367f06f7225",
+    "losses.jsonl": "cc8890d891fa04571b6a32c4195dcf88752f659b40ee038acef366090423b970",
+    "loss-review-with-clocks.json": "cc37a3cb830a520415ef4da59e187bc8f26a92d5fb8caac863d4a5487aa4c06b",
+    "final/bench/signature.json": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+    "post-tests.log": "9685008ded35b16c3b9d6e09e9705b1c47d2f18b54f11688f6ce8590d80ece11",
+    "anchor-replication-openings.log": "287e4832ba5c7988471fac8e2424a13d9a4daf013ddbff4293e12f28327ddd37",
+    "anchor-replication-replay.log": "287e4832ba5c7988471fac8e2424a13d9a4daf013ddbff4293e12f28327ddd37",
+    "replication.py": "6d1031926fa306294e693f61e6029948d9a7f8b1eaae6f9a04c92d4c1ba16a2d",
+    "lines-candidate/coverage/search-graceful-counts.txt": "de9011bf94d1833a9e977b19a9d3fbf49c8a5c94b559ffb66881a9f82ed41841",
+    "continuation-candidate/coverage/search-graceful-counts.txt": "fd1fd025973e4f5d8385c89f4349968506fe7cdbff4426715b060da6fbb5c1d7",
+    "final/gcc/bench/signature.json": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+    "final/rss.txt": "c46ee36959c36b8eafbe7f7903db8f4ae42ff4df4b4ebffa1b7bdc6e7b974f17",
+    "final/clock-sample/samples.json": "79d74a3612692cf4258b19797732eb32c55b1d37c8e3bd206424ed304a75e301",
+    "final/wrapper.log": "fe20217f3d7e62fe9d987856510f42243319715b1aac6939094a2099a9c3f801",
+    "minor-fixtures.log": "01ddba351f6b0a2058f05b7ee84268c11f6cf8a80bed1910f59f8964b6db4979",
+    "selected-performance.jsonl": "9706cbf6465cc4e33debd2c7495d0507b30afd75a5873382862ad49e58bd7450"
+  },
+  "match_trace_checks": {
+    "50k_wire_requests": 5768,
+    "chess960_legal_castles": 44
+  },
+  "matches": {
+    "activity-confirm": {
+      "reason": "completed",
+      "starts": 510,
+      "seconds": {
+        "real": 17194.27,
+        "user": 16809.76,
+        "sys": 449.02
+      },
+      "result": {
+        "games": 510,
+        "plies": 69124,
+        "wdl": [
+          199,
+          133,
+          178
+        ],
+        "penta": [
+          29,
+          39,
+          100,
+          56,
+          31
+        ],
+        "raw_score": 0.5205882352941177,
+        "elo_estimate": 14.3,
+        "score_ci95": [
+          0.4852941176470588,
+          0.5558823529411765
+        ],
+        "elo_ci95": [
+          -10.2,
+          39.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 9
+        },
+        "p50_game_s": 32.0,
+        "p90_game_s": 41
+      },
+      "opening_sha256": "d52e7748d884dfa63df49b4ae217bcbcb669d7ad02033ee127b3676168ee65fb",
+      "artifacts": {
+        "argv.txt": "b6e295411b968b649bcbe855efee83fd5f0dda1083f11af2f11928d29668f983",
+        "audit.json": "1030244f3998283d45e0b30784e39b60b0f2fe0f7b48ad047942e74edf08e1c2",
+        "events.jsonl": "b4e0fbf2c9947c4998e9fdaecfb534570d2b67a9caf55a178e3618c44369acd0",
+        "games.pgn": "8c8f56123b8fe47d809f0f200a60aa97fcc5cfa60e9533e5082c2831b1584876",
+        "run.json": "cc3d2bc794c8940dcf8d1ffbbf6baad42785069e93d94179881478f0e72dd820",
+        "stdout.txt": "5fe55ceb726c2698daadf6bafa4e4c0b169ddfafd472480d9e3cf7b9ceb1a9ad",
+        "time.txt": "51a5e45094d26cb36b57e66df3eaf37dd1b923509b06400e59a3a9a1b876ccf4",
+        "wire.log": "2a43537ad475dc2701051545f51fae990f7caa3f0b52eb9f46d48b0698d3d9d8"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Control",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/families/activity-confirm.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "255",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-confirm/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-confirm/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-confirm/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-confirm/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false",
+        "-sprt",
+        "elo0=0",
+        "elo1=20",
+        "alpha=0.05",
+        "beta=0.05",
+        "model=logistic"
+      ],
+      "median_nps": {
+        "Pandamizu": 5942449,
+        "Control": 6109679
+      },
+      "path": ".local/session4c/activity-confirm"
+    },
+    "activity-screen": {
+      "reason": "completed",
+      "starts": 64,
+      "seconds": {
+        "real": 1105.88,
+        "user": 1058.17,
+        "sys": 53.15
+      },
+      "result": {
+        "games": 64,
+        "plies": 8567,
+        "wdl": [
+          29,
+          15,
+          20
+        ],
+        "penta": [
+          2,
+          2,
+          18,
+          5,
+          5
+        ],
+        "raw_score": 0.5703125,
+        "elo_estimate": 49.2,
+        "score_ci95": [
+          0.484375,
+          0.65625
+        ],
+        "elo_ci95": [
+          -10.9,
+          112.3
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Control": 8.0
+        },
+        "p50_game_s": 16.0,
+        "p90_game_s": 21
+      },
+      "opening_sha256": "76d95cfcaf5ca661c992d8971b79103c6a24188980cb773aa4729752a2dd1378",
+      "artifacts": {
+        "argv.txt": "047c9fc1defafb5c3e36c512f0dc8ccad1f311f21540b58892c6568d7c8a5bc1",
+        "audit.json": "da336f8d33aedaebefe3b21ce55458182c3b8c2aa1a5b29fcb6c19e6f93b018e",
+        "events.jsonl": "d6814e1a5a0dfc6b3a4ed3ee8f1a16b236fce1f465b701e6d999e6cd9da2c16d",
+        "games.pgn": "c405b473add429e75ede0b9054d21bf0265ee83300fab20e8d4505333fc924cc",
+        "run.json": "99cb9b1636a95617814cd758e6c1dbddb599d0abaf2ec63008110e65bd8972f8",
+        "stdout.txt": "775e4b042a8611c25471b56c6b2aed398e7f736e212e042d45780f7b4b31d81f",
+        "time.txt": "36764ea5ba114ce811d4a7cf1cbd9b8ef3bd1d6d3f8affa3ee4f44a832869847",
+        "wire.log": "8c355aeffc2e837cc963e48f5f6bd310e8d608c311fed1f48994fc861c66721e"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Control",
+        "-each",
+        "tc=5+0.05",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-screen.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "32",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-screen/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-screen/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-screen/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/activity-screen/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 5938080,
+        "Control": 6107777.5
+      },
+      "path": ".local/session4c/activity-screen"
+    },
+    "continuation-confirm": {
+      "reason": "sprt_h0",
+      "starts": 440,
+      "seconds": {
+        "real": 14448.75,
+        "user": 14109.51,
+        "sys": 381.1
+      },
+      "result": {
+        "games": 440,
+        "plies": 56586,
+        "wdl": [
+          156,
+          104,
+          180
+        ],
+        "penta": [
+          29,
+          52,
+          78,
+          36,
+          25
+        ],
+        "raw_score": 0.4727272727272727,
+        "elo_estimate": -19.0,
+        "score_ci95": [
+          0.4340909090909091,
+          0.5113636363636364
+        ],
+        "elo_ci95": [
+          -46.1,
+          7.9
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 9
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 40
+      },
+      "opening_sha256": "9e760734e8de43158e0a87623eb2cced0abb2f46dc8c2e30b0d7d8ed3c418157",
+      "artifacts": {
+        "argv.txt": "f4746615ea264190dc87b090e976a59d61855ad8c89e56f229341fcb2cbd3f6d",
+        "audit.json": "ffa335578d29a1602a18246832681369465fddd7f79fe69440b5c5df384ea416",
+        "events.jsonl": "3ced7328e5960094879a27918bbe673f73847566e6de109810194fb8fb3343bd",
+        "games.pgn": "e1075e8c8b7fe3191c21a849405719866182cbdca8dbcc12547c4bec7736d300",
+        "run.json": "019cede8462091122677480868b2e134d792997541f6fcfb00ecb9a23c22eb35",
+        "stdout.txt": "56189fb2a28bba2e6dd5d3fa029fb40da89fe503b19a118188db50541ff5f2a6",
+        "time.txt": "bdcfcf14d45ae0fa36d811f2c590cb9d8cacf342a69a955d9906f0801e9df9e0",
+        "wire.log": "41b0fda4c9487982f18ada93a357929efb8b139032388dedfa756536853dee9b"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Control",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/families/continuation-confirm.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "255",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-confirm/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-confirm/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-confirm/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-confirm/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false",
+        "-sprt",
+        "elo0=0",
+        "elo1=20",
+        "alpha=0.05",
+        "beta=0.05",
+        "model=logistic"
+      ],
+      "median_nps": {
+        "Pandamizu": 6052753,
+        "Control": 6098574
+      },
+      "path": ".local/session4c/continuation-confirm"
+    },
+    "continuation-screen": {
+      "reason": "completed",
+      "starts": 64,
+      "seconds": {
+        "real": 1115.02,
+        "user": 1068.12,
+        "sys": 52.69
+      },
+      "result": {
+        "games": 64,
+        "plies": 8784,
+        "wdl": [
+          30,
+          14,
+          20
+        ],
+        "penta": [
+          2,
+          4,
+          14,
+          6,
+          6
+        ],
+        "raw_score": 0.578125,
+        "elo_estimate": 54.7,
+        "score_ci95": [
+          0.484375,
+          0.671875
+        ],
+        "elo_ci95": [
+          -10.9,
+          124.5
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 8.0
+        },
+        "p50_game_s": 16.0,
+        "p90_game_s": 23
+      },
+      "opening_sha256": "53e087dabe0b1e2417fe4e4338e5bac1fffc0a7b8e4520be29d50ba47c1d250e",
+      "artifacts": {
+        "argv.txt": "9486e6435ebe6520f3e94ae94d34cc8e8545fe7f5987afb3a425118818dcffe3",
+        "audit.json": "36eb89d6fe9f4d88233827fb341f7333dfeec0efb35948a700ea2e8165829d00",
+        "events.jsonl": "9973a02f98c30a2ea9515483f812245254248bf766a8b657e5336b79544e4b54",
+        "games.pgn": "4a4531ae4938c6ca9fd6f5ada678fb9dc416cdd2093a99649700b670b566c85e",
+        "run.json": "3622400a2ddf1558bf5b2ac02cc126e2ea8c774ad2890835d7bdd47e7e3bf687",
+        "stdout.txt": "5eaca29da48f1cc29f94c0043b3864789535df240fc1456a55f39357cef22396",
+        "time.txt": "248734b126736f42bcd159aa53478145c2f2c3228bba9b4bd09547532d075562",
+        "wire.log": "45c54fb9f9359b68427f8afd5a685dbf4bd7b2cd91a209668140d1d9a991e4b3"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Control",
+        "-each",
+        "tc=5+0.05",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-screen.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "32",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-screen/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-screen/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-screen/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/continuation-screen/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6029629.0,
+        "Control": 6065177.0
+      },
+      "path": ".local/session4c/continuation-screen"
+    },
+    "king-confirm": {
+      "reason": "completed",
+      "starts": 510,
+      "seconds": {
+        "real": 16727.74,
+        "user": 16339.41,
+        "sys": 439.76
+      },
+      "result": {
+        "games": 510,
+        "plies": 64949,
+        "wdl": [
+          187,
+          136,
+          187
+        ],
+        "penta": [
+          31,
+          47,
+          100,
+          45,
+          32
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0.4647058823529412,
+          0.5352941176470588
+        ],
+        "elo_ci95": [
+          -24.6,
+          24.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 9
+        },
+        "p50_game_s": 31.0,
+        "p90_game_s": 39
+      },
+      "opening_sha256": "bc112b97f9479cd884cbfce1a8016bc6ba826dd24821dde6013165d7382ac1b8",
+      "artifacts": {
+        "argv.txt": "39c4ee523f702727b92d3e48832642bc215513213f23db3431f06fa1a3ca942d",
+        "audit.json": "5e1ce2ca8480673feb5926857c05e396122bc8af427930712546970adfcdc0d3",
+        "events.jsonl": "9bbe7f365fe3c3aad2c64b31ca795734689e8780c32ada5190bd2023a34aee34",
+        "games.pgn": "346ef0e527bd69e4af4ea35a03e37f9e5e97e515478abcd08b6172045c76ec4a",
+        "run.json": "70e8f0c283cacd208ff0c7a5b947f1bfa298d9ec6c6f2f228e46b98d5f87d559",
+        "stdout.txt": "06c201bd0c6df0e36f5db133addcd7400b76f8a995efac657d42255ba5bb12b7",
+        "time.txt": "4396b2fe9c21ccb531611fcf97622059a18da35a1ad60c631adc0df4b57aeab8",
+        "wire.log": "e5a9270e7074792fef7787783bcb1be98e5ef1cf215941071f9d166cebd59553"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/king-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/families/king-confirm.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "255",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/king-confirm/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-confirm/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-confirm/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-confirm/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false",
+        "-sprt",
+        "elo0=0",
+        "elo1=20",
+        "alpha=0.05",
+        "beta=0.05",
+        "model=logistic"
+      ],
+      "median_nps": {
+        "Pandamizu": 5243701.5,
+        "Control": 5397796
+      },
+      "path": ".local/session4c/king-confirm"
+    },
+    "king-screen": {
+      "reason": "completed",
+      "starts": 64,
+      "seconds": {
+        "real": 1075.06,
+        "user": 1030.9,
+        "sys": 49.09
+      },
+      "result": {
+        "games": 64,
+        "plies": 8150,
+        "wdl": [
+          25,
+          15,
+          24
+        ],
+        "penta": [
+          4,
+          5,
+          12,
+          8,
+          3
+        ],
+        "raw_score": 0.5078125,
+        "elo_estimate": 5.4,
+        "score_ci95": [
+          0.40625,
+          0.6015625
+        ],
+        "elo_ci95": [
+          -65.9,
+          71.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Control": 8.0
+        },
+        "p50_game_s": 16.0,
+        "p90_game_s": 20
+      },
+      "opening_sha256": "010ba17fb475f4868f14592d47887426c911513fcd9bf3654eecc1fbee59dfb5",
+      "artifacts": {
+        "argv.txt": "250a4ac34390ec82bdc3c1bd3806ebe75a5fa76dacbf128f95d6bd6b10c0aaf3",
+        "audit.json": "66cdc496a2e20f345f03cdc3ab24a37df89c948029cb6e25e93259b8bb320643",
+        "events.jsonl": "9460d1bceebe948ec52b7d2ff31b4af5bc52d9e71033245b7e1dd260f16f079b",
+        "games.pgn": "c7871c0812b54932dc9554860519766e360644ce0b1678757934fec7e700c3d3",
+        "run.json": "fdddc29e455a81eafd656823a8309f8d4d4dde49d1aa7b2c1b0536037a69a050",
+        "stdout.txt": "84a1b002fe91b87aab3de97bd2aeb47425e25004a844553ba206b60618e8d8f9",
+        "time.txt": "f19bcba87d34fac44bd133b88512014f14271551c62685648a4a2834428d9c3a",
+        "wire.log": "330c6714cbcbab9e2c7b184cbf1d9e2db8a8b7ad34f464e688ca822dfab122cd"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandamizu/../Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/king-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "tc=5+0.05",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-screen.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "32",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/king-screen/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-screen/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-screen/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/king-screen/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 5243772.5,
+        "Control": 5399237.0
+      },
+      "path": ".local/session4c/king-screen"
+    },
+    "transfer/960": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "real": 1651.3,
+        "user": 1612.28,
+        "sys": 45.45
+      },
+      "result": {
+        "games": 48,
+        "plies": 6782,
+        "wdl": [
+          15,
+          12,
+          21
+        ],
+        "penta": [
+          4,
+          4,
+          11,
+          4,
+          1
+        ],
+        "raw_score": 0.4375,
+        "elo_estimate": -43.7,
+        "score_ci95": [
+          0.3333333333333333,
+          0.5416666666666666
+        ],
+        "elo_ci95": [
+          -120.4,
+          29.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 9
+        },
+        "p50_game_s": 31.5,
+        "p90_game_s": 42
+      },
+      "opening_sha256": "83386bf71878f136f97b33aece0e89dfe7207d57d5b598aca7d51619d4dd531e",
+      "artifacts": {
+        "argv.txt": "1e583c5775683bcb49fd116e56658acc88ed3134ca111674a26ae1e1d11a7357",
+        "audit.json": "707010ecf16d19e3af1a310155910606b82b48eaf593044f11a96f835e35d2f4",
+        "events.jsonl": "28428698b3cf958a22d6fff87c20f82b7431708743915d99e240480ddfdcbc0b",
+        "games.pgn": "cd58c9e49f9aa2bbb33a6dd413e19266815ba399441706e88bc6ea195fd378fb",
+        "run.json": "20bb5585c07cbf8c1230db807a089f2ba13e7879fcd6d62dc0afbb6333056f87",
+        "stdout.txt": "0ffc347d209ef96b566cf713792aa334d1215ab98343b05ef1f44ac6be591d8b",
+        "time.txt": "cb19430b5c8369aa14db462ea1780dae2bb09ce5e5e000602dffe9248dd7b7a6",
+        "wire.log": "77b384393196924a933017ed2985c2873786bd6ed3e05a01bb0869be7b58df2f"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/960.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "24",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/960/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/960/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/960/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/960/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false",
+        "-variant",
+        "fischerandom"
+      ],
+      "median_nps": {
+        "Pandamizu": 6014808,
+        "Control": 5309366
+      },
+      "path": ".local/session4c/transfer/960"
+    },
+    "transfer/Arasan-26.1-elo2200": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "wdl": {
+          "W": 27,
+          "D": 3,
+          "L": 18
+        },
+        "wall_seconds": 576.7438872908242,
+        "cpu_seconds": 377.25294,
+        "max_child_rss_native_units": 68567040,
+        "p50_game_s": 12.069538125069812,
+        "p90_game_s": 14.599355750251561
+      },
+      "result": {
+        "games": 48,
+        "plies": 4209,
+        "wdl": [
+          27,
+          3,
+          18
+        ],
+        "penta": [
+          4,
+          1,
+          9,
+          2,
+          8
+        ],
+        "raw_score": 0.59375,
+        "elo_estimate": 65.9,
+        "score_ci95": [
+          0.4583333333333333,
+          0.71875
+        ],
+        "elo_ci95": [
+          -29.0,
+          163.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Arasan-26.1-elo2200": 9
+        }
+      },
+      "binary_sha256": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+      "opening_sha256": "47890704d285e028039c552e42692f3aaa1e6c43172104d3a2241d927bbc08d9",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "/Users/philyawj/projects/Pandamizu/.local/session2/arasan-26.1/arasanx-64-neon",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Arasan-26.1-elo2200.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Arasan-26.1-elo2200",
+        "--label",
+        "Arasan-26.1-elo2200",
+        "--pairs",
+        "24",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--option",
+        "Threads=1",
+        "--option",
+        "Hash=32",
+        "--option",
+        "OwnBook=false",
+        "--option",
+        "Position learning=false",
+        "--option",
+        "Use tablebases=false",
+        "--option",
+        "UCI_LimitStrength=true",
+        "--option",
+        "UCI_Elo=2200"
+      ],
+      "artifacts": {
+        "audit.json": "0e61724c48b84ef0d16a0db769170f2afa071618cfdb59656e1959b1f91a9a35",
+        "config.json": "79ebe9b1a8eb35b81900bed9d7ebbe662ab0516afc6fb5e2821c7de262148560",
+        "games.pgn": "d8c696217f287e2285651a05465e2347600183337f14753fcee42b3d22820404",
+        "timings.jsonl": "6aceb83cb15d57155e6a79e62d34d9363bd92510142b9e1fbe8c2f9352e3149c",
+        "wire.log": "056b5a6b45cdebad44676a63d10703af1c4a327a4a022aa1490f209969aefb2f",
+        "Arasan-26.1-elo2200.stdout": "091be6b155edd9335276aa741f793a099ba7f81f041e75284d1fdd4b47672ef4"
+      },
+      "path": ".local/session4c/transfer/Arasan-26.1-elo2200"
+    },
+    "transfer/Stockfish-19-skill7": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "wdl": {
+          "L": 26,
+          "W": 8,
+          "D": 14
+        },
+        "wall_seconds": 654.9041617088951,
+        "cpu_seconds": 649.0217190000001,
+        "max_child_rss_native_units": 413417472,
+        "p50_game_s": 13.565483000595123,
+        "p90_game_s": 17.21180129190907
+      },
+      "result": {
+        "games": 48,
+        "plies": 4496,
+        "wdl": [
+          8,
+          14,
+          26
+        ],
+        "penta": [
+          6,
+          9,
+          6,
+          3,
+          0
+        ],
+        "raw_score": 0.3125,
+        "elo_estimate": -137.0,
+        "score_ci95": [
+          0.23958333333333334,
+          0.3854166666666667
+        ],
+        "elo_ci95": [
+          -200.6,
+          -81.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Stockfish-19-skill7": 12.0
+        }
+      },
+      "binary_sha256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+      "opening_sha256": "3fc1d8284a2a435b583de9e82f04b039c1212e22c75ba4c6b5767845300ced81",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "/Users/philyawj/projects/Pandatran/.local/stockfish-calibration-01/engine/stockfish-19",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Stockfish-19-skill7.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Stockfish-19-skill7",
+        "--label",
+        "Stockfish-19-skill7",
+        "--pairs",
+        "24",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--skill",
+        "7"
+      ],
+      "artifacts": {
+        "audit.json": "0c62b15e1efc3d78ec5be39341c44b28a3dc6157010fe020dc83cb93252dd04c",
+        "config.json": "c93e175a6dc51fb0fad12c07826c0a224f2b54385d573db7f51c4b4fb8a5087d",
+        "games.pgn": "7937caf283def8c52a7b3bcd172626e0c530f72f56d55cf5240ba8eff6c163e1",
+        "timings.jsonl": "563e3ee4652da5fc7ca06614ad1692aa1784e6e7073b26a1bde03b9acaca7db7",
+        "wire.log": "e2961e0d4d02e50b83ff20d1e80f30330ef1ca0f4a2a6816a0092390287fcb15",
+        "Stockfish-19-skill7.stdout": "e625320a03a75c26d5d01861b2a26b569d288fcb59f44bd400a1504ac013e19c"
+      },
+      "path": ".local/session4c/transfer/Stockfish-19-skill7"
+    },
+    "transfer/direct": {
+      "reason": "completed",
+      "starts": 240,
+      "seconds": {
+        "real": 7802.2,
+        "user": 7621.28,
+        "sys": 204.06
+      },
+      "result": {
+        "games": 240,
+        "plies": 30039,
+        "wdl": [
+          88,
+          69,
+          83
+        ],
+        "penta": [
+          14,
+          22,
+          43,
+          27,
+          14
+        ],
+        "raw_score": 0.5104166666666666,
+        "elo_estimate": 7.2,
+        "score_ci95": [
+          0.4583333333333333,
+          0.5625
+        ],
+        "elo_ci95": [
+          -29.0,
+          43.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9.0,
+          "Control": 9
+        },
+        "p50_game_s": 32.0,
+        "p90_game_s": 38
+      },
+      "opening_sha256": "04652417fa5ff30f71eb6c35d8f00bb09d7019554fa1beb88ec7e3cc71da0bf4",
+      "artifacts": {
+        "argv.txt": "7f2a2e27e4fa2d201517db1711267a7e530921657ed7d683acc96e9e00136d06",
+        "audit.json": "1bd18bf467db9f2c566d34b3944612b7de26b45e09fbe391df9486130b7281af",
+        "events.jsonl": "90e99d11550ce13cbbf26e28bccd0d7358d8e8785b5bdba157a8661b93f600d4",
+        "games.pgn": "bbcba653300b387d9f5c05ca495b362f3051b86a49873f712bb7c735f8db93f2",
+        "run.json": "9ed1a629f08b4b2f0cd547e671df05d63befc4cc59da68bfdf60d31211b1354d",
+        "stdout.txt": "5350ef7bf17e20a06dc998d32448cea2c4efd521155c9a4c44853f9440ae4523",
+        "time.txt": "0d4913d449c4fc631b9f62f318e32e79f4e519777ca0727adb3424ae53529b73",
+        "wire.log": "42153d0c0b33b3112e7cd7e2ff2b79c9d6da6c740c8ad1a039db80477c8016d2"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/direct.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "120",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/direct/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/direct/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/direct/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/direct/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6105464.0,
+        "Control": 5392403
+      },
+      "path": ".local/session4c/transfer/direct"
+    },
+    "transfer/frozen-4b/Arasan-26.1-elo2200": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "wdl": {
+          "L": 28,
+          "W": 16,
+          "D": 4
+        },
+        "wall_seconds": 565.8291483749636,
+        "cpu_seconds": 370.50465,
+        "max_child_rss_native_units": 67977216,
+        "p50_game_s": 11.482279270421714,
+        "p90_game_s": 15.173998791724443
+      },
+      "result": {
+        "games": 48,
+        "plies": 4061,
+        "wdl": [
+          16,
+          4,
+          28
+        ],
+        "penta": [
+          8,
+          3,
+          9,
+          1,
+          3
+        ],
+        "raw_score": 0.375,
+        "elo_estimate": -88.7,
+        "score_ci95": [
+          0.23958333333333334,
+          0.5104166666666666
+        ],
+        "elo_ci95": [
+          -200.6,
+          7.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Arasan-26.1-elo2200": 9
+        }
+      },
+      "binary_sha256": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+      "opening_sha256": "47890704d285e028039c552e42692f3aaa1e6c43172104d3a2241d927bbc08d9",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "/Users/philyawj/projects/Pandamizu/.local/session2/arasan-26.1/arasanx-64-neon",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Arasan-26.1-elo2200.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/frozen-4b/Arasan-26.1-elo2200",
+        "--label",
+        "Arasan-26.1-elo2200",
+        "--pairs",
+        "24",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--option",
+        "Threads=1",
+        "--option",
+        "Hash=32",
+        "--option",
+        "OwnBook=false",
+        "--option",
+        "Position learning=false",
+        "--option",
+        "Use tablebases=false",
+        "--option",
+        "UCI_LimitStrength=true",
+        "--option",
+        "UCI_Elo=2200"
+      ],
+      "artifacts": {
+        "audit.json": "cbef04206054da98adfbbf10e5b8945fc03cfac8e8da1e677ec004cd693672b9",
+        "config.json": "a4a684232d85093bf621264cb924d18dd68af0d92061f3ae3e5585bb7641e37a",
+        "games.pgn": "17bb60e6ba5f4733cf98eae798d40a77b8e1ebb0c6549f229e3ee8a573c8ff09",
+        "timings.jsonl": "0e461578953c7f93ae92430ff681e5dd7bf47f2aceaf1856c97e3e80c01fe789",
+        "wire.log": "3e448f63ac231e8c757facab6150f4810716a2582518980d780d73c8c17d677b",
+        "Arasan-26.1-elo2200.stdout": "aecc3248ccf03ff4613d84b0f42497c2a3d93c379bb8335439d2ca7ac1775ce3"
+      },
+      "path": ".local/session4c/transfer/frozen-4b/Arasan-26.1-elo2200"
+    },
+    "transfer/frozen-4b/Stockfish-19-skill7": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "wdl": {
+          "W": 15,
+          "D": 19,
+          "L": 14
+        },
+        "wall_seconds": 702.0678369170055,
+        "cpu_seconds": 701.7026209999999,
+        "max_child_rss_native_units": 413548544,
+        "p50_game_s": 14.009141583461314,
+        "p90_game_s": 19.543388083111495
+      },
+      "result": {
+        "games": 48,
+        "plies": 5161,
+        "wdl": [
+          15,
+          19,
+          14
+        ],
+        "penta": [
+          3,
+          3,
+          9,
+          8,
+          1
+        ],
+        "raw_score": 0.5104166666666666,
+        "elo_estimate": 7.2,
+        "score_ci95": [
+          0.40625,
+          0.6145833333333334
+        ],
+        "elo_ci95": [
+          -65.9,
+          81.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Stockfish-19-skill7": 12
+        }
+      },
+      "binary_sha256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+      "opening_sha256": "3fc1d8284a2a435b583de9e82f04b039c1212e22c75ba4c6b5767845300ced81",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "/Users/philyawj/projects/Pandatran/.local/stockfish-calibration-01/engine/stockfish-19",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/Stockfish-19-skill7.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/frozen-4b/Stockfish-19-skill7",
+        "--label",
+        "Stockfish-19-skill7",
+        "--pairs",
+        "24",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--skill",
+        "7"
+      ],
+      "artifacts": {
+        "audit.json": "aa95f1591823c7bc248a6dc524221040a8850b7303f8b71713dcdcd2efb15c30",
+        "config.json": "d6b174b547c184f25e2cf6be756ab4224f5d8d83d7d3891dba687c43eeac7826",
+        "games.pgn": "1ecb185354d79bceb1ecb3f1e91c6d176ed7b5356de139c7bcb8d63ebe25f84c",
+        "timings.jsonl": "7beda806d8b140a93c8505af3740135d093f4856347d7c598ef7e25cc48e35c3",
+        "wire.log": "beac3392e0ef0e45665c9dbf0c667693fd9e3722f0e5e6d31fabd2f00625069e",
+        "Stockfish-19-skill7.stdout": "d1e8a71d649a54e1bd6bcc55a11cd1202f271992032d3eefea6d243a217c9df9"
+      },
+      "path": ".local/session4c/transfer/frozen-4b/Stockfish-19-skill7"
+    },
+    "transfer/nodes": {
+      "reason": "completed",
+      "starts": 48,
+      "seconds": {
+        "real": 97.98,
+        "user": 67.54,
+        "sys": 29.12
+      },
+      "result": {
+        "games": 48,
+        "plies": 5768,
+        "wdl": [
+          19,
+          10,
+          19
+        ],
+        "penta": [
+          0,
+          0,
+          24,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0.22277868896125547,
+          0.7772213110387445
+        ],
+        "elo_ci95": [
+          -217.1,
+          217.1
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 6.0,
+          "Control": 6.0
+        },
+        "p50_game_s": 1.0,
+        "p90_game_s": 2
+      },
+      "opening_sha256": "b4db64dab848e6e3d7860a256bf9838bb84727581d51897b0292ce7328950ed7",
+      "artifacts": {
+        "argv.txt": "690bcebd657410c8ca23d1fae03ad7a10583a0c5f56596c3b359cb309f19d785",
+        "audit.json": "61303c2fe5df2f838bb5d62a8a2ac15983520c61ad4d9877539d6e09896d15f4",
+        "events.jsonl": "97756234cced27904e39b8e0c0804a782937025f96b0b984968977cd960b0dce",
+        "games.pgn": "ff37bb0d69708c69da197a2292d75afd59ad20191d369cd7fd19a5e335e4dcfc",
+        "run.json": "39fcce605a8dc960cb284c367bd61959c7f5bd96d63d5e6ed60fef1ca3d361ab",
+        "stdout.txt": "81b2c9a42b8391f5974c513842b92441141e28eab696ea9e5afcd5dd8148fd2a",
+        "time.txt": "445fea8827c56d6b0f594c510450663c7a616074da6e3e3c3cc26f8e7bfb0208",
+        "wire.log": "8c2c63834619fd50ec0c95cfb6bde629397095780136500b1d4c7c410b6f0ffe"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "nodes=50000",
+        "tc=300+5",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/nodes.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "24",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/nodes/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/nodes/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/nodes/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/nodes/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6599333.0,
+        "Control": 5766553.5
+      },
+      "path": ".local/session4c/transfer/nodes"
+    },
+    "transfer/pandas/pandafish-v1.0": {
+      "reason": "completed",
+      "starts": 120,
+      "seconds": {
+        "real": 3306.18,
+        "user": 3136.27,
+        "sys": 74.07
+      },
+      "result": {
+        "games": 120,
+        "plies": 12159,
+        "wdl": [
+          113,
+          4,
+          3
+        ],
+        "penta": [
+          0,
+          0,
+          3,
+          4,
+          53
+        ],
+        "raw_score": 0.9583333333333334,
+        "elo_estimate": 544.7,
+        "score_ci95": [
+          0.925,
+          0.9875
+        ],
+        "elo_ci95": [
+          436.4,
+          759.1
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "pandafish-v1.0": 7.0
+        },
+        "p50_game_s": 26.0,
+        "p90_game_s": 36
+      },
+      "opening_sha256": "8c08427df810e50831a4c8e78b894cf46adfb2b6cc3cee7ac0a415c0b4ad09d5",
+      "artifacts": {
+        "argv.txt": "c50f3cf98dc3eb0c9bc2c877b7022c3493315547d949159c2e9f7366a0131628",
+        "audit.json": "31ee28b26731d5b444d469a6155d325eac90113c6b6d69f94cf9c6334534e6bc",
+        "events.jsonl": "df00792fb0aa2bbcd6c63b3ce193e9ecd8123a8e86e888ea1c846ffeb6fe1491",
+        "games.pgn": "4a535ae57051244164d06eb91bacaf960f091e355e52f6e46cbeff5edd80f6cd",
+        "run.json": "15571041131d7ce6bcce7e994901bc717835fc04c119c4f12f5c264d5ede295e",
+        "stdout.txt": "3ef83f38c81694899b20bac23e36a817859da4abaa967de2b84a415f299b71da",
+        "time.txt": "649725f8f2f8918b4e9334793a7280ec63b490e7e30d0704a4eab01a63762d76",
+        "wire.log": "40fa00571327d25dd6585709e502c02791af291c1b42652c2945c3602d6872e5"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandatran/.local/checkpoint-10/engine/pandafish-v1.0",
+        "name=pandafish-v1.0",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/panda.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "60",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandafish-v1.0/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandafish-v1.0/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandafish-v1.0/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandafish-v1.0/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6084486
+      },
+      "path": ".local/session4c/transfer/pandas/pandafish-v1.0"
+    },
+    "transfer/pandas/pandatran-cp10": {
+      "reason": "completed",
+      "starts": 120,
+      "seconds": {
+        "real": 3470.04,
+        "user": 3208.02,
+        "sys": 124.49
+      },
+      "result": {
+        "games": 120,
+        "plies": 14629,
+        "wdl": [
+          83,
+          18,
+          19
+        ],
+        "penta": [
+          2,
+          4,
+          11,
+          14,
+          29
+        ],
+        "raw_score": 0.7666666666666667,
+        "elo_estimate": 206.7,
+        "score_ci95": [
+          0.6958333333333333,
+          0.8333333333333334
+        ],
+        "elo_ci95": [
+          143.8,
+          279.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "pandatran-cp10": 7.0
+        },
+        "p50_game_s": 27.5,
+        "p90_game_s": 39
+      },
+      "opening_sha256": "8c08427df810e50831a4c8e78b894cf46adfb2b6cc3cee7ac0a415c0b4ad09d5",
+      "artifacts": {
+        "argv.txt": "9eda16e5ce8d84f521cd09a84c247f9f63dabdc95526969b3ee5cb4ae239e948",
+        "audit.json": "02f6ca1d8e03bec2697595375de527fc5704703ca2b35a7a81582ae9176d1b42",
+        "events.jsonl": "336b83c66e5e27a5a8f8d233428e3a3f5d39ded81b5b8978c9e7ab128c059b20",
+        "games.pgn": "9eff5d3dbaef696e4d2588f90dbba648190885533d3e7ba4cb9cab9dd3a331be",
+        "run.json": "09341432ac70605a432b119de69a4b006f99e494fdbe8b8eb5b847f819f5365d",
+        "stdout.txt": "cbe82024418f7df99560282518b6518876f554d1b2f72754f003df25e4754399",
+        "time.txt": "6bb6fc1ef8dc4b677c2fac9c185f103622f1ae522232df762289af3dc3662aa1",
+        "wire.log": "3d1c072d703490c18675e32019f33a01efc26eaa54ef9faec7d427fc9f128903"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandatran/.local/checkpoint-10/engine/pandatran-cp10",
+        "name=pandatran-cp10",
+        "-each",
+        "tc=10+0.1",
+        "timemargin=0",
+        "restart=on",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/panda.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "60",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandatran-cp10/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandatran-cp10/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandatran-cp10/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/pandas/pandatran-cp10/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6076525
+      },
+      "path": ".local/session4c/transfer/pandas/pandatran-cp10"
+    },
+    "transfer/replication/frozen-4b/Arasan-26.1-elo2200": {
+      "reason": "completed",
+      "starts": 72,
+      "seconds": {
+        "wdl": {
+          "L": 38,
+          "W": 29,
+          "D": 5
+        },
+        "wall_seconds": 871.2662053331733,
+        "cpu_seconds": 567.4245709999999,
+        "max_child_rss_native_units": 68091904,
+        "p50_game_s": 11.996891583083197,
+        "p90_game_s": 14.938663499895483
+      },
+      "result": {
+        "games": 72,
+        "plies": 6419,
+        "wdl": [
+          29,
+          5,
+          38
+        ],
+        "penta": [
+          9,
+          2,
+          18,
+          3,
+          4
+        ],
+        "raw_score": 0.4375,
+        "elo_estimate": -43.7,
+        "score_ci95": [
+          0.3402777777777778,
+          0.5347222222222222
+        ],
+        "elo_ci95": [
+          -115.0,
+          24.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Arasan-26.1-elo2200": 9.0
+        }
+      },
+      "binary_sha256": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+      "opening_sha256": "16b23315329f2d24016eab4f545360eb2c7ee623aef3f89d29fc9b9caf7839d9",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "/Users/philyawj/projects/Pandamizu/.local/session2/arasan-26.1/arasanx-64-neon",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/anchor-replication/arasan-replay.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/replication/frozen-4b/Arasan-26.1-elo2200",
+        "--label",
+        "Arasan-26.1-elo2200",
+        "--pairs",
+        "36",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--option",
+        "Threads=1",
+        "--option",
+        "Hash=32",
+        "--option",
+        "OwnBook=false",
+        "--option",
+        "Position learning=false",
+        "--option",
+        "Use tablebases=false",
+        "--option",
+        "UCI_LimitStrength=true",
+        "--option",
+        "UCI_Elo=2200"
+      ],
+      "artifacts": {
+        "audit.json": "30843185ecabf2afd2c39098f6c94d6c3dbd2b3432edb1fb11588bfe47c9645e",
+        "config.json": "c4a3ba4b3ae1dec6d2ad440326e1937fe6047e3d6b4366cdcaebe3d476fc1c24",
+        "games.pgn": "5f0eb1468a8320eec159183bbefb1fd098d43e1170c261e03e792e45a201fd4f",
+        "timings.jsonl": "a480156fe09d2792c1291b8619c3716e999343596aeb29b3ff672eb43fa2c5ad",
+        "wire.log": "027d25e28d2e26184d1c2f5d6d613ba079d048d66836ebf6de72c969c65b2975",
+        "Arasan-26.1-elo2200.stdout": "d39cb419b4561a3adbb45b1bced7fd73a41986cbd09c06bf1882fd073b668f4f"
+      },
+      "path": ".local/session4c/transfer/replication/frozen-4b/Arasan-26.1-elo2200"
+    },
+    "transfer/replication/frozen-4b/Stockfish-19-skill7": {
+      "reason": "completed",
+      "starts": 72,
+      "seconds": {
+        "wdl": {
+          "D": 18,
+          "W": 15,
+          "L": 39
+        },
+        "wall_seconds": 1051.9166175830178,
+        "cpu_seconds": 1059.2024930000002,
+        "max_child_rss_native_units": 413614080,
+        "p50_game_s": 13.805628292029724,
+        "p90_game_s": 19.127479834016412
+      },
+      "result": {
+        "games": 72,
+        "plies": 7840,
+        "wdl": [
+          15,
+          18,
+          39
+        ],
+        "penta": [
+          11,
+          10,
+          9,
+          4,
+          2
+        ],
+        "raw_score": 0.3333333333333333,
+        "elo_estimate": -120.4,
+        "score_ci95": [
+          0.24305555555555555,
+          0.4305555555555556
+        ],
+        "elo_ci95": [
+          -197.3,
+          -48.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Stockfish-19-skill7": 12
+        }
+      },
+      "binary_sha256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+      "opening_sha256": "a3df114a3b18f312bba5c11744542e9db0e58642f8d5500824ced0bf0910322e",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "/Users/philyawj/projects/Pandatran/.local/stockfish-calibration-01/engine/stockfish-19",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/anchor-replication/stockfish-replay.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/replication/frozen-4b/Stockfish-19-skill7",
+        "--label",
+        "Stockfish-19-skill7",
+        "--pairs",
+        "36",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--skill",
+        "7"
+      ],
+      "artifacts": {
+        "audit.json": "56c30b7849d3810d08bd4a1d75acc9cf92c9bd447ae993afe8216313dfee22bb",
+        "config.json": "c210984df37989ab7566b0904a8f295885c0c9af0bcb63fca170e3dc6b991116",
+        "games.pgn": "4e5df58c6560d48feb9abfaee1316f9f3ccf2c1ce5aa518a8d3c5f3294e734ba",
+        "timings.jsonl": "7ccb77b636250de8ff79512835f37392bc2e0acb462bae358b317e3781b44f89",
+        "wire.log": "5cb27ed6499b9c5a54e2e65db80b1ff869f20ed8ed1764b2dee001e4a4419c93",
+        "Stockfish-19-skill7.stdout": "153571f833ffd22fd1babccb5daf543506912ea866491c1893ae030f40d1254b"
+      },
+      "path": ".local/session4c/transfer/replication/frozen-4b/Stockfish-19-skill7"
+    },
+    "transfer/replication/selected/Arasan-26.1-elo2200": {
+      "reason": "completed",
+      "starts": 72,
+      "seconds": {
+        "wdl": {
+          "L": 37,
+          "W": 30,
+          "D": 5
+        },
+        "wall_seconds": 861.467500791885,
+        "cpu_seconds": 565.2977310000001,
+        "max_child_rss_native_units": 68435968,
+        "p50_game_s": 11.76284747873433,
+        "p90_game_s": 15.84924287488684
+      },
+      "result": {
+        "games": 72,
+        "plies": 6344,
+        "wdl": [
+          30,
+          5,
+          37
+        ],
+        "penta": [
+          8,
+          4,
+          17,
+          1,
+          6
+        ],
+        "raw_score": 0.4513888888888889,
+        "elo_estimate": -33.9,
+        "score_ci95": [
+          0.3680555555555556,
+          0.5347222222222222
+        ],
+        "elo_ci95": [
+          -93.9,
+          24.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Arasan-26.1-elo2200": 9.0
+        }
+      },
+      "binary_sha256": "5ad561f8047e0b6a5c677483abda4ce84f1ac900a7c98ed4980805a4b441fada",
+      "opening_sha256": "16b23315329f2d24016eab4f545360eb2c7ee623aef3f89d29fc9b9caf7839d9",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "/Users/philyawj/projects/Pandamizu/.local/session2/arasan-26.1/arasanx-64-neon",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/anchor-replication/arasan-replay.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/replication/selected/Arasan-26.1-elo2200",
+        "--label",
+        "Arasan-26.1-elo2200",
+        "--pairs",
+        "36",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--option",
+        "Threads=1",
+        "--option",
+        "Hash=32",
+        "--option",
+        "OwnBook=false",
+        "--option",
+        "Position learning=false",
+        "--option",
+        "Use tablebases=false",
+        "--option",
+        "UCI_LimitStrength=true",
+        "--option",
+        "UCI_Elo=2200"
+      ],
+      "artifacts": {
+        "audit.json": "7ba5d25018eea4e066b5009eaccc5e7f042eba6f5d9c8d15428d6ccccaddf9ec",
+        "config.json": "93e0d008e7ebf2dbd95f7bbd93fb762966a3d2c001650f55cc92b474e93e0927",
+        "games.pgn": "553af25bbd78bff3b162467ff2eb7ea5f555f8b7dd07fa4c3609f4487f027462",
+        "timings.jsonl": "ea2087e2acee76208fe16331e1575f28d79461e6c870be8d47f780a84cfac7b6",
+        "wire.log": "91687684875a99058fd4745fb44b61fe5a00047cc6c233d0a8828a7145576729",
+        "Arasan-26.1-elo2200.stdout": "8b92a6180df91cfc2d489334b2a21e22abb7b3fcebe2df937b20946d7d1d4642"
+      },
+      "path": ".local/session4c/transfer/replication/selected/Arasan-26.1-elo2200"
+    },
+    "transfer/replication/selected/Stockfish-19-skill7": {
+      "reason": "completed",
+      "starts": 72,
+      "seconds": {
+        "wdl": {
+          "W": 20,
+          "L": 27,
+          "D": 25
+        },
+        "wall_seconds": 1015.9414368746802,
+        "cpu_seconds": 1025.320258,
+        "max_child_rss_native_units": 413630464,
+        "p50_game_s": 14.085253145545721,
+        "p90_game_s": 16.975289040710777
+      },
+      "result": {
+        "games": 72,
+        "plies": 6960,
+        "wdl": [
+          20,
+          25,
+          27
+        ],
+        "penta": [
+          7,
+          7,
+          11,
+          8,
+          3
+        ],
+        "raw_score": 0.4513888888888889,
+        "elo_estimate": -33.9,
+        "score_ci95": [
+          0.3541666666666667,
+          0.5486111111111112
+        ],
+        "elo_ci95": [
+          -104.4,
+          33.9
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 8,
+          "Stockfish-19-skill7": 12
+        }
+      },
+      "binary_sha256": "dc2f18c34ae962dff591b66147d220ec06e61d756b93d8a4f5e04fd8e55c251f",
+      "opening_sha256": "a3df114a3b18f312bba5c11744542e9db0e58642f8d5500824ced0bf0910322e",
+      "argv": [
+        "/Users/philyawj/projects/lichess-bot/venv/bin/python",
+        "tools/anchor_matches.py",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "/Users/philyawj/projects/Pandatran/.local/stockfish-calibration-01/engine/stockfish-19",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/anchor-replication/stockfish-replay.epd",
+        "/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/replication/selected/Stockfish-19-skill7",
+        "--label",
+        "Stockfish-19-skill7",
+        "--pairs",
+        "36",
+        "--event",
+        "Pandamizu Session 4C competitive ladder",
+        "--skill",
+        "7"
+      ],
+      "artifacts": {
+        "audit.json": "96834732008c75ca4c09a2035d4f25e7ab274cda3845865d924fa2d2695ff1ba",
+        "config.json": "89986b8878e95a6b999d63bf963bb167047cab8994aed9b8e26cf93d44ebd1a9",
+        "games.pgn": "6b97a2b91ea908f31d528c3ae8ad935561a4bef7f358fcf122e3b53778d111b1",
+        "timings.jsonl": "ab18a02099a21f688174526b144b2d176d50704bfb3dff19cf24331a45756ea5",
+        "wire.log": "0b4e5e1e30c002a1485f21e6b5b2b2bf0d630e1550d81ae2739f24c0a8ba8f19",
+        "Stockfish-19-skill7.stdout": "58532dc0fbc60e9503a55f59c33195d75f4997412a9ab871a9f48f0ad98d6734"
+      },
+      "path": ".local/session4c/transfer/replication/selected/Stockfish-19-skill7"
+    },
+    "transfer/slow": {
+      "reason": "completed",
+      "starts": 36,
+      "seconds": {
+        "real": 3726.79,
+        "user": 3687.91,
+        "sys": 45.89
+      },
+      "result": {
+        "games": 36,
+        "plies": 5339,
+        "wdl": [
+          15,
+          9,
+          12
+        ],
+        "penta": [
+          2,
+          3,
+          7,
+          2,
+          4
+        ],
+        "raw_score": 0.5416666666666666,
+        "elo_estimate": 29.0,
+        "score_ci95": [
+          0.4027777777777778,
+          0.6805555555555556
+        ],
+        "elo_ci95": [
+          -68.4,
+          131.4
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "median_reported_depth": {
+          "Pandamizu": 10,
+          "Control": 10.0
+        },
+        "p50_game_s": 102.0,
+        "p90_game_s": 123
+      },
+      "opening_sha256": "e95cf0ae6eb716c21b82d77a47d71004330ed5a64c876c94c04bb58ea4faabae",
+      "artifacts": {
+        "argv.txt": "0fa5733dee2008fb1ca268025dd83a2f15b4fa06807d28984cf4eb7835d2047c",
+        "audit.json": "2209185a7be67bf6b20b674a907167be6e92bcf1257f59c8cb8967944823759f",
+        "events.jsonl": "bc240c1f361f4073056ccf8d68c997ad6bcc0afdf030b07faf8dee7b3d9f4a14",
+        "games.pgn": "dbaa3bb9baee63b93d5457651b4c7d2363ddc1a7ceae681163f620bc797a277c",
+        "run.json": "a41d9a739e96d4ddc65ef920828ca54cfcba71d272532c369e08e162ba73309e",
+        "stdout.txt": "f1f3382077eb4ee8877ccb21e8046c2523d9be6d5ccbfc322de9041a22f84c44",
+        "time.txt": "579e5a20de520b6255ccbcf788a5a1976d1eb3a8db94a0afa8408769430382fa",
+        "wire.log": "f39fecd574742eed22c37618ef5b5bcffbddccd4afecd04e7fb94503e9bb4220"
+      },
+      "argv": [
+        "/Users/philyawj/projects/Pandatran/.local/checkpoint-10/fastchess",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4c/lines-candidate/build/pandamizu",
+        "name=Pandamizu",
+        "-engine",
+        "cmd=/Users/philyawj/projects/Pandamizu/.local/session4b/bin/mobility",
+        "name=Control",
+        "-each",
+        "tc=30+0.3",
+        "timemargin=0",
+        "restart=on",
+        "option.Threads=1",
+        "option.Hash=32",
+        "option.Ponder=false",
+        "option.Move Overhead=75",
+        "-openings",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/slow.epd",
+        "format=epd",
+        "order=sequential",
+        "-rounds",
+        "18",
+        "-repeat",
+        "-concurrency",
+        "1",
+        "-strict",
+        "-autosaveinterval",
+        "2",
+        "-config",
+        "outname=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/slow/run.json",
+        "-pgnout",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/slow/games.pgn",
+        "append=false",
+        "nodes=true",
+        "-events",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/slow/events.jsonl",
+        "-log",
+        "file=/Users/philyawj/projects/Pandamizu/.local/session4c/transfer/slow/wire.log",
+        "level=trace",
+        "engine=true",
+        "append=false"
+      ],
+      "median_nps": {
+        "Pandamizu": 6054105,
+        "Control": 5379955.5
+      },
+      "path": ".local/session4c/transfer/slow"
+    }
+  },
+  "ledger": {
+    "game_starts_in_closed_lanes": 2744,
+    "legal_plies_in_closed_lanes": 336366,
+    "match_cpu_hours": 21.3924,
+    "match_wall_hours": 21.6726,
+    "rounded_cpu_hours_charged": 22,
+    "rounded_host_hours_charged": 23,
+    "remaining": {
+      "starts": 456,
+      "cpu_hours": 26,
+      "host_hours": 9
+    },
+    "ceilings": {
+      "starts": 3200,
+      "cpu_hours": 48,
+      "host_hours": 32
+    }
+  }
+}

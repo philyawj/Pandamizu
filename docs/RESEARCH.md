@@ -356,3 +356,24 @@ confounds. [Euwe repository](https://github.com/JoostHouben/Euwe-chess-engine) �
 [Euwe releases](https://github.com/JoostHouben/Euwe-chess-engine/releases) ·
 [Patricia 5.1](https://github.com/Adam-Kulju/Patricia/releases/tag/5.1) ·
 [Willow 4.0.0.1](https://github.com/Adam-Kulju/Willow/releases/tag/4.0.0.1)
+
+### What qualified in Session 4C
+
+Compact slider arithmetic preserved score and search work and
+recovered a substantial fraction of the wall-time gap introduced by
+mobility. Several million reach comparisons plus a forced fallback
+check and the ARM64 `rev` code generation support the portability
+case. Performance on a real Pi is still open. The tested king term
+and minor package did not cross the promotion boundary. The
+continuation ordering crossed the lower boundary even though a
+small fixed-depth sample needed fewer full-depth scout retries.
+
+The two independent opponents showed opposite matched differences
+on the first schedule, and neither result reproduced on fresh
+families in reversed test order. This and the clean direct match
+support treating 4C as an efficiency checkpoint. The failed
+predeclared promotions narrow the attractive handcrafted queue at
+the available experimental power. The older mobility gain, the
+conservative history check on TT bounds and the continuing cost
+of leaves all leave credible opportunities for later work.
+[Full match results](HANDOFF.md#direct-and-transfer-results)

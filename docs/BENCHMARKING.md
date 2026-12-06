@@ -467,3 +467,28 @@ Keep the original and replication results separate. The selected
 engine, main direct interval and ranked decision criteria stay
 frozen. This post-result diagnostic is external transfer, so it
 does not restart ranked strength trials or change their miss count.
+
+Reproduce the 4C opening inputs and main comparison with the
+tracked generator wrapper and the existing build and referee.
+The unchecked local source snapshots, large match logs and opening
+ancestry stay in the local archive. The manifest pins their hashes.
+
+```sh
+out="$PWD/.local/replay-session4c"
+oracle="$PWD/../lichess-bot/venv/bin/python"
+runner="$PWD/../Pandatran/.local/checkpoint-10/fastchess"
+control="$PWD/.local/session4b/bin/mobility"
+candidate="$PWD/.local/session4c/final/release-a/pandamizu"
+bash benchmarks/session-4c/openings.sh "$out/families"
+bash benchmarks/session-4c/openings.sh "$out/anchor-replication" replication
+sh tools/neutral_match.sh "$runner" "$candidate" "$control" \
+    "$out/families/direct.epd" 10+0.1 120 "$out/direct"
+"$oracle" tools/audit_matches.py "$out/direct/games.pgn" "$out/families/direct.epd"
+```
+
+The replication wrapper excludes all 4C development assignments
+at `.local/session4c/families`. For a fresh reconstruction, populate
+that location with the first command's reproduced families before
+running the second. Exact runner arguments for the slower, 960,
+fixed-node, Panda and external lanes are in the
+[Session 4C manifest](../benchmarks/session-4c-manifest.json).

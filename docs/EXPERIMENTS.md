@@ -1087,3 +1087,36 @@ patches are each based on E1 at `02a206b` and also use
 contain original Pandamizu trial code. The local archive preserves
 the exact match source snapshots, selected and unsuccessful binaries,
 traces, opening maps and referee inputs.
+
+### Selected build cross-check
+
+A second set of five alternating fixed-work batches measured
+0.602 s at depth six and 1.663 s at 300k nodes, versus 0.689
+and 1.852 s for frozen 4B, with exact work parity again. The
+older pre-mobility S4 engine took 0.466 and 1.458 s on the same
+input. The selected optimization recovered about 39% and 48% of
+the measured 4B-to-S4 elapsed-time gap. S4 searches a different
+tree, so these ratios describe workload time and cannot isolate
+the cycle cost of one evaluation call.
+
+The initial direct 4B lane had median depth nine for both sides.
+Median reported throughput rose from 5.39M to 6.11M NPS (+13.2%)
+with the 4C implementation. Relative Elo was +7.2 with a paired
+95% interval of −29.0 to +43.7. All 24 fixed-node pairs replayed
+exactly the same move sequence under reversed engine identities.
+The 4C speed gain is established at equal work. The tournament
+leaves its Elo effect unresolved.
+
+Continuation-ordering instrumentation recorded 59.2k contextual
+updates across the 32 cold depth-six positions. The new ordering
+reduced full-depth scout retries from 339 to 323, while total
+depth-six work grew from 3,176,761 to 3,248,527 nodes and median
+elapsed time from 0.602 to 0.619 s. No weaker or stronger LMR
+margin was added. The local annotation counts and the timed
+decision explain why completing fewer retries alone did not
+qualify the candidate.
+
+The forced C++20 shift-and-mask fallback independently matched
+the same 2,239,488-case reach oracle. The final exact-work timing
+repeat and both independent-opponent replication results are in the
+[handoff](HANDOFF.md) and [4C manifest](../benchmarks/session-4c-manifest.json).

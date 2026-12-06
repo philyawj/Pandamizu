@@ -83,6 +83,16 @@ with direct, Panda, external, fixed-work, slower-clock and Chess960
 evidence. Any 4D work or the start of Session 5 requires a separate
 owner decision. [Session 4C benchmark design](BENCHMARKING.md#session-4c-competitive-development)
 
+**Session 4C checkpoint, 6 December 2026.** The comparable Neutral
+build keeps 4B search and evaluation and retains a verified
+sliding-attack speed improvement. King pressure and the minor-piece
+package reached their caps. Continuation ordering reached the lower
+boundary, ending ranked trials at three misses. Both Panda regression
+lanes passed. The direct 4B playing-strength interval includes even,
+and matched external differences failed to replicate. This freeze is
+ready to serve as the Neutral control for Session 5 after review.
+[Handoff](HANDOFF.md) · [Match manifest](../benchmarks/session-4c-manifest.json)
+
 ## 5 · Select personality and clock policy
 
 1. Use the latest approved Neutral freeze as control, then freeze the referee, matched game schedule and probe labels. Run opportunity/activation analysis, then compare neutral, neutral with extra root work, and Zen shortlist selection. Preserve a deterministic mode selector. Report paired tactical and endgame regressions immediately.
