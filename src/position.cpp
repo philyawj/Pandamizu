@@ -110,23 +110,62 @@ struct Tables {
 
 constexpr Tables tables;
 
-template <int Direction> Bits ray(int square, Bits occupied) {
-    Bits reach = tables.rays[Direction][square];
-    Bits blockers = reach & occupied;
-    if (blockers) {
-        constexpr int step = Tables::dy[Direction] * 8 + Tables::dx[Direction];
-        int nearest = step > 0 ? std::countr_zero(blockers) : 63 - std::countl_zero(blockers);
-        reach ^= tables.rays[Direction][nearest];
+struct SlidingLines {
+    std::array<Bits, 64> files{}, rising{}, falling{};
+    std::array<std::array<std::uint8_t, 64>, 8> ranks{};
+
+    constexpr SlidingLines() {
+        for (int sq = 0; sq < 64; ++sq) {
+            files[sq] = tables.rays[0][sq] | tables.rays[2][sq];
+            rising[sq] = tables.rays[4][sq] | tables.rays[7][sq];
+            falling[sq] = tables.rays[5][sq] | tables.rays[6][sq];
+        }
+        // Only interior rank blockers can change reach. The edge itself
+        // remains reachable when occupied, as does every first blocker.
+        for (int f = 0; f < 8; ++f) {
+            for (int key = 0; key < 64; ++key) {
+                for (int step : {-1, 1}) {
+                    for (int target = f + step; target >= 0 && target < 8; target += step) {
+                        ranks[f][key] |= 1u << target;
+                        if ((key << 1) & (1u << target)) break;
+                    }
+                }
+            }
+        }
     }
-    return reach;
+};
+
+constexpr SlidingLines lines;
+
+constexpr Bits reverseRanks(Bits board) {
+#if defined(__clang__) || defined(__GNUC__)
+    return __builtin_bswap64(board);
+#else
+    board = (board >> 32) | (board << 32);
+    board = ((board & 0xffff0000ffff0000ULL) >> 16) | ((board & 0x0000ffff0000ffffULL) << 16);
+    return ((board & 0xff00ff00ff00ff00ULL) >> 8) | ((board & 0x00ff00ff00ff00ffULL) << 8);
+#endif
+}
+
+Bits fileOrDiagonal(Bits mask, Bits occupied, Bits origin, Bits reversedOrigin) {
+    // These lines have at most one square per rank. Byte reversal flips
+    // their bit order, so unsigned subtraction finds both first blockers.
+    const Bits blockers = occupied & mask;
+    return ((blockers - origin) ^ reverseRanks(reverseRanks(blockers) - reversedOrigin)) & mask;
 }
 
 Bits diagonal(int sq, Bits occupied) {
-    return ray<4>(sq, occupied) | ray<5>(sq, occupied) | ray<6>(sq, occupied) | ray<7>(sq, occupied);
+    const Bits origin = bit(sq);
+    const Bits reversedOrigin = bit(sq ^ 56);
+    return fileOrDiagonal(lines.rising[sq], occupied, origin, reversedOrigin)
+         | fileOrDiagonal(lines.falling[sq], occupied, origin, reversedOrigin);
 }
 
 Bits straight(int sq, Bits occupied) {
-    return ray<0>(sq, occupied) | ray<1>(sq, occupied) | ray<2>(sq, occupied) | ray<3>(sq, occupied);
+    const int base = sq & ~7;
+    const auto key = (occupied >> (base + 1)) & 63;
+    return (Bits{lines.ranks[file(sq)][key]} << base)
+         | fileOrDiagonal(lines.files[sq], occupied, bit(sq), bit(sq ^ 56));
 }
 
 int square(std::string_view text) {

@@ -296,4 +296,84 @@ any future intermediate rung through a fresh calibration before
 committing tournament resources. The new handcrafted gain supports
 another focused HCE session if competitive strength remains the next
 priority. Network inference remains a separate owner decision.
-[Complete comparisons](HANDOFF.md#match-qualification)
+[Complete 4B comparisons](https://github.com/philyawj/Pandamizu/blob/6bc0af53bb1a7947d6b24eaea262df77a60263c3/docs/HANDOFF.md#match-qualification)
+
+## Session 4C · isolating weaknesses and cost
+
+Review the first eight 4B losses against Stockfish 19 Skill 7. For
+each Pandamizu move at plies 16–63, compare full-strength Stockfish
+at 100,000 requested nodes with a separate search restricted to
+the played move. Keep the first case per game with an unrestricted
+absolute score below 180 cp and a drop of at least 100 cp. Six
+games supplied a case. For instance, `11...Qb4` delayed castling
+(`11...O-O` was preferred) and `13.Nf4` allowed `13...exf4`
+in the returned line. The other examples involved tactical replies
+to pressure, an exchange sequence and a possible queen capture.
+The selected moments had 0.904–2.337 seconds remaining after the
+move, with reported depths seven through ten. A clock-expired
+fallback is a poor explanation for these examples. Reference
+scores and lines are diagnostic and come from a shallow, selected
+sample. They cannot isolate static scoring, realized tactical depth,
+reduction policy or the availability of a quiet defensive reply.
+Boards, clocks and probe commands are in `.local/session4c`.
+
+The archived coverage profile of the byte-reproduced 4B source
+gives a workload rather than a time attribution. Of 3.17M total
+search visits at cold depth six, 2.89M were quiescence and about
+2.65M called evaluation. The evaluator invoked about 24.1M
+four-direction reach kernels, with about 30.6M more invoked from
+attack tests. On the same workload, 282k main nodes probed the TT.
+About 75.8k probes returned an entry with compatible history and
+rule count. At sufficient depth and in scout windows, 66.9k
+same-board candidates reached the history check, 39.6k passed it
+and 37.7k returned a bound. The incompatible entries can still
+order a move. This quantifies one reason a faster leaf and more
+reusable board-only information may matter. Reusing bound scores
+more freely would require a separate repetition/claim safety
+argument and oracle work.
+
+The sample included about 34k eligible reduced scouts before the
+check guard and 339 full-depth scout retries. Ordering can change
+which quiets become reduced, but the count gives a weak case for
+targeting these retries alone. The 4B signed table supplied no
+independent promotion, so the new search trial only changes the
+signal provided by the parent move. Static piece complementarity
+separately tests whether stable pawn-supported minor placement and
+control of both bishop color complexes add useful information
+beyond instantaneous mobility.
+
+Euwe v2.1.0 remains a relevant handcrafted reference. Upstream
+reports +279.5 ±15.4 Elo in 3+0.1 self-play against its earlier
+version without tablebases. The accompanying repository documents
+BMI2 as a requirement. That blocks a straightforward native ARM64
+build on M2 and Pi, and an ARM port or x86 emulation would define
+a distinct opponent. Defer that lane. Patricia 5.1 and Willow
+4.0.0.1 remain attractive references with tagged Linux/Windows
+downloads and no calibrated native M2 build in this session.
+The existing native Stockfish Skill 7 and Arasan 2200 ladder
+provides two independent families with fewer configuration
+confounds. [Euwe repository](https://github.com/JoostHouben/Euwe-chess-engine) ·
+[Euwe releases](https://github.com/JoostHouben/Euwe-chess-engine/releases) ·
+[Patricia 5.1](https://github.com/Adam-Kulju/Patricia/releases/tag/5.1) ·
+[Willow 4.0.0.1](https://github.com/Adam-Kulju/Willow/releases/tag/4.0.0.1)
+
+### What qualified in Session 4C
+
+Compact slider arithmetic preserved score and search work and
+recovered a substantial fraction of the wall-time gap introduced by
+mobility. Several million reach comparisons plus a forced fallback
+check and the ARM64 `rev` code generation support the portability
+case. Performance on a real Pi is still open. The tested king term
+and minor package did not cross the promotion boundary. The
+continuation ordering crossed the lower boundary even though a
+small fixed-depth sample needed fewer full-depth scout retries.
+
+The two independent opponents showed opposite matched differences
+on the first schedule, and neither result reproduced on fresh
+families in reversed test order. This and the clean direct match
+support treating 4C as an efficiency checkpoint. The failed
+predeclared promotions narrow the attractive handcrafted queue at
+the available experimental power. The older mobility gain, the
+conservative history check on TT bounds and the continuing cost
+of leaves all leave credible opportunities for later work.
+[Full match results](HANDOFF.md#direct-and-transfer-results)

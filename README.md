@@ -32,8 +32,9 @@ python3 -m venv .local/venv
 cmp benchmarks/neutral-selected-signature.json .local/bench/signature.json
 ```
 
-Session 4B independently confirmed tapered piece mobility on the frozen
-Session 4 search and pawn evaluator. See the [handoff](docs/HANDOFF.md)
-for measured results, [protocol notes](docs/UCI.md) for UCI coverage, and
-the [roadmap](docs/ROADMAP.md) for the remaining qualification stages.
+Session 4B independently confirmed tapered piece mobility. Session
+4C retains that evaluator and uses compact sliding attacks for the
+same scores and fixed-node search with lower cost on Apple Silicon.
+See the [handoff](docs/HANDOFF.md), [protocol results](docs/UCI.md),
+and [roadmap](docs/ROADMAP.md) for measured results and qualification.
 Original engine code is available under the [MIT license](LICENSE).

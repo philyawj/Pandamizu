@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 4B competitive handcrafted strength.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 4C handcrafted evaluation and search efficiency.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -9,6 +9,7 @@
 | 3 · Astra High | Frozen baseline and reliable paired runner | Verify search improvements, evaluation and full protocol incl. 960, real ponder and MultiPV. Freeze measured improvement or report missed gate. |
 | 4 · Sol High | Qualified single-thread neutral candidate | Bounded optimization and profiling. Freeze strongest validated neutral release candidate and publish a local benchmark report. |
 | 4B · Sol High | Merged Session 4 and separate owner approval | Bounded conventional search and handcrafted evaluation, direct comparisons with frozen Session 4 and both pandas, calibrated independent-opponent ladder, qualification and a new Neutral freeze. |
+| 4C · Sol High | Merged Session 4B and separate owner approval | Test handcrafted evaluation and exact-work efficiency, requalify Neutral against 4B, both pandas and independent opponents, and end at a separate decision checkpoint. |
 | 5 · Astra High | Frozen neutral, reserved style probes and match budget | Select or defer Zen and adaptive clock policy. Compare nondominated choices if evidence is mixed. |
 | 6 · Sol High | Frozen candidates, qualification hosts and owner decisions | Held-out tournament report, reproducible builds, safe bot dry run, deployment/rollback material and release decision. |
 
@@ -68,6 +69,29 @@ authorization after review. The owner may choose additional handcrafted
 development, a separately scoped neural-evaluation study, or Session 5.
 The existing Zen strength, style and clock gates and the Session 6
 qualification requirements continue to apply.
+
+## 4C · Improve handcrafted evaluation and reduce search cost
+
+Use frozen Session 4B as the primary control. Test attack-weighted
+king pressure, reduce the cost of mobility, and evaluate a short
+queue of other justified positional and search changes. Require exact
+scores and fixed search work for speed-only changes. Retain the prior
+screen and independent timed promotion gates for playing changes.
+Cap the session at 3,200 starts, 48 CPU-hours and 32 active host-hours.
+Preserve the Session 6 reserve. Freeze a Neutral candidate for review
+with direct, Panda, external, fixed-work, slower-clock and Chess960
+evidence. Any 4D work or the start of Session 5 requires a separate
+owner decision. [Session 4C benchmark design](BENCHMARKING.md#session-4c-competitive-development)
+
+**Session 4C checkpoint, 6 December 2026.** The comparable Neutral
+build keeps 4B search and evaluation and retains a verified
+sliding-attack speed improvement. King pressure and the minor-piece
+package reached their caps. Continuation ordering reached the lower
+boundary, ending ranked trials at three misses. Both Panda regression
+lanes passed. The direct 4B playing-strength interval includes even,
+and matched external differences failed to replicate. This freeze is
+ready to serve as the Neutral control for Session 5 after review.
+[Handoff](HANDOFF.md) · [Match manifest](../benchmarks/session-4c-manifest.json)
 
 ## 5 · Select personality and clock policy
 

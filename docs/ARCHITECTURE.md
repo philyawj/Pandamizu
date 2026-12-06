@@ -182,3 +182,23 @@ same symmetric tapered score. This increases per-node cost, especially
 at quiescence stand-pat. A future attack-derived term can reuse the same
 reach calculation. A cache or a faster ray representation would need
 exact per-position score parity and measured timing benefit on ARM.
+
+## Session 4C sliding attacks
+
+Move generation, legality and mobility use the same slider attack
+functions. Three 64-entry bitboard arrays represent each square's
+file and diagonals, excluding the origin. Each line has at most
+one bit per byte. Reverse the byte order to compute the opposite
+direction with the same unsigned subtraction, then mask back to
+the line. The first blocker remains in reach. Horizontal ranks
+use a 512-byte table indexed by origin file and the six occupied
+interior bits. Edge occupancy changes neither the first
+reachable edge nor any other square. The old directional masks
+remain available for `attacked`'s unobstructed rejection.
+
+The 2 KiB of constant data lives outside workers, position state,
+Undo and TT. Byte reversal lowers to ordinary target instructions
+on Arm64 and x86-64 with Clang/GCC. C++20 shifts and masks provide
+the fallback. Session 4B's evaluation weights and piece reach
+semantics carry over exactly. See the
+[fixed-work evidence](EXPERIMENTS.md#s4c-e1-timing-disposition).

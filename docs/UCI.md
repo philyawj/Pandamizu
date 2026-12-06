@@ -189,3 +189,26 @@ in both conditions. At Hash=32, the 750 ms start-position RSS probe
 peaked at 35,635,200 bytes (1T) and 36,175,872 (2T). Native Pi and
 full real-clock qualification remain Session 6 tasks.
 [Commands and artifacts](HANDOFF.md#correctness-performance-and-reproduction)
+
+## Session 4C requalification
+
+The selected compact sliding-attack build passed core and 1,000
+raw-pipe sequences in each of Release, ASan/UBSan and TSan.
+The python-chess fixture ended in mate after 23 plies. The
+pinned offline lichess-bot wrapper passed standard and Chess960
+reconstruction, managed options, active and parked ponder paths
+including hit and miss, reconnect and shutdown. Existing UCI
+options, pondering defaults, and clock policy carry forward.
+
+The Python move-generation oracle passed 13,893 legal sets and
+1,108 perft divides, including all 960 starting arrangements.
+Startpos depth five and Kiwipete depth four returned 4,865,609
+and 4,085,603. The release clock sampler returned all 144 legal
+moves on time across six controls with 20 ms injected transport.
+The minimum remaining clock after charge was 49.75 ms.
+Active-search ping/stop p99 was 0.05/0.06 ms without load and
+0.05/0.08 ms with the one-CPU competitor. The largest observed
+ping or stop latency in these two clock samples was 0.085 ms.
+The 750 ms RSS probe at Hash=32 measured 35,651,584 bytes at
+1T and 36,192,256 at 2T. Native Pi clock, memory and soak
+qualification remain Session 6 work.

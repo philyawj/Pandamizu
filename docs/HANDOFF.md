@@ -1,122 +1,151 @@
-# Session 4B handoff · competitive Neutral
+# Session 4C handoff · handcrafted Neutral and efficiency
 
-Session 4B used the owner-specified GPT-6.2-Sol at High reasoning
-effort and began on `development/session-4b` from merged main
-`1fa8a63aed6faf4693d46d84d4612bb4f48fb925`. The
-[exact starting prompt](../PROMPTS.md#session-4b--competitive-handcrafted-strength-development)
-authorizes this checkpoint. [Session 4 handoff](https://github.com/philyawj/Pandamizu/blob/1fa8a63aed6faf4693d46d84d4612bb4f48fb925/docs/HANDOFF.md)
+Session 4C used the owner-specified GPT-6.2-Sol at High reasoning
+effort. The work branched from merged main
+`6bc0af53bb1a7947d6b24eaea262df77a60263c3` as
+`development/session-4c`.
+[Exact starting prompt](../PROMPTS.md#session-4c--handcrafted-evaluation-search-efficiency-and-competitive-strength) ·
+[Session 4B handoff](https://github.com/philyawj/Pandamizu/blob/6bc0af53bb1a7947d6b24eaea262df77a60263c3/docs/HANDOFF.md)
 
-## Selected engine
+## Selected Neutral build
 
-The only retained playing change is tapered piece mobility at
-`bdfa20c`. Knights, bishops, rooks and queens receive phase-weighted
-credit for reach outside friendly occupancy and enemy pawn attacks.
-Session 4 remains the primary immutable control. The selected ARM64
-binary has SHA-256
-`63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01`.
-The 32-position 100k-node signature SHA-256 is
+Source `02a206b` replaces the clipping kernel for sliding attacks with
+file and diagonal arithmetic and a small rank table. The engine keeps
+the strength-qualified 4B evaluation and search. The frozen M2
+binary SHA-256 is
+`7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca`.
+The unchanged 32-position cold signature SHA-256 is
 `01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125`.
-Use Neutral, Threads=1, Hash=32 MiB, Move Overhead=75, MultiPV=1,
-Ponder=false and no book. Turn on UCI_Chess960 for its variant lane.
-[Architecture](ARCHITECTURE.md#session-4b-neutral-mobility) ·
-[Selected signature](../benchmarks/neutral-selected-signature.json) ·
-[Archived Session 4 signature](../benchmarks/session-4-signature.json)
+Use Neutral, Threads=1, Hash=32 MiB, Move Overhead=75 ms, MultiPV=1
+and Ponder=false. The Chess960 lane changes the variant option only.
 
-## Ranked decisions
+The immutable 4B control at `bdfa20cc862614a16f22e308dc7572585a7fb8a8`
+rebuilt byte-for-byte, with SHA-256
+`63207bccbc69e572733007390aea848c6ba3b18e253a6dcb8cf8ce746f01ee01`.
+Its source, match manifest and signature remain separately archived.
+[4B signature](../benchmarks/session-4b-signature.json) ·
+[Architecture](ARCHITECTURE.md#session-4c-sliding-attacks)
 
-| Trial | Screen at 5+0.05 | Independent confirmation at 10+0.1 | Decision |
+## Trial decisions
+
+| Change | Screen at 5+0.05 | Independent confirmation at 10+0.1 | Decision |
 | --- | --- | --- | --- |
-| Tapered mobility vs frozen S4 | 60.16%, 64 games | 71.21%, 132 games, +157.3 Elo [+105.8, +216.4] | Accepted at LLR 2.98 |
-| Guarded reverse futility vs mobility | 48.44%, 64 games | No confirmation | Screen missed |
-| Signed quiet history vs mobility | 53.91%, 64 games | 52.94%, 510 games, +20.5 Elo [−5.5, +46.6] | Inconclusive at LLR 1.21 |
-| Threshold capture staging vs mobility | 49.22%, 64 games | No confirmation | Screen missed |
+| Coordinated king pressure | 50.78%, 64 games | 50.00%, 510 games, +0.0 Elo [−24.6, +24.6] | Inconclusive, capped at LLR −1.25 |
+| Bishop pair and stable outposts | 57.03%, 64 games | 52.06%, 510 games, +14.3 Elo [−10.2, +39.0] | Inconclusive, capped at LLR +0.55 |
+| Compact continuation ordering | 57.81%, 64 games | 47.27%, 440 games, −19.0 Elo [−46.1, +7.9] | Lower SPRT boundary, LLR −3.00 |
 
-Intervals at sequential stop are descriptive. The three-miss rule
-closed ranked optimization. Reverse futility reduced sampled cold
-depth-six nodes 43.9% and raised median match depth by one ply. Its
-timed score did not clear the screen. R1, H1 and X1 playing changes
-stay in the local experiment archive. The first X1 preflight
-correctly rejected an illegal FEN fixture. Correcting the test and
-resuming from recorded decisions left all previous game data intact.
-[Experiment register](EXPERIMENTS.md#session-4b--competitive-handcrafted-strength)
+The paired 95% intervals at sequential stopping points are
+descriptive. All 1,652 ranked starts replayed without an engine
+fault. The three-miss rule closed ranked play. The king term
+behaved as intended on static coordination and symmetry fixtures,
+cost some timed work and produced an even confirmation. The minor
+package has unresolved small upside. The continuation result
+favors even over the +20 Elo promotion hypothesis. The three
+results support diminishing returns for these choices at the
+available match power. The broader handcrafted ceiling remains
+open. [Experiment decisions and artifact recipes](EXPERIMENTS.md#session-4c--handcrafted-evaluation-and-efficiency)
 
-## Match qualification
+## Direct and transfer results
 
 | Opponent | Condition | Games | W/D/L | Score | Paired 95% score interval |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Frozen S4 | Standard 10+0.1 | 240 | 133/54/53 | 66.67% | 61.67–71.46% |
-| Frozen S4 | Standard 30+0.3 | 36 | 24/8/4 | 77.78% | 68.06–87.50% |
-| Frozen S4 | Standard 50k nodes | 48 | 33/3/12 | 71.88% | 58.33–84.38% |
-| Frozen S4 | Chess960 10+0.1 | 48 | 26/12/10 | 66.67% | 55.21–78.12% |
-| Pandafish v1.0 | Standard 10+0.1 | 120 | 107/9/4 | 92.92% | 88.75–96.67% |
-| Pandatran cp10 | Standard 10+0.1 | 120 | 82/17/21 | 75.42% | 68.75–82.08% |
-| Stockfish 19 Skill 5 | External 5+0.05 | 48 | 23/5/20 | 53.13% | 41.67–64.58% |
-| Stockfish 19 Skill 7 | External 5+0.05 | 48 | 12/10/26 | 35.42% | 22.92–47.92% |
-| Arasan 26.1 Elo 2150 | External 5+0.05 | 48 | 36/1/11 | 76.04% | 63.54–87.50% |
-| Arasan 26.1 Elo 2250 | External 5+0.05 | 48 | 3/2/43 | 8.33% | 2.08–15.62% |
+| Frozen 4B | Standard 10+0.1 | 240 | 88/69/83 | 51.04% | 45.83%–56.25% |
+| Frozen 4B | Standard 30+0.3 | 36 | 15/9/12 | 54.17% | 40.28%–68.06% |
+| Frozen 4B | Standard 50,000 nodes | 48 | 19/10/19 | 50.00% | 22.28%–77.72% |
+| Frozen 4B | Chess960 10+0.1 | 48 | 15/12/21 | 43.75% | 33.33%–54.17% |
+| Pandafish v1.0 | Standard 10+0.1 | 120 | 113/4/3 | 95.83% | 92.50%–98.75% |
+| Pandatran cp10 | Standard 10+0.1 | 120 | 83/18/19 | 76.67% | 69.58%–83.33% |
 
-The primary direct difference is **+120.4 Elo [+82.6, +159.4]**
-under matched standard clocks. Both pandas clear the established
-development threshold. On the identical 2250 opening pairs, frozen
-S4 scored 7.29% (2/3/43). The matched difference is +1.04 percentage
-points [−7.29, +9.38]. Transfer to that rung is unresolved and both
-engines are far below parity under this setup. Skill 7 provides a
-closer competitive target at −104.4 relative Elo [−210.7, −14.5].
-Arasan 2050 stays in the historical ladder (frozen S4 scored 78.12%).
-Historical Arasan 2150 and Stockfish Skill 5 runs used separate
-development families. Each local result describes its recorded referee,
-hardware, binary, strength setting and opening population.
+The 240-game direct result is **+7.2 local Elo [−29.0, +43.7]**.
+The slower result is +29.0 [−68.4, +131.4] and the Chess960
+result is −43.7 [−120.4, +29.0]. Those two smaller matches leave
+the timed effects unresolved. Every fixed-node pair reproduced the
+same move sequence when the engines switched colors. The raw trace
+confirmed all 5,768 search requests carried the
+50,000-node limit. Because the pair scores are identical, the
+reported interval uses a bounded-mean Hoeffding calculation. The
+Chess960 trace replayed 44 legal castles.
+Both Panda scores cleared 55% and the paired lower bound cleared
+even. These are development results.
 
-The fixed-work trace verified all 5,594 requests carried the 50,000-node
-limit. The Chess960 play included 45 castles across 6,235 legal plies.
-External runner peak child RSS reached 413,728,768 bytes with Stockfish
-and 68,075,520 with Arasan, within the 512 MiB external envelope.
-The 2150 stdout filename collided with the 2250 run. The original PGN,
-wire trace, timings and decision summary survived, and the per-game
-stdout was reconstructed from them. [Reproduction](BENCHMARKING.md#session-4b-competitive-development) ·
-[Match manifest](../benchmarks/session-4b-manifest.json)
+## Competitive ladder
 
-## Correctness, performance and reproduction
+| Opponent at 5+0.05 | Pairs per build | Selected 4C | Frozen 4B | Matched difference, pp [paired 95%] |
+| --- | ---: | ---: | ---: | ---: |
+| Stockfish 19 Skill 7 · first | 24 | 31.25% | 51.04% | −19.79 [−31.25, −8.33] |
+| Stockfish 19 Skill 7 · replication | 36 | 45.14% | 33.33% | +11.81 [−2.08, +25.69] |
+| Arasan 26.1 configured Elo 2200 · first | 24 | 59.38% | 37.50% | +21.88 [+2.08, +41.67] |
+| Arasan 26.1 configured Elo 2200 · replication | 36 | 45.14% | 43.75% | +1.39 [−11.11, +14.58] |
 
-The M2 Release C++20 build used AppleClang 21.0.0, CMake 3.30.2,
-SDK 27.0 and deployment target 26.6. Two clean builds matched each
-other and the ranked match binary byte-for-byte. Native GCC 14.1
-using the explicit SDK include search path passed core and reproduced
-the entire cold signature. GCC emitted the existing optional-depth
-warning in the offline inspect mode. Native Linux and Pi runtime
-evidence are separate from these toolchain checks.
+Neither initial matched difference reproduced on the fresh
+families. The Skill 7 difference changed sign. The Arasan
+difference moved close to zero. Both replication intervals
+include zero. Skill 7 remains a useful close independent
+target. The 2200 setting is more informative in this setup than
+the historical 2250 score floor. Earlier 4B development samples
+scored 53.13% at Stockfish Skill 5, 35.42% at Skill 7, 76.04% at
+Arasan 2150 and 8.33% at 2250. Frozen S4 scored 78.12% against
+Arasan 2050. Those samples used other families. The listed skill
+and configured Elo values identify opponent settings. All
+match-derived estimates are relative to the measured lane.
 
-Core perft returned 4,865,609 at startpos depth five and 4,085,603
-on Kiwipete depth four. The Python oracle checked 13,893 legal sets
-and 1,108 divides, including all 960 starts. Release, ASan/UBSan and
-TSan each passed core and 1,000 randomized protocol sequences,
-including active and parked pondering. The release python-chess game
-ended in mate after 23 plies. The pinned public lichess-bot fixture
-at `a31b965a` passed offline. It covered standard and Chess960
-reconstruction, managed options, ponder hit and miss, reconnect and
-shutdown. Release clock
-qualification passed all 144 legal, timely replies at the sample's
-six controls with 20 ms simulated transport, with and without the
-defined CPU competitor.
-[Protocol results](UCI.md#session-4b-requalification)
+## Performance on Apple Silicon
 
-Median reported NPS in the 240-game direct lane was 5.29M for 4B
-versus 6.72M for S4, a 21.3% drop, with both at median depth 9.
-Five alternating warm batches covered 32 mixed standard and 960
-positions. Median depth-six time grew from 0.462 s to 0.688 s and
-nodes from 2,842,153 to 3,176,761. Median 300k-node test time grew
-from 1.460 s to 1.869 s. The evaluation changes the tree and the
-score at equal work. An instrumented depth-six batch counted about
-2.65M evaluation calls and 2.89M quiescence calls. On M2 at Hash=32,
-start-position peak RSS was 35,635,200 bytes at 1T and 36,175,872
-bytes at 2T in the 750 ms probe. The ordinary native RSS probe
-through `time -l` was sandbox-blocked, so the replay used separate
-processes and the native child resource counter.
+The five alternating M2 batches reduced median elapsed time
+from 0.687 to 0.601 s at depth six (12.6%) and from 1.852 to
+1.670 s on 300k-node requests (9.8%). A repeat with pre-mobility
+S4 on the same inputs recovered approximately 39% and 48% of
+the elapsed-time gap between S4 and 4B at those limits. The
+older S4 evaluator searches different trees, so this measures
+overall search time. In the direct timed games 4C reported
+6.11M median NPS against 5.39M for 4B (+13.2%), both at
+median depth nine. The direct interval and mixed transfer
+evidence leave the playing-strength effect uncertain.
 
-Run from the repository root. Build in fresh output directories.
+The sentinel-ray alternative cleared the speed gate with smaller
+gains. Specializing mobility by piece type missed the speed gate.
+The instrumented continuation build reduced observed full-depth
+scout retries from 339 to 323 while increasing cold depth-six
+nodes from 3.177M to 3.249M. That tradeoff and its timed result
+lower the priority of another incremental ordering variant.
+[Measured experiment results](EXPERIMENTS.md#s4c-e1-timing-disposition)
+
+## Correctness, protocol and reproducibility
+
+The compact kernel matched 2,239,488 independent coordinate-walker
+cases, including every relevant blocker subset for every rook and
+bishop origin. A build forced onto the portable shift-and-mask
+fallback matched the same 2,239,488 cases. Static scores
+matched at 16,706 generated standard and Chess960 positions. The repeated 100k signature and all five
+batches at fixed depth six and at 300k requested nodes matched 4B
+on score, completed depth, nodes and PV.
+
+Two clean AppleClang 21.0.0 Release builds at deployment target
+26.6 with SDK 27.0 were byte-identical to the match binary. Release,
+ASan/UBSan and TSan each passed core and 1,000 raw UCI sequences.
+Differential tests checked 13,893 legal sets and 1,108 divides,
+including all 960 starts. The python-chess fixture finished in mate
+after 23 plies, and the pinned public wrapper passed offline
+reconstruction, option management, ponder hit and miss, reconnect
+and shutdown. All 144 simulated low-clock replies were legal and
+on time across six controls with 20 ms injected transport. Native
+GCC 14.1 passed core with the explicit SDK search path and produced
+the identical cold signature. GCC emitted the preexisting warning
+about an optional depth in the offline inspection entry point.
+[UCI results](UCI.md#session-4c-requalification)
+
+On M2 at Hash=32, native child resource usage reported 35,651,584
+bytes peak RSS at one thread and 36,192,256 at two. Each is about
+16 KiB above the corresponding historical 4B process measurement.
+The shared attack data total 2 KiB. The compiled ARM64 byte-reversal
+instruction is `rev`. Native Raspberry Pi speed, thermals, time
+safety under service load and long-running integration remain
+separate release checks.
+
+Reproduce from the repository root in fresh output directories.
 
 ```sh
-out="$PWD/.local/replay-session4b"
+out="$PWD/.local/replay-session4c"
 oracle="$PWD/../lichess-bot/venv/bin/python"
 for build in release-a release-b; do
     cmake -S . -B "$out/$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
@@ -140,66 +169,66 @@ for sanitizer in address,undefined thread; do
 done
 ```
 
-The qualification log and fixture traces are under `.local/session4b`.
-The branch's CI uses the selected signature via the existing
-compatibility link. The original v0 signature and Session 4 signature
-each have separate archived identities.
+The [manifest](../benchmarks/session-4c-manifest.json) ties the
+selected configuration to the qualification artifacts and exact
+runner arguments. The raw data and exact unsuccessful candidate
+trees are under `.local/session4c`. The committed opening replay
+script, compact patches and oracle harnesses are in
+[benchmarks/session-4c](../benchmarks/session-4c).
 
 ## Resource ledger
 
-All 17 lanes completed 1,750 starts and 204,209 legal plies. Zero
-flags, crashes, illegal moves or aborted starts. Measured matches
-consumed 13.0365 CPU-hours and 13.2410 match wall-hours. Charge
-14 CPU-hours and 14 active host-hours with the rounded allowance for
-preflights, replays, archives, reproduction and QA. Remaining capacity
-is 1,450 tournament starts, 34 CPU-hours and 18 host-hours. The
-three-miss rule ended ranked optimization before any ceiling bound.
-The token-free protocol fixtures are tracked separately from
-tournaments. The sealed Session 6 reserve files stayed unopened, and
-the 4B generator excluded their parent book in full.
+All 20 lanes completed 2,744 tournament starts and 336,366
+legal plies with zero engine faults. The matches consumed 21.3924
+CPU-hours and 21.6726 active match host-hours. Charge 22 CPU-hours
+and 23 active host-hours including opening generation, diagnosis,
+exact performance tests and qualification. Remaining capacity is
+456 starts, 26 CPU-hours and 9 active host-hours. The consecutive-miss count is three. The Session 6
+reserve files stayed sealed. Both sets of new opening families
+reproduced byte-for-byte.
 
 ## Next decision
 
-**Recommend Session 4C for additional handcrafted strength, with
-separate approval.** The fresh direct win and slower and Chess960
-transfer show the positional gain survived beyond the screening
-conditions. Three misses mark diminishing returns for this search
-queue. The session still found a large improvement, and the design
-has other distinct mechanisms to test.
+**Recommend Session 5, Zen personality and time management.**
+Both predecessor leads remain established in development, the
+Neutral engine has a stable fixed-work reference, and the latest
+ranked queue produced no new strength promotion. Session 5 can
+advance the engine's defining objective using matched style probes,
+a neutral control for the extra root-search cost, and timed
+noninferiority with the existing −20 Elo floor. The main risk is
+that looking for an equally strong quieter alternative burns
+enough clock to lower strength or conceal a sole defensive move.
+Budget the independent games and clock safety work as already
+approved for that stage. This is readiness to begin the experiment.
+The style and release gates remain open.
 
-1. **Attack-weighted king danger from the existing reach pass.** This
-   measures coordinated threats and available attacking force. Session 4's
-   pawn-shelter trial measured shield geometry and remained inconclusive.
-   Reusing the reach pass limits overhead. Measure positional corrections,
-   tactical safety and timed Elo on fresh families.
-2. **Reduce the per-node cost of mobility.** Profile the actual ARM
-   workload, then consider an exact score cache or a cheaper sliding attack
-   lookup if its footprint is competitive. Require per-position and
-   fixed-work parity before testing timed transfer. Native Pi performance
-   is the decisive unresolved cost.
-3. **Context-aware ordering with selective depth.** Evaluate a compact
-   continuation-history mechanism and an explicit re-search policy on
-   the selected evaluation. The capped signed-history result limits the
-   case for another sign or bonus tweak. Observe memory and cutoff quality
-   before launching a powered confirmation.
+If competitive strength takes priority at a later checkpoint, the
+highest-value remaining lines of work are:
 
-The first two hypotheses are candidates for a focused budget with fresh
-opening families and a small number of confirmations. A 255-pair
-confirmation still needs a large effect to be decisive, and at the
-measured cadence can use about five serial host-hours. Budget time
-for diagnostics and longer-clock transfer before launching tests.
-The architecture needs a cheaper way to obtain richer leaf information
-on small cores. Attack recomputation consumes time, and the strict TT
-history key limits safe bound reuse across transposed move orders.
+1. **Search efficiency and TT diagnostics.** Separate reusable
+   position-only work from path-dependent score bounds. Measure
+   table activity across normal and reduced searches and prototype
+   only a rule-safe mechanism. Favor measured savings in quiescence,
+   history updates and legality. These touch hot paths and demand
+   full rule and equal-work checks.
+2. **Calibrated positional information.** Test passer blockade and
+   support or a coherent threat term only after a stable diagnostic
+   or score-fitting signal from independent positions. Small,
+   manually weighted terms were expensive to resolve in 4C. The
+   confirmed 4B mobility result leaves substantial possibilities
+   open, including interactions with the new faster attack kernel.
+3. **Separately authorized neural feasibility.** If the outside
+   strength gap is the priority, an offline, tightly bounded
+   comparison could estimate whether either a clearly redistributable
+   network or an attainable original evaluator beats the best HCE
+   under the same Pi memory and clock envelope. The practical return
+   of neural evaluation is uncertain. Rights, feature parity, runtime
+   on both Pi models and training/inference
+   cost remain decisions for a separate checkpoint.
 
-NNUE remains worth considering under separate authorization if the
-stronger ladder stays out of reach or the attack-derived path stops
-paying off. A future proposal would need a specific weight, source
-and weight rights, measured Pi resource use and an equal-clock
-comparison with the best handcrafted freeze.
-
-This freeze is also ready to serve as the Neutral control for Zen if
-the owner chooses Session 5. The existing style, time-management and
-release gates still apply. Native Pi behavior and sealed Session 6
-qualification remain open. The next stage requires an explicit owner
-decision.
+The strongest evidence for near-term diminishing returns is the
+set of capped or rejected trials at this hardware and match power.
+The stronger outside ladder and the limits of history-qualified
+cutoffs still leave room to improve. The selected 4C binary is the
+Neutral control proposed for Session 5 after owner review. The
+Session 6 reserve and final release decisions stay separate.

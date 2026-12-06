@@ -1,0 +1,27 @@
+--- a/src/position.cpp
++++ b/src/position.cpp
+@@ -628,0 +629,2 @@
++    constexpr Bits lightSquares = 0x55aa55aa55aa55aaULL;
++    constexpr Bits outpostRanks[] = {0x0000ffffff000000ULL, 0x000000ffffff0000ULL};
+@@ -637,0 +640,21 @@
++        const Bits ownPawns = pieces_[piece(color, Pawn)];
++        Bits supported = ((ownPawns & ~AFile) >> 1) | ((ownPawns & ~HFile) << 1);
++        supported = color == White ? supported << 8 : supported >> 8;
++        supported &= outpostRanks[color];
++        const Bits bishops = pieces_[piece(color, Bishop)];
++        if ((bishops & lightSquares) && (bishops & ~lightSquares)) {
++            mg += sign * 24;
++            eg += sign * 30;
++        }
++        const Bits knightOutposts = pieces_[piece(color, Knight)] & supported;
++        const Bits bishopOutposts = bishops & supported;
++        Bits outposts = knightOutposts | bishopOutposts;
++        while (outposts) {
++            const int sq = pop(outposts);
++            const Bits challenge = tables.passedMask[color][sq] & ~(AFile << file(sq));
++            if (!(enemyPawns & challenge)) {
++                const bool knight = (knightOutposts & bit(sq)) != 0;
++                mg += sign * (knight ? 24 : 10);
++                eg += sign * (knight ? 12 : 6);
++            }
++        }
