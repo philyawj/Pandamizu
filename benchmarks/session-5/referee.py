@@ -43,7 +43,9 @@ def main():
                 more['deep'] = deep
                 deep_labels = labels(deep)
                 verified = {m:v for m,v in initial.items() if deep_labels.get(m)==v}
-                if initial != deep_labels:
+                if initial != deep_labels and board.chess960:
+                    verified = {}  # The pinned secondary has no Chess960 support.
+                elif initial != deep_labels:
                     more['secondary'] = lines(ar, board, 200000)
                     second = labels(more['secondary'])
                     verified = {m:v for m,v in verified.items() if second.get(m)==v}

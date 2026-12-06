@@ -1164,3 +1164,24 @@ and headroom for pilots/clock and faults within 2400 starts, 40 CPU-h,
 30 active host-h. Serial timed play. At 30 seconds per game the primary
 lane costs ~8.5 hours. Skip final tournament expenditure for a candidate
 that fails development gates. No release-reserve access.
+
+### S5 development disposition and safety lanes
+
+At 100,000 cold nodes, Z1 made zero substitutions in the 120
+development decisions. All 15 additional searches exhausted their
+local allowance before verification. Neutral, Verify and Zen returned
+the same 120 moves. The primary labels contained only one verified
+mixed opportunity per split. Stop Z1 development, lock the binary
+and Fixed for the descriptive final replay. An additional development-only
+oracle with uncapped full-window root lines will distinguish the
+cost of verification from the rarity of close king-exposure choices.
+Keep the initial implementation available for reproduction. No constants
+will be fitted to final results.
+
+Use the 12-family pilot at 5+0.05 for a descriptive direct comparison
+of Zen/Fixed with frozen 4C, then the same families to screen Neutral/
+Adaptive against 4C. A small pilot cannot independently qualify either
+policy. Use 24 pairs per predecessor from the separate fresh panda block
+at 5+0.05 for regression only. Run serially and audit all starts.
+The 512-pair primary confirmation remains unspent under the preregistered
+zero-activation rule. Keep Fixed and pondering off for these comparisons.
