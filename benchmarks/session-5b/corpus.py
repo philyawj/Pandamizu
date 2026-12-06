@@ -18,14 +18,14 @@ SOURCES = (
 )
 
 
-def draw():
-    rng = random.Random(202612051)
+def draw(archive=ARCHIVE, sources=SOURCES, seed=202612051, excluded=()):
+    rng = random.Random(seed)
     historical = json.loads(Path("benchmarks/session-5/probe.json").read_text())
-    seen = {row["family"] for row in historical}
+    seen = {row["family"] for row in historical} | set(excluded)
     positions = set()
     rows = []
-    for source in SOURCES:
-        with (ARCHIVE / source / "games.pgn").open() as stream:
+    for source in sources:
+        with (archive / source / "games.pgn").open() as stream:
             games = list(iter(lambda: chess.pgn.read_game(stream), None))
         rng.shuffle(games)
         for game in games:
@@ -65,7 +65,7 @@ def access(board, mover):
                if board.attackers_mask(mover, sq))
 
 
-def measure(board, pv):
+def measure(board, pv, feature):
     if len(pv) < 5:
         return None
     child = board.copy(stack=False)
@@ -73,7 +73,7 @@ def measure(board, pv):
     for index, move in enumerate(pv[:5]):
         child.push(move)
         if index % 2 == 0:
-            value.append(access(child, board.turn))
+            value.append(feature(child, board.turn))
     return value
 
 
@@ -84,7 +84,7 @@ def referee():
     return engine
 
 
-def lines(engine, board, nodes):
+def lines(engine, board, nodes, feature):
     infos = engine.analyse(board, chess.engine.Limit(nodes=nodes), multipv=4, game=object())
     raw = []
     for info in infos:
@@ -93,7 +93,7 @@ def lines(engine, board, nodes):
         raw.append(dict(move=move.uci(), cp=info["score"].relative.score(),
                         exact=not (info.get("lowerbound") or info.get("upperbound")),
                         quiet=not (move.promotion or board.is_capture(move) or board.gives_check(move)),
-                        access=measure(board, pv), pv=[m.uci() for m in pv[:7]]))
+                        access=measure(board, pv, feature), pv=[m.uci() for m in pv[:7]]))
     return raw
 
 
@@ -107,14 +107,14 @@ def contrasts(raw):
             if sum(a["access"]) - sum(b["access"]) >= 6}
 
 
-def label(engine, row):
+def label(engine, row, feature=access):
     board = board_for(row)
-    initial = lines(engine, board, 100_000)
+    initial = lines(engine, board, 100_000, feature)
     shallow = contrasts(initial)
     row["initial"] = initial
     if not shallow:
         return
-    deep = lines(engine, board, 400_000)
+    deep = lines(engine, board, 400_000, feature)
     row["deep"] = deep
     matched = shallow & contrasts(deep)
     if matched:

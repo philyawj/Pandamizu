@@ -16,6 +16,8 @@ from corpus import board_for, referee
 
 
 def settings(mode):
+    if mode == 3:
+        return {"Style": "Zen Defense"}
     return {"Style": "Neutral"} if not mode else {"Style": "Zen Eval", "Zen Intensity": mode}
 
 
@@ -111,7 +113,7 @@ def main():
     parser.add_argument("engine")
     parser.add_argument("corpus", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--modes", nargs="+", type=int, choices=(1, 2), default=[1, 2])
+    parser.add_argument("--modes", nargs="+", type=int, choices=(1, 2, 3), default=[1, 2])
     parser.add_argument("--nodes", nargs="+", type=int, default=[100_000, 300_000])
     parser.add_argument("--referee", action="store_true")
     args = parser.parse_args()

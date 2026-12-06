@@ -13,12 +13,12 @@ from corpus import ARCHIVE, access, label, referee
 
 
 @lru_cache
-def games(source):
-    with (ARCHIVE / source / "games.pgn").open() as stream:
+def games(archive, source):
+    with (archive / source / "games.pgn").open() as stream:
         return {g.headers["GameId"]: g for g in iter(lambda: chess.pgn.read_game(stream), None)}
 
 
-def spread(board):
+def spread(board, feature=access):
     if (board.occupied & ~(board.pawns | board.kings)).bit_count() < 4 or board.is_check():
         return False
     mover = board.turn
@@ -27,7 +27,7 @@ def spread(board):
         if move.promotion or board.is_capture(move) or board.gives_check(move):
             continue
         board.push(move)
-        score = access(board, mover)
+        score = feature(board, mover)
         board.pop()
         low, high = min(low, score), max(high, score)
         if high - low >= 2:
@@ -35,15 +35,15 @@ def spread(board):
     return False
 
 
-def alternatives(row):
-    game = games(row["source"])[row["game"]]
+def alternatives(row, archive=ARCHIVE, feature=access):
+    game = games(archive, row["source"])[row["game"]]
     assert game.headers["FEN"] == row["family"]
     moves = list(game.mainline_moves())
     board = game.board()
     pool = []
     for ply, move in enumerate(moves):
         if 6 <= ply <= len(moves) - 5 and ply != row["ply"] and not board.is_game_over(claim_draw=True):
-            if spread(board):
+            if spread(board, feature):
                 pool.append(dict(source=row["source"], game=row["game"], family=row["family"], ply=ply,
                                  fen=board.fen(shredder=board.chess960), chess960=board.chess960))
         board.push(move)

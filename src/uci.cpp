@@ -74,6 +74,7 @@ private:
     bool debug_ = false;
     RootPolicy policy_ = RootPolicy::Neutral;
     bool zenEval_ = false;
+    bool zenDefense_ = false;
     int zenIntensity_ = 1;
     bool adaptive_ = false;
     int overhead_ = 75;
@@ -179,9 +180,10 @@ void Controller::setOption(std::span<const std::string> tokens) {
     } else if (name == "ponder" && (value == "true" || value == "false")) {
         // Pondering itself is initiated by the GUI with an explicit go ponder.
     } else if (name == "style" && (value == "neutral" || value == "verify" || value == "zen"
-                                   || value == "zen eval")) {
+                                   || value == "zen eval" || value == "zen defense")) {
         drain();
         zenEval_ = value == "zen eval";
+        zenDefense_ = value == "zen defense";
         policy_ = value == "zen" ? RootPolicy::Zen : value == "verify" ? RootPolicy::Verify : RootPolicy::Neutral;
     } else if (name == "zen intensity" && n && (*n == 1 || *n == 2)) {
         drain();
@@ -209,6 +211,8 @@ void Controller::go(std::span<const std::string> tokens) {
     limits.policy = policy_;
     if (zenEval_) limits.evaluation = zenIntensity_ == 1 ? Evaluation::SupportedActivity
                                                        : Evaluation::StrongSupportedActivity;
+    if (zenDefense_) limits.evaluation = board_.side() == White ? Evaluation::WhiteResilience
+                                                               : Evaluation::BlackResilience;
     std::optional<std::int64_t> time, moveTime;
     std::int64_t increment = 0;
     std::int64_t movesToGo = 30;
@@ -334,7 +338,7 @@ void Controller::run() {
                  "option name Ponder type check default false\n"
                  "option name UCI_Chess960 type check default false\n"
                  "option name Move Overhead type spin default 75 min 0 max 5000\n"
-                 "option name Style type combo default Neutral var Neutral var Zen var Verify var Zen Eval\n"
+                 "option name Style type combo default Neutral var Neutral var Zen var Verify var Zen Eval var Zen Defense\n"
                  "option name Zen Intensity type spin default 1 min 1 max 2\n"
                  "option name Time Policy type combo default Fixed var Fixed var Adaptive\nuciok");
         } else if (command == "isready") emit("readyok");

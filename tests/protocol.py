@@ -93,14 +93,15 @@ def percentile(values, fraction):
     return sorted(values)[min(len(values) - 1, int(len(values) * fraction))] * 1000
 
 
-def exercises(engine, trace, repetitions, zen_intensity=None):
+def exercises(engine, trace, repetitions, style=None, zen_intensity=None):
     p = Pipe(engine, trace)
     normal = chess.Board()
     try:
         p.send("  uci  \r")
         p.recv("uciok")
+        if style:
+            p.send(f"setoption name Style value {style}")
         if zen_intensity is not None:
-            p.send("setoption name Style value Zen Eval")
             p.send(f"setoption name Zen Intensity value {zen_intensity}")
         # A depleted moving side must use its own clock, even with a large
         # opponent clock/increment and a conflicting, longer movetime.
@@ -319,7 +320,7 @@ def exercises(engine, trace, repetitions, zen_intensity=None):
               f"{max(stops)*1000:.2f} ms")
 
 
-def local_game(engine, path, zen_intensity=None):
+def local_game(engine, path, style=None, zen_intensity=None):
     # A full game from a compact endgame starts both real UCI clients with a finite clock.
     board = chess.Board("8/8/4k3/8/8/4K3/1R6/8 w - - 0 1")
     game = chess.pgn.Game()
@@ -331,8 +332,10 @@ def local_game(engine, path, zen_intensity=None):
          chess.engine.SimpleEngine.popen_uci(engine, timeout=5) as black:
         for player in (white, black):
             player.configure({"Hash": 1})
+            if style:
+                player.configure({"Style": style})
             if zen_intensity is not None:
-                player.configure({"Style": "Zen Eval", "Zen Intensity": zen_intensity})
+                player.configure({"Zen Intensity": zen_intensity})
         while not board.is_game_over(claim_draw=True):
             player = white if board.turn else black
             started = time.monotonic()
@@ -357,13 +360,15 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--sequences", type=int, default=1000)
     ap.add_argument("--skip-game", action="store_true")
+    ap.add_argument("--style")
     ap.add_argument("--zen-intensity", type=int, choices=(1, 2))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "uci.log").open("w") as trace:
-        exercises(args.engine, trace, args.sequences, args.zen_intensity)
+        style = args.style or ("Zen Eval" if args.zen_intensity is not None else None)
+        exercises(args.engine, trace, args.sequences, style, args.zen_intensity)
     if not args.skip_game:
-        local_game(args.engine, args.out / "local.pgn", args.zen_intensity)
+        local_game(args.engine, args.out / "local.pgn", style, args.zen_intensity)
 
 
 if __name__ == "__main__":

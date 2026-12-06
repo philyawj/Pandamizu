@@ -108,6 +108,13 @@ int main() {
     CHECK(supportedScore == supportedMirror.evaluate(Evaluation::SupportedActivity));
     CHECK(supported.evaluate(Evaluation::StrongSupportedActivity) > supportedScore);
     CHECK(passer.evaluate() == passer.evaluate(Evaluation::StrongSupportedActivity));
+    auto exposed = from("r2q2kr/ppp2ppp/8/8/8/8/PPP5/R2Q2KR w - - 0 1");
+    auto exposedMirror = from("r2q2kr/ppp5/8/8/8/8/PPP2PPP/R2Q2KR b - - 0 1");
+    const int defended = exposed.evaluate(Evaluation::WhiteResilience);
+    CHECK(defended < exposed.evaluate());
+    CHECK(defended == exposedMirror.evaluate(Evaluation::BlackResilience));
+    CHECK(exposed.evaluate(Evaluation::BlackResilience) > defended);
+    CHECK(passer.evaluate() == passer.evaluate(Evaluation::WhiteResilience));
     for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
         State initial = pos.state();
         std::string fen = pos.fen();

@@ -37,7 +37,7 @@ def outcome(info, expected):
     return score.mate() == expected
 
 
-def compare(control, candidate):
+def compare(control, candidate, modes):
     boards = [(name, chess.Board(fen), restriction, expected)
               for name, fen, restriction, expected in FIXTURES]
     b = chess.Board("4k1n1/8/8/8/8/8/2Q5/4K1N1 w - - 0 1")
@@ -50,7 +50,7 @@ def compare(control, candidate):
         limit = chess.engine.Limit(depth=5)
         base = control.analyse(board, limit, **options)
         values = []
-        for mode in (1, 2):
+        for mode in modes:
             candidate.configure(settings(mode))
             info = candidate.analyse(board, limit, **options)
             assert outcome(base, expected) == outcome(info, expected), (name, base, info)
@@ -66,7 +66,7 @@ def signature(info):
     return [(r["depth"], r["nodes"], r["score"].relative, r.get("pv")) for r in info]
 
 
-def switches(control, candidate):
+def switches(control, candidate, modes):
     for threads in (1, 2):
         for engine in (control, candidate):
             engine.configure({"Threads": threads})
@@ -77,7 +77,7 @@ def switches(control, candidate):
                 opts = dict(multipv=multipv, game=game)
                 control.configure({"Clear Hash": None})
                 expected = signature(control.analyse(board, limit, **opts))
-                for mode in (1, 2, 0, 2, 1, 0):
+                for mode in (*modes, 0, *reversed(modes), 0):
                     candidate.configure(settings(mode))
                     result = signature(candidate.analyse(board, limit, **opts))
                     if mode == 0:
@@ -85,12 +85,29 @@ def switches(control, candidate):
     print("16 warmed Neutral returns match frozen depth, nodes, scores and PV at 1T/2T and MultiPV 1/3")
 
 
-def active_switch(binary, log):
+def switch_colors(candidate):
+    for threads in (1, 2):
+        candidate.configure({"Threads": threads, **settings(3)})
+        game = object()
+        white = chess.Board(KIWI)
+        black = white.copy()
+        black.push_san("O-O")
+        opts = dict(game=game, multipv=3)
+        limit = chess.engine.Limit(depth=4)
+        for board in (white, black, white, black):
+            actual = signature(candidate.analyse(board, limit, **opts))
+            candidate.configure({"Clear Hash": None})
+            expected = signature(candidate.analyse(board, limit, **opts))
+            assert actual == expected, (threads, board.fen(), actual, expected)
+    print("8 warmed defended-color transitions match corresponding cold results")
+
+
+def active_switch(binary, log, style):
     with log.open("w") as trace:
         pipe = Pipe(binary, trace)
         board = chess.Board()
         try:
-            pipe.send("setoption name Style value Zen Eval")
+            pipe.send(f"setoption name Style value {style}")
             pipe.send("go ponder searchmoves e2e4")
             pipe.recv("info depth 2 ", board)
             pipe.send("setoption name Style value Neutral")
@@ -106,13 +123,16 @@ def active_switch(binary, log):
 
 
 def main():
-    binary, log = sys.argv[1:]
+    binary, log, *modes = sys.argv[1:]
+    modes = [int(mode) for mode in modes] or [1, 2]
     frozen = ".local/session4c/final/release-a/pandamizu"
     with chess.engine.SimpleEngine.popen_uci(frozen) as control, \
          chess.engine.SimpleEngine.popen_uci(binary) as candidate:
-        compare(control, candidate)
-        switches(control, candidate)
-    active_switch(binary, Path(log))
+        compare(control, candidate, modes)
+        switches(control, candidate, modes)
+        if 3 in modes:
+            switch_colors(candidate)
+    active_switch(binary, Path(log), settings(modes[-1])["Style"])
 
 
 if __name__ == "__main__":

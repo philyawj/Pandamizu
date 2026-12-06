@@ -50,7 +50,7 @@ struct MoveList {
 // All = evasions or standard full list. Tactical includes all promotions.
 // Quiet is the complementary stage, including castling.
 enum class Stage { All, Tactical, Quiet };
-enum class Evaluation { Neutral, SupportedActivity, StrongSupportedActivity };
+enum class Evaluation { Neutral, SupportedActivity, StrongSupportedActivity, WhiteResilience, BlackResilience };
 
 struct State {
     std::array<std::uint8_t, 4> rooks{NoSquare, NoSquare, NoSquare, NoSquare};
@@ -103,7 +103,7 @@ public:
     bool verify() const;
 
 private:
-    template <bool Supported> int evaluateWithActivity(int weight) const;
+    template <bool Supported, bool Resilience> int evaluateTerms(int weight, Color defendedSide) const;
 
     struct HistoryEntry {
         Bits key;
