@@ -1,0 +1,19 @@
+# Merge this fragment into the pinned client's private configuration.
+engine:
+  dir: ./engines/
+  name: pandamizu
+  protocol: uci
+  ponder: false
+  uci_options:
+    Threads: 1
+    Hash: 32
+    Move Overhead: 75
+    Style: Neutral
+fake_think_time: false
+move_overhead: 2000
+challenge:
+  concurrency: 1
+  variants: [standard, chess960]
+  time_controls: [bullet, blitz, rapid, classical]
+matchmaking:
+  allow_matchmaking: false

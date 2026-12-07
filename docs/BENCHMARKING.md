@@ -54,6 +54,10 @@ Measure correctness and deterministic fixed work first. A 32-position mixed midd
 | 6 | 2,400 | 64 | 50 | Primary four cells × 192 pairs = 1,536 games, reserve 864 for independent opponents, clock stress and hardware checks |
 | **Total** | **10,656** | **200** | **148** | Separate ceilings. First binding cap wins. |
 
+For v1.0 the owner superseded the four-cell allocation. The ceilings
+stay fixed. The [Session 6 plan](#session-6--v10-release-qualification)
+assigns 768 starts to two primary Neutral cells.
+
 One worker means one game at a time, one active thinking engine when pondering is off. Start one on M2; use at most two concurrent games after measuring identical control vs control, latency/thermal drift and no flags. Dedicated Pi qualification one game; shared Pi testing needs an approved slot, never fill its cores. At two workers and mean 35 s/game, 1,024 games take ~5 wall-hours before harness overhead, ~10 active core-hours. At 90 s/game the same batch needs ~13 wall-hours and hits the cap. Estimate rather than promise: allow 2–4× variability for slower hardware, longer clocks and contention. Pilot 12 pairs, forecast using p50/p90 duration and CPU, then reduce planned sample or mark underpowered **before** unblinding. Long-clock and soak work draws from the same caps, including opponent time, replay and referee. Rough calendar at four available host-hours/day is up to 37 active testing days plus review gaps. No paid/cloud compute or model training included.
 
 Stop autonomous strength optimization at the **first** of three consecutive pre-ranked high-priority trials without established worthwhile gain, any applicable budget exhaustion, or a correctness blocker. Preserve the best validated baseline and adverse/inconclusive rows. Do not reset the failure count by renaming or retuning the same mechanism. A fix to invalid infrastructure is recorded separately. Small speed-only wins can be maintained with exact-equivalence evidence but cannot reset the strength plateau. Report unused budget, expected value of remaining ideas and what additional sample or hardware could change the decision; only the owner extends scope. Release safety work is independently gated.
@@ -736,3 +740,95 @@ with a kernel clockrate permission error after the wrapped program
 has finished and emitted the user/system time. Match and analysis
 completion are established independently from engine output and
 artifact counts.
+
+## Session 6 · v1.0 release qualification
+
+Freeze `49546cfe8dd2a27d693b3b059c94afd940f39202` before opening the
+reserve. M2 runs the checksummed Release artifact defined in
+[`freeze.json`](../benchmarks/session-6/freeze.json). The approved
+competitive profile is Neutral and Fixed, 1T, Hash=32, MultiPV=1,
+75 ms overhead, Ponder=false. The archived Pandafish v1.0 and Pandatran
+cp10 binaries expose no tunable UCI options. Each has a fixed 65,536-slot
+transposition table. `GOMAXPROCS=1` applies to both engines in the referee
+environment. Stockfish's embedded network
+is `nn-1a298aa575a0.nnue`, with an empty Syzygy path. Arasan 26.1 runs
+with its pinned `arasanv8-20261005.nnue`, OwnBook=false, tablebases off,
+position learning off and Elo configured to 2200. Both external engines
+use one thread and Hash=32, and their lanes have a 512 MiB envelope.
+
+The opening audit recovered all 60 sealed starts and ancestry from the
+pinned book. It excluded previous start positions and four-ply families
+using 61 historical ancestry files, seven separate EPD files and 19
+predecessor PGNs. The original 60 divide evenly between the two primary
+lanes. Each lane adds 162 new families selected by the frozen S2 Neutral
+v0 evaluator at cold depth five, ≤85 cp absolute. Each of the two primary
+lanes has 64 e4, 64 d4 and 64 other families. The canonical four-ply
+position and the tested endpoint are distinct across the final standard
+lanes. Every selected line was replayed from the initial board. Do not
+reuse these final families to develop subsequent changes. The runner
+starts from the scheduled EPDs. Ancestry is retained separately.
+[Frozen schedule hashes](../benchmarks/session-6/schedule.json)
+
+The primary cells use independent 192-pair schedules at 10+0.1. Report
+two-sided 97.5% intervals to control the 95% two-cell family confidence,
+plus 98.75% and ordinary 95%. All use 20,000 within-stratum bootstrap
+resamples of the same pairs and seed `20261202`, with the bounded-mean
+fallback when degenerate. Each primary cell needs ≥55% score, a lower
+97.5% endpoint above 50% and zero unexplained faults. The 4C identity
+pilot on the same four development pairs at 1 and 2 game slots took
+262.28 s and 133.72 s, with clean replay, minimum pre-increment margins
+of 72 and 75 ms and no steep NPS drop. Two slots are used within one
+timed primary lane. The arrays of legal lines and scores are compared
+separately from equal-time results.
+
+The M2 closed its lid during the first primary lane. The power record
+reported 917 seconds asleep, and the two active games exceeded their
+clocks by about 907 and 911 seconds simultaneously. The original
+records are preserved. Retain the 73 complete pairs and replay the
+remaining 119, including both colors of the one partly finished pair.
+Charge all 149 original starts and the recovery starts to the ceiling.
+The recovery uses the same frozen executable, referee, opponent,
+opening order, clock and options. PGNs are combined only for independent
+pair replay and inference. [Recovery implementation](../benchmarks/session-6/recover_pairs.py)
+
+Reproduce the allocation after the candidate freeze, then follow the
+lane commands and raw digest record under `.local/session6`. Runner
+paths below use the historical sibling checkouts. The held-out and
+transfer data stay local with their provenance and checksums.
+
+```sh
+py=../lichess-bot/venv/bin/python
+out=.local/session6
+"$py" benchmarks/session-6/openings.py "$out/schedule-reproduction"
+cmp "$out/schedule/schedule.json" "$out/schedule-reproduction/schedule.json"
+export PANDAMIZU_RESULTS="$out/reproduction"
+caffeinate -i bash benchmarks/session-6/campaign.sh primary 2
+caffeinate -i bash benchmarks/session-6/campaign.sh transfer 2
+caffeinate -i bash benchmarks/session-6/campaign.sh clocks 2
+export PANDAMIZU_NATIVE_QA="$out/native-qa-reproduction"
+caffeinate -i bash benchmarks/session-6/native_qa.sh
+caffeinate -i "$py" benchmarks/session-6/soak.py \
+  "$out/artifacts/pandamizu-v1.0-rc1-macos-arm64" "$out/soak-reproduction"
+for threads in 1 2; do
+    for hash_mib in 8 32 64; do
+        "$py" benchmarks/session-6/native_profile.py \
+          "$out/artifacts/pandamizu-v1.0-rc1-macos-arm64" "$threads" "$hash_mib" --peak-rss
+    done
+done
+```
+
+Use fresh output directories. On an independently verified host or
+referee interruption, retain logs, replay complete pairs and make a new
+schedule for the missing pairs from the original frozen order. Keep the
+same resource and candidate settings. Use `--qualification` on the final
+PGN audit and retain the per-game reasons in `events.jsonl`. The native
+soak and contention runs have separate evidence and budget lines.
+
+The first Chess960 referee stopped on the first pair when Stockfish
+Skill 7 returned the legal `b2b3` from the scheduled start and its
+displayed PV began `d2d4`. Both games were interrupted before a result.
+Charge both starts. Use the same 24 frozen families, opponent, options
+and 10+0.1 with the established Python anchor runner, which strictly
+verifies every actual move, flag and terminal result. Its initial
+clock is the base and increments are credited on completed moves.
+For a standalone replay use `campaign.sh chess960` with fresh outputs.

@@ -101,20 +101,6 @@ int main() {
     const int end = evaluated.eg + evaluated.pawnEg + 7 * 3;
     CHECK(mobility.evaluate() == (mid + 23 * end) / 24);
     CHECK(mobility.evaluate() == mobilityMirror.evaluate());
-    auto supported = from("r5kr/ppp2ppp/8/4N3/3P4/8/PPP2PPP/R5KR w - - 0 1");
-    auto supportedMirror = from("r5kr/ppp2ppp/8/3p4/4n3/8/PPP2PPP/R5KR b - - 0 1");
-    const int supportedScore = supported.evaluate(Evaluation::SupportedActivity);
-    CHECK(supportedScore > supported.evaluate());
-    CHECK(supportedScore == supportedMirror.evaluate(Evaluation::SupportedActivity));
-    CHECK(supported.evaluate(Evaluation::StrongSupportedActivity) > supportedScore);
-    CHECK(passer.evaluate() == passer.evaluate(Evaluation::StrongSupportedActivity));
-    auto exposed = from("r2q2kr/ppp2ppp/8/8/8/8/PPP5/R2Q2KR w - - 0 1");
-    auto exposedMirror = from("r2q2kr/ppp5/8/8/8/8/PPP2PPP/R2Q2KR b - - 0 1");
-    const int defended = exposed.evaluate(Evaluation::WhiteResilience);
-    CHECK(defended < exposed.evaluate());
-    CHECK(defended == exposedMirror.evaluate(Evaluation::BlackResilience));
-    CHECK(exposed.evaluate(Evaluation::BlackResilience) > defended);
-    CHECK(passer.evaluate() == passer.evaluate(Evaluation::WhiteResilience));
     for (auto pos : {start, from("k7/8/8/3pP3/8/8/8/4K3 w - d6 42 1")}) {
         State initial = pos.state();
         std::string fen = pos.fen();
@@ -186,19 +172,6 @@ int main() {
     CHECK(fixed.line.length > 0);
 
     Table helper(1);
-    for (Table* shard : {&table, &helper}) {
-        shard->store(complex.state(), fixed.line.moves[0], 32, 1234, Bound::Exact);
-        shard->selectEvaluation(Evaluation::SupportedActivity);
-        CHECK(shard->probe(complex.state()).bound == Bound::Empty);
-        shard->store(complex.state(), fixed.line.moves[0], 32, 2345, Bound::Exact);
-        shard->selectEvaluation(Evaluation::SupportedActivity);
-        CHECK(shard->probe(complex.state()).score == 2345);
-        shard->selectEvaluation(Evaluation::StrongSupportedActivity);
-        CHECK(shard->probe(complex.state()).bound == Bound::Empty);
-        shard->store(complex.state(), fixed.line.moves[0], 32, 3456, Bound::Exact);
-        shard->selectEvaluation(Evaluation::Neutral);
-        CHECK(shard->probe(complex.state()).bound == Bound::Empty);
-    }
     for (auto n : {1, 2, 3, 63, 1024, 100000}) {
         cap.nodes = n;
         cap.multiPV = 3;

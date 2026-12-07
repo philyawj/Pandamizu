@@ -1,0 +1,99 @@
+{
+  "seed": 2026120608,
+  "archive_sha256": "7e1e9dd118b4bb97d8a8b5b8a790c86e21f8509d59a27d2883767d94477be02e",
+  "control_sha256": "58e4e3da1f15868923a9b45160a33a05d9ee52b1bb14ff8f031078e118d31c41",
+  "reserve_sha256": "699917d851aec6266ed277adef4a7d9cdd992a2f9318610b29e14cb01eca4a48",
+  "reserve_accepted": 60,
+  "reserve_excluded": 0,
+  "ancestry_paths": 61,
+  "historical_pgns": 19,
+  "historic_epds": 7,
+  "allocation": {
+    "pandafish": {
+      "e2e4": 64,
+      "d2d4": 64,
+      "other": 64
+    },
+    "pandatran": {
+      "e2e4": 64,
+      "d2d4": 64,
+      "other": 64
+    },
+    "stockfish": {
+      "other": 8,
+      "d2d4": 8,
+      "e2e4": 8
+    },
+    "arasan": {
+      "d2d4": 8,
+      "other": 8,
+      "e2e4": 8
+    },
+    "slower": {
+      "other": 6,
+      "d2d4": 6,
+      "e2e4": 6
+    },
+    "fixed-nodes": {
+      "e2e4": 8,
+      "other": 8,
+      "d2d4": 8
+    },
+    "real-clocks": {
+      "other": 2,
+      "e2e4": 2,
+      "d2d4": 2
+    }
+  },
+  "chess960_indices": [
+    227,
+    430,
+    325,
+    150,
+    387,
+    811,
+    127,
+    5,
+    313,
+    669,
+    292,
+    780,
+    559,
+    207,
+    929,
+    674,
+    923,
+    694,
+    461,
+    692,
+    755,
+    322,
+    314,
+    854
+  ],
+  "files": {
+    "arasan.epd": "5951fc5b21513b7815c18c77e7fcdd439541ef6212d65ec377b3fc67899dd572",
+    "arasan.lines.tsv": "75f48dba904d9aad6afebae917eea05be28347807bc1468e7772787889ca5430",
+    "arasan.tsv": "9aa4667faf827c4feabe78b6e5645ac6ebc4fb5300c8a715c2dc43ba2fde4d5e",
+    "chess960.epd": "ff670cbb0b4cea3b1ece667f29e8002c81eec4b05f6027752be4bb7a6be0c159",
+    "chess960.tsv": "35dd65f7fe2893da713ab80de11c4c7681f78018432e4be3622ad160ba0bb63f",
+    "fixed-nodes.epd": "495892748e2f6a6bff6b21a74458521e81fbf18c953f1f6294830d0b3171afc5",
+    "fixed-nodes.lines.tsv": "91ce1e8248c282b46d43f78005dd394e80ad750010b428435f8b3ea3ae64decc",
+    "fixed-nodes.tsv": "3628f88709cda27b35771dfaee5656828c5cc0c4bd0bc4c6f5261d158a05dfad",
+    "pandafish.epd": "298c48e6c6fa2ba614995a72123349e24ae50de0715ae9ab558c5f12c86d0248",
+    "pandafish.lines.tsv": "e06ec1017b444d8efba57177b09631452525cdd66ed5cc4240a64beb38b29eb6",
+    "pandafish.tsv": "53be3a6f6dc1020918f1186fa1aa059dda838c5bbacb2eb69e44e788ddb3ed84",
+    "pandatran.epd": "40954afd7084353f677d12134db16a914758a300a8c51285cf0ceed9b0165af2",
+    "pandatran.lines.tsv": "0e9fb744290ee482603f81d3fdddd09ff44851b8511f77eedc43f66a4029c62e",
+    "pandatran.tsv": "ff083ed183f47fe3de51ca461409f5ad01d60866e651b3f5f51652d3b8e874f9",
+    "real-clocks.epd": "8b5107df234f609ada4c82a1149b336488725a235054276c91bb08d5ce7c72c7",
+    "real-clocks.lines.tsv": "d7bbae75b13efa0375298ceb2eba6b82ac5fa5b0371937b0144e5d3b98b1e1be",
+    "real-clocks.tsv": "fd50a1e98884dcda321c887c60563c26b8711cfa1eb4b3419e6bca04613bccee",
+    "slower.epd": "2bc936abf90c9ddea8068f8e6a9dee9f6ba84b4258a7bdcd21a68f3c58cbbf9b",
+    "slower.lines.tsv": "de2a609e1f1a6de59c332e5a4286232c0d667c2b0ffdc4235f1f3f7e6207347e",
+    "slower.tsv": "8930f96a761c2c9f013facb58336e4e6e4c892c216c76a07852cd87fedee783c",
+    "stockfish.epd": "65573a689294ff64e1c940e3703b127c76f0e7b4994bb47b566ef7cdac520ea0",
+    "stockfish.lines.tsv": "12420d40a9233c41ea9757481f8e27a427d9d69eb37664171a72f06ac2ec66da",
+    "stockfish.tsv": "9f8a0696b7aa4f95524fec67a79cb594476ea3a981ad8391a204d27e8010e901"
+  }
+}

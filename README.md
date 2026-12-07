@@ -1,60 +1,63 @@
 # Pandamizu
 
-Pandamizu is an original C++20 UCI chess engine for the OneZenPanda project.
-It plays standard chess and Chess960 with a tapered handcrafted
-evaluation and a configurable hash table. Neutral analysis supports up to
-32 distinct root lines through MultiPV and one or two search threads.
-It runs offline and supports real pondering when the UCI client requests it.
+**Chop wood. Carry water. Play chess.**
 
-## Build and verify
+Pandamizu is an original C++20 UCI chess engine for standard chess and
+Chess960, developed for the OneZenPanda Lichess bot. *Mizu* (水) means water
+in Japanese. It reflects the project's emphasis on patience, adaptability
+and steady improvement. The v1.0 release candidate plays the Neutral
+profile with Fixed time management. Zen personality research is deferred
+and remains available in the project history. [Project research](docs/PERSONALITY.md)
+
+The engine combines iterative deepening, principal variation search and
+quiescence with an original handcrafted evaluation. The evaluator uses
+tapered material, piece-square, pawn-structure and mobility terms. Its
+compact sliding-attack tables and configurable transposition table suit
+small hosts. Search needs neither a network connection nor external
+weights, books or Python packages.
+
+## Build and run
+
+Use CMake 3.20 or newer and a C++20 compiler with thread support.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2
 ctest --test-dir build --output-on-failure
-./build/pandamizu
+printf 'uci\nisready\nquit\n' | build/pandamizu
 ```
 
-Enter `uci`, `isready`, `position startpos`, then `go depth 5` on separate
-lines. Send `quit` after the engine prints `bestmove`. Set `UCI_Chess960`
-before sending a Chess960 position. The defaults are 1 thread, 32 MiB hash,
-75 ms move overhead, Neutral style and pondering off.
+In a UCI GUI, select `build/pandamizu` as the engine executable. For a
+terminal search, run it interactively, send `position startpos` and
+`go depth 6`, and wait for `bestmove`. Supported limits include clock,
+depth, nodes, mate, movetime, infinite, restricted roots and explicit
+ponder. MultiPV returns distinct scored lines. One-thread, single-PV
+cold searches with fixed work produce reproducible results.
+[Protocol, option ranges and examples](docs/UCI.md#v10-rc1-interface)
 
-The differential, protocol and benchmark suites use Python and the pinned
-development-only `chess` package.
+## Platform and operating profile
 
-```sh
-python3 -m venv .local/venv
-.local/venv/bin/python -m pip install -r tests/requirements.txt
-.local/venv/bin/python tests/differential.py build/pandamizu
-.local/venv/bin/python tests/protocol.py build/pandamizu .local/protocol
-.local/venv/bin/python tests/bench.py build/pandamizu .local/bench
-cmp benchmarks/neutral-selected-signature.json .local/bench/signature.json
-```
+The recommended profile is one search thread, 32 MiB hash, 75 ms engine
+move overhead, one PV and pondering disabled. Two-thread search and
+genuine ponder are available for optional use. Use the pinned
+lichess-bot client with the token-free example. [Deployment and rollback](docs/DEPLOYMENT.md) ·
+[Example configuration](examples/lichess-bot.yml)
 
-Session 4B independently confirmed tapered piece mobility. Session
-4C retains that evaluator and uses compact sliding attacks for the
-same scores and fixed-node search with lower cost on Apple Silicon.
-See the [handoff](docs/HANDOFF.md), [protocol results](docs/UCI.md),
-and [roadmap](docs/ROADMAP.md) for measured results and qualification.
-Original engine code is available under the [MIT license](LICENSE).
+The M2 macOS build is the native reference. Linux ARM64 and x86-64
+artifacts are built with portable baseline instructions. Raspberry Pi 4
+and Pi 5 are intended ARM64 targets. Consult the compatibility matrix
+for the exact OS, build and execution coverage before deployment.
+[Platform matrix and checksums](docs/RELEASE.md)
 
-Session 5 adds experimental `Style` values `Zen` and `Verify` and
-an experimental `Time Policy` value `Adaptive`. Zen and Neutral chose
-identical moves on the 240-position style probe. The recommended
-configuration remains `Style=Neutral`, `Time Policy=Fixed`, one thread,
-32 MiB hash and pondering off. See [personality measurements](docs/PERSONALITY.md)
-and the [UCI options](docs/UCI.md#session-5-experimental-options).
+On the Apple M2, a cold 32-position Release batch at depth six searched
+3,176,761 nodes in a median 0.601 s. Results matched frozen Session 4C
+in depth, nodes, scores and PVs. Performance depends on positions,
+limits, hash and hardware. At 10+0.1 on the same M2, the candidate scored
+92.97% against Pandafish v1.0 and 78.13% against Pandatran checkpoint 10
+over 384 held-out games per opponent. [Qualification record](docs/HANDOFF.md)
 
-Session 5B tests `Style=Zen Eval` for supported piece activity and
-`Style=Zen Defense` for resilience around the mover's king. Both missed the
-registered activation threshold. Use frozen Session 4C Neutral/Fixed
-for competitive play.
-[Session 5B evidence](docs/HANDOFF.md) · [UCI details](docs/UCI.md#session-5b-experimental-style-options)
+## License
 
-Session 5C adds two opt-in research profiles. `Zen Replies` samples
-plausible opposition at the root, and `Zen Lines` compares positional
-access over searched continuations. Neither profile established a recognizable playing identity. The independently labelled
-corpus, matched-work ablations, and tactical evidence are in the
-[Session 5C report](docs/HANDOFF.md). The competitive configuration
-continues to use frozen Session 4C Neutral/Fixed.
+Pandamizu's original source is MIT-licensed. See the release files for
+the bundled runtime notices and the other tools used in evaluation and
+testing. [MIT license](LICENSE) · [Attribution and builds](docs/RELEASE.md)

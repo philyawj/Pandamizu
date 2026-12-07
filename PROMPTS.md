@@ -2808,3 +2808,764 @@ The owner will review the Session 5C PR and determine the next stage separately.
 Stop at the Session 5C boundary.
 
 Do not merge the PR, deploy Pandamizu or proceed to another session without my explicit approval.
+
+
+## Session 6 · final optimization, qualification and v1.0
+
+Read AGENTS.md and all project documentation in its entirety, particularly docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/PERSONALITY.md, docs/EXPERIMENTS.md, docs/UCI.md and docs/HANDOFF.md.
+
+This is a fresh Codex context for Pandamizu Session 6, using GPT-6.2-Sol at High reasoning effort.
+
+Sessions 1–5C have been reviewed, approved and merged into main.
+
+I explicitly authorize Session 6 as the final optimization, qualification and release-engineering session for the Pandamizu v1.0 release candidate.
+
+# Session 6 — Final Optimization, Qualification and v1.0
+
+## 1. Project vision and owner decision
+
+Chop wood. Carry water. Play chess.
+
+Pandamizu is an original, lightweight, portable C++20 chess engine inspired by water, patience, adaptability and quiet strength.
+
+The project has successfully developed a substantially stronger and more technically sophisticated chess engine than my previous engines, Pandafish and Pandatran.
+
+Sessions 5, 5B and 5C investigated several original approaches to developing a recognizable Zen playing personality.
+
+Although these sessions produced valuable research, experimental implementations and independently measured behavioral evidence, none established a sufficiently distinctive, tactically sound and competitively qualified Zen personality.
+
+I have decided to defer further personality development.
+
+This is an explicit owner decision to remove qualified Zen personality as a requirement for the initial v1.0 release. It is not a retroactive approval of any unsuccessful personality candidate.
+
+Preserve all previous personality research, experimental implementations, findings, adverse cases and reproducibility artifacts.
+
+Zen remains a potential future development direction.
+
+Pandamizu v1.0 should instead establish the strongest qualified Neutral engine as a stable, efficient, reliable and well-documented foundation for future development.
+
+Do not reopen personality development during this session.
+
+## 2. Frozen competitive foundation
+
+Use Session 4C at source commit 02a206b81d8e11ca99d387a11b819de8dca05c04 as the immutable primary competitive control.
+
+Verify the historical source, binary, compiler configuration, benchmark signature and supporting evidence.
+
+The historical M2 Release binary SHA-256 is:
+
+7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca
+
+The historical 32-position Neutral signature SHA-256 is:
+
+01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125
+
+The established competitive configuration is:
+
+- Neutral style.
+- Fixed time management.
+- One search thread.
+- 32 MiB hash.
+- 75 ms move overhead.
+- MultiPV=1.
+- Pondering disabled.
+
+Historical Session 4C development results include:
+
+- 95.83% against Pandafish v1.0 over 120 games.
+- 76.67% against Pandatran cp10 over 120 games.
+- A verified exact-work sliding-attack optimization.
+- Substantial confirmed improvements over the earlier Pandamizu baselines.
+- Extensive correctness and protocol qualification.
+
+Across Sessions 4, 4B and 4C, 6,932 tournament games completed with zero engine faults.
+
+These are historical development results, not substitutes for Session 6 held-out qualification.
+
+Preserve the frozen competitive control throughout this session.
+
+## 3. Define the v1.0 release architecture
+
+Review the current merged codebase and establish the cleanest appropriate release architecture.
+
+Pandamizu v1.0 should provide:
+
+- Standard chess.
+- Chess960.
+- Strong handcrafted evaluation.
+- Iterative search.
+- Configurable transposition-table memory.
+- One- and two-thread search.
+- MultiPV analysis.
+- Genuine UCI pondering.
+- Reliable fixed time management.
+- Portable C++20 builds.
+- Lichess-bot compatibility.
+- Deterministic fixed-work behavior where specified.
+- Lightweight deployment suitable for Raspberry Pi hardware.
+
+The release should default to the qualified Neutral configuration.
+
+Review whether unsuccessful experimental personality and Adaptive options should be excluded from ordinary release builds, isolated behind an explicit experimental build configuration, or otherwise clearly separated from the supported competitive interface.
+
+Prefer a clean, straightforward production-facing interface.
+
+Preserve experimental code and historical reproducibility. Do not destroy or rewrite the research history merely to simplify the release.
+
+Document the chosen release architecture and the precise relationship between the v1.0 candidate and frozen Session 4C.
+
+Do not imply that an experimental personality or clock policy has been competitively qualified.
+
+## 4. Final optimization authorization
+
+I authorize a bounded final engineering and optimization pass.
+
+The objective is not another general playing-strength development session.
+
+Prioritize:
+
+- Runtime efficiency.
+- Evaluation and search overhead.
+- Memory efficiency.
+- ARM64 portability.
+- Raspberry Pi suitability.
+- Build portability.
+- Search cancellation responsiveness.
+- Clock reliability.
+- Resource predictability.
+- Long-running process stability.
+- Release code quality.
+
+Review the existing implementation for demonstrable engineering improvements.
+
+Where profiling identifies a worthwhile opportunity, investigate optimizations that preserve the established engine's playing behavior.
+
+Possible directions include:
+
+- Reducing unnecessary allocations or initialization.
+- Improving hot-path efficiency.
+- Reducing unnecessary position copies.
+- Improving attack or evaluation computation.
+- Reducing search-state overhead.
+- Improving cache locality.
+- Eliminating avoidable protocol or controller overhead.
+- Improving portable compiler code generation.
+
+These are possible directions, not mandatory changes.
+
+Do not rewrite stable subsystems without evidence of a meaningful benefit.
+
+Require exact-equivalence evidence for performance-only changes, including matching scores, moves, completed depths, node counts and principal variations on the established fixed-work corpus.
+
+Use independent correctness checks where appropriate.
+
+Compare performance using alternating repeated batches, comparable compiler settings, controlled hardware conditions and clearly reported uncertainty.
+
+A measured speed improvement does not automatically establish an Elo improvement.
+
+Do not introduce new evaluation concepts, speculative pruning, broad parameter tuning, NNUE or personality mechanisms.
+
+If a proposed optimization changes competitive behavior, reject or defer it unless it is necessary to resolve an actual correctness or safety defect.
+
+Any necessary behavior-changing correctness fix must be documented, independently verified and completed before final candidate freeze and held-out qualification.
+
+Do not modify the release candidate after observing held-out tournament results to improve those results.
+
+A session that finds no worthwhile additional optimization is acceptable.
+
+## 5. Freeze the release candidate
+
+Complete the final engineering pass before opening the Session 6 held-out strength reserve.
+
+Freeze the exact candidate source, release configuration, compiler options and binaries.
+
+Record:
+
+- Source commit identity.
+- Build configuration.
+- Toolchain versions.
+- Binary SHA-256 digests.
+- Supported CPU architectures.
+- Fixed-work benchmark signatures.
+- Exact UCI options.
+- Runtime dependencies.
+- Experimental features excluded or isolated.
+- Differences from frozen Session 4C.
+- Results establishing behavioral equivalence.
+
+If release engineering changes the binary without changing its fixed-work behavior, identify the distinction explicitly.
+
+Do not silently substitute a development build for the frozen release candidate.
+
+All subsequent primary qualification results must identify the exact candidate that produced them.
+
+## 6. Held-out competitive qualification
+
+I explicitly authorize opening and using the sealed Session 6 qualification reserve after freezing the release candidate.
+
+The previous Session 6 plan assumed four primary match cells:
+
+- Neutral versus Pandafish.
+- Neutral versus Pandatran.
+- Zen versus Pandafish.
+- Zen versus Pandatran.
+
+Because I have deferred Zen, I explicitly revise this requirement to two primary match cells for the selected Neutral release candidate.
+
+Run:
+
+1. Pandamizu v1.0 candidate versus frozen Pandafish v1.0.
+2. Pandamizu v1.0 candidate versus frozen Pandatran cp10.
+
+Target 192 independent opening pairs per opponent, with reversed colors, for a total of 768 primary tournament games.
+
+Use the established equal-time standard-chess methodology, with 10+0.1 as the primary clock unless a documented prequalification constraint requires revising the plan before observing results.
+
+Verify the historical opponent identities and exact supported settings.
+
+For Pandatran, preserve the historical checkpoint identity. Do not describe the opponent as the tagged v1.0 release unless actual playing-source or binary equivalence is independently verified.
+
+Use one search thread, pondering off, fixed clocks, supported comparable hash configurations, strict game adjudication and the established memory constraints.
+
+Preserve complete opening pairs, exact result reasons and independent game replay.
+
+Require each primary comparison to achieve:
+
+- At least 55% total score.
+- A simultaneous-confidence-adjusted lower interval endpoint above 50%.
+- Zero unexplained engine faults.
+
+Use two-sided 97.5% intervals for the revised two-comparison family, maintaining an overall 95% family confidence level.
+
+Also report the original stricter 98.75% intervals for historical comparability and ordinary descriptive 95% intervals.
+
+Use the established opening-family-stratified paired statistical methodology.
+
+Do not pool the two opponents into a single qualification result.
+
+The original reserve may require expansion to reach the required independent sample size. Verify its contents and ancestry, then curate additional untouched opening families if necessary.
+
+Exclude all prior development, promotion, personality and historical confirmation families according to the established methodology.
+
+Freeze the complete schedule before observing primary match outcomes.
+
+Do not introduce opening-family leakage, duplicate transpositions or retrospective selection.
+
+If the required independent sample cannot be established, report the limitation rather than silently weakening the held-out requirement.
+
+## 7. Independent opponents and transfer qualification
+
+Use remaining resources to establish broader competitive evidence.
+
+Prioritize appropriate comparisons against independently developed engines, including the established Stockfish and Arasan calibration opponents.
+
+Verify their exact binary, network, configuration, book and tablebase settings.
+
+Use fresh independent opening families.
+
+Consider stronger or better-calibrated opposition where the previous evidence justifies it.
+
+Report results against each opponent and configuration separately.
+
+Include meaningful:
+
+- Slower-clock comparisons.
+- Fixed-node comparisons.
+- Chess960 comparisons.
+- Independent-opponent transfer tests.
+
+Use existing development evidence to select informative opponent settings before opening their final test schedules.
+
+Avoid spending substantial resources repeating comparisons that cannot inform the release decision.
+
+Do not equate a Stockfish skill setting, an Arasan configured Elo value or a local head-to-head estimate with an absolute online or human rating.
+
+No claim of strength beyond the measured conditions is authorized.
+
+If the release candidate differs from the frozen 4C source through final optimizations, include an appropriate direct regression check where justified.
+
+## 8. Final correctness qualification
+
+Perform comprehensive correctness testing of the frozen release candidate.
+
+Include the established:
+
+- Core unit tests.
+- Move-generation differential tests.
+- Standard perft.
+- All Chess960 start-position divides.
+- Special castling fixtures.
+- FEN parsing and round trips.
+- Apply/undo consistency.
+- Position hashing.
+- Incremental evaluation consistency.
+- En passant legality.
+- Promotions and underpromotions.
+- Repetition.
+- Fifty-move and automatic-draw rules.
+- Stalemate.
+- Checkmate.
+- Mandatory defenses.
+- Forced tactical sequences.
+- Saving perpetual checks.
+- Endgame regressions.
+- Session 5–5C adverse tactical and strategic fixtures.
+
+Verify the historical benchmark positions, including:
+
+- Standard starting position depth five: 4,865,609.
+- Canonical Kiwipete depth four: 4,085,603.
+
+Run Release, Debug and appropriate sanitizer builds.
+
+Run ASan, UBSan and TSan where supported.
+
+Require zero unexplained illegal moves, crashes, data races, memory errors, protocol violations or search hangs.
+
+Preserve exact failing cases and independently verify any fixes.
+
+## 9. UCI and integration qualification
+
+Perform the complete documented UCI qualification matrix.
+
+Verify:
+
+- UCI initialization.
+- Ready responses.
+- Position reconstruction.
+- Standard and Chess960 options.
+- Hash configuration.
+- New-game transitions.
+- Searchmoves.
+- Fixed-depth requests.
+- Fixed-node requests.
+- Movetime requests.
+- Normal clock-controlled searches.
+- Infinite analysis.
+- Stop and cancellation.
+- Exactly one appropriate bestmove response.
+- Mate-score reporting.
+- MultiPV.
+- Thread configuration.
+- Genuine pondering.
+- Ponder hit and miss.
+- Repeated searches.
+- Active-search option changes.
+- Clean termination.
+
+Verify the actual pinned lichess-bot client using credential-free offline integration.
+
+Include complete games, long-running processes, repeated starts, restarts and shutdowns.
+
+Exercise both standard chess and Chess960.
+
+Test supported combinations of thread count, hash, MultiPV and pondering.
+
+Do not claim that a supported feature improves playing strength unless the evidence demonstrates that.
+
+Preserve optional pondering and multithreading as supported capabilities, while retaining the lightweight shared-host defaults.
+
+Do not introduce live Lichess credentials or initiate rated or casual online games.
+
+## 10. Clock safety
+
+Perform final clock-safety qualification under realistic operational conditions.
+
+Use the six established real-game time controls:
+
+- 60+0.
+- 60+1.
+- 180+0.
+- 180+2.
+- 600+5.
+- 1800+10.
+
+Complete at least one color-reversed pair per control where hardware and resources permit.
+
+Supplement these with accelerated low-clock tests and replay-based stress fixtures.
+
+Include:
+
+- Very low remaining time.
+- Simulated network and client transport delays.
+- CPU contention.
+- Stop latency.
+- Ponder cancellation.
+- Ponder hit transitions.
+- Repeated search interruptions.
+- Forced-move situations.
+- Stable and unstable search iterations.
+
+Report:
+
+- Legal and on-time response counts.
+- Flag and forfeit counts.
+- Remaining clock margins.
+- Median, p99 and maximum stop latency.
+- Abandoned iterations where relevant.
+- Host load and environmental conditions.
+
+Preserve Fixed time management.
+
+Do not reopen Adaptive clock-policy research.
+
+Any unexplained flag, hang or cancellation failure requires investigation before release recommendation.
+
+## 11. Hardware qualification
+
+Pandamizu is intended to run efficiently on Raspberry Pi hardware, including deployment alongside other lightweight chess-engine services where appropriate.
+
+Investigate and qualify the following platforms where genuinely available:
+
+- Apple Silicon M2.
+- Raspberry Pi 4 ARM64.
+- Raspberry Pi 5 ARM64.
+- Linux x86-64.
+- Other portable build targets where justified.
+
+Distinguish among:
+
+- Successful cross-compilation.
+- Successful compilation on native hardware.
+- Successful native execution.
+- Native performance measurement.
+- Sustained operational qualification.
+
+These are not equivalent forms of evidence.
+
+For available native hosts, measure:
+
+- Search nodes per second.
+- Fixed-node and fixed-depth elapsed time.
+- Evaluation cost.
+- Peak RSS.
+- Idle RSS.
+- CPU utilization.
+- Temperature.
+- Clock frequency.
+- Thermal throttling.
+- Stop latency.
+- Search behavior under contention.
+
+Compare one and two threads and representative small, default and larger hash configurations.
+
+Verify the portability and effectiveness of the current compact sliding-attack implementation.
+
+Prefer portable optimizations over unnecessary hardware-specific complexity.
+
+The shared-host profile remains one thread, 32 MiB hash and pondering disabled.
+
+Use the established 64 MiB operational memory envelope for the shared handcrafted-engine profile unless a justified change is separately approved.
+
+Do not assume access to my production Raspberry Pi systems.
+
+Do not interfere with Fishnet, Fishtest, existing chess bots or other production services.
+
+Do not stop existing services, consume their reserved resources, modify their configurations or use their credentials without explicit owner approval.
+
+If native Pi hardware is unavailable or cannot be safely accessed within this session, produce appropriate portable binaries, verification instructions and a clearly identified outstanding native qualification checklist.
+
+Do not claim that Raspberry Pi hardware qualification has passed based solely on macOS tests, CI or cross-compilation.
+
+## 12. Sustained reliability and soak testing
+
+Perform sustained local reliability testing of the frozen release candidate.
+
+The intended deployment host should complete at least two hours of sustained soak testing when safely available.
+
+Exercise realistic combinations of:
+
+- Search and idle transitions.
+- Complete games.
+- Repeated new-game requests.
+- Hash reuse.
+- Optional pondering.
+- Thread configuration.
+- Search interruptions.
+- Process restarts.
+- Standard and Chess960 play.
+
+Sample RSS approximately once per minute after warmup.
+
+Investigate continuing memory growth, including a final comparable idle sample more than 5 MiB above the initial comparable idle sample.
+
+Distinguish expected allocated hash memory from unintended growth.
+
+Require no orphan processes, unbounded memory growth, unexplained CPU usage, illegal moves, protocol errors, hangs or crashes.
+
+If the intended deployment hardware is unavailable, complete an appropriate local soak and report the separate native-host requirement as unresolved.
+
+## 13. Reproducible builds and release artifacts
+
+Prepare a clean v1.0 release candidate.
+
+Where supported by available toolchains, produce suitable binaries for:
+
+- macOS ARM64.
+- Linux ARM64 suitable for Raspberry Pi.
+- Linux x86-64.
+
+Provide additional builds only when their compatibility can be established.
+
+Distinguish an ARM64 Linux binary from a genuinely tested Raspberry Pi binary.
+
+Document CPU instruction requirements, operating-system compatibility, runtime libraries and compiler assumptions.
+
+Verify reproducibility through independent clean builds wherever practical.
+
+Produce:
+
+- Release binaries.
+- SHA-256 checksums.
+- Build instructions.
+- Exact build configuration.
+- Artifact manifest.
+- Platform compatibility matrix.
+- Version information.
+- Changelog.
+- Licensing and attribution information.
+- Benchmark summary.
+- Release notes.
+
+Use a sensible engine name and version identifier in UCI output.
+
+The production release should identify itself as Pandamizu v1.0 when subsequently approved and published. Until approval, distinguish the release candidate from a publicly released final version.
+
+Avoid introducing unnecessary dependencies.
+
+Do not publish a GitHub release, push a final release tag or distribute artifacts publicly during this session.
+
+Prepare everything necessary for a subsequent owner-approved release.
+
+## 14. Deployment and rollback materials
+
+Prepare straightforward deployment instructions for Pandamizu.
+
+The primary eventual deployment target is my OneZenPanda Lichess bot on Raspberry Pi hardware.
+
+Provide a token-free example lichess-bot configuration compatible with the pinned client.
+
+Include:
+
+- Exact supported UCI options.
+- Recommended engine executable placement.
+- Required permissions.
+- Recommended shared-host settings.
+- Verification commands.
+- Simple startup and shutdown procedures.
+- Optional dedicated-host settings.
+- Troubleshooting instructions.
+- Resource monitoring.
+- Safe upgrade procedures.
+- Rollback procedures.
+
+Prefer straightforward individual terminal commands over unnecessary deployment orchestration.
+
+Do not embed API keys, account credentials or private environment information.
+
+Do not modify existing lichess-bot production configurations.
+
+Perform an offline rollback rehearsal using a known-good engine binary and configuration.
+
+Document how to restore the previous working configuration if deployment exposes unexpected compatibility, performance or reliability issues.
+
+Do not deploy to the actual Lichess bot during this session.
+
+## 15. Documentation and release presentation
+
+Prepare Pandamizu for a clean public-facing v1.0 release.
+
+Review and update README.md to explain:
+
+- What Pandamizu is.
+- Its original C++20 implementation.
+- Its project philosophy.
+- Supported chess variants.
+- Supported UCI features.
+- Handcrafted evaluation.
+- Lightweight design.
+- Building from source.
+- Running the engine.
+- Lichess-bot compatibility.
+- Supported platforms.
+- Recommended default configuration.
+- Representative measured performance.
+- Licensing.
+
+Retain the project motto:
+
+Chop wood. Carry water. Play chess.
+
+Be accurate about the project's current personality status.
+
+Do not advertise v1.0 as possessing a scientifically established distinctive Zen playing style.
+
+Describe the personality research as an ongoing or deferred development direction where appropriate.
+
+Avoid overstating competitive strength, hardware support or reliability beyond the measured evidence.
+
+Preserve previous research documentation, including unsuccessful experiments.
+
+Prepare a concise v1.0 changelog and release description.
+
+Ensure original code remains appropriately licensed under MIT and that relevant third-party attribution is complete.
+
+Do not redistribute third-party binaries, networks, opening books or other artifacts without verifying applicable redistribution rights.
+
+## 16. Resource budget
+
+I authorize the established Session 6 ceilings:
+
+- 2,400 tournament game starts.
+- 64 CPU-hours.
+- 50 active host-hours.
+
+These are maximums, not required expenditure.
+
+They are independent Session 6 resources, not a transfer of unused resources from previous sessions.
+
+Reserve sufficient resources for:
+
+- Final engineering and equivalence checks.
+- Primary held-out qualification.
+- Independent-opponent and transfer comparisons.
+- Hardware testing.
+- Clock qualification.
+- Sustained soak testing.
+- Reproducible builds.
+- Final release QA.
+
+The revised two-cell primary tournament plan allocates 768 game starts.
+
+Use the remaining budget intelligently according to release-qualification value.
+
+Do not spend additional resources merely to exhaust the authorization.
+
+Maintain established concurrency, hardware safety and thermal constraints.
+
+Account for opponent CPU time, referee work, builds, replay, hardware diagnostics and soak testing.
+
+Document budget limitations and unresolved coverage.
+
+Do not automatically extend these ceilings.
+
+## 17. Scope boundaries
+
+Session 6 authorizes:
+
+- Release-focused engineering.
+- Bounded exact-equivalent optimizations.
+- Necessary correctness and safety fixes.
+- Final competitive qualification.
+- Hardware and integration qualification.
+- Reproducible builds.
+- Release artifact preparation.
+- Deployment and rollback documentation.
+
+Session 6 does not authorize:
+
+- Renewed Zen personality development.
+- General competitive strength-maximization research.
+- NNUE implementation or integration.
+- Neural network training.
+- Dedicated neural feasibility research.
+- Adaptive clock-policy development.
+- Broad architectural rewrites.
+- Unapproved production hardware use.
+- Modification of existing production bot services.
+- Actual deployment.
+- Public release publication.
+- Creation of a final public release tag.
+- Subsequent development sessions.
+
+Future strength-development and personality opportunities should be documented for separate owner consideration.
+
+## 18. Autonomy and version control
+
+Work autonomously throughout Session 6.
+
+Do not interrupt me for routine engineering, benchmark configuration, test selection, release architecture or documentation decisions.
+
+When a requirement depends on unavailable hardware or explicit permission to access production systems, complete the safe available work and document the outstanding requirement.
+
+Create a dedicated development/session-6 branch from merged main.
+
+Append this exact starting prompt to PROMPTS.md as the historical Session 6 record.
+
+Make logical commits as appropriate.
+
+Preserve all prior frozen controls, experimental modes, manifests and reproducibility artifacts.
+
+Update all relevant documentation, especially:
+
+- README.md
+- docs/ARCHITECTURE.md
+- docs/BENCHMARKING.md
+- docs/EXPERIMENTS.md
+- docs/PERSONALITY.md
+- docs/ROADMAP.md
+- docs/UCI.md
+- docs/HANDOFF.md
+
+Clearly record the explicit owner decision to defer Zen for v1.0.
+
+Do not erase historical qualification requirements. Document which requirements have been superseded for this release and why.
+
+## 19. Final release checkpoint
+
+At the conclusion of Session 6, open a PR against main.
+
+Provide a comprehensive but concise completion report covering:
+
+- Selected v1.0 release-candidate source and binary identities.
+- Final engineering and optimization changes.
+- Measured performance improvements or reasons for retaining the existing implementation.
+- Behavioral equivalence with frozen Session 4C.
+- Primary held-out results against Pandafish.
+- Primary held-out results against Pandatran.
+- Statistical intervals and qualification decisions.
+- Independent-opponent comparisons.
+- Slower-clock, fixed-node and Chess960 transfer.
+- Correctness and tactical qualification.
+- Sanitizer results.
+- UCI and lichess-bot integration.
+- Clock-safety results.
+- Native hardware availability and qualification.
+- Platform compatibility.
+- Memory footprint and performance.
+- Sustained reliability and soak results.
+- Reproducible build results.
+- Release binaries and checksums.
+- Deployment configuration and instructions.
+- Offline rollback rehearsal.
+- Documentation and release materials.
+- Computational resources consumed and remaining budget.
+- Outstanding limitations and release blockers.
+- Recommended production configuration.
+- Future development opportunities.
+
+Provide separate explicit answers to the following questions:
+
+1. Has Pandamizu demonstrated its competitive strength against both predecessors on independent held-out tests?
+2. Does the release candidate preserve the qualified Session 4C playing behavior?
+3. Is the engine technically stable and reliable?
+4. Which hardware platforms have actually qualified?
+5. Is the engine ready for native Raspberry Pi deployment?
+6. Is the engine ready for an owner-approved v1.0 release?
+7. What, if anything, must still be completed before publication or deployment?
+
+Do not present unresolved hardware or safety requirements as passed.
+
+If the engine satisfies all available release gates but native deployment qualification remains outstanding, distinguish release-candidate readiness from deployment approval.
+
+If substantial release blockers remain, identify them and recommend a narrowly scoped Session 6B or hardware-qualification checkpoint.
+
+Do not silently weaken qualification requirements to declare the project finished.
+
+The owner will review the Session 6 PR and separately authorize merging, final tagging, publication and deployment.
+
+Stop at the Session 6 boundary.
+
+Do not merge the PR, publish v1.0, deploy Pandamizu or proceed to another session without my explicit approval.
+
+Chop wood. Carry water. Play chess.

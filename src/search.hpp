@@ -36,7 +36,6 @@ public:
     bool resize(unsigned mib);
     void splitWith(Table& helper);
     void clear();
-    void selectEvaluation(Evaluation evaluation);
     void nextGeneration();
     Entry probe(const State& state) const;
     void store(const State& state, Move move, int depth, int score, Bound bound);
@@ -48,22 +47,13 @@ private:
     std::vector<Cluster> storage_;
     std::span<Cluster> clusters_;
     std::uint16_t generation_ = 0;
-    Evaluation evaluation_ = Evaluation::Neutral;
 };
 
 using Clock = std::chrono::steady_clock;
 using Millis = std::chrono::milliseconds;
 constexpr auto UnlimitedMs = std::numeric_limits<std::int64_t>::max();
 
-enum class RootPolicy { Neutral, Verify, Zen };
-
 struct Limits {
-    RootPolicy policy = RootPolicy::Neutral;
-    Evaluation evaluation = Evaluation::Neutral;
-    bool adaptive = false;
-    bool replyPolicy = false;
-    bool linePolicy = false;
-    int replyBias = 0;
     int depth = MaxPly / 2;
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::int64_t softMs = UnlimitedMs;
@@ -82,7 +72,7 @@ public:
     bool hit(Clock::time_point now);
     void waitForRelease();
     bool cancelled() const { return stopped_.load(std::memory_order_relaxed); }
-    bool outOfTime(bool soft, Clock::time_point now, int softPercent = 100) const;
+    bool outOfTime(bool soft, Clock::time_point now) const;
     std::int64_t elapsed() const;
     bool holding() const;
 
@@ -115,12 +105,6 @@ struct Iteration {
 };
 
 struct SearchResult {
-    int completedDepth = 0;
-    int attemptedDepth = 0;
-    int verified = 0;
-    int probes = 0;
-    int substitutions = 0;
-    std::uint64_t verificationNodes = 0;
     SearchLine line;
     std::uint64_t nodes = 0;
 };

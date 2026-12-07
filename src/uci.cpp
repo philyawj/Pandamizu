@@ -72,14 +72,6 @@ private:
 
     bool chess960_ = false;
     bool debug_ = false;
-    RootPolicy policy_ = RootPolicy::Neutral;
-    bool replyPolicy_ = false;
-    bool linePolicy_ = false;
-    int replyBias_ = 1;
-    bool zenEval_ = false;
-    bool zenDefense_ = false;
-    int zenIntensity_ = 1;
-    bool adaptive_ = false;
     int overhead_ = 75;
     int multiPV_ = 1;
     unsigned hash_ = 32;
@@ -182,32 +174,8 @@ void Controller::setOption(std::span<const std::string> tokens) {
         overhead_ = static_cast<int>(*n);
     } else if (name == "ponder" && (value == "true" || value == "false")) {
         // Pondering itself is initiated by the GUI with an explicit go ponder.
-    } else if (name == "style" && (value == "neutral" || value == "verify" || value == "zen"
-                                   || value == "zen eval" || value == "zen defense"
-                                   || value == "zen replies" || value == "zen lines")) {
-        drain();
-        if (replyPolicy_ != (value == "zen replies") || linePolicy_ != (value == "zen lines")) {
-            table_.clear();
-            helperTable_.clear();
-        }
-        replyPolicy_ = value == "zen replies";
-        linePolicy_ = value == "zen lines";
-        zenEval_ = value == "zen eval";
-        zenDefense_ = value == "zen defense";
-        policy_ = value == "zen" ? RootPolicy::Zen : value == "verify" ? RootPolicy::Verify : RootPolicy::Neutral;
-    } else if (name == "zen reply bias" && n && *n <= 2) {
-        drain();
-        if ((replyPolicy_ || linePolicy_) && replyBias_ != static_cast<int>(*n)) {
-            table_.clear();
-            helperTable_.clear();
-        }
-        replyBias_ = static_cast<int>(*n);
-    } else if (name == "zen intensity" && n && (*n == 1 || *n == 2)) {
-        drain();
-        zenIntensity_ = static_cast<int>(*n);
-    } else if (name == "time policy" && (value == "fixed" || value == "adaptive")) {
-        drain();
-        adaptive_ = value == "adaptive";
+    } else if (name == "style" && value == "neutral") {
+        // Neutral is the only qualified style.
     } else {
         diagnose("unknown option or invalid value");
     }
@@ -225,14 +193,6 @@ void Controller::go(std::span<const std::string> tokens) {
 
     Limits limits;
     limits.multiPV = multiPV_;
-    limits.policy = policy_;
-    limits.replyPolicy = replyPolicy_;
-    limits.linePolicy = linePolicy_;
-    limits.replyBias = replyBias_;
-    if (zenEval_) limits.evaluation = zenIntensity_ == 1 ? Evaluation::SupportedActivity
-                                                       : Evaluation::StrongSupportedActivity;
-    if (zenDefense_) limits.evaluation = board_.side() == White ? Evaluation::WhiteResilience
-                                                               : Evaluation::BlackResilience;
     std::optional<std::int64_t> time, moveTime;
     std::int64_t increment = 0;
     std::int64_t movesToGo = 30;
@@ -272,10 +232,6 @@ void Controller::go(std::span<const std::string> tokens) {
                 workLimited = true;
                 if (word == "nodes") limits.nodes = std::min(limits.nodes, *n);
                 else {
-                    if (word == "mate") {
-                        limits.replyPolicy = false;
-                        limits.linePolicy = false;
-                    }
                     auto depth = word == "depth" ? v : std::max<std::int64_t>(0, 2 * v - 1);
                     limits.depth = static_cast<int>(std::min<std::int64_t>(limits.depth, depth));
                 }
@@ -289,7 +245,6 @@ void Controller::go(std::span<const std::string> tokens) {
     } else if (!limits.ponder && !workLimited && !time && !moveTime) {
         limits.infinite = true;
     }
-    limits.adaptive = adaptive_ && time && !moveTime;
     if (time) {
         auto usable = std::max<std::int64_t>(0, *time - overhead_);
         limits.softMs = std::min(usable, usable / movesToGo + 3 * increment / 4);
@@ -307,7 +262,7 @@ void Controller::go(std::span<const std::string> tokens) {
         id = ++generation_;
     }
     control_ = std::make_shared<SearchControl>(limits, started);
-    worker_ = std::thread([this, id, diagnostics = debug_, limits = std::move(limits), control = control_, root = board_] {
+    worker_ = std::thread([this, id, limits = std::move(limits), control = control_, root = board_] {
         auto report = [&](const Iteration& info) {
             std::ostringstream out;
             out << "info depth " << info.depth << " seldepth " << info.seldepth
@@ -325,13 +280,6 @@ void Controller::go(std::span<const std::string> tokens) {
             emit(id, out.str());
         };
         auto result = search(root, limits, *control, table_, report, false, threads_ == 2 ? &helperTable_ : nullptr);
-        if (diagnostics) {
-            std::ostringstream stats;
-            stats << "info string search_stats " << result.nodes << ' ' << result.completedDepth
-                  << ' ' << result.attemptedDepth << ' ' << result.probes << ' ' << result.verified
-                  << ' ' << result.verificationNodes << ' ' << result.substitutions;
-            emit(id, stats.str());
-        }
         control->waitForRelease();
         const auto& line = result.line;
         std::string output = "bestmove " + root.wire(line.moves[0]);
@@ -354,7 +302,7 @@ void Controller::run() {
         const auto& command = tokens.front();
         auto tail = std::span(tokens).subspan(1);
         if (command == "uci") {
-            emit("id name Pandamizu\nid author philyawj and contributors\n"
+            emit("id name Pandamizu v" PANDAMIZU_VERSION "\nid author philyawj and contributors\n"
                  "option name Threads type spin default 1 min 1 max 2\n"
                  "option name MultiPV type spin default 1 min 1 max 32\n"
                  "option name Hash type spin default 32 min 1 max 128\n"
@@ -362,10 +310,7 @@ void Controller::run() {
                  "option name Ponder type check default false\n"
                  "option name UCI_Chess960 type check default false\n"
                  "option name Move Overhead type spin default 75 min 0 max 5000\n"
-                 "option name Style type combo default Neutral var Neutral var Zen var Verify var Zen Eval var Zen Defense var Zen Replies var Zen Lines\n"
-                 "option name Zen Reply Bias type spin default 1 min 0 max 2\n"
-                 "option name Zen Intensity type spin default 1 min 1 max 2\n"
-                 "option name Time Policy type combo default Fixed var Fixed var Adaptive\nuciok");
+                 "option name Style type combo default Neutral var Neutral\nuciok");
         } else if (command == "isready") emit("readyok");
         else if (command == "setoption") setOption(tail);
         else if (command == "ucinewgame") {

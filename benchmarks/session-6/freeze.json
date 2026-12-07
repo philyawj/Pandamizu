@@ -1,0 +1,45 @@
+{
+  "source": "49546cfe8dd2a27d693b3b059c94afd940f39202",
+  "tree": "6f402949b6010b1d0d19966702ac979f7bb6fd7b",
+  "uci_name": "Pandamizu v1.0-rc1",
+  "control_source": "02a206b81d8e11ca99d387a11b819de8dca05c04",
+  "control_macos_sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca",
+  "macos_32_position_signature_sha256": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+  "artifacts": {
+    "pandamizu-v1.0-rc1-macos-arm64": "523b82a07a3028ca4d356e2f0e7d140223cf2c391cfc37e0a098c3b9732ae070",
+    "pandamizu-v1.0-rc1-linux-aarch64": "67f13d9a321284823ae647bb49ba500c8bf79a72da1f7d6cd9dbb2e9af43a04b",
+    "pandamizu-v1.0-rc1-linux-x86_64": "fd03402d339b0cbd1fd736812f5c30d47441619093991666b3154d98a8f6d1da"
+  },
+  "macos_build": {
+    "compiler": "AppleClang 21.0.0 (clang-2100.3.34.2)",
+    "cmake": "3.30.2",
+    "sdk": "MacOSX27.0.sdk",
+    "target": "arm64, macOS 26.6",
+    "configuration": "Release; -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic",
+    "runtime": ["/usr/lib/libc++.1.dylib", "/usr/lib/libSystem.B.dylib"],
+    "independent_byte_identical_builds": 2
+  },
+  "linux_cross_build": {
+    "compiler": "Zig 0.15.2 c++",
+    "toolchain_sha256": "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b",
+    "targets": ["aarch64-linux-musl", "x86_64-linux-musl"],
+    "configuration": "-mcpu=baseline -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -pthread -static -s",
+    "runtime": "Static musl, libc++, libc++abi, libunwind and compiler runtime; no dynamic libraries",
+    "independent_byte_identical_builds_per_target": 2
+  },
+  "match_settings": {
+    "Style": "Neutral",
+    "clock_policy": "Fixed (built in)",
+    "Threads": 1,
+    "Hash": 32,
+    "Move Overhead": 75,
+    "MultiPV": 1,
+    "Ponder": false,
+    "UCI_Chess960": false
+  },
+  "excluded": ["Verify", "Zen", "Zen Eval", "Zen Defense", "Zen Replies", "Zen Lines", "Adaptive"],
+  "experimental_source": "bccdb92",
+  "differences_from_control": ["UCI id name contains v1.0-rc1", "CMake identifies version 1.0"],
+  "m2_equivalence": {"positions": 32, "repeats": 5, "depth": 6, "node_cap": 300000,
+                     "depth_6_nodes": 3176761, "node_cap_completed_iteration_nodes": 5719282}
+}

@@ -21,11 +21,6 @@ constexpr bool inside(int f, int r) { return f >= 0 && f < 8 && r >= 0 && r < 8;
 constexpr int absInt(int x) { return x < 0 ? -x : x; }
 constexpr Bits AFile = 0x0101010101010101ULL;
 constexpr Bits HFile = AFile << 7;
-
-constexpr Bits pawnAttackMask(Bits pawns, Color color) {
-    const Bits adjacent = ((pawns & ~AFile) >> 1) | ((pawns & ~HFile) << 1);
-    return color == White ? adjacent << 8 : adjacent >> 8;
-}
 int pop(Bits& bits) {
     int sq = std::countr_zero(bits);
     bits &= bits - 1;
@@ -628,23 +623,18 @@ void Position::updatePawnStructure() {
     }
 }
 
-template <bool Supported, bool Resilience>
-int Position::evaluateTerms(int weight, Color defendedSide) const {
+int Position::evaluate() const {
     constexpr int midWeight[] = {0, 0, 5, 5, 3, 1};
     constexpr int endWeight[] = {0, 0, 3, 4, 4, 2};
     const Bits occupied = colors_[White] | colors_[Black];
-    const Color enemyOfDefended = opposite(defendedSide);
     int mg = state_.mg + state_.pawnMg;
     int eg = state_.eg + state_.pawnEg;
     for (Color color : {White, Black}) {
-        const Color enemy = opposite(color);
-        const Bits pawnThreats = pawnAttackMask(pieces_[piece(enemy, Pawn)], enemy);
+        const Bits enemyPawns = pieces_[piece(opposite(color), Pawn)];
+        Bits pawnThreats = ((enemyPawns & ~AFile) >> 1) | ((enemyPawns & ~HFile) << 1);
+        pawnThreats = color == White ? pawnThreats >> 8 : pawnThreats << 8;
         const Bits area = ~(colors_[color] | pawnThreats);
         const int sign = color == White ? 1 : -1;
-        Bits controlled = 0;
-        Bits shared = 0;
-        Bits majorReach = 0;
-        if constexpr (Supported) controlled = pawnAttackMask(pieces_[piece(color, Pawn)], color);
         for (Type type : {Knight, Bishop, Rook, Queen}) {
             Bits men = pieces_[piece(color, type)];
             int mobility = 0;
@@ -659,92 +649,14 @@ int Position::evaluateTerms(int weight, Color defendedSide) const {
                 default: break;
                 }
                 mobility += std::popcount(reach & area);
-                if constexpr (Supported) {
-                    shared |= reach & controlled;
-                    controlled |= reach;
-                }
-                if constexpr (Resilience) {
-                    if (color == enemyOfDefended) {
-                        shared |= reach & controlled;
-                        controlled |= reach;
-                        if (type == Rook || type == Queen) majorReach |= reach;
-                    }
-                }
             }
             mg += sign * midWeight[type] * mobility;
             eg += sign * endWeight[type] * mobility;
-        }
-        if constexpr (Resilience) {
-            if (color == enemyOfDefended && (pieces_[piece(color, Queen)]
-                    || std::popcount(colors_[color] & ~(pieces_[piece(color, Pawn)] | pieces_[piece(color, King)])) >= 2)) {
-                const int square = king(defendedSide);
-                const Bits center = Bits{1} << square;
-                const Bits files = center | ((center & ~AFile) >> 1) | ((center & ~HFile) << 1);
-                const Bits front = defendedSide == White ? (files << 8) | (files << 16)
-                                                          : (files >> 8) | (files >> 16);
-                const Bits gateways = front & ~(pieces_[piece(defendedSide, Pawn)] | pawnThreats);
-                const int danger = 3 * std::popcount(gateways) + 5 * std::popcount(gateways & controlled)
-                    + 3 * std::popcount(gateways & (majorReach | shared));
-                mg += sign * std::min(48, danger);
-            }
-        }
-        if constexpr (Supported) {
-            // Files c–f and relative ranks four through seven.
-            const Bits forwardCenter = color == White ? 0x003c3c3c3c000000ULL : 0x0000003c3c3c3c00ULL;
-            const Bits activePieces = pieces_[piece(color, Knight)] | pieces_[piece(color, Bishop)]
-                | pieces_[piece(color, Rook)];
-            const Bits safeCenter = forwardCenter & ~pawnThreats;
-            const int access = std::popcount(shared & safeCenter & ~colors_[color]);
-            const int footholds = std::popcount(controlled & safeCenter & activePieces);
-            mg += sign * weight * std::min(20, 2 * access + 4 * footholds);
         }
     }
     const int phase = std::min(state_.phase, 24);
     const int white = (phase * mg + (24 - phase) * eg) / 24;
     return side_ == White ? white : -white;
-}
-
-// Root-only measure of useful options. Count distinct forward routes and
-// penalize blocked minors; multiple pieces reaching a square do not multiply it.
-int Position::strategicAccess(Color side) const {
-    const auto enemy = opposite(side);
-    const Bits occupied = colors_[side] | colors_[enemy];
-    const Bits pawns = pieces_[piece(side, Pawn)];
-    const Bits area = ~(colors_[side] | pawnAttackMask(pieces_[piece(enemy, Pawn)], enemy));
-    const Bits forwardHalf = side == White ? 0xffffffff00000000ULL : 0x00000000ffffffffULL;
-    Bits reachable = 0;
-    Bits rookEntries = 0;
-    int bottlenecks = 0;
-
-    for (Type type : {Knight, Bishop, Rook}) {
-        Bits men = pieces_[piece(side, type)];
-        while (men) {
-            const int sq = pop(men);
-            Bits reach = type == Knight ? tables.knights[sq]
-                       : type == Bishop ? diagonal(sq, occupied) : straight(sq, occupied);
-            reach &= area;
-            reachable |= reach;
-            if (type == Rook) {
-                const Bits fileMask = AFile << file(sq);
-                if (!(pawns & fileMask)) rookEntries |= reach & fileMask;
-            } else {
-                bottlenecks += std::max(0, 4 - std::popcount(reach));
-            }
-        }
-    }
-    return 2 * std::popcount(forwardHalf & reachable)
-         + std::popcount(forwardHalf & rookEntries) - 2 * bottlenecks;
-}
-
-int Position::evaluate() const {
-    return evaluateTerms<false, false>(0, White);
-}
-
-int Position::evaluate(Evaluation evaluation) const {
-    if (evaluation == Evaluation::Neutral) return evaluate();
-    if (evaluation == Evaluation::WhiteResilience || evaluation == Evaluation::BlackResilience)
-        return evaluateTerms<false, true>(0, evaluation == Evaluation::WhiteResilience ? White : Black);
-    return evaluateTerms<true, false>(evaluation == Evaluation::SupportedActivity ? 1 : 2, White);
 }
 
 bool Position::verify() const {

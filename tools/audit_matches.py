@@ -32,6 +32,8 @@ def main():
                         help="require Chess960 PGNs and compare canonical file-letter rights")
     parser.add_argument("--one-sided", action="store_true",
                         help="include the one-sided 95%% lower bound for noninferiority")
+    parser.add_argument("--qualification", action="store_true",
+                        help="also report two-sided 97.5%% and 98.75%% release intervals")
     args = parser.parse_args()
 
     def opening_key(board):
@@ -44,6 +46,7 @@ def main():
     pairs = defaultdict(dict)
     wdl = Counter()
     faults = Counter()
+    terminations = Counter()
     plies = 0
     durations = []
     depths = defaultdict(list)
@@ -71,6 +74,7 @@ def main():
                 plies += 1
             result = game.headers["Result"]
             termination = game.headers["Termination"]
+            terminations[termination] += 1
             if re.search(r"time forfeit|forfeit|disconnect|illegal|engine error|stall|crash",
                          termination, re.IGNORECASE):
                 faults[termination] += 1
@@ -112,6 +116,15 @@ def main():
         lower = draws[1000] if method == "stratified pairs bootstrap" else max(
             0, mean - math.sqrt(math.log(20) / (2 * len(samples))))
         lower_summary = {"score_lower95": lower, "elo_lower95": elo(lower)}
+    qualification = {}
+    if args.qualification:
+        for confidence, cut in (("97_5", 250), ("98_75", 125)):
+            low, high = draws[cut], draws[-cut - 1]
+            if low == high:
+                radius = math.sqrt(math.log(len(draws) / cut) / (2 * len(samples)))
+                low, high = max(0, mean - radius), min(1, mean + radius)
+            qualification[f"score_ci{confidence}"] = [low, high]
+            qualification[f"elo_ci{confidence}"] = [elo(low), elo(high)]
     duration_summary = {} if not durations else {
         "p50_game_s": statistics.median(durations),
         "p90_game_s": sorted(durations)[int(len(durations) * .9)],
@@ -120,9 +133,11 @@ def main():
                       "wdl": [wdl[i] for i in (2, 1, 0)], "penta": [bins[i] for i in range(5)],
                       "raw_score": mean, "elo_estimate": elo(mean), "score_ci95": [lo, hi],
                       "elo_ci95": [elo(lo), elo(hi)], "interval_method": method, "faults": dict(faults),
+                      "terminations": dict(terminations),
                       "median_reported_depth": {name: statistics.median(values)
                                                 for name, values in depths.items()},
                       **lower_summary,
+                      **qualification,
                       **duration_summary},
                      indent=2))
 
