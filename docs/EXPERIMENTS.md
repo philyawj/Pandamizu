@@ -1685,3 +1685,46 @@ Reuse archived outputs only when all retained groups already meet the
 complete-iteration condition. The independently restricted tactical
 score probes use one line, and their adverse findings survive this
 correction. The Session 6 reserve remains separate.
+
+Report a descriptive sensitivity count restricted to actual transitions
+between the labelled low and high moves. The primary high-choice endpoint
+also captures moves from an unlabelled choice to the high option. Such a
+transition changes measured selection propensity and leaves the trait
+difference versus the unlabelled move unknown.
+
+Both experimental binaries and bias settings were frozen before the
+validation replay. Its raw output was kept separate while the corrected
+development enrichment ran. The corrected validation screen exhausted
+its registered expansion and supplied 76 enriched families. This is
+below the 80-family qualification floor. These results can inform the
+research record even if every observed effect has its intended sign.
+
+### Session 5C disposition
+
+At 300k nodes on the corrected 89-case development set, Zen Replies
+bias 1 and 2 changed the high-choice rate by 0.0 and +1.1 pp. Zen Lines
+changed it by +2.2 and 0.0 pp versus frozen Neutral, and by 0.0 and
+−2.2 pp versus the same-work ablation. Both prototypes missed the
++8 pp advancement gate. Zen Lines also failed independent objective
+quality. At 3.2M Stockfish nodes, the weaker rook-ending defense and the weaker 19.h3 choice persisted. Arasan
+at depth 12 confirmed the same directions on standard boards.
+The bias-2 Chess960 castle also remained inferior on deeper Stockfish
+replay.
+
+On the 76 corrected, independently drawn validation opportunities,
+the 300k endpoint estimates were 0.0 and −1.3 pp for Zen Replies and
++2.6 and +1.3 pp for Zen Lines versus frozen Neutral. All intervals
+included zero. Zen Lines trailed its own same-work ablation at both
+biases. It changed 18 and 19 of 160 unchanged-FEN validation decisions
+at 300k, while Zen Replies changed 9 and 12. Both candidates passed
+all 15 mandatory tactical decisions. The cross-referee comparison
+showed inconsistent objective proximity even after depth controls.
+
+Retain both experimental modes for reproduction and frozen Session
+4C Neutral/Fixed for competitive play. The study fired its advancement
+stops with zero tournament starts. The −20 Elo noninferiority lane,
+both Panda regressions, and match-based trajectory and transfer
+evidence remain open. This closes the two Session 5C mechanisms
+without a qualified candidate. Further architecture work needs
+a stronger independently corroborated behavioral target and a
+preflight showing that the affordable runtime signal identifies it.

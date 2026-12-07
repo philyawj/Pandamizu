@@ -692,13 +692,13 @@ cmake --build "$out/frozen-build" --parallel 2
 cmp "$out/frozen-build/pandamizu" .local/session4c/final/release-a/pandamizu
 "$py" benchmarks/session-5/control.py
 for split in dev validation; do
-    "$py" "$tool/corpus.py" "$split" "$out/corpus"
-    "$py" "$tool/enrich.py" "$out/corpus/$split-enriched.jsonl" "$out/corpus/$split-expanded.jsonl"
-    cat "$out/corpus/$split-enriched.jsonl" "$out/corpus/$split-expanded.jsonl" > "$out/$split-combined.jsonl"
+    "$py" "$tool/corpus.py" "$split" "$out/certified"
+    "$py" "$tool/enrich.py" "$out/certified/$split-enriched.jsonl" "$out/certified/$split-expanded.jsonl"
+    cat "$out/certified/$split-enriched.jsonl" "$out/certified/$split-expanded.jsonl" > "$out/$split-certified.jsonl"
 done
-"$py" "$tool/audit.py" "$out/corpus"
-"$py" "$tool/corroborate.py" "$out/corpus/dev-enriched.jsonl"
-"$py" "$tool/coverage.py" "$out/corpus/dev-enriched.jsonl"
+"$py" "$tool/audit.py" "$out/certified"
+"$py" "$tool/corroborate.py" "$out/certified/dev-enriched.jsonl"
+"$py" "$tool/coverage.py" "$out/certified/dev-enriched.jsonl"
 bash "$tool/qualify.sh" "$out/qa" 'Zen Lines'
 "$py" "$tool/isolation.py" "$out/qa/release-a/pandamizu"
 "$py" "$tool/performance.py" "$out/qa/release-a/pandamizu"
@@ -723,3 +723,16 @@ mean, with a 13-hour active allocation. The two 60-pair Panda
 regressions reserve 240 starts and approximately 2 hours at their
 historical means. The position study and its diagnostics use neither
 the 512-pair match allocation nor the separate Session 6 reserve.
+
+The original archive under `.local/session5c/corpus` retains incomplete
+MultiPV groups as provisional evidence. Run `certify.py INPUT OUTPUT`
+on each natural, enriched and archived expanded file to repair only
+rows that contain mixed-depth or duplicate-move groups. Then run
+`enrich.py` against the corrected first pass, with the corrected
+expanded file passed as `--reuse`. The fresh procedure above
+incorporates those checks in the first pass. Accounting logs used
+macOS `time -p` or `time -lp`. In the sandbox the latter can exit
+with a kernel clockrate permission error after the wrapped program
+has finished and emitted the user/system time. Match and analysis
+completion are established independently from engine output and
+artifact counts.

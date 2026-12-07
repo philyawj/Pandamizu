@@ -101,8 +101,8 @@ def referee_summary(path):
 def make(out, charged_cpu, charged_host):
     artifacts = [p for p in out.glob("*") if p.is_file() and p.suffix in {".jsonl", ".log"}]
     timings = {p.name: t for p in artifacts if p.suffix == ".log" and (t := timing(p))}
-    file = out / "qa/clock/samples.json"
-    artifacts.append(file)
+    clocks = {"Lines": out / "qa/clock/samples.json", "Replies": out / "clock-replies/samples.json"}
+    artifacts.extend(clocks.values())
     binaries = {
         "Replies": {"source": "7ff7a7f", "path": "replies/pandamizu"},
         "Lines": {"source": "3aaa2bf", "path": "lines/pandamizu"},
@@ -124,12 +124,19 @@ def make(out, charged_cpu, charged_host):
                      "Move Overhead": 75, "Time Policy": "Fixed"},
         "experiments": binaries,
         "source_assets": verify_sources(),
-        "corpus": audit(out / "corpus"),
+        "corpus": audit(out / "certified"),
+        "provisional_labels_sha256": {p.name: digest(p) for p in sorted((out / "corpus").glob("*.jsonl"))},
         "decisions": {p.stem: decision_results(p) for p in sorted(out.glob("*.jsonl"))
-                      if p.name.startswith(("lines-", "replies-")) and "quality" not in p.name},
+                      if p.name.startswith(("lines-", "replies-")) and "quality" not in p.name
+                      and ("certified" in p.name or "validation" in p.name)},
         "quality": {p.stem: quality_results(p) for p in sorted(out.glob("*-quality.jsonl"))},
-        "second_referee": referee_summary(out / "corroborate-depth.log"),
-        "clock": clock_summary(file),
+        "second_referee": referee_summary(out / "corroborate-certified.log"),
+        "mandatory": {style: {mode: sum(r[mode]["move"] == r["expected"] for r in rows)
+                               for mode in ("frozen", "0", "1", "2")}
+                      for style, rows in (
+                          ("Replies", json_lines(out / "tactical-replies.jsonl")),
+                          ("Lines", json_lines(out / "tactical-lines.log")))},
+        "clock": {label: clock_summary(file) for label, file in clocks.items()},
         "performance": json_lines(out / "performance.log"),
         "runner_seconds": timings,
         "raw_sha256": {str(p.relative_to(out)): digest(p) for p in sorted(artifacts)},

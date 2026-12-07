@@ -54,7 +54,7 @@ for competitive play.
 
 Session 5C adds two opt-in research profiles. `Zen Replies` samples
 plausible opposition at the root, and `Zen Lines` compares positional
-access over searched continuations. The independently labelled
+access over searched continuations. Neither profile established a recognizable playing identity. The independently labelled
 corpus, matched-work ablations, and tactical evidence are in the
 [Session 5C report](docs/HANDOFF.md). The competitive configuration
 continues to use frozen Session 4C Neutral/Fixed.

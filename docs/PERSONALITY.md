@@ -266,7 +266,7 @@ even when it never selects a style alternative.
   king-confirm game 65 at
   `r4rk1/7p/pp6/3P2Pp/3P4/Pp6/1P6/R4RK1 b - - 0 25`.
   **25...Rxf1+** scored +1 cp in both root probes, compared with
-  +11 and +13 for **25...a5**. After either **26.Rxf1** or
+  +7 and +13 for **25...a5**. After either **26.Rxf1** or
   **26.Kxf1**, Black's remaining rook can contest a file or take
   the white d-pawn in the sampled continuations. After ...a5 the
   samples allowed **26.d6** or **26.Rac1**, and the forward d-pawn
@@ -317,3 +317,48 @@ even when it never selects a style alternative.
 These are positions from archived games replayed under experimental
 modes. Whole-game style needs matched experimental games on fresh
 starts and a separate trajectory analysis.
+
+A third 3.2M-node Stockfish replay put the Chess960 castle 121 cp
+below Ng6 and Kf1 196 cp below Rb5. Arasan at matched depth 12
+also put Kf1 below Rb5, by 249 Arasan units. In the **19.h3**
+case the higher Stockfish run confirmed a 116 cp loss relative
+to **19.Qe1**, and Arasan independently preferred Qe1. Its
+absolute score scale differs. The recorded positions include their
+game prefixes. [Regression cases](../benchmarks/session-5c/adverse-cases.json)
+
+### Repaired validation results
+
+The strict range-separation rule found 37 enriched validation
+opportunities. The main worst-reply and mean rule verified 76,
+including eight cases whose high move was a capture, check or
+promotion. The natural validation sample had 12 qualifying positions
+among 160 (7.5%, Wilson 95% 4.3–12.7%). Keep both counts. Enrichment gives more contrasts per
+replay and does not estimate incidence in ordinary play.
+
+| Experimental profile | Natural changes, 100k / 300k / 1M out of 160 | 300k enriched change in high choices [95%] | 1M enriched change in high choices |
+| --- | ---: | ---: | ---: |
+| Zen Replies 1 | 8 / 9 / 13 | 0.0 pp [−31.2, +31.2] | −1.3 pp |
+| Zen Replies 2 | 14 / 12 / 20 | −1.3 pp [−32.5, +29.8] | −2.6 pp |
+| Zen Lines 1 | 12 / 18 / 19 | +2.6 pp [−3.9, +9.2] | +1.3 pp |
+| Zen Lines 2 | 11 / 19 / 19 | +1.3 pp [−5.3, +9.2] | +2.6 pp |
+
+Zen Lines' high-choice counts at 300k were 13 and 12, compared
+with 11 for Neutral and 14 for the same-work objective control.
+Its apparent advantage over Neutral came from the changed search
+workload. Against that ablation, Zen Lines had one favorable
+transition and two reversals at bias 1, and one favorable and
+three reversals at bias 2. Neither Zen Replies setting showed a
+positive shift. At 300k no candidate moved directly from the
+prelabelled low choice to the high choice. A high choice can replace
+an unlabelled move without establishing the trait difference between
+those actual two moves. This sensitivity analysis makes the
+practical limits of the high-choice endpoint visible.
+
+The combined evidence distinguishes three bottlenecks. The
+referees do not always agree on objective proximity. Pandamizu
+already sees many of the same-depth near alternatives on its
+own scale, where neither preference identifies them reliably.
+Widening the tree adds computation and changes which iteration
+finishes. A more reliable preference needs to solve the first two
+before spending more time on the third. Stronger weights on
+these scores lack an empirical case.

@@ -530,11 +530,10 @@ or assets. [Patricia 5.1 search](https://github.com/Adam-Kulju/Patricia/blob/f1e
 
 ### What the first development diagnostics isolated
 
-In the first 32 independently labelled enriched development cases,
-frozen Pandamizu's restricted same-depth evaluation placed the high
-move within 16 internal cp of its own selected move on 20 cases at
-300k and 21 at 1M. That number rises to 26 at each budget for a 48 cp
-margin. The high move is absent from some practical candidate windows,
+In 31 matched-depth enriched development cases, frozen Pandamizu's
+restricted same-depth evaluation placed the high move within 16
+internal cp of its own selected move on 19 cases at 300k and 20 at
+1M. That number rises to 25 at each budget for a 48 cp margin. The high move is absent from some practical candidate windows,
 and the search already assigns many of the other high moves a
 competitive score. Even in the latter cases the shallow predictor
 or the searched-line preference seldom moved the result toward the

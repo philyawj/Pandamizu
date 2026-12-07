@@ -131,3 +131,15 @@ activation, direction on independently verified alternatives, safety and
 direct strength. Review the [handoff](HANDOFF.md) before deciding
 whether to pursue further personality development or to qualify Neutral
 in Session 6. The Session 6 holdout remains reserved.
+
+## Session 5C checkpoint
+
+The two original root experiments changed decisions, while
+independent direction and playing safety stayed below the promotion
+criteria. Keep both opt-in configurations and the repaired reference
+corpus for research. Neither experiment entered match qualification.
+Frozen Session 4C Neutral/Fixed is the competitive profile ready
+for a separately approved Session 6. If Zen remains a release
+requirement, the next evidence priority is a multi-referee,
+chess-annotated trajectory study with a staged baseline and an
+independent prospective sample. See the [Session 5C handoff](HANDOFF.md).

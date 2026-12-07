@@ -79,7 +79,18 @@ def summarize(rows, bias, control="frozen"):
     outside = [sum(row.get("label") is not None and choice["move"] not in row.get("branches", {})
                    for row, *choices in comparisons for choice in choices[i:i + 1])
                for i in range(2)]
+    direct = Counter()
+    for row, baseline, chosen in changed:
+        label = row.get("label")
+        if not label:
+            continue
+        pair = baseline["move"], chosen["move"]
+        if pair == (label["low"], label["high"]):
+            direct["toward"] += 1
+        if pair == (label["high"], label["low"]):
+            direct["away"] += 1
     return dict(n=len(rows), changed=len(changed), change_interval=wilson(len(changed), len(rows)),
+                paired_toward=direct["toward"], paired_away=direct["away"],
                 same_depth_changes=sum(f["depth"] == c["depth"] for _, f, c in changed),
                 eligible=len(moves), favorable=counts[1], reverse=counts[-1],
                 effect=mean(v for _, v in moves) if moves else None,
