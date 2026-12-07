@@ -21,7 +21,7 @@ if(PANDAMIZU_SANITIZER)
 endif()
 
 add_executable(pandamizu src/uci.cpp)
-target_compile_definitions(pandamizu PRIVATE PANDAMIZU_VERSION="${PROJECT_VERSION}-rc1")
+target_compile_definitions(pandamizu PRIVATE PANDAMIZU_VERSION="${PROJECT_VERSION}")
 target_link_libraries(pandamizu PRIVATE pandamizu_core)
 install(TARGETS pandamizu RUNTIME DESTINATION bin)
 

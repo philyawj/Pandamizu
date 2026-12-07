@@ -3569,3 +3569,483 @@ Stop at the Session 6 boundary.
 Do not merge the PR, publish v1.0, deploy Pandamizu or proceed to another session without my explicit approval.
 
 Chop wood. Carry water. Play chess.
+
+
+## Session 6B · final release and publication
+
+Read AGENTS.md and all relevant project documentation, particularly docs/HANDOFF.md, docs/RELEASE.md, docs/DEPLOYMENT.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/ARCHITECTURE.md, docs/PERSONALITY.md, docs/UCI.md, README.md and CHANGELOG.md.
+
+This is a fresh Codex context for Pandamizu Session 6B, using GPT-6.2-Sol at High reasoning effort.
+
+Sessions 1–6 have been reviewed, approved and merged into main.
+
+I explicitly authorize final release preparation, versioning, artifact generation, verification and publication of Pandamizu v1.0 on GitHub.
+
+# Session 6B — Pandamizu v1.0 Final Release and Publication
+
+## 1. Project status and owner decision
+
+Chop wood. Carry water. Play chess.
+
+Pandamizu is an original, lightweight, portable C++20 chess engine inspired by water, patience, adaptability and quiet strength.
+
+The initial engine-development project is complete.
+
+Session 6 successfully qualified Pandamizu v1.0-rc1, preserving the competitive behavior of frozen Session 4C while establishing independent held-out superiority against both of my previous chess engines.
+
+I approve proceeding toward the initial public v1.0 release.
+
+I explicitly defer:
+
+- Further competitive strength development.
+- Zen personality development.
+- Adaptive time-management development.
+- NNUE research and implementation.
+- Native Raspberry Pi qualification.
+- Live Lichess deployment.
+
+Native Raspberry Pi qualification and eventual live play through my OneZenPanda Lichess bot will occur in a separate owner-authorized deployment phase.
+
+The absence of native Raspberry Pi qualification is not a blocker for publishing v1.0, provided that platform coverage and limitations are communicated accurately.
+
+## 2. Preserve the qualified engine
+
+The immutable competitive foundation remains Session 4C:
+
+02a206b81d8e11ca99d387a11b819de8dca05c04
+
+The qualified Session 6 release-candidate source is:
+
+49546cfe8dd2a27d693b3b059c94afd940f39202
+
+The qualified macOS ARM64 RC1 binary SHA-256 is:
+
+523b82a07a3028ca4d356e2f0e7d140223cf2c391cfc37e0a098c3b9732ae070
+
+The established 32-position Neutral signature SHA-256 is:
+
+01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125
+
+Verify these identities and the Session 6 qualification artifacts before making release changes.
+
+Preserve the qualified search, evaluation, position implementation and fixed time-management behavior.
+
+No further engine-playing changes are authorized.
+
+Do not introduce new optimizations, evaluation terms, search heuristics, parameter changes or personality mechanisms.
+
+The only intended change to the engine executable's behavior is its final version identification.
+
+The final UCI identity should be:
+
+Pandamizu v1.0
+
+Preserve the historical RC1 source, binary identities, checksums and qualification evidence.
+
+## 3. Final versioning
+
+Finalize all appropriate version identifiers for v1.0.
+
+Review:
+
+- CMake configuration.
+- UCI engine identification.
+- Build instructions.
+- Artifact naming.
+- Release documentation.
+- Changelog.
+- README.
+- Deployment examples.
+- Relevant verification scripts.
+
+Remove release-candidate suffixes from the final production artifacts and current-version references where appropriate.
+
+Do not modify historical records that correctly refer to v1.0-rc1.
+
+Clearly distinguish the final v1.0 release from the qualified RC1 in the documentation and artifact manifests.
+
+Confirm that the final production interface exposes only supported competitive features.
+
+Preserve the earlier experimental Zen and Adaptive implementations through their documented historical source commits.
+
+Do not restore experimental personality options to the production interface.
+
+## 4. Final release binaries
+
+Build final v1.0 release artifacts for:
+
+- macOS ARM64.
+- Linux ARM64/AArch64.
+- Linux x86-64.
+
+Use the established reproducible build methodology and pinned toolchains from Session 6.
+
+Suggested executable names:
+
+- pandamizu-v1.0-macos-arm64
+- pandamizu-v1.0-linux-aarch64
+- pandamizu-v1.0-linux-x86_64
+
+Maintain the established portable Linux instruction-set targets and static runtime approach.
+
+Do not introduce unnecessary architecture-specific dependencies.
+
+Review whether the macOS deployment target can safely support a broader range of Apple Silicon macOS versions without changing the engine's playing behavior.
+
+If a lower deployment target is straightforward, supported and verifiable, it may be adopted as a release-portability improvement.
+
+Otherwise, retain the previously qualified macOS target and document its actual requirements.
+
+Do not claim compatibility with untested operating-system versions.
+
+Generate independent clean builds to verify reproducibility wherever practical.
+
+Record final source identities, toolchains, compiler flags, runtime dependencies and SHA-256 checksums.
+
+## 5. Final verification
+
+Perform a focused release-verification pass on the final v1.0 artifacts.
+
+Verify:
+
+- Correct final UCI version identity.
+- Established fixed-work benchmark signature.
+- Playing-behavior parity with qualified RC1 and frozen Session 4C.
+- Matching position and search implementations.
+- Core correctness tests.
+- Standard and Chess960 perft.
+- Relevant differential legality checks.
+- UCI protocol behavior.
+- Supported thread and hash options.
+- MultiPV.
+- Genuine pondering.
+- Clean cancellation and shutdown.
+- Credential-free offline lichess-bot integration.
+- Appropriate sanitizer and hosted CI checks.
+
+Confirm that the final version-only rebuild does not invalidate the competitive qualification performed in Session 6.
+
+Do not unnecessarily repeat the complete Session 6 tournament campaign, real-clock tournament schedule or two-hour M2 soak if the version-only changes and equivalence checks establish that the prior evidence remains applicable.
+
+Do not claim that the final artifact itself played the original held-out tournaments. Explain that those results were obtained with the behavior-equivalent qualified RC1.
+
+If a substantive behavioral difference or correctness regression is discovered, stop publication and report the blocker.
+
+Do not silently change the engine to resolve a substantive issue outside the authorized scope.
+
+## 6. Competitive results for the release
+
+Use Session 6's independent held-out results as the primary competitive evidence.
+
+At 10+0.1, the qualified RC1 achieved:
+
+Against Pandafish v1.0:
+
+- 384 games.
+- 348 wins, 18 draws, 18 losses.
+- 92.97% score.
+- Paired 95% interval: 90.63–95.18%.
+- Paired 97.5% interval: 90.36–95.44%.
+- Paired 98.75% interval: 89.97–95.70%.
+
+Against Pandatran checkpoint 10:
+
+- 384 games.
+- 274 wins, 52 draws, 58 losses.
+- 78.13% score.
+- Paired 95% interval: 74.48–81.64%.
+- Paired 97.5% interval: 73.96–82.16%.
+- Paired 98.75% interval: 73.44–82.55%.
+
+Additional Session 6 results include:
+
+- 75.00% against Pandatran cp10 at 30+0.3.
+- 39.58% against Stockfish 19 Skill 7 in standard chess.
+- 55.21% against Arasan 26.1 configured at 2200.
+- 37.50% against Stockfish 19 Skill 7 in Chess960.
+
+Verify all figures against the committed results ledger before publication.
+
+Use the correct opponent identities and match conditions.
+
+Do not describe Pandatran cp10 as the tagged Pandatran v1.0 release unless equivalence has been independently established.
+
+Do not infer absolute human, FIDE or Lichess Elo ratings from these results.
+
+Do not equate an opponent's configured Elo setting with Pandamizu's measured rating.
+
+Present the results accurately and concisely.
+
+## 7. Hardware qualification and platform disclosures
+
+The Apple M2 is the fully qualified native development and test platform.
+
+Session 6 established:
+
+- Native M2 correctness and integration qualification.
+- Approximately 4.66 million nodes per second in the documented single-thread timed probe.
+- Approximately 34 MiB peak RSS in the default native direct probe.
+- Successful two-hour sustained reliability testing.
+- Successful real-clock and cancellation checks.
+- Reproducible native macOS ARM64 builds.
+- Reproducible Linux ARM64 and x86-64 cross-builds.
+- Hosted Linux x86-64 source-build functional qualification.
+
+Clearly distinguish these forms of evidence.
+
+The Linux ARM64 artifact is intended for compatible 64-bit Raspberry Pi systems, including Raspberry Pi 4 and Raspberry Pi 5, but has not yet completed native Raspberry Pi qualification.
+
+The Linux x86-64 release artifact was cross-compiled. Hosted native x86-64 source-build checks are separate evidence and should not be represented as direct execution of the exact cross-compiled release artifact unless that additional verification is actually performed.
+
+Native Raspberry Pi execution, clock behavior, memory use, thermals, contention and sustained reliability testing will follow separately.
+
+Live Lichess testing through OneZenPanda will also follow separately.
+
+Do not claim that Pandamizu v1.0 has already played live games on Lichess.
+
+Do not claim native Raspberry Pi performance or operational qualification without evidence.
+
+If straightforward additional artifact verification can be completed using an existing safe local or hosted environment, it is permitted. Do not turn this into a substantial new hardware-development project.
+
+## 8. Release packaging
+
+Prepare professional, straightforward release packages for each supported architecture.
+
+Each appropriate package should contain:
+
+- Final executable.
+- MIT project license.
+- Required third-party runtime notices.
+- Concise usage or installation instructions where useful.
+
+Generate a SHA256SUMS file covering the final downloadable artifacts.
+
+Use clear platform-specific filenames.
+
+Choose a simple archive format, such as tar.gz or ZIP, appropriate for each platform.
+
+Avoid unnecessary installers, dependencies or deployment frameworks.
+
+Verify package contents, executable permissions, archive integrity and checksums.
+
+Ensure the published artifacts match the final release manifest.
+
+Do not include:
+
+- API credentials.
+- Private bot configurations.
+- Local machine information.
+- Unnecessary benchmark artifacts.
+- Third-party opponent binaries.
+- Stockfish or Arasan networks.
+- Opening books without verified redistribution rights.
+- Other unrelated or privately stored data.
+
+Preserve the original Session 6 artifacts under their existing local paths.
+
+Place final release artifacts in a separate clearly identified local release directory.
+
+## 9. README and project presentation
+
+Review and finalize README.md for the public v1.0 release.
+
+The README should be professional, approachable and concise.
+
+Explain:
+
+- What Pandamizu is.
+- Its original C++20 implementation.
+- Its handcrafted evaluation and search.
+- Its lightweight architecture.
+- Standard chess and Chess960 support.
+- MultiPV.
+- One- and two-thread search.
+- Genuine UCI pondering.
+- Build instructions.
+- Basic UCI usage.
+- Lichess-bot compatibility.
+- Recommended default settings.
+- Representative competitive benchmark results.
+- Supported release platforms and their actual qualification status.
+- MIT licensing.
+
+Retain the project motto:
+
+Chop wood. Carry water. Play chess.
+
+Present Pandamizu's identity as an engine inspired by water, patience, adaptability and quiet strength.
+
+Do not advertise a scientifically established Zen playing personality.
+
+Further personality research remains a potential future direction.
+
+Avoid excessive implementation detail in the main README. Link to the existing research and qualification documentation for readers who want the full evidence.
+
+Preserve the extensive development history, including unsuccessful experiments.
+
+## 10. GitHub release notes
+
+Prepare polished public release notes for Pandamizu v1.0.
+
+The release should communicate that this is the first stable public release of an original handcrafted C++20 chess engine.
+
+Highlight:
+
+- Standard chess and Chess960.
+- Handcrafted evaluation without NNUE.
+- Lightweight memory usage.
+- Configurable hash.
+- One- and two-thread search.
+- MultiPV.
+- Genuine pondering.
+- Competitive improvements over Pandafish and Pandatran.
+- Native Apple M2 qualification.
+- Available macOS and Linux binaries.
+- Planned native Raspberry Pi qualification and Lichess deployment.
+
+Include a compact benchmark table using verified Session 6 results.
+
+Include clear download and verification instructions.
+
+Use accurate, measured language rather than exaggerated marketing claims.
+
+The release notes should distinguish intended platform compatibility from completed native qualification.
+
+Mention that Raspberry Pi and live Lichess testing through OneZenPanda will follow.
+
+Include a link to the OneZenPanda Lichess account where appropriate, without suggesting that it is already running Pandamizu.
+
+## 11. Deployment documentation
+
+Finalize the existing token-free deployment example and rollback guide for v1.0.
+
+The recommended shared-host configuration remains:
+
+- One search thread.
+- 32 MiB hash.
+- 75 ms engine move overhead.
+- MultiPV=1.
+- Pondering disabled.
+- One concurrent game.
+- Built-in Fixed time management.
+
+Verify that all documented options are actually exposed by the final executable.
+
+Preserve the pinned lichess-bot integration instructions.
+
+Update artifact names, checksums and version references for the final release.
+
+Provide a concise future Raspberry Pi qualification checklist.
+
+Do not connect to my Raspberry Pi systems.
+
+Do not use SSH to access production hosts.
+
+Do not modify existing bots, Fishnet, Fishtest or other services.
+
+Do not deploy Pandamizu to OneZenPanda.
+
+Do not initiate live Lichess games.
+
+Deployment will be separately authorized.
+
+## 12. Resource constraints
+
+This is a release-finalization session, not another competitive research session.
+
+Use a proportionate amount of local computation for builds, equivalence verification, packaging and release QA.
+
+No new tournament campaign is authorized.
+
+No dedicated strength-development experiments are authorized.
+
+Do not consume additional computational resources simply because earlier sessions left budget unused.
+
+Prefer focused verification of the final changes over redundant qualification.
+
+## 13. Version control and historical preservation
+
+Create a dedicated development/session-6b branch from merged main.
+
+Append this exact starting prompt to PROMPTS.md as the historical Session 6B record.
+
+Make logical commits as appropriate.
+
+Update the relevant release and project documentation, including:
+
+- README.md
+- CHANGELOG.md
+- docs/RELEASE.md
+- docs/DEPLOYMENT.md
+- docs/ROADMAP.md
+- docs/HANDOFF.md
+- Other documents where final-version references require updating.
+
+Preserve all historical benchmark results, source pins, experimental records and release-candidate artifacts.
+
+Document that Zen development is deferred and is not a requirement for v1.0.
+
+Document that native Raspberry Pi qualification and live Lichess deployment remain separate future milestones.
+
+## 14. Release approval and publication authorization
+
+Unlike the previous development sessions, I explicitly authorize completion of the release workflow, including merging the narrowly scoped release-finalization PR and publishing the GitHub release, subject to successful verification.
+
+Open a PR against main for Session 6B.
+
+Verify the final diff.
+
+Require all applicable hosted CI checks to pass.
+
+Confirm that changes remain within the authorized release-finalization scope.
+
+If all release gates pass, you are authorized to:
+
+1. Merge the Session 6B PR.
+2. Verify the resulting main commit.
+3. Create the final v1.0 Git tag on the approved release commit.
+4. Publish the GitHub release titled Pandamizu v1.0.
+5. Attach the verified release packages and SHA256SUMS.
+6. Verify that the published release assets match their local checksums.
+7. Confirm that the release is public, final and not marked as a prerelease.
+
+Do not force-push, overwrite an existing release tag or rewrite Git history.
+
+If a v1.0 tag or release already exists unexpectedly, stop and report the conflict rather than replacing it.
+
+If hosted CI fails, verification fails, artifact identities do not match, or a substantive release blocker is discovered, do not publish.
+
+Do not bypass repository protections.
+
+Ensure that the final tag identifies the exact approved release source.
+
+## 15. Final completion report
+
+At the conclusion of Session 6B, provide a concise completion report covering:
+
+- Final v1.0 source commit.
+- Session 6B PR.
+- Merge status.
+- Final Git tag.
+- GitHub release URL.
+- Published release assets.
+- Final SHA-256 checksums.
+- Reproducibility results.
+- Fixed-work equivalence with RC1 and frozen 4C.
+- Final correctness and protocol verification.
+- Hosted CI results.
+- Platform compatibility and qualification limitations.
+- Release documentation.
+- Recommended default configuration.
+- Remaining native Raspberry Pi qualification tasks.
+- Remaining OneZenPanda deployment tasks.
+
+Explicitly confirm whether Pandamizu v1.0 was successfully published.
+
+If publication was blocked, identify exactly what remains unresolved.
+
+Do not proceed into Raspberry Pi deployment, further engine development or another development session.
+
+The objective of this session is to officially complete and publish Pandamizu v1.0.
+
+Chop wood. Carry water. Play chess.

@@ -2,23 +2,30 @@
 
 **Chop wood. Carry water. Play chess.**
 
-Pandamizu is an original C++20 UCI chess engine for standard chess and
-Chess960, developed for the OneZenPanda Lichess bot. *Mizu* (水) means water
-in Japanese. It reflects the project's emphasis on patience, adaptability
-and steady improvement. The v1.0 release candidate plays the Neutral
-profile with Fixed time management. Zen personality research is deferred
-and remains available in the project history. [Project research](docs/PERSONALITY.md)
+Pandamizu is an original, lightweight C++20 UCI chess engine for standard
+chess and Chess960. *Mizu* (水) means water in Japanese and reflects the
+project's inspiration: patience, adaptability and quiet strength.
 
-The engine combines iterative deepening, principal variation search and
-quiescence with an original handcrafted evaluation. The evaluator uses
-tapered material, piece-square, pawn-structure and mobility terms. Its
-compact sliding-attack tables and configurable transposition table suit
-small hosts. Search needs neither a network connection nor external
-weights, books or Python packages.
+The engine combines handcrafted evaluation with iterative deepening,
+principal variation search and quiescence. It supports one or two search
+threads, configurable hash, MultiPV analysis and genuine UCI pondering.
+Its compact attack tables keep the memory footprint small. The executable
+runs offline with no NNUE weights, opening books or other runtime data.
+[Engine architecture](docs/ARCHITECTURE.md#v10-release) ·
+[Personality research](docs/PERSONALITY.md)
 
-## Build and run
+## Download or build
 
-Use CMake 3.20 or newer and a C++20 compiler with thread support.
+v1.0 binaries are available for Apple Silicon macOS, Linux AArch64 and
+Linux x86-64. The macOS package targets 26.6 and was verified on an Apple
+M2 running macOS 26.6.2. Both Linux binaries are static cross-builds.
+Hosted Ubuntu x86-64 checks exercise a native source build. Raspberry Pi
+4 and 5 are intended Linux AArch64 targets, with native qualification
+still ahead. [Download Pandamizu v1.0](https://github.com/philyawj/Pandamizu/releases/tag/v1.0) ·
+[Checksums, build details and platform coverage](docs/RELEASE.md)
+
+For a source build, use CMake 3.20 or newer and a C++20 compiler with
+thread support.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -27,37 +34,31 @@ ctest --test-dir build --output-on-failure
 printf 'uci\nisready\nquit\n' | build/pandamizu
 ```
 
-In a UCI GUI, select `build/pandamizu` as the engine executable. For a
-terminal search, run it interactively, send `position startpos` and
-`go depth 6`, and wait for `bestmove`. Supported limits include clock,
-depth, nodes, mate, movetime, infinite, restricted roots and explicit
-ponder. MultiPV returns distinct scored lines. One-thread, single-PV
-cold searches with fixed work produce reproducible results.
-[Protocol, option ranges and examples](docs/UCI.md#v10-rc1-interface)
+Select the executable in a UCI GUI or run it interactively. Send
+`position startpos` and `go depth 6`, then wait for `bestmove`.
+[UCI commands and option ranges](docs/UCI.md#v10-interface)
 
-## Platform and operating profile
+## Shared-host settings
 
-The recommended profile is one search thread, 32 MiB hash, 75 ms engine
-move overhead, one PV and pondering disabled. Two-thread search and
-genuine ponder are available for optional use. Use the pinned
-lichess-bot client with the token-free example. [Deployment and rollback](docs/DEPLOYMENT.md) ·
+Use one search thread, 32 MiB hash, 75 ms engine move overhead, one PV
+and pondering off. v1.0 plays the Neutral profile with built-in Fixed
+time management. The credential-free lichess-bot example uses one
+concurrent game. Live deployment through OneZenPanda is a future
+milestone. [Deployment and rollback](docs/DEPLOYMENT.md) ·
 [Example configuration](examples/lichess-bot.yml)
 
-The M2 macOS build is the native reference. Linux ARM64 and x86-64
-artifacts are built with portable baseline instructions. Raspberry Pi 4
-and Pi 5 are intended ARM64 targets. Consult the compatibility matrix
-for the exact OS, build and execution coverage before deployment.
-[Platform matrix and checksums](docs/RELEASE.md)
+## Qualification
 
-On the Apple M2, a cold 32-position Release batch at depth six searched
-3,176,761 nodes in a median 0.601 s. Results matched frozen Session 4C
-in depth, nodes, scores and PVs. Performance depends on positions,
-limits, hash and hardware. At 10+0.1 on the same M2, the candidate scored
-92.97% against Pandafish v1.0 and 78.13% against Pandatran checkpoint 10
-over 384 held-out games per opponent. [Qualification record](docs/HANDOFF.md)
+On an Apple M2 at 10+0.1, the behavior-equivalent RC1 scored 92.97%
+against Pandafish v1.0 and 78.13% against Pandatran checkpoint 10, with
+384 held-out games per opponent. The native RC1 probe reported about
+4.66 million nodes per second on one thread and about 34 MiB peak RSS
+in the default direct probe. Zen personality research is deferred for
+v1.0. [Match conditions and paired intervals](docs/RELEASE.md#competitive-results) ·
+[Qualification record](docs/HANDOFF.md#session-6-handoff--pandamizu-v10-rc1)
 
 ## License
 
-Pandamizu's original source is MIT-licensed. See the release files for
-the bundled runtime notices and the other tools used in evaluation and
-testing. [MIT license](LICENSE) · [Attribution and builds](docs/RELEASE.md)
+Pandamizu is MIT-licensed. The Linux archives also carry the notices
+for their bundled runtimes. [MIT license](LICENSE) ·
+[Runtime and benchmark provenance](docs/RELEASE.md#licensing-and-provenance)

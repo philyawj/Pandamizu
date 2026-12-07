@@ -12,9 +12,10 @@ mechanism. [Lichess API tips](https://lichess.org/page/api-tips) ·
 ## Shared and dedicated hosts
 
 Use the token-free [configuration fragment](../examples/lichess-bot.yml)
-with the pinned client's defaults. It selects one game, one search
-thread, 32 MiB hash, 75 ms engine move overhead, standard and Chess960,
-and disabled pondering and fake think time. The wrapper's top-level
+with the pinned client's defaults. It selects one concurrent game,
+one search thread, 32 MiB hash, 75 ms engine move overhead, standard
+and Chess960, and disabled pondering and fake think time. The engine
+uses MultiPV=1 by default and has built-in Fixed time management. The wrapper's top-level
 `move_overhead: 2000` is its separate transport allowance. Choose incoming
 challenge policy privately. Keep correspondence and ultrabullet outside
 this profile. Leave wrapper book, tablebase and online move sources off
@@ -22,38 +23,47 @@ to reproduce local engine decisions. Set `engine.ponder: true` to use genuine po
 qualified dedicated host. Threads=2 is also available on a dedicated
 host. Measure clocks, memory and throughput with these options enabled
 before relying on them. The wrapper manages `Ponder`, `MultiPV` and
-`UCI_Chess960` through python-chess. [Exact UCI options](UCI.md#v10-rc1-interface)
+`UCI_Chess960` through python-chess. [Exact UCI options](UCI.md#v10-interface)
 
-## Verify the candidate on the target host
+## Verify v1.0 on the target host
 
-Use a 64-bit userspace and an artifact for that architecture. On a Pi,
-`uname -m` should print `aarch64`. Compare the binary to the SHA-256
-in the release envelope and run the handshake locally.
+<a id="verify-the-candidate-on-the-target-host"></a>
+
+Download the archive for the host and `SHA256SUMS` from GitHub. On a
+64-bit Pi, `uname -m` should report `aarch64`. Verify the archive before
+extracting it, then compare the executable digest with the payload
+digest in the release manifest.
+[GitHub release](https://github.com/philyawj/Pandamizu/releases/tag/v1.0) ·
+[Artifact manifest](RELEASE.md#artifact-manifest)
 
 ```sh
 uname -m
-sha256sum pandamizu-v1.0-rc1-linux-aarch64
-file pandamizu-v1.0-rc1-linux-aarch64
-printf 'uci\nisready\nquit\n' | ./pandamizu-v1.0-rc1-linux-aarch64
+grep '  pandamizu-v1.0-linux-aarch64.tar.gz$' SHA256SUMS | sha256sum -c -
+tar -xzf pandamizu-v1.0-linux-aarch64.tar.gz
+cd pandamizu-v1.0-linux-aarch64
+sha256sum pandamizu-v1.0-linux-aarch64
+file pandamizu-v1.0-linux-aarch64
+printf 'uci\nisready\nquit\n' | ./pandamizu-v1.0-linux-aarch64
 ```
 
-Check `id name Pandamizu v1.0-rc1`, `uciok` and `readyok`. If startup
-fails, compare architecture, OS and permissions and use the exact UCI
-options for this build. A blank or delayed reply under load calls for
-checking process state, clock overhead and the wrapper transcript. Reuse
-the bundled Python oracle, core tests and offline wrapper fixture for
-native qualification. An independently compiled native executable has
-its own digest and qualification record. [Build and artifact details](RELEASE.md)
+Check for `id name Pandamizu v1.0`, `uciok` and `readyok`. If startup
+fails, check the architecture, OS and executable permissions. If a
+reply is delayed under load, inspect process state, clock overhead and
+the wrapper transcript.
 
-Before approving a Pi deployment, run local perft, the 32-position
-signature, raw protocol, pinned wrapper and stop/low-clock suites on
-the exact artifact. Complete reversed real-clock pairs and a two-hour
-soak on the intended host. Record model, OS, cooling, governor, service
-load, time margins, RSS, CPU duty, temperature, frequency and throttling.
-Use only resource capacity reserved for the test. Check the shared
-profile's 64 MiB RSS envelope before measuring the optional dedicated
-profiles. On Raspberry Pi OS, capture the initial and final throttling
-state and sample process RSS and thermals while testing.
+### Future native Raspberry Pi qualification
+
+- Record the target Pi model, 64-bit OS, cooling, governor and normal
+  service load. Run the exact release executable and retain its digest.
+- Run standard and Chess960 perft, the 32-position fixed-work signature,
+  raw UCI and the pinned offline wrapper fixture. Build the core tests
+  natively as a complementary source check.
+- Check low clocks, cancellation, latency and contention. Run the
+  reversed real-clock pairs and two-hour soak on the intended host.
+- Record time margins, peak RSS, CPU duty, temperature, frequency and
+  throttling. Check the shared profile's 64 MiB RSS envelope before
+  measuring optional dedicated profiles. Use capacity reserved for
+  qualification and record initial and final throttling state.
 
 ```sh
 ps -C pandamizu -o pid,%cpu,rss,etime,stat
@@ -63,6 +73,21 @@ vcgencmd get_throttled
 ```
 
 [Raspberry Pi monitoring commands](https://www.raspberrypi.com/documentation/computers/os.html#vcgencmd)
+
+### Reproduce the offline client check
+
+From the Pandamizu repository root, use a separate checkout and Python
+environment with the pinned test dependencies. Substitute the path to
+the verified native executable.
+
+```sh
+git clone https://github.com/lichess-bot-devs/lichess-bot.git lichess-bot-fixture
+git -C lichess-bot-fixture switch --detach a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd
+python3 -m venv .local/wrapper-venv
+.local/wrapper-venv/bin/python -m pip install -r tests/wrapper-requirements.txt
+.local/wrapper-venv/bin/python tests/wrapper.py /path/to/pandamizu \
+  lichess-bot-fixture .local/v1.0-wrapper.log
+```
 
 ## Install after owner approval
 
