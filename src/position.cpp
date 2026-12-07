@@ -704,6 +704,38 @@ int Position::evaluateTerms(int weight, Color defendedSide) const {
     return side_ == White ? white : -white;
 }
 
+// Root-only measure of useful options. Count distinct forward routes and
+// penalize blocked minors; multiple pieces reaching a square do not multiply it.
+int Position::strategicAccess(Color side) const {
+    const auto enemy = opposite(side);
+    const Bits occupied = colors_[side] | colors_[enemy];
+    const Bits pawns = pieces_[piece(side, Pawn)];
+    const Bits area = ~(colors_[side] | pawnAttackMask(pieces_[piece(enemy, Pawn)], enemy));
+    const Bits forwardHalf = side == White ? 0xffffffff00000000ULL : 0x00000000ffffffffULL;
+    Bits reachable = 0;
+    Bits rookEntries = 0;
+    int bottlenecks = 0;
+
+    for (Type type : {Knight, Bishop, Rook}) {
+        Bits men = pieces_[piece(side, type)];
+        while (men) {
+            const int sq = pop(men);
+            Bits reach = type == Knight ? tables.knights[sq]
+                       : type == Bishop ? diagonal(sq, occupied) : straight(sq, occupied);
+            reach &= area;
+            reachable |= reach;
+            if (type == Rook) {
+                const Bits fileMask = AFile << file(sq);
+                if (!(pawns & fileMask)) rookEntries |= reach & fileMask;
+            } else {
+                bottlenecks += std::max(0, 4 - std::popcount(reach));
+            }
+        }
+    }
+    return 2 * std::popcount(forwardHalf & reachable)
+         + std::popcount(forwardHalf & rookEntries) - 2 * bottlenecks;
+}
+
 int Position::evaluate() const {
     return evaluateTerms<false, false>(0, White);
 }

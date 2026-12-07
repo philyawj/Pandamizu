@@ -1597,3 +1597,43 @@ equal fixed work and verify the zero-preference variant. Retain the
 usual root search as reference; compare exact restricted referee
 scores for changed decisions. A second mechanism needs distinct
 evidence from the first trial or from the feasibility data.
+
+### S5C R1 and R2 · reply estimates and searched trajectories
+
+R1 (`Zen Replies`) samples the two best opposing replies under the
+Neutral static evaluation, requiring a difference of no more than 50
+internal cp between them. It evaluates the smaller positional-access
+edge over the two resulting boards. In the engine predictor, access is
+the union of pawn-safe advanced destinations for minors and rooks,
+with additional pawn-free rook entries and a penalty for cramped
+minors on either side. Start after four complete iterative depths.
+Test signed preference ±12 and ±24 internal cp per move at bias 1
+and 2. The maximum difference between two preferences is twice the
+per-move cap. Bias zero runs the reply predictor with objective
+selection and objective scout windows. Widen objective scout windows
+only when a move can beat its incumbent on the combined score.
+Reject sign changes, mate-band preference, repetitions and draw
+claims seen on either PV. Compare against frozen Neutral at 100k,
+300k and 1M work, then run restricted referee quality at 200k and 800k.
+
+The 160 natural development decisions gave 10 and 13 disagreements at
+300k, and the high-move endpoint was unchanged on its 12 verified
+natural opportunities at both biases. Frozen Neutral chose outside the
+scored alternatives on six of those 12. All modes passed 15/15 on
+the earlier mandatory suite, including the adverse Session 5B case.
+The availability of plausible roots and the shallow response forecast
+are different problems. The second test isolates the forecast from
+the search work by making ordinary PVS prove the relevant
+continuations and measuring the actual searched paths. Set a fixed
+16 cp widening at depth five and above for all roots until the current
+objective estimate leaves the ±200 band, and compare bias zero with
+bias 1 and 2 on exactly that worked tree. Use a guard on the final
+objective score, mate, sign and claim safety. The trajectory score
+is the smaller positional-access edge after the second and third
+own turn in each searched line. An alternative must retain at least
+three more access units at both recorded landmarks and remain no more
+than 16 objective cp behind the completed objective leader. Rank using
+the same 1x/2x tradeoff, with zero choosing the objective line. This
+uses a searched principal reply sequence. It does not verify a second
+deep reply at runtime. The independent label still uses both replies
+at both referee budgets. No final holdout input guided this design.
