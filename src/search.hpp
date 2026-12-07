@@ -61,6 +61,9 @@ struct Limits {
     RootPolicy policy = RootPolicy::Neutral;
     Evaluation evaluation = Evaluation::Neutral;
     bool adaptive = false;
+    bool replyPolicy = false;
+    bool linePolicy = false;
+    int replyBias = 0;
     int depth = MaxPly / 2;
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();
     std::int64_t softMs = UnlimitedMs;

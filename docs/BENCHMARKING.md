@@ -652,3 +652,87 @@ The owner authorized separate Session 5B ceilings of 2,400 starts,
 permits zero tournament starts when activation and development style
 gates fail. See the [preregistration](EXPERIMENTS.md#session-5b-preregistration--supported-activity)
 for thresholds and screen rules.
+
+## Session 5C · independent alternatives and root-policy replays
+
+The one-thread M2 profile is Hash=32 MiB, MultiPV=1, Move Overhead=75 ms,
+Fixed and Ponder=false. Root preferences act at the same requested
+node budgets of 100k, 300k and 1M. Compare against the archived binary
+and the frozen source rebuild. The ordinary runner still searches
+within its existing node or clock envelope. Report completed work and
+elapsed time separately. Stockfish 19 assesses objective quality
+through independent cold, single-PV forced searches at 200k and 800k,
+with bound flags excluded. Arasan 26.1 checks a 24-position standard
+development subsample at fixed depths eight and ten. The Arasan
+preflight showed that its node requests did not produce the expected
+work on restricted per-root searches. For example, both 200k and 600k
+returned the same depth-two 17-node result on one line. Preserve that
+pilot separately and report the actual matched-depth repeat.
+
+Verify opening ancestry against the archived four-ply TSVs and exclude
+any cross-split or natural/enriched family overlap. One archived
+positional draw per natural family is unfiltered by style traits and
+includes its true move history. Additional enrichment draws
+condition on the trait and only extend enrolled enriched families.
+Arasan's second-opinion check records corroboration in its own score
+units. Multiple plausible Stockfish replies use equal descriptive
+weights with a separate worst-reply statistic and matched reply
+budgets. They are a stress sample of possibilities. A close score
+under a fixed referee budget remains provisional.
+
+```sh
+py=../lichess-bot/venv/bin/python
+tool=benchmarks/session-5c
+out=.local/session5c
+mkdir -p "$out/frozen-source"
+git archive 02a206b src tests CMakeLists.txt | tar -xf - -C "$out/frozen-source"
+cmake -S "$out/frozen-source" -B "$out/frozen-build" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.6
+cmake --build "$out/frozen-build" --parallel 2
+cmp "$out/frozen-build/pandamizu" .local/session4c/final/release-a/pandamizu
+"$py" benchmarks/session-5/control.py
+for split in dev validation; do
+    "$py" "$tool/corpus.py" "$split" "$out/certified"
+    "$py" "$tool/enrich.py" "$out/certified/$split-enriched.jsonl" "$out/certified/$split-expanded.jsonl"
+    cat "$out/certified/$split-enriched.jsonl" "$out/certified/$split-expanded.jsonl" > "$out/$split-certified.jsonl"
+done
+"$py" "$tool/audit.py" "$out/certified"
+"$py" "$tool/corroborate.py" "$out/certified/dev-enriched.jsonl"
+"$py" "$tool/coverage.py" "$out/certified/dev-enriched.jsonl"
+bash "$tool/qualify.sh" "$out/qa" 'Zen Lines'
+"$py" "$tool/isolation.py" "$out/qa/release-a/pandamizu"
+"$py" "$tool/performance.py" "$out/qa/release-a/pandamizu"
+```
+
+Run `replay.py replay ENGINE CORPUS OUT --style "Zen Replies"` or
+`--style "Zen Lines"`. Pass `--enriched` for the joined enriched
+inputs. Bias 0 is always included, and Zen Lines' exact node and depth
+parity is asserted across all three biases. Run `replay.py tactical
+ENGINE --style STYLE` for the 15 independently labelled Session 5B
+mandatory decisions, and `replay.py quality DECISIONS OUT` for
+objective checks of differing choices. Output files must be fresh.
+The frozen build, candidate build options, corpus counts and experiment
+commands are recorded in the [manifest](../benchmarks/session-5c/manifest.json).
+
+The 4C direct match gives pair SD 0.291 and mean 32.5 seconds/game.
+At SD 0.30 the preregistered 512-pair normal approximation gives 70%
+power for −20 Elo noninferiority at true equality and 29% at a true
+−10 Elo. Fresh openings and 10+0.1 remain the primary settings.
+Reserve 1,024 starts, roughly 9.3 serial hours at the historical
+mean, with a 13-hour active allocation. The two 60-pair Panda
+regressions reserve 240 starts and approximately 2 hours at their
+historical means. The position study and its diagnostics use neither
+the 512-pair match allocation nor the separate Session 6 reserve.
+
+The original archive under `.local/session5c/corpus` retains incomplete
+MultiPV groups as provisional evidence. Run `certify.py INPUT OUTPUT`
+on each natural, enriched and archived expanded file to repair only
+rows that contain mixed-depth or duplicate-move groups. Then run
+`enrich.py` against the corrected first pass, with the corrected
+expanded file passed as `--reuse`. The fresh procedure above
+incorporates those checks in the first pass. Accounting logs used
+macOS `time -p` or `time -lp`. In the sandbox the latter can exit
+with a kernel clockrate permission error after the wrapped program
+has finished and emitted the user/system time. Match and analysis
+completion are established independently from engine output and
+artifact counts.

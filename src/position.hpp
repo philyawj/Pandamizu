@@ -95,6 +95,7 @@ public:
     const State& state() const { return state_; }
     bool inCheck() const;
     int evaluate() const;
+    int strategicAccess(Color side) const;
     int evaluate(Evaluation evaluation) const;
     int occurrences() const { return history_.back().occurrences; }
     bool mayClaimByMove() const;

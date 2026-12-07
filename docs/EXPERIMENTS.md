@@ -1467,3 +1467,264 @@ The [personality report](PERSONALITY.md#session-5b--in-tree-personality-experime
 contains annotated cases and secondary measurements. The
 [Session 5B manifest](../benchmarks/session-5b/manifest.json) records
 identity, exact samples, intervals, artifact hashes and budget use.
+
+## Session 5C · preregistered behavior and candidate development
+
+Freeze competitive Neutral at `02a206b81d8e11ca99d387a11b819de8dca05c04`.
+Use the M2, 1T, 32 MiB, Fixed, 75 ms, MultiPV=1 and Ponder=false. Start
+from the verified historical opponent and referee identities. Budgets
+are 2,400 tournament starts, 40 CPU-hours and 30 active host-hours.
+Reserve 1,024 starts and 13 active/16 CPU-hours for direct confirmation;
+reserve 240 starts and 3 active/4 CPU-hours for both Panda regressions.
+One game at a time. Reserve separately up to 128 development starts,
+240 for optional transfer and 4 active/6 CPU-hours for independent
+referee work, builds, measurements and safety. Do not open the Session 6
+reserve. The remaining headroom can absorb infrastructure incidents.
+
+**Behavioral hypothesis.** When close alternatives exist, one may preserve
+more useful access through two strong replies, either by improving own
+coordination or restricting the opponent. Carry the board through three
+to six plies and score both sides. Label progress from surviving
+pawn-supported penetration, rook file access and freedom of the least
+mobile surviving minor, and tag observable pawn weaknesses. An option
+can qualify regardless of whether it starts with a check or capture.
+A recognized move must have positive net effect and hold up at both
+referee settings. A mandatory single defense or win belongs to safety.
+
+**Independent frame.** Pull one seeded live position per archived opening
+family. Keep both colors, broad phase and score bands, and available
+Chess960 rows. Sessions 4 and 4C used disjoint generated family schedules
+for the selected archive lanes. Use 4C and 4B sources for development and
+untouched Session 4 sources for validation, with disjoint 960 starts.
+Use a natural sample of up to 160 families per split. Separately screen
+up to 440 further families per split for enriched opportunities. Natural
+and enriched endpoints have separate denominators. Retain move stacks
+when reconstructing the analysis board. Condition estimates on the
+archive populations. Validate depth stability of alternatives before
+using them as style evidence. Use full-strength pinned Stockfish with
+cold hash and matched node budgets. Probe the top four roots at 60k and
+240k nodes, retain alternatives within 35 referee cp at both budgets
+when the leader is within ±200, and independently verify two top opposing
+replies to each contrasted move at 120k and 360k total nodes. Require
+each reply within 45 cp of best at each budget, and compare conservative
+trait ranges on those reply trajectories. Require at least five PV
+plies after the root across the two budgets. Record all thresholds in
+the corpus script and use final complete, unbound MultiPV updates.
+
+**Endpoint.** Credit a choice of the verified more sustainable move over
+the verified comparator. Use two distinct positive-supported choice
+sets when there is more than one clear contrast, retaining the selected
+contrast across budgets. An unlabelled action receives zero credit and is
+reported separately. The primary endpoint is the absolute increase in
+the proportion choosing the more sustainable option on untouched
+enriched families at 300k requested engine nodes. Require at least 80
+verified independent families, +12 percentage points observed and a
+paired two-sided 95% interval excluding zero. Report exact two-sided
+McNemar p and a 20,000-draw within-source family bootstrap with seed
+202612067, or a bounded-mean fallback when the sample degenerates.
+At 80 families with a 0.30 discordance rate and approximately normal
+sampling a true +0.17 shift gives about 83% power for a positive 95%
+interval, before the effect-size floor. The natural sample estimates
+frequency and objective quality with paired uncertainty, without a
+disagreement quota. Report 1M-node persistence as corroboration. Require
+zero new mandatory failures and independently examine any changed move
+that loses more than 50 referee cp at both budgets. A recognizable
+result needs identifiable moves, a corroborating depth and coverage
+across several families and chess situations. A single geometric proxy
+alone cannot certify recognizable Zen.
+
+**Development sequence.** First inspect blinded referee pairs and their
+reply paths, then score a cheap root-time predictor against development
+labels. Limit mechanism work to two materially distinct candidates or
+a justified redesign and one retest. Advance only with a positive
+development effect (at least +8 pp at 300k on at least 30 independent
+opportunities), zero new mandatory failures including the Session 5B
+defense, no unresolved loss greater than 100 cp at both referee budgets
+on development, and median fixed-work batch wall cost within 15%.
+Use a corresponding zero-preference or equal-extra-work ablation.
+A small game trajectory lane is optional for an advancing candidate:
+up to 16 matched reversed-color pairs against each of two fixed
+opponents at 5+0.05, counting both candidate and control games up to
+128 total. Use the same starts/clocks, compare after 6, 12 and 24 plies
+and resample the matched opening. That lane is diagnostic and excluded
+from strength confirmation.
+
+Before validation, freeze one binary/config and the corpus manifests.
+Full strength confirmation uses the established 512 independent fresh
+pairs at 10+0.1, five pair bins and the preregistered one-sided 95%
+stratified bootstrap lower bound strictly above −20 Elo (seed 20261202,
+20,000 draws). At pair SD .30 true even clears the boundary with about
+70% power. Run both 60-pair, ≥55% and lower paired 95% bound above
+50% development Panda regressions at 10+0.1 if the candidate reaches
+qualification. A style-qualified candidate that misses noninferiority
+stays experimental with its measured tradeoff. Apply the technical QA
+independently. Record any early corpus or feasibility stop before
+running candidate validation.
+
+### S5C corpus design revision before candidate work
+
+The ongoing original development screen had 1 strict contrast among
+its first 113 natural draws. Seventeen positions had full trajectories
+for multiple alternatives. In nine of those, at least one move beat
+its comparator by one full trait unit in the worst sampled reply at
+both budgets. The strict rule compared each move's worst reply with
+the other's best. That distinguishes disjoint trajectories but misses
+an improvement in resilience when their ranges overlap. Preserve the
+strict label and raw responses. Freeze a second, main contrast before
+running a candidate or inspecting validation: require both the
+worst-to-worst and mean-to-mean differences to be at least one trait
+unit at each budget, with the sign consistent across budgets. Means
+weight the two replies equally as a stress summary. They assign no
+predicted reply probabilities. Select the pair maximizing the
+minimum of those four differences, tie by UCI move text. Retain the
+same absolute +12 pp, 80-family, 300k-node validation requirement.
+
+If the first pass yields fewer than 100 enriched families, screen up
+to two further random positions per eligible enriched family, using
+the same independent chess and trait checks. Preserve the original
+natural denominator and every screen. Stop enrichment at 100 labels
+per split or exhaustion. No engine output guides the corpus
+selection. Candidate development may use earlier archived positions
+for regression, including the exact 5B failure.
+
+Register a reply-aware root trial after the development corpus
+mechanism check. The intended portable intervention ranks plausible
+opponent responses with shallow objective evaluations, measures
+which side retains usable routes under a sampled reply, and uses an
+objective PVS window for a bounded preference. Keep mate, draw
+and rule domains objective. Test two stated intensity settings at
+equal fixed work and verify the zero-preference variant. Retain the
+usual root search as reference; compare exact restricted referee
+scores for changed decisions. A second mechanism needs distinct
+evidence from the first trial or from the feasibility data.
+
+### S5C R1 and R2 · reply estimates and searched trajectories
+
+R1 (`Zen Replies`) samples the two best opposing replies under the
+Neutral static evaluation, requiring a difference of no more than 50
+internal cp between them. It evaluates the smaller positional-access
+edge over the two resulting boards. In the engine predictor, access is
+the union of pawn-safe advanced destinations for minors and rooks,
+with additional pawn-free rook entries and a penalty for cramped
+minors on either side. Start after four complete iterative depths.
+Test signed preference ±12 and ±24 internal cp per move at bias 1
+and 2. The maximum difference between two preferences is twice the
+per-move cap. Bias zero runs the reply predictor with objective
+selection and objective scout windows. Widen objective scout windows
+only when a move can beat its incumbent on the combined score.
+Reject sign changes, mate-band preference, repetitions and draw
+claims seen on either PV. Compare against frozen Neutral at 100k,
+300k and 1M work, then run restricted referee quality at 200k and 800k.
+
+The 160 natural development decisions gave 10 and 13 disagreements at
+300k, and the high-move endpoint was unchanged on its 12 verified
+natural opportunities at both biases. Frozen Neutral chose outside the
+scored alternatives on six of those 12. All modes passed 15/15 on
+the earlier mandatory suite, including the adverse Session 5B case.
+The availability of plausible roots and the shallow response forecast
+are different problems. The second test isolates the forecast from
+the search work by making ordinary PVS prove the relevant
+continuations and measuring the actual searched paths. Set a fixed
+16 cp widening at depth five and above for all roots until the current
+objective estimate leaves the ±200 band, and compare bias zero with
+bias 1 and 2 on exactly that worked tree. Use a guard on the final
+objective score, mate, sign and claim safety. The trajectory score
+is the smaller positional-access edge after the second and third
+own turn in each searched line. An alternative must retain at least
+three more access units at both recorded landmarks and remain no more
+than 16 objective cp behind the completed objective leader. Rank using
+the same 1x/2x tradeoff, with zero choosing the objective line. This
+uses a searched principal reply sequence. It does not verify a second
+deep reply at runtime. The independent label still uses both replies
+at both referee budgets. No final holdout input guided this design.
+
+For a sparse endpoint (fewer than six discordant families) or an
+equal-endpoint bootstrap interval, use the bounded-mean 95% interval.
+A stratified bootstrap with only one or two informative families
+can report a degenerate positive bound, as the natural development
+replay demonstrated. Preserve the underlying transitions, recompute
+with the conservative interval and retain the exact McNemar p-value.
+This rule precedes candidate validation.
+
+The second-referee node pilot exposed an infrastructure mismatch:
+Arasan 26.1 returned 17 nodes at depth two for one restricted root
+under both 200k and 600k requests. Preserve the pilot and repeat the
+same 24 positions with fixed depths eight and ten, requiring actual
+depth parity. The pinned Stockfish node analysis remains the primary
+opportunity label. The first limited-root Pandamizu coverage script
+also expected a MultiPV index when single-PV info omits it. Treat a
+missing index as one, preserving the original aborted run. These are
+harness findings. Neither was a game start or a playing-fault exclusion.
+
+The natural development probe identified real strategic safety
+regressions for Zen Lines despite its clean mandatory suite. At 100k
+both exposed biases played 32.Kf1 instead of 32.Rb5 in 4C king-confirm
+game 53, giving up 142 and 192 Stockfish cp relative to frozen Neutral
+at 200k and 800k. The search-equivalent bias-zero profile selected
+32.Rb5 at that cap. At 300k, `19.h3` instead of `19.Qe1` lost 113
+and 148 cp across both budgets in a separate game, at both biases
+and at bias zero. The wider search completed depth four, compared
+with depth five from Neutral. Zen Lines fails the safety advancement
+rule. Keep its ablation and future validation descriptive regardless
+of the larger pool's directional outcome.
+
+### Comparable-depth referee correction
+
+The corpus audit found that Stockfish can flush a mixed-depth MultiPV
+group when a node budget interrupts an iteration. A group with four
+ranks and no bound flags is insufficient. For example, one archived
+position returned depth 23 on its first line and depth 22 on the
+next three. The proposed retain-last logic also allowed duplicate
+root moves in this situation. The original labels and development
+pilot are preserved as provisional. Before replaying any validation
+candidate, require every rank at one depth with distinct PV heads.
+Rerun affected rows on the same FEN, move history, referee and work
+budgets. Recompute the candidate-blind enrichment selection from the
+corrected rows. Preserve the existing search and label thresholds.
+Reuse archived outputs only when all retained groups already meet the
+complete-iteration condition. The independently restricted tactical
+score probes use one line, and their adverse findings survive this
+correction. The Session 6 reserve remains separate.
+
+Report a descriptive sensitivity count restricted to actual transitions
+between the labelled low and high moves. The primary high-choice endpoint
+also captures moves from an unlabelled choice to the high option. Such a
+transition changes measured selection propensity and leaves the trait
+difference versus the unlabelled move unknown.
+
+Both experimental binaries and bias settings were frozen before the
+validation replay. Its raw output was kept separate while the corrected
+development enrichment ran. The corrected validation screen exhausted
+its registered expansion and supplied 76 enriched families. This is
+below the 80-family qualification floor. These results can inform the
+research record even if every observed effect has its intended sign.
+
+### Session 5C disposition
+
+At 300k nodes on the corrected 89-case development set, Zen Replies
+bias 1 and 2 changed the high-choice rate by 0.0 and +1.1 pp. Zen Lines
+changed it by +2.2 and 0.0 pp versus frozen Neutral, and by 0.0 and
+−2.2 pp versus the same-work ablation. Both prototypes missed the
++8 pp advancement gate. Zen Lines also failed independent objective
+quality. At 3.2M Stockfish nodes, the weaker rook-ending defense and the weaker 19.h3 choice persisted. Arasan
+at depth 12 confirmed the same directions on standard boards.
+The bias-2 Chess960 castle also remained inferior on deeper Stockfish
+replay.
+
+On the 76 corrected, independently drawn validation opportunities,
+the 300k endpoint estimates were 0.0 and −1.3 pp for Zen Replies and
++2.6 and +1.3 pp for Zen Lines versus frozen Neutral. All intervals
+included zero. Zen Lines trailed its own same-work ablation at both
+biases. It changed 18 and 19 of 160 unchanged-FEN validation decisions
+at 300k, while Zen Replies changed 9 and 12. Both candidates passed
+all 15 mandatory tactical decisions. The cross-referee comparison
+showed inconsistent objective proximity even after depth controls.
+
+Retain both experimental modes for reproduction and frozen Session
+4C Neutral/Fixed for competitive play. The study fired its advancement
+stops with zero tournament starts. The −20 Elo noninferiority lane,
+both Panda regressions, and match-based trajectory and transfer
+evidence remain open. This closes the two Session 5C mechanisms
+without a qualified candidate. Further architecture work needs
+a stronger independently corroborated behavioral target and a
+preflight showing that the affordable runtime signal identifies it.
