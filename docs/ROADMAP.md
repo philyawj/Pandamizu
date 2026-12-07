@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 5B expressive personality experiments.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 5C behavioral research and root-policy experiments.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | 4C · Sol High | Merged Session 4B and separate owner approval | Test handcrafted evaluation and exact-work efficiency, requalify Neutral against 4B, both pandas and independent opponents, and end at a separate decision checkpoint. |
 | 5 · Astra High | Frozen neutral, reserved style probes and match budget | Select or defer Zen and adaptive clock policy. Compare nondominated choices if evidence is mixed. |
 | 5B · Sol High | Merged Session 5 and separate owner approval | Test original handcrafted positional preferences with independent natural and enriched probes, then qualify strength only for surviving candidates. |
+| 5C · Sol High | Merged Session 5B and separate owner approval | Establish independent multi-reply position evidence, test original root policies, and qualify only a candidate with directional behavior and tactical safety. |
 | 6 · Sol High | Frozen candidates, qualification hosts and owner decisions | Held-out tournament report, reproducible builds, safe bot dry run, deployment/rollback material and release decision. |
 
 ## 2 · Build the reference engine

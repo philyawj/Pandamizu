@@ -1645,3 +1645,43 @@ can report a degenerate positive bound, as the natural development
 replay demonstrated. Preserve the underlying transitions, recompute
 with the conservative interval and retain the exact McNemar p-value.
 This rule precedes candidate validation.
+
+The second-referee node pilot exposed an infrastructure mismatch:
+Arasan 26.1 returned 17 nodes at depth two for one restricted root
+under both 200k and 600k requests. Preserve the pilot and repeat the
+same 24 positions with fixed depths eight and ten, requiring actual
+depth parity. The pinned Stockfish node analysis remains the primary
+opportunity label. The first limited-root Pandamizu coverage script
+also expected a MultiPV index when single-PV info omits it. Treat a
+missing index as one, preserving the original aborted run. These are
+harness findings. Neither was a game start or a playing-fault exclusion.
+
+The natural development probe identified real strategic safety
+regressions for Zen Lines despite its clean mandatory suite. At 100k
+both exposed biases played 32.Kf1 instead of 32.Rb5 in 4C king-confirm
+game 53, giving up 142 and 192 Stockfish cp relative to frozen Neutral
+at 200k and 800k. The search-equivalent bias-zero profile selected
+32.Rb5 at that cap. At 300k, `19.h3` instead of `19.Qe1` lost 113
+and 148 cp across both budgets in a separate game, at both biases
+and at bias zero. The wider search completed depth four, compared
+with depth five from Neutral. Zen Lines fails the safety advancement
+rule. Keep its ablation and future validation descriptive regardless
+of the larger pool's directional outcome.
+
+### Comparable-depth referee correction
+
+The corpus audit found that Stockfish can flush a mixed-depth MultiPV
+group when a node budget interrupts an iteration. A group with four
+ranks and no bound flags is insufficient. For example, one archived
+position returned depth 23 on its first line and depth 22 on the
+next three. The proposed retain-last logic also allowed duplicate
+root moves in this situation. The original labels and development
+pilot are preserved as provisional. Before replaying any validation
+candidate, require every rank at one depth with distinct PV heads.
+Rerun affected rows on the same FEN, move history, referee and work
+budgets. Recompute the candidate-blind enrichment selection from the
+corrected rows. Preserve the existing search and label thresholds.
+Reuse archived outputs only when all retained groups already meet the
+complete-iteration condition. The independently restricted tactical
+score probes use one line, and their adverse findings survive this
+correction. The Session 6 reserve remains separate.

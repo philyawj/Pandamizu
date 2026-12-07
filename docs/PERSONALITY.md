@@ -237,3 +237,83 @@ included five development and six validation Chess960 positions.
 The full protocol and move-generation tests separately exercised
 Chess960. This sample cannot establish recognizability or strength
 transfer for the variant.
+
+## Session 5C · useful options through strong replies
+
+The behavioral unit is a choice between competitively evaluated
+continuations. Favor the one that leaves more usable resources or
+restricts the opponent over more than one plausible reply. The
+independent rubric counts persistent pressure and minor-piece
+freedom, subtracts opponent pressure and access, and records isolated
+pawns. It accepts forcing candidates and separates pressure from
+move type. A high label requires consistent mean and worst-reply
+advantages across two referee budgets. Independently evaluated
+natural positions measure incidence. An augmented enriched sample
+measures direction when the type of choice is present. The rubric
+does not directly prove sustainable advantages beyond the sampled
+lines or model an opponent's probabilities.
+
+Zen Replies takes a shallow cross-reply forecast. Zen Lines examines
+a longer actually searched path, with a same-work objective control.
+Both root selectors use ordinary Neutral estimates to limit the
+immediate objective concession. These internal estimates can miss
+a tactic at the completed depth. Wider search can lose an iteration
+even when it never selects a style alternative.
+
+### Representative positions
+
+- **Forcing play can serve the rubric.** Black to move in 4C
+  king-confirm game 65 at
+  `r4rk1/7p/pp6/3P2Pp/3P4/Pp6/1P6/R4RK1 b - - 0 25`.
+  **25...Rxf1+** scored +1 cp in both root probes, compared with
+  +11 and +13 for **25...a5**. After either **26.Rxf1** or
+  **26.Kxf1**, Black's remaining rook can contest a file or take
+  the white d-pawn in the sampled continuations. After ...a5 the
+  samples allowed **26.d6** or **26.Rac1**, and the forward d-pawn
+  and competing files left Black fewer usable resources by the
+  rubric. All 300k profiles chose **25...Rad8**. The example illustrates the endpoint on a forcing alternative.
+- **A directional change with a limited comparison.** In 4C
+  king-confirm game 83 at
+  `r5rk/3nq2p/4bp2/p2p1p2/P1pPpN1P/2R1PPP1/2PN4/Q4R1K w - - 3 21`,
+  Zen Replies at bias 2 played **21.Qa3** at 300k, where frozen
+  Neutral played **21.g4**. The queen offers switches toward the
+  third rank. The verified reference contrast was Qa3 versus
+  **21.Kg2**, which yielded lower sampled access at both budgets.
+  It is a high-move transition under the endpoint. The contrast
+  itself supplies no trait ranking for g4. The engines completed
+  depths five and seven, adding a plausible work confound.
+- **A different search tree can appear to be personality.** Black
+  to move in 4C continuation-confirm game 50 at
+  `rn1qk2r/pbp2ppp/3bpn2/3p4/RP1P3P/2P1PN2/5PP1/1NBQKB1R b Kkq - 0 4`.
+  At 300k, Zen Lines chose the labelled **4...c6**, preparing
+  central support, while frozen Neutral played **4...Nbd7**.
+  Both Zen Lines biases and the zero-preference control chose c6
+  at depth four, one ply less than Neutral. It is a change
+  associated with widened search, without evidence of a
+  trajectory preference in this position.
+- **A preference can make a strategically inferior move.** At
+  100k in 4C king-confirm game 53 at
+  `3r2k1/7p/5p1p/2Rpp2P/1n1pPP2/1P4P1/3NK3/8 w - - 2 32`,
+  Zen Lines at both biases played **32.Kf1** at the same completed
+  depth as its ablation's **32.Rb5**. Stockfish scored Rb5 at
+  equality at both budgets and Kf1 at −142 and −192. The latter
+  leaves **32...f5**, and **33.Rb5 Nc2 34.exd5 Ne3+** gives
+  Black active counterplay. At 300k, the widened bias-zero
+  search in the same case chose **32.Kf3** (−342 and −442 cp
+  relative to Rb5), while the two preferences restored Rb5.
+  The two mechanisms can help or harm on the same board as
+  search depth changes.
+- **Castling can increase practical danger.** At 300k on a
+  position from the 4B Chess960 transfer lane at
+  `1r1krnqb/p1p2p1p/1nb5/1p2p1p1/1P1PP1P1/1N3B2/P1P4P/BR1KRNQ1 b EBeb - 0 8`.
+  Zen Replies at bias 2 chose **8...O-O-O**, while Neutral and the
+  lower bias chose **8...Ng6**, all at completed depth five.
+  Both permit **9.d5**, with the castled line facing White's own
+  queenside castle and **Nc5** in the sampled continuation. The
+  independently forced scores were −316/−300 versus −186/−203.
+  The stronger preference's four internal cp difference hid a
+  persistent objective loss of 130 and 97 referee cp.
+
+These are positions from archived games replayed under experimental
+modes. Whole-game style needs matched experimental games on fresh
+starts and a separate trajectory analysis.

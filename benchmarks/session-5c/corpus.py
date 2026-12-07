@@ -78,23 +78,29 @@ def open_referee():
 
 
 def variations(engine, board, nodes, count, roots=None):
+    return last_group(engine, board, chess.engine.Limit(nodes=nodes), count, roots)
+
+
+def last_group(engine, board, limit, count, roots=None):
     """Retain the last complete unflagged group from one cold request."""
     current = {}
     complete = []
     count = min(count, len(roots) if roots is not None else board.legal_moves.count())
     if not count:
         return complete
-    with engine.analysis(board, chess.engine.Limit(nodes=nodes), multipv=count,
+    with engine.analysis(board, limit, multipv=count,
                          root_moves=roots, game=object()) as stream:
         for row in stream:
             if "pv" not in row or "score" not in row:
                 continue
-            rank = row["multipv"]
+            rank = row.get("multipv", 1)
             if rank == 1:
                 current.clear()
             current[rank] = row
-            if len(current) == count and not any(
-                    item.get("lowerbound") or item.get("upperbound") for item in current.values()):
+            if (len(current) == count
+                    and len({item["depth"] for item in current.values()}) == 1
+                    and len({item["pv"][0] for item in current.values()}) == count
+                    and not any(item.get("lowerbound") or item.get("upperbound") for item in current.values())):
                 complete = []
                 for rank in range(1, count + 1):
                     item = current[rank]

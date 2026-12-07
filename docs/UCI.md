@@ -272,3 +272,23 @@ Use the pinned wrapper fixture and `tests/protocol.py` with
 `--style "Zen Defense"` or `--zen-intensity 2` for Zen Eval. The
 dedicated [safety replay](../benchmarks/session-5b/safety.py) exercises
 both scoring families including the defended-color transition.
+
+## Session 5C experimental root options
+
+| Option | Experimental value |
+| --- | --- |
+| Style | `Zen Replies` samples two shallow opposing replies for a root preference. `Zen Lines` compares the ordinary search's completed near-best trajectories. |
+| Zen Reply Bias | 0–2, default 1. It applies only to the two Session 5C modes. At zero, Zen Replies measures its reply predictor with objective search and selection, and Zen Lines runs the same wider root search with objective selection. |
+
+Both modes report the searched Neutral-domain score, PV and legal
+ponder prediction for the selected move. The debug substitution
+counter includes successful 5C root preferences across completed
+iterations. Fixed-node and fixed-depth 1T requests use the same
+eligible root policy as ordinary timed play. The node limit counts
+normal search visits. Zen Replies' shallow positional forecast is
+charged to elapsed time. MultiPV, two threads, explicit mate searches,
+infinite and explicit ponder take the objective path, including after
+ponderhit. `searchmoves` restricts both contestants. A style or
+active preference-bias transition drains old work and clears the TT.
+Neutral with Fixed clocks, one thread, 32 MiB, 75 ms overhead and
+pondering off remains the recommended profile.

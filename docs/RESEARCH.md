@@ -512,3 +512,40 @@ gates added a requirement without characterizing the move differences. Removing
 that floor would leave the measured directional evidence and safety failure
 intact. The primary unknown is whether cheap, runtime-available information can
 predict a broad, independently verified chess distinction at useful depth.
+
+A fresh source check confirms the distinction between Patricia's inspected
+development snapshot and release 5.1 at `f1ee4273`. In the tag, the first
+evaluation incentive asks whether the evaluation compensates for a
+material deficit. A separate incentive scans sustained deficits in game
+history. Material and score gates, phase selection and capture-history
+updates affect choices through ordinary search. The version changes
+matter when reproducing the author-reported EAS or strength. Rodent IV's
+`cEngine::Evaluate` branches between conventional mobility and a
+rebalanced scoring option. Its Petrosian preset weighs the opponent's
+attack more heavily than its own and specifies other positional
+weights. This is an inspectable asymmetry in a profile. A player-name
+preset alone supplies no evidence of human imitation or strength parity.
+The Session 5C policies use neither project's code, evaluation constants
+or assets. [Patricia 5.1 search](https://github.com/Adam-Kulju/Patricia/blob/f1ee4273c6e6068bd6ec0d53ca91c1c391543f85/engine/src/search.h) · [Rodent IV evaluator](https://github.com/nescitus/rodent-iv/blob/e8d84c8c8c189a1cf4eb27c578fc573af3b916d2/sources/src/eval.cpp) · [Rodent IV Petrosian profile](https://github.com/nescitus/rodent-iv/blob/e8d84c8c8c189a1cf4eb27c578fc573af3b916d2/personalities/petrosian.txt)
+
+### What the first development diagnostics isolated
+
+In the first 32 independently labelled enriched development cases,
+frozen Pandamizu's restricted same-depth evaluation placed the high
+move within 16 internal cp of its own selected move on 20 cases at
+300k and 21 at 1M. That number rises to 26 at each budget for a 48 cp
+margin. The high move is absent from some practical candidate windows,
+and the search already assigns many of the other high moves a
+competitive score. Even in the latter cases the shallow predictor
+or the searched-line preference seldom moved the result toward the
+referee label. Widening PVS without a preference also changed decisions
+and sometimes delayed a useful depth. This explains why more apparent
+activity in the candidate alone is insufficient.
+
+Arasan with matched depths eight and ten confirmed only a subset of
+the 24 sampled Stockfish objective comparisons. Some sampled positions
+are evidently unstable across referee choices, even when the
+original Stockfish score and two replies met the preregistered checks.
+The project now has a way to measure that uncertainty. More agreement
+work on strategic consequences and whole trajectories would be more
+informative than stronger bonuses on either of these predictors.

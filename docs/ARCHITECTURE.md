@@ -277,3 +277,49 @@ history as before. There is no extra evaluator cache, per-position or
 per-ply state, or network. Score-sensitive search can change despite
 identical rule handling. The mode tests exercise active cancellation,
 ordinary re-use at 1T/2T, MultiPV, and a warm return to frozen Neutral.
+
+## Session 5C experimental root policies
+
+**Zen Replies** starts collecting root preferences at depth five. It
+makes and unmakes each allowed root and its legal opponent replies,
+ranks replies from the root player's perspective by the Neutral static
+estimate, and evaluates relative access over the two most demanding
+replies when their static scores are close. The candidate evaluates
+distinct forward routes available to minors and rooks on pawn-safe
+squares, pawn-free rook entry files and constrained minors. The cheap
+reply forecast captures neither pins on every counted destination nor
+the tactics beyond a reply. Ordinary PVS calculates those positions.
+Only the root scout window is adjusted. A surviving scout produces a
+regular full-window search when it can beat either the objective or
+preference incumbent. Bias zero calculates the forecast and uses
+ordinary objective root PVS. The forecast check is cancellable between
+root moves and costs clock time within the existing hard limit. Its
+make/unmake operations are outside the search node counter.
+
+**Zen Lines** uses a common 16 internal cp scout allowance around the
+current objective leader in its eligible score band. The root accumulates
+complete PVs whose ordinary search scores clear the scout window.
+Same-depth alternatives within the final 16 cp window may earn
+preference by retaining a relative access advantage through both the
+second and third own turns. This runtime comparison samples one searched
+principal reply path for each alternative. Bias zero uses the same scout
+allowance and tree, and returns the objective leader. The candidate
+preference never seeds the next iteration. Report the actual selected
+line's ordinary Neutral-domain search estimate. The wider tree can
+change the completed depth and the objective winner.
+
+The policies preserve the Neutral leaf evaluator, TT bound semantics,
+draw scores and mate distance, and keep the usual legal fallback.
+Eligible ordinary single-PV 1T roots have multiple permitted moves, a
+safe king, no nearby claim, sufficient soft time and a completed depth
+of at least five. A preference substitution also rejects a draw-sign
+change or repeated/claimable trajectories. Restricted UCI roots keep
+their normal legal filtering. MultiPV, 2T, explicit ponder, infinite
+and mate-limited requests use the objective policy. Ponderhit retains
+its current search. Changing experimental modes or a live bias drains
+the old request and clears both table shards. Child values are objective
+within each mode, and clearing also prevents learned move hints from
+the experimental traversal carrying into Neutral. Neither profile
+writes new permanent game state, touches per-position/undo storage, or
+adds a cache or trained data. Zen Replies uses a 512-entry root
+preference buffer and Zen Lines reserves one PV slot per allowed root.

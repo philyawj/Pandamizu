@@ -21,7 +21,7 @@ def source_games(sources):
                 yield key, game
 
 
-def extend(first_pass, out):
+def extend(first_pass, out, reuse=None):
     rng = random.Random(2026120617)
     pool = read_rows(first_pass)
     existing = {r["start"] for r in pool if robust(r)}
@@ -36,7 +36,9 @@ def extend(first_pass, out):
         for ply in rng.sample(choices, min(2, len(choices))):
             tasks.append((key, ply))
     rng.shuffle(tasks)
+    cached = {(r["start"], tuple(r["moves"])): r for r in read_rows(reuse)} if reuse else {}
     n = 0
+    reused = 0
     with open_referee() as judge, out.open("x") as stream:
         for key, ply in tasks:
             if len(existing) >= 100:
@@ -57,18 +59,25 @@ def extend(first_pass, out):
             row = dict(source=source, id=game_id, start=start, moves=moves,
                        fen=board.fen(shredder=board.chess960), chess960=board.chess960,
                        color="white" if board.turn else "black", pieces=len(board.piece_map()))
-            label(judge, row)
+            cache_key = start, tuple(moves)
+            if cache_key in cached:
+                row = cached[cache_key]
+                reused += 1
+            else:
+                label(judge, row)
             if robust(row):
                 existing.add(start)
             stream.write(json.dumps(row) + "\n")
             stream.flush()
             n += 1
-    print(f"Screened {n} additional positions, {len(existing)}/{len(pool)} enriched families total.")
+    print(f"Screened {n} additional positions ({reused} reused), "
+          f"{len(existing)}/{len(pool)} enriched families total.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("first_pass", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--reuse", type=Path)
     args = parser.parse_args()
-    extend(args.first_pass, args.out)
+    extend(args.first_pass, args.out, args.reuse)
