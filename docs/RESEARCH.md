@@ -476,3 +476,39 @@ different verified set of opportunities and evidence that a small
 number of additional reply comparisons changes choices at ordinary
 clocks. Session 5B used ordinary search for both evaluators and
 made no dedicated ordering or extra-root-work change.
+
+## Session 5C · what a recognizable decision looks like
+
+A style should identify decisions under comparable objective conditions and
+leave a repeated signature over a trajectory. A quiet move can lose the
+initiative. A forcing capture can prevent counterplay and preserve a plan.
+Study what survives the opponent's response and how many usable continuations
+remain. Measure material, king exposure, game length and EAS as descriptors
+with denominators. A change in any one of them has several explanations.
+
+| Source | Observed mechanism or measurement | Implication for Zen |
+| --- | --- | --- |
+| Patricia 5.1 release and inspected project pin `8a19babe`, C++, MIT | Project history describes aggressive data and search incentives. The pinned tree uses material history, root color, evaluation and phase for sacrifice incentives, and capture history for search priority. Release 5.1 describes diminishing returns under the current method. | A signal can act in both value and selective search. The published style evidence is for the combined system, so source inspection cannot assign causal effects to individual components. Study the choices and objective cost of each, using original code. [Pinned source](https://github.com/Adam-Kulju/Patricia/blob/8a19babe82a4ff6f701121e5e688ee89c164bcb4/engine/src/search.h) · [5.1 notes](https://github.com/Adam-Kulju/Patricia/releases/tag/5.1) |
+| Rodent IV, C++, GPLv3 | The author documents selectable HCE personalities with many position-scoring controls. The profiles include attacking and positional systems. Opening book and strength-related settings can also affect the observed games. | Handcrafted families can express different tradeoffs. Evaluate comparable starts, identical search limits and selected features as a coherent hypothesis. [Author's project documentation](https://www.pkoziol.cal24.pl/rodent/rodent.htm) · [Profile index](https://github.com/nescitus/rodent-iv/blob/master/personalities/basic.ini) |
+| Leela Chess Zero v0.30 | WDL rescaling models changes in conversion and draw likelihood with opponent strength and clock. The implementation distinguishes reported evaluation and the value used to search. | Expected score and risk can rank similar lines differently. Pandamizu has no calibrated model for an individual opponent or a WDL head. Treat reply sets as plausible stress cases and keep the objective minimax estimate primary. [WDL implementation](https://lczero.org/blog/2023/07/the-lc0-v0.30.0-wdl-rescale/contempt-implementation/) |
+| Donkers and van den Herik, 2004 | Opponent-model and probabilistic opponent-model search can exploit an opponent with a different decision policy. A misestimated continuation or opponent strength can make the result worse even with some correct assumptions. | Compare multiple credible replies without assigning invented probabilities. Keep dangerous known replies in scope and distinguish forced play from optional risks. [Opponent Models in Games](https://www.ercim.eu/publication/Ercim_News/enw57/donkers.html) |
+| Zahavy et al., revised 2024 | The authors measure behavioral differences with piece-occupancy trajectories, choice variation and opening-specific match performance. Some diversity designs and deliberation variants did not help. | Pair opening and color, report effects across position types, and at game level record where and for how long a playable idea survives. The paper's neural mechanisms are outside this experiment. [Diversifying AI](https://arxiv.org/abs/2308.09175) |
+| Chessprogramming Wiki and EAS | Safe and relative mobility describe restricted access and available activity. EAS derives aggression partly from sacrificial and short wins, with outcome-conditioned counts and material-defined draw classes. | Safe geometric reach is a hypothesis about usable activity. A deep move/reply and trade audit is needed to distinguish reach from tactics. Use EAS components only on comparable games. [Mobility](https://www.chessprogramming.org/Mobility) · [EAS scoring](https://www.sp-cc.de/files/eas_scoring_explanation.txt) |
+
+For this session, **sustainable pressure** means multiple useful resources
+survive strong replies. **Resilience** means useful pieces and safe routes
+remain available when the opponent presses. **Restriction** means removing
+an opponent's useful destinations or forcing them to respond to a credible
+threat. **Maneuvering** improves the least useful piece or changes the point of
+attack. An active defense, forcing move or suitable trade can produce any of
+these effects. Retain phase, mover advantage, material change, and forcing
+status so no single behavior stands in for the full philosophy.
+
+Session 5 had both an architecture problem (only two verifications completed)
+and a narrow opportunity definition (one mixed example per split). Session 5B
+established that scores can steer search, and independently exposed weak
+directionality and a tactical tradeoff. Its strict unconditional disagreement
+gates added a requirement without characterizing the move differences. Removing
+that floor would leave the measured directional evidence and safety failure
+intact. The primary unknown is whether cheap, runtime-available information can
+predict a broad, independently verified chess distinction at useful depth.

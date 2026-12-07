@@ -2157,3 +2157,654 @@ Stop at the Session 5B boundary.
 
 Do not merge the PR, deploy Pandamizu or proceed to another session without my explicit approval.
 ```
+
+## Session 5C: Zen Personality Research, Redesign and Qualification
+
+- Model: GPT-6.2-Sol
+- Reasoning effort: High
+
+### Initial Prompt
+
+Read AGENTS.md and all project documentation in its entirety, particularly docs/PERSONALITY.md, docs/RESEARCH.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/BENCHMARKING.md, docs/EXPERIMENTS.md, docs/UCI.md and docs/HANDOFF.md.
+
+This is a fresh Codex context for Pandamizu Session 5C, using GPT-6.2-Sol at High reasoning effort.
+
+Sessions 1–5B have been reviewed, approved and merged into main.
+
+Sessions 5 and 5B are approved as experimental research checkpoints, not as successful qualification of the Zen personality.
+
+I explicitly authorize another personality-development session with substantially greater freedom to reconsider the research methodology, personality architecture and implementation strategy.
+
+# Session 5C — Zen Personality Research, Redesign and Qualification
+
+## 1. Fundamental project objective
+
+Chop wood. Carry water. Play chess.
+
+Pandamizu is an original C++ chess engine inspired by water, patience, adaptability, resilience and quiet strength.
+
+Our extensive strength-development sessions produced a strong, lightweight handcrafted Neutral engine that convincingly outperformed both Pandafish and Pandatran in development testing.
+
+The defining remaining objective is to give Pandamizu a genuinely recognizable playing identity.
+
+I want Zen to embody:
+
+- Patience without passivity.
+- Quiet confidence.
+- Defensive resilience.
+- Gradual positional improvement.
+- Sustainable pressure.
+- Strategic coordination.
+- Sound judgment regarding risk.
+- Adaptability to changing circumstances.
+- The ability to exploit weaknesses without unnecessarily creating its own.
+- Tactical decisiveness when appropriate.
+
+Zen should be comfortable maneuvering, improving its position, restricting opposing opportunities and waiting for favorable circumstances when the position permits.
+
+It should also attack decisively, sacrifice material, create complications or defend actively when those decisions are objectively appropriate.
+
+I do not want a passive engine, a deliberately weakened engine or an engine that merely avoids aggressive-looking moves.
+
+The objective is a strong chess engine with a distinctive philosophy.
+
+Patricia remains an inspiration for demonstrating that an independent engine can possess a recognizable personality while remaining highly competitive.
+
+Pandamizu should develop its own original identity.
+
+## 2. Lessons from Sessions 5 and 5B
+
+Session 5 investigated a narrow root-level preference mechanism.
+
+Its results demonstrated:
+
+- Zero move substitutions across 240 fixed-work positions.
+- Only two completed alternative verifications from 23 attempts.
+- Insufficient independently verified stylistic opportunities.
+- No established personality distinction.
+- No established −20 Elo noninferiority.
+
+Session 5B expanded personality development into the ordinary search and handcrafted evaluation.
+
+Two original mechanisms were investigated: supported activity and king resilience.
+
+Supported activity at intensity two demonstrated:
+
+- 10/120 changed validation moves at 100k nodes.
+- 11/120 changed validation moves at 300k nodes.
+- A +1.9 percentage-point directional effect across 52 enriched validation opportunities.
+- A paired 95% interval of −5.8 to +9.6 percentage points.
+- Three favorable and two reverse stylistic decisions.
+- A mandatory tactical-defense regression at both tested intensities.
+
+King resilience demonstrated:
+
+- 8/120 changed validation moves at both node budgets.
+- Zero directional improvement across 13 enriched validation opportunities.
+- Insufficient enriched opportunity count.
+- Successful completion of all 15 independently labelled mandatory tactical decisions.
+
+Both profiles missed their preregistered natural-frequency activation thresholds.
+
+Session 5B consumed zero tournament game starts. The independent 512-pair strength confirmation and predecessor regression matches remained unplayed.
+
+These sessions established that personality-specific evaluation can influence Pandamizu's decisions, but neither the narrow root preference nor the tested static evaluation terms established a coherent Zen playing style.
+
+Do not interpret this as evidence that the overall personality objective is unattainable.
+
+Do not simply increase the weights of the previous unsuccessful mechanisms or repeat the same experiments with different thresholds.
+
+Session 5C should investigate a materially different and better-supported approach.
+
+## 3. Preserve the competitive foundation
+
+Use frozen Session 4C at source commit 02a206b as the immutable primary Neutral reference.
+
+Verify its source, binary identity, benchmark signature, configuration and historical artifacts.
+
+Preserve its established competitive behavior and independently selectable Neutral mode.
+
+Maintain the primary comparison configuration:
+
+- One search thread.
+- 32 MiB hash.
+- Fixed time management.
+- 75 ms move overhead.
+- MultiPV=1.
+- Pondering disabled.
+
+Preserve the Session 5 and Session 5B experimental implementations, evidence and reproduction artifacts.
+
+Use their adverse decisions and limitations as regression and research evidence.
+
+Do not modify the qualified Neutral engine merely to facilitate personality development.
+
+## 4. Research first, implementation second
+
+The previous personality sessions began with plausible mechanisms and then investigated whether those mechanisms produced the intended behavior.
+
+For Session 5C, investigate the problem from the opposite direction.
+
+Begin by establishing what recognizable Zen chess actually looks like in measurable chess decisions and game trajectories.
+
+Then determine which engine mechanisms could reliably produce those characteristics.
+
+Conduct substantial research before committing to another personality implementation.
+
+Review the relevant earlier research and expand it where useful.
+
+Investigate:
+
+- How distinctive chess engines produce recognizable playing styles.
+- How Patricia and other relevant engines express personality throughout search and evaluation.
+- Whether their observed identities emerge from positional valuation, search incentives, risk preferences, path-dependent behavior, move selection or combinations of mechanisms.
+- How engine aggression and defensive behavior are measured.
+- How strategically distinct but objectively competitive alternatives can be identified.
+- How preferences accumulate across entire games.
+- How human concepts such as prophylaxis, maneuvering, restriction, resilience and positional pressure might be expressed computationally.
+- How practical risk can be distinguished from tactical unsoundness.
+- How opponent reply distributions might inform risk-aware decisions.
+- How personality can remain meaningful at stronger search depths.
+
+Investigate relevant open-source engines, computer-chess research, chess-programming resources and documented personality systems.
+
+Use original implementations and respect all applicable licensing constraints.
+
+Do not blindly reproduce another engine's personality mechanism.
+
+The research objective is to identify credible underlying principles that can be adapted to Pandamizu's architecture and philosophy.
+
+Assess whether the previous sessions' difficulties primarily reflect inadequate personality mechanisms, overly restrictive opportunity definitions, insufficient measurement power, overly demanding activation criteria, architectural limitations or interactions between these factors.
+
+Document your conclusions before proceeding to substantial implementation.
+
+## 5. Build a credible behavioral foundation
+
+Investigate what constitutes a meaningful Zen decision before attempting to engineer those decisions.
+
+Construct or acquire a sufficiently large and diverse development corpus containing independently evaluated positions with several credible continuations.
+
+Where practical, identify objectively competitive alternatives that differ meaningfully in characteristics such as:
+
+- Prophylaxis.
+- Defensive resilience.
+- Opponent counterplay.
+- Positional maneuvering.
+- Piece coordination.
+- Structural stability.
+- Sustainable activity.
+- Restriction of opposing pieces.
+- Persistent pressure.
+- Controlled simplification.
+- Preservation of practical winning and drawing chances.
+
+Do not assume that quiet moves are inherently more Zen than tactical moves.
+
+Include positions where a forcing or aggressive continuation is the correct expression of sound risk management.
+
+Where useful, investigate multiple credible opponent replies rather than relying exclusively on a single principal variation.
+
+Develop practical methods for distinguishing genuine strategic differences from artifacts of referee depth, score uncertainty or transient tactical features.
+
+Use deeper independent analysis, matched search budgets, additional referees or other appropriate corroboration where justified.
+
+Consider positions across opening, middlegame and endgame phases, different material balances and both winning and defensive situations.
+
+Include suitable Chess960 examples where feasible.
+
+The corpus should support both the development of plausible personality mechanisms and independent evaluation of their actual behavioral effects.
+
+Do not consume the Session 6 final qualification reserve.
+
+## 6. Reconsider the personality measurement framework
+
+I explicitly authorize substantial reconsideration of the personality measurement methodology.
+
+The previously registered natural-frequency thresholds of 15% changed moves at 100k nodes and 10% at 300k nodes were reasonable experimental hypotheses, but they are not fundamental project requirements.
+
+A personality does not need to differ from Neutral on an arbitrary percentage of all moves to be recognizable.
+
+An engine that makes fewer but strategically important and consistently directional choices may have a more recognizable identity than one that changes many moves without coherent purpose.
+
+Likewise, avoiding immediate opposing checks or minimizing geometric king exposure is not sufficient to establish Zen identity.
+
+Preserve all historical measurement results and acceptance criteria as records of the previous experiments.
+
+Do not retroactively reinterpret unsuccessful experiments as successful.
+
+For Session 5C, develop a more credible measurement framework based on the research findings.
+
+Consider:
+
+- Directional consistency of stylistic decisions.
+- Frequency of meaningful opportunities.
+- Personality effects conditional on those opportunities.
+- Strategic importance of changed decisions.
+- Objective quality of changed moves.
+- Persistence of positional characteristics over subsequent moves.
+- Game-level behavioral differences.
+- Defensive resilience.
+- Conversion of advantages.
+- Preservation of counterplay.
+- Risk management across multiple credible replies.
+- Changes in tactical and positional decision distributions.
+- External engine-style measurements where appropriate.
+
+Use natural-frequency samples and opportunity-enriched samples for their distinct purposes.
+
+Do not infer ordinary-game activation frequency from enriched samples.
+
+Investigate whether whole-game behavioral measurements can provide a useful complementary perspective to individual-position comparisons.
+
+Use matched openings, comparable opponents, controlled conditions and appropriate statistical treatment when measuring game-level behavior.
+
+A lower aggression score, increased draw rate, greater average game length or increased frequency of quiet moves does not independently establish successful Zen behavior.
+
+Define a credible primary style endpoint or small justified family of endpoints.
+
+Specify a practically meaningful effect size, statistical methodology, sample-size requirements and acceptance criteria before evaluating final candidates.
+
+Avoid unnecessarily restrictive metrics that fail to capture the broader project philosophy.
+
+Equally, do not weaken the measurement framework merely to make an unsuccessful personality appear successful.
+
+Maintain independent development and validation sets.
+
+Do not tune against final validation positions or games.
+
+## 7. Broad implementation freedom
+
+After completing the initial research and experimental design, investigate the most promising personality architecture identified by the evidence.
+
+I authorize broad experimentation within original handcrafted evaluation and conventional chess-engine search.
+
+Permitted directions include:
+
+- Personality-aware evaluation.
+- Personality-specific weighting of existing features.
+- New handcrafted positional or strategic terms.
+- Personality-aware search incentives.
+- Context-sensitive or path-sensitive preferences.
+- Risk-sensitive decision mechanisms.
+- Efficient alternative-line comparison.
+- Opponent-reply-aware preferences.
+- Root-level decision policies.
+- Search-ordering preferences.
+- Phase-dependent personality behavior.
+- Evaluation and search hybrids.
+- Other justified original conventional mechanisms.
+
+Unlike the previous sessions, I am not prescribing a preferred implementation architecture or a particular evaluation term.
+
+You are authorized to determine which approach has the highest likelihood of producing a meaningful and competitively viable personality.
+
+Consider whether a coherent combination of related mechanisms is more appropriate than testing isolated numerical bonuses.
+
+Where justified, examine different levels of personality intensity during development to understand how expressiveness, tactical safety and playing strength interact.
+
+Do not assume that any of the previous experimental mechanisms must remain part of the final Zen design.
+
+Maintain the original philosophical and engineering objectives.
+
+Do not introduce unnecessary computational complexity or excessive memory requirements.
+
+Do not deliberately weaken tactical search, arbitrarily discard legal moves or introduce preferences that undermine sound chess.
+
+## 8. Establish meaningful behavior before expensive qualification
+
+Use efficient development diagnostics to identify promising candidates.
+
+Investigate whether the candidate produces meaningful directional differences on independently verified stylistic opportunities.
+
+Evaluate:
+
+- Whether the intended mechanism actually influences decisions.
+- Whether those decisions reflect the intended personality.
+- Whether the effect persists at deeper search budgets.
+- Whether changed decisions remain objectively competitive.
+- Whether personality influences strategically significant choices.
+- Whether the effect is sufficiently frequent in ordinary play.
+- Whether the candidate exhibits systematic tactical or strategic weaknesses.
+- Whether its computational cost is practical.
+
+Distinguish actual personality effects from differences caused solely by search depth, elapsed time, transposition-table history or other incidental search variations.
+
+Use appropriate ablations and controls.
+
+Do not optimize simply to maximize disagreement with Neutral.
+
+If fixed-work position probes cannot adequately capture the hypothesized behavior, use a justified small set of controlled development games or game-trajectory experiments.
+
+Unlike the earlier sessions, small exploratory tournament lanes are permissible before full style qualification when they are necessary to investigate genuinely game-level personality effects.
+
+Preregister their purpose, interpretation and resource limits.
+
+Do not treat exploratory games as independent final strength confirmation.
+
+Do not spend hundreds of games on a candidate without credible evidence of meaningful personality expression.
+
+## 9. Tactical integrity and competitive chess
+
+Maintain the established tactical safeguards.
+
+Zen must remain willing to:
+
+- Execute necessary sacrifices.
+- Convert forcing wins.
+- Find mandatory defensive moves.
+- Preserve favorable endgames.
+- Seek sound active counterplay when worse.
+- Recognize forced mates.
+- Utilize sound repetition and perpetual-check resources.
+- Avoid unnecessary stalemate.
+- Attack decisively when required.
+
+Preserve zero new mandatory tactical failures relative to frozen Neutral on the preregistered safety suites.
+
+Include the specific adverse decisions discovered during Session 5B as regression cases.
+
+Investigate persistent objective score losses among personality-driven decisions.
+
+Pay particular attention to whether an apparently cautious preference:
+
+- Misses an important tactical defense.
+- Permits avoidable opposing counterplay.
+- Sacrifices a meaningful advantage.
+- Creates an objectively inferior endgame.
+- Rejects necessary active play.
+- Produces excessive draw seeking.
+
+Do not interpret defensive caution as inherently sound.
+
+Zen should remain a strong chess engine first and foremost.
+
+## 10. Strength preservation
+
+Maintain the original −20 local Elo noninferiority criterion for full competitive qualification.
+
+Require the preregistered one-sided 95% lower confidence bound in a direct Zen-versus-Neutral comparison to exceed −20 Elo.
+
+Do not weaken this requirement or substitute a favorable point estimate.
+
+Reserve sufficient resources for the established independent comparison of up to 512 fresh opening pairs.
+
+Use appropriate statistical power analysis, independent opening families, reversed colors, comparable conditions and preregistered analysis.
+
+Preserve both predecessor regression requirements.
+
+Include slower-clock, fixed-node, Chess960 and independent-opponent comparisons where justified and affordable.
+
+Prioritize the primary style and strength objectives over redundant secondary benchmarking.
+
+If a candidate demonstrates a genuinely recognizable personality but does not establish −20 Elo noninferiority, do not discard the scientific value of the result.
+
+Freeze the candidate as experimental and report the measured personality-strength tradeoff.
+
+Quantify the estimated strength difference and uncertainty.
+
+Provide an evidence-based assessment of whether further optimization, additional statistical power or an explicitly owner-approved change in product objectives would be warranted.
+
+Do not silently revise the strength requirement.
+
+The distinction between successfully creating a recognizable personality and successfully qualifying that personality for competitive release must remain explicit.
+
+## 11. Candidate selection and stopping rules
+
+Use a staged research and development process.
+
+First establish credible behavioral hypotheses and measurement methods.
+
+Then evaluate promising mechanisms with inexpensive diagnostics.
+
+Use appropriate development experiments to determine whether each mechanism warrants further investment.
+
+Select promising candidates based on a combination of:
+
+- Coherent personality expression.
+- Tactical safety.
+- Objective chess quality.
+- Computational efficiency.
+- Generalization.
+- Expected competitive strength.
+- Practical deployment suitability.
+
+Consider whether multiple development intensities or related candidate mechanisms could help characterize the style-strength frontier.
+
+Avoid endless parameter tuning or repeatedly testing minor variants of unsuccessful ideas.
+
+A renewed trial must have a materially justified hypothesis or implementation improvement.
+
+Preregister appropriate advancement and stopping criteria.
+
+Do not prematurely conclude that the entire personality objective is impossible merely because another isolated evaluation term fails.
+
+Conversely, do not continue indefinitely when the evidence no longer supports worthwhile progress.
+
+If research indicates that a particular architecture is unlikely to produce the intended behavior, abandon it and document the reasons.
+
+Use the authorized session resources where productive, but do not treat the budget as a target that must be exhausted.
+
+## 12. Neutral isolation and technical integrity
+
+Preserve frozen Neutral's established behavior and independently selectable mode.
+
+Any personality-specific evaluation or search changes must address:
+
+- Transposition-table isolation.
+- Evaluation caches.
+- Search history.
+- Path-dependent state.
+- Mode transitions.
+- Draw and repetition semantics.
+- Mate scoring.
+- UCI score interpretation.
+- MultiPV.
+- Searchmoves.
+- Fixed-node and fixed-depth requests.
+- Pondering.
+- Multiple threads.
+- Search cancellation.
+
+Do not allow personality-specific state to contaminate Neutral searches.
+
+Document whether reported scores are objective Neutral estimates or personality-conditioned estimates.
+
+Use independent referee analysis when comparing the objective quality of personality-driven decisions.
+
+Require Neutral fixed-work signature parity wherever established by the existing qualification architecture.
+
+Preserve historical experimental modes for reproduction, but do not confuse them with qualified production configurations.
+
+## 13. Resource efficiency and deployment constraints
+
+Pandamizu remains intended for efficient Raspberry Pi deployment.
+
+Preserve the lightweight C++20 architecture and original implementation objectives.
+
+Measure:
+
+- Search throughput.
+- Evaluation overhead.
+- Memory footprint.
+- Additional search or evaluation state.
+- Clock behavior.
+- Stop latency.
+- Computational cost of personality-specific mechanisms.
+
+Avoid expensive multi-line analysis unless its measured benefit justifies the cost.
+
+Use Fixed time management and pondering disabled for primary development comparisons.
+
+Preserve the historical Adaptive and pondering experiments, but do not reopen them as separate optimization projects.
+
+Native Raspberry Pi qualification remains Session 6 work unless separately authorized.
+
+Do not interfere with existing production services.
+
+Do not claim native Pi performance without actual native measurements.
+
+## 14. Resource budgets
+
+I authorize a fresh Session 5C experimental budget with the following ceilings:
+
+- 2,400 tournament game starts.
+- 40 CPU-hours.
+- 30 active host-hours.
+
+These are independent Session 5C ceilings, not a transfer of unused resources from Sessions 5 or 5B.
+
+Account for research diagnostics, corpus construction, independent referee analysis, implementation, development experiments, style qualification, strength confirmation and final QA.
+
+Allocate sufficient resources for independent final comparisons before starting expensive experiments.
+
+Use the established hardware safety and concurrency constraints.
+
+Estimate statistical power and computational cost before launching substantial comparisons.
+
+Preserve the sealed Session 6 opening reserve. Do not inspect, tune against or consume it.
+
+Do not automatically extend the authorized budget.
+
+## 15. Explicit scope boundaries
+
+Session 5C authorizes substantial personality research, redesign, implementation, experimentation and qualification using handcrafted evaluation and conventional search.
+
+It does not authorize:
+
+- General Neutral strength-maximization development.
+- NNUE implementation or integration.
+- Neural network training.
+- Dedicated neural feasibility research.
+- Dedicated adaptive time-management development.
+- Dedicated pondering optimization.
+- Production deployment.
+- Session 6 final held-out qualification.
+- Release packaging or publication.
+- Subsequent development sessions.
+
+Maintain Pandamizu's original implementation and MIT licensing objectives.
+
+Do not copy incompatible third-party implementations or introduce unapproved dependencies.
+
+Document opportunities outside the authorized scope for separate owner consideration.
+
+## 16. Autonomy
+
+Work autonomously throughout Session 5C.
+
+Do not interrupt me for routine research, implementation, architecture, experiment-selection, corpus-construction or statistical-analysis decisions.
+
+I deliberately grant greater freedom in this session because the previous personality-development approaches have not achieved their intended objective.
+
+Question earlier assumptions where justified.
+
+Distinguish fundamental project requirements from provisional experimental choices.
+
+The fundamental requirements remain:
+
+- A recognizable Zen playing identity.
+- Sound tactical and strategic chess.
+- Preservation of qualified Neutral.
+- The existing competitive strength-preservation standard.
+- Lightweight, portable and original implementation.
+- Reproducible evidence.
+- Honest reporting of unresolved limitations.
+
+The precise implementation mechanism, development experiment sequence and revised personality measurement framework are yours to determine within the authorized scope.
+
+## 17. Version control and documentation
+
+Create a dedicated development/session-5c branch from merged main.
+
+Append this exact starting prompt to PROMPTS.md as the historical Session 5C record.
+
+Make logical commits as appropriate.
+
+Preserve historical frozen controls, benchmark signatures, manifests, experimental candidates and reproducible artifacts.
+
+Update all relevant documentation, especially:
+
+- docs/PERSONALITY.md
+- docs/RESEARCH.md
+- docs/ARCHITECTURE.md
+- docs/BENCHMARKING.md
+- docs/EXPERIMENTS.md
+- docs/ROADMAP.md
+- docs/UCI.md
+- docs/HANDOFF.md
+- README.md
+
+Document the research findings, revised hypotheses, experimental methodology and reasons for architectural decisions.
+
+Clearly distinguish intended behavior from independently demonstrated behavior.
+
+Preserve all earlier experimental failures and uncertainty.
+
+Run appropriate core, perft, differential legality, tactical, endgame, UCI, protocol, wrapper, sanitizer and reproducibility qualification.
+
+Require zero unexplained engine faults.
+
+## 18. Final checkpoint and PR
+
+At the conclusion of Session 5C, preserve frozen Neutral and freeze the strongest appropriately qualified Zen candidate, if one qualifies.
+
+If no candidate satisfies all requirements, preserve the most informative experimental candidates and their measured tradeoffs.
+
+Open a PR against main.
+
+Provide a concise but comprehensive completion report covering:
+
+- Research findings concerning chess-engine personality.
+- Diagnosis of the earlier personality-development limitations.
+- The revised behavioral and measurement framework.
+- Independently verified opportunity corpus characteristics.
+- Implemented personality mechanisms.
+- Actual directional behavioral differences.
+- Natural-frequency and enriched opportunity measurements.
+- Game-level personality evidence where tested.
+- Statistical uncertainty.
+- Representative annotated positions and games.
+- Objective quality of personality-driven decisions.
+- Tactical and strategic safety results.
+- Direct Zen-versus-Neutral strength results where tested.
+- Whether −20 Elo noninferiority was established.
+- Panda regression results where tested.
+- Independent-opponent and variant transfer where tested.
+- Computational overhead and memory footprint.
+- Neutral isolation and reproducibility.
+- Correctness and protocol qualification.
+- Rejected, inconclusive and deferred approaches.
+- Computational resources consumed and remaining budget.
+- Remaining credible personality-development opportunities.
+- Recommended default configuration.
+- Readiness for Session 6.
+
+Provide separate explicit answers to the following questions:
+
+1. Did we create a genuinely recognizable Zen playing personality?
+2. Did that personality demonstrate sound tactical and strategic behavior?
+3. Did it establish competitive strength preservation within the approved −20 Elo requirement?
+4. Is the personality sufficiently efficient and technically reliable for eventual Raspberry Pi deployment?
+5. What is the most promising next step?
+
+If a recognizable personality was achieved but competitive qualification remains unresolved, clearly identify that distinction.
+
+If no recognizable personality was achieved, provide an evidence-based explanation of the principal remaining obstacle and whether further development is justified.
+
+Recommend the next direction based on the evidence rather than assuming another session is necessary.
+
+Possible next directions include:
+
+- Session 5D for a specifically justified personality-development opportunity.
+- Session 5D for strength preservation or qualification of an established personality.
+- Session 6 final qualification.
+- An explicit owner decision concerning unresolved personality-strength tradeoffs.
+- Another justified direction.
+
+Do not assume that any subsequent direction has already been authorized.
+
+The owner will review the Session 5C PR and determine the next stage separately.
+
+Stop at the Session 5C boundary.
+
+Do not merge the PR, deploy Pandamizu or proceed to another session without my explicit approval.

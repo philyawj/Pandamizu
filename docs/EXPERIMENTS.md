@@ -1467,3 +1467,133 @@ The [personality report](PERSONALITY.md#session-5b--in-tree-personality-experime
 contains annotated cases and secondary measurements. The
 [Session 5B manifest](../benchmarks/session-5b/manifest.json) records
 identity, exact samples, intervals, artifact hashes and budget use.
+
+## Session 5C · preregistered behavior and candidate development
+
+Freeze competitive Neutral at `02a206b81d8e11ca99d387a11b819de8dca05c04`.
+Use the M2, 1T, 32 MiB, Fixed, 75 ms, MultiPV=1 and Ponder=false. Start
+from the verified historical opponent and referee identities. Budgets
+are 2,400 tournament starts, 40 CPU-hours and 30 active host-hours.
+Reserve 1,024 starts and 13 active/16 CPU-hours for direct confirmation;
+reserve 240 starts and 3 active/4 CPU-hours for both Panda regressions.
+One game at a time. Reserve separately up to 128 development starts,
+240 for optional transfer and 4 active/6 CPU-hours for independent
+referee work, builds, measurements and safety. Do not open the Session 6
+reserve. The remaining headroom can absorb infrastructure incidents.
+
+**Behavioral hypothesis.** When close alternatives exist, one may preserve
+more useful access through two strong replies, either by improving own
+coordination or restricting the opponent. Carry the board through three
+to six plies and score both sides. Label progress from surviving
+pawn-supported penetration, rook file access and freedom of the least
+mobile surviving minor, and tag observable pawn weaknesses. An option
+can qualify regardless of whether it starts with a check or capture.
+A recognized move must have positive net effect and hold up at both
+referee settings. A mandatory single defense or win belongs to safety.
+
+**Independent frame.** Pull one seeded live position per archived opening
+family. Keep both colors, broad phase and score bands, and available
+Chess960 rows. Sessions 4 and 4C used disjoint generated family schedules
+for the selected archive lanes. Use 4C and 4B sources for development and
+untouched Session 4 sources for validation, with disjoint 960 starts.
+Use a natural sample of up to 160 families per split. Separately screen
+up to 440 further families per split for enriched opportunities. Natural
+and enriched endpoints have separate denominators. Retain move stacks
+when reconstructing the analysis board. Condition estimates on the
+archive populations. Validate depth stability of alternatives before
+using them as style evidence. Use full-strength pinned Stockfish with
+cold hash and matched node budgets. Probe the top four roots at 60k and
+240k nodes, retain alternatives within 35 referee cp at both budgets
+when the leader is within ±200, and independently verify two top opposing
+replies to each contrasted move at 120k and 360k total nodes. Require
+each reply within 45 cp of best at each budget, and compare conservative
+trait ranges on those reply trajectories. Require at least five PV
+plies after the root across the two budgets. Record all thresholds in
+the corpus script and use final complete, unbound MultiPV updates.
+
+**Endpoint.** Credit a choice of the verified more sustainable move over
+the verified comparator. Use two distinct positive-supported choice
+sets when there is more than one clear contrast, retaining the selected
+contrast across budgets. An unlabelled action receives zero credit and is
+reported separately. The primary endpoint is the absolute increase in
+the proportion choosing the more sustainable option on untouched
+enriched families at 300k requested engine nodes. Require at least 80
+verified independent families, +12 percentage points observed and a
+paired two-sided 95% interval excluding zero. Report exact two-sided
+McNemar p and a 20,000-draw within-source family bootstrap with seed
+202612067, or a bounded-mean fallback when the sample degenerates.
+At 80 families with a 0.30 discordance rate and approximately normal
+sampling a true +0.17 shift gives about 83% power for a positive 95%
+interval, before the effect-size floor. The natural sample estimates
+frequency and objective quality with paired uncertainty, without a
+disagreement quota. Report 1M-node persistence as corroboration. Require
+zero new mandatory failures and independently examine any changed move
+that loses more than 50 referee cp at both budgets. A recognizable
+result needs identifiable moves, a corroborating depth and coverage
+across several families and chess situations. A single geometric proxy
+alone cannot certify recognizable Zen.
+
+**Development sequence.** First inspect blinded referee pairs and their
+reply paths, then score a cheap root-time predictor against development
+labels. Limit mechanism work to two materially distinct candidates or
+a justified redesign and one retest. Advance only with a positive
+development effect (at least +8 pp at 300k on at least 30 independent
+opportunities), zero new mandatory failures including the Session 5B
+defense, no unresolved loss greater than 100 cp at both referee budgets
+on development, and median fixed-work batch wall cost within 15%.
+Use a corresponding zero-preference or equal-extra-work ablation.
+A small game trajectory lane is optional for an advancing candidate:
+up to 16 matched reversed-color pairs against each of two fixed
+opponents at 5+0.05, counting both candidate and control games up to
+128 total. Use the same starts/clocks, compare after 6, 12 and 24 plies
+and resample the matched opening. That lane is diagnostic and excluded
+from strength confirmation.
+
+Before validation, freeze one binary/config and the corpus manifests.
+Full strength confirmation uses the established 512 independent fresh
+pairs at 10+0.1, five pair bins and the preregistered one-sided 95%
+stratified bootstrap lower bound strictly above −20 Elo (seed 20261202,
+20,000 draws). At pair SD .30 true even clears the boundary with about
+70% power. Run both 60-pair, ≥55% and lower paired 95% bound above
+50% development Panda regressions at 10+0.1 if the candidate reaches
+qualification. A style-qualified candidate that misses noninferiority
+stays experimental with its measured tradeoff. Apply the technical QA
+independently. Record any early corpus or feasibility stop before
+running candidate validation.
+
+### S5C corpus design revision before candidate work
+
+The ongoing original development screen had 1 strict contrast among
+its first 113 natural draws. Seventeen positions had full trajectories
+for multiple alternatives. In nine of those, at least one move beat
+its comparator by one full trait unit in the worst sampled reply at
+both budgets. The strict rule compared each move's worst reply with
+the other's best. That distinguishes disjoint trajectories but misses
+an improvement in resilience when their ranges overlap. Preserve the
+strict label and raw responses. Freeze a second, main contrast before
+running a candidate or inspecting validation: require both the
+worst-to-worst and mean-to-mean differences to be at least one trait
+unit at each budget, with the sign consistent across budgets. Means
+weight the two replies equally as a stress summary. They assign no
+predicted reply probabilities. Select the pair maximizing the
+minimum of those four differences, tie by UCI move text. Retain the
+same absolute +12 pp, 80-family, 300k-node validation requirement.
+
+If the first pass yields fewer than 100 enriched families, screen up
+to two further random positions per eligible enriched family, using
+the same independent chess and trait checks. Preserve the original
+natural denominator and every screen. Stop enrichment at 100 labels
+per split or exhaustion. No engine output guides the corpus
+selection. Candidate development may use earlier archived positions
+for regression, including the exact 5B failure.
+
+Register a reply-aware root trial after the development corpus
+mechanism check. The intended portable intervention ranks plausible
+opponent responses with shallow objective evaluations, measures
+which side retains usable routes under a sampled reply, and uses an
+objective PVS window for a bounded preference. Keep mate, draw
+and rule domains objective. Test two stated intensity settings at
+equal fixed work and verify the zero-preference variant. Retain the
+usual root search as reference; compare exact restricted referee
+scores for changed decisions. A second mechanism needs distinct
+evidence from the first trial or from the feasibility data.
