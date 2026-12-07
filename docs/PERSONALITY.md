@@ -362,3 +362,12 @@ Widening the tree adds computation and changes which iteration
 finishes. A more reliable preference needs to solve the first two
 before spending more time on the third. Stronger weights on
 these scores lack an empirical case.
+
+## v1.0 disposition
+
+The owner deferred Zen after Sessions 5–5C. The v1.0 candidate uses
+the 4C Neutral evaluation, objective search and Fixed clock policy.
+The original experimental sources, manifests, decisions and adverse
+fixtures support future research from the same evidence. The historical
+style and strength gates still apply to the experiments that proposed
+them. [Release architecture](ARCHITECTURE.md#v10-release-candidate)

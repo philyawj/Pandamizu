@@ -14,7 +14,9 @@ Treat stdin as a stream of events. An accepted go owns exactly one result until 
 | info / bestmove | Flush depth, seldepth, time (ms), nodes, nps, score cp or mate from root mover, lowerbound/upperbound when warranted, pv, sampled hashfull per mille. MultiPV lines from same completed iteration, distinct legal roots, ranked and indexed. Emit bestmove 0000 if no legal move. | Replay every PV and optional ponder reply on its own board. Test terminal root, partial iteration and fail-high retry. Correct mate sign and units. |
 | stop / quit / EOF / overlapping requests | Stop an active go, drain one bestmove, no duplicate on repeated stop. On orderly quit drain accepted work and join, EOF tolerates closed output pipe. During replacement finalize old result before accepting new go. | Flood stop-position-go-isready, quit during held/cancelled search, closed pipes; verify generation-to-position legal result and prompt exit. |
 
-Options at release: Threads (spin, default 1), Hash (MiB, 32), Clear Hash (button), Ponder (check, false), UCI_Chess960 (check, false), Move Overhead (ms, initial 20 subject to measurement), MultiPV (spin, 1), Style (combo Neutral/Zen, initial default Neutral until the matched style review). Advertise tested ranges only. Implement MultiPV through root exclusions or independently verified full-window lines, sharing neutral child entries. Analysis selects Neutral. Optional WDL, tablebases, EvalFile and weakening options need their own implementation and validation before advertisement.
+The [v1.0 options](#v10-rc1-interface) below supersede the original
+release proposal of selectable Neutral and Zen. The UCI state contract
+and test matrix above apply to both standard chess and Chess960.
 
 **Chess960.** Parse file-letter rights and unambiguous X-FEN KQkq rights with the correct entitled rook. In 960 mode encode castles as king-origin to rook-origin in searchmoves, PV, ponder and bestmove; standard uses king destination. Test all 960 starts against python-chess, plus positions with immediately legal castling, checks through transit, blocked paths, pinned or captured entitled rook, king/rook crossing or already at destination. Include EP pin, underpromotion, repetition with changed rights and asymmetric halfmove across TT hits.
 
@@ -292,3 +294,28 @@ ponderhit. `searchmoves` restricts both contestants. A style or
 active preference-bias transition drains old work and clears the TT.
 Neutral with Fixed clocks, one thread, 32 MiB, 75 ms overhead and
 pondering off remains the recommended profile.
+
+## v1.0-rc1 interface
+
+`uci` returns `id name Pandamizu v1.0-rc1` and the options below.
+Clock management uses the built-in Fixed policy. The Session 5–5C
+option tables describe historical checkouts.
+
+| Option | UCI type | Default | Accepted values |
+| --- | --- | --- | --- |
+| Threads | spin | 1 | 1–2 |
+| MultiPV | spin | 1 | 1–32, limited by the legal root count |
+| Hash | spin | 32 MiB | 1–128 MiB, rounded down to a power of two |
+| Clear Hash | button | — | Send without `value` |
+| Ponder | check | false | Managed GUI/client preference |
+| UCI_Chess960 | check | false | Managed GUI/client variant |
+| Move Overhead | spin | 75 ms | 0–5000 ms |
+| Style | combo | Neutral | Neutral |
+
+The controller drains the active search before hash, threads, MultiPV,
+Chess960 and clear-hash changes. The next search snapshots the current
+Move Overhead. `go ponder` and `ponderhit` work with either thread count.
+Fixed-work replay uses one thread, one PV and a cold table. See the
+[deployment profile](DEPLOYMENT.md) for wrapper-managed settings and
+the [candidate manifest](../benchmarks/session-6/freeze.json) for the
+tested artifact identity.

@@ -1,6 +1,6 @@
 # Staged implementation and approval gates
 
-**Current checkpoint · Session 5C behavioral research and root-policy experiments.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Strength and personality thresholds are provisional. Qualification requires measured results.
+**Current checkpoint · Session 6 Neutral release qualification.** The owner controls fresh contexts, model choice, approval, PR publication and merge. For every later session begin from the previous reviewed and merged work, read AGENTS.md, these documents and the latest handoff, record actual model/effort and consumed budget, and end with one PR-ready review and an explicit stop. Major scope or budget changes go to the owner. The owner approved this roadmap as the initial development direction. Qualification requires measured results.
 
 | Session | Dependency | Deliverable and decision |
 | --- | --- | --- |
@@ -108,6 +108,17 @@ ready to serve as the Neutral control for Session 5 after review.
 3. Run four frozen held-out panda match cells, independent controls and slower-clock transfer within budget. Freeze results even if a superiority or style gate fails. Report uncertainty separately by mode, opponent and hardware. Do not retune on these openings.
 4. Deliver binaries/checksums and rebuild instructions on the available toolchains, README, attribution and the MIT license for original code, changelog, compatibility matrix, token-free config, deployment and rollback guide. Offline rollback rehearsal replaces candidate with known-good binary/config and replays a game. Shared profile 1T/32 MiB/ponder off, dedicated profile still opt-in. Owner authorizes any eventual publication/deployment.
 5. **Exit decision.** Verified legal/protocol/sanitizer performance, explicit qualification or limitation for each platform, no unexplained flags, complete game and style report, matching artifact identities. Unmet strength, native hardware or safety criteria appear as unresolved items; no release or deployment claim is implied by producing a build.
+
+**Owner revision for v1.0.** Items 3 and 5 originally required a qualified
+style and four primary cells. The owner deferred Zen after the Session
+5–5C development results and authorized two Neutral cells against the
+same frozen predecessors. Each cell uses 192 independently selected
+color-reversed pairs at 10+0.1. The family level is 95%, using two-sided
+97.5% intervals per cell. Each cell still needs ≥55% score, a lower
+endpoint above 50% and zero unexplained engine faults. Report 98.75%
+and descriptive 95% intervals as well. The style and noninferiority
+gates remain historical criteria for any future experimental profile.
+[Owner decision](../PROMPTS.md#session-6--final-optimization-qualification-and-v10)
 
 ## Session 5 checkpoint
 

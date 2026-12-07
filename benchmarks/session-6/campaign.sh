@@ -77,6 +77,7 @@ case $phase in
         ;;
     clocks)
         clocks=(60+0 60+1 180+0 180+2 600+5 1800+10)
+        wall_caps=(600 1200 1500 2400 5400 14400)
         mkdir -p "$out/clock-openings"
         for index in "${!clocks[@]}"; do
             clock=${clocks[$index]}
@@ -84,7 +85,7 @@ case $phase in
                 sed -n "$((index + 1))p" "$schedule/real-clocks.$extension" > "$out/clock-openings/$clock.$extension"
             done
             play "real-$clock" "$frozen" 4C "$out/clock-openings/$clock.epd" --clock "$clock" \
-                --concurrency "$slots" --wall-cap 14400 "${normal[@]}"
+                --concurrency "$slots" --wall-cap "${wall_caps[$index]}" "${normal[@]}"
         done
         ;;
     *) echo 'Expected primary, transfer or clocks.' >&2; exit 2 ;;

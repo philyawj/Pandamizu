@@ -323,3 +323,21 @@ the experimental traversal carrying into Neutral. Neither profile
 writes new permanent game state, touches per-position/undo storage, or
 adds a cache or trained data. Zen Replies uses a 512-entry root
 preference buffer and Zen Lines reserves one PV slot per allowed root.
+
+## v1.0 release candidate
+
+The production build takes its position, evaluation, search and UCI
+implementation directly from frozen Session 4C. The UCI identity adds
+`v1.0-rc1`. The controller offers only `Style=Neutral` for configuration
+compatibility and uses the built-in Fixed clock policy. There is no
+second evaluator domain or experimental root policy in the RC. The
+production target has one implementation and one build path. See the
+[frozen source and binaries](../benchmarks/session-6/freeze.json).
+
+Session 5, 5B and 5C retain their implementation history and original
+build flags. Reproduce them from their pinned source commits in a
+separate checkout. To recover the whole experimental tree, archive
+`bccdb9277d0ffe5357f9d4a6d4186d414de27e57` into an empty directory and
+build there with the corresponding historical manifest. Keep the
+historical scripts, adverse cases, openings and raw outputs with those
+builds. The owner deferred further personality work for v1.0.
