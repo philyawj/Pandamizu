@@ -50,7 +50,6 @@ struct MoveList {
 // All = evasions or standard full list. Tactical includes all promotions.
 // Quiet is the complementary stage, including castling.
 enum class Stage { All, Tactical, Quiet };
-enum class Evaluation { Neutral, SupportedActivity, StrongSupportedActivity, WhiteResilience, BlackResilience };
 
 struct State {
     std::array<std::uint8_t, 4> rooks{NoSquare, NoSquare, NoSquare, NoSquare};
@@ -95,8 +94,6 @@ public:
     const State& state() const { return state_; }
     bool inCheck() const;
     int evaluate() const;
-    int strategicAccess(Color side) const;
-    int evaluate(Evaluation evaluation) const;
     int occurrences() const { return history_.back().occurrences; }
     bool mayClaimByMove() const;
     bool claimable() const { return state_.halfmove >= 100 || occurrences() >= 3; }
@@ -104,8 +101,6 @@ public:
     bool verify() const;
 
 private:
-    template <bool Supported, bool Resilience> int evaluateTerms(int weight, Color defendedSide) const;
-
     struct HistoryEntry {
         Bits key;
         int occurrences;

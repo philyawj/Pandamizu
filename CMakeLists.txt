@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Pandamizu VERSION 0.1.0 LANGUAGES CXX)
+project(Pandamizu VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Threads REQUIRED)
@@ -21,6 +21,7 @@ if(PANDAMIZU_SANITIZER)
 endif()
 
 add_executable(pandamizu src/uci.cpp)
+target_compile_definitions(pandamizu PRIVATE PANDAMIZU_VERSION="${PROJECT_VERSION}-rc1")
 target_link_libraries(pandamizu PRIVATE pandamizu_core)
 install(TARGETS pandamizu RUNTIME DESTINATION bin)
 
