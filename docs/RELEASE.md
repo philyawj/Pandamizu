@@ -39,14 +39,15 @@ for the statically linked Linux runtimes.
 | --- | --- | --- |
 | Apple Silicon Mac | ARM64, macOS deployment target 26.6. System `libc++.1.dylib` and `libSystem.B.dylib`. | Native build and execution on Apple M2, macOS 26.6.2. See [qualification](HANDOFF.md). |
 | Raspberry Pi 4 and Pi 5 | Baseline ARMv8-A AArch64, 64-bit Linux, static musl and C++ runtime. | Cross-build and ELF inspection. Native execution, timing, thermal, clock and soak qualification are outstanding. |
-| Linux x86-64 | Baseline x86-64, static musl and C++ runtime. No BMI2 or AVX requirement. | Cross-build and ELF inspection. The committed hosted Linux CI runs a separate native CMake build. |
+| Linux x86-64 | Baseline x86-64, static musl and C++ runtime. No BMI2 or AVX requirement. | Cross-build and ELF inspection. The separate native CMake build passed the hosted Ubuntu x86-64 checks. |
 
 The Linux artifacts require a compatible 64-bit Linux kernel. They have
 no dynamic loader, glibc or external runtime data dependency. An exact
 minimum Linux kernel and an OS compatibility list require native testing.
 The source uses C++20 standard bit operations and a shift-and-mask
 fallback for byte reversal on compilers without the corresponding builtin.
-See the [native deployment checklist](DEPLOYMENT.md#verify-the-candidate-on-the-target-host).
+See the [native deployment checklist](DEPLOYMENT.md#verify-the-candidate-on-the-target-host) and the
+[hosted x86-64 source-build result](https://github.com/philyawj/Pandamizu/actions/runs/47873019777/job/146817285143).
 
 ## Rebuild from frozen source
 

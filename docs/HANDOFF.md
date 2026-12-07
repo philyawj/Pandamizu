@@ -198,9 +198,12 @@ Use Hash=32 for the shared profile.
 The two native AppleClang builds reproduced, and the two Linux artifacts
 matched new rebuilds with fresh Zig caches. ELF inspection found baseline
 AArch64 and x86-64 files without a dynamic loader. The checked Linux
-artifacts were cross-compiled. Native Pi 4, Pi 5 and deployment-host
+artifacts were cross-compiled. The PR's hosted Ubuntu x86-64 and macOS
+source builds passed core, differential, protocol and signature checks.
+Both hosted sanitizer jobs passed. Native Pi 4, Pi 5 and deployment-host
 thermal and sustained qualification require an authorized machine.
-[Platform compatibility and runtime notices](RELEASE.md#platform-compatibility)
+[Platform compatibility and runtime notices](RELEASE.md#platform-compatibility) ·
+[Hosted checks](https://github.com/philyawj/Pandamizu/actions/runs/47873019777)
 
 The offline rollback restored the byte-reproduced 4C binary and a saved
 configuration in a scratch directory. The restored UCI identity and
@@ -249,7 +252,8 @@ original 4C artifacts remain in `.local/session4c`.
    wrapper, clock and local soak gates. The two observed referee
    interruptions have documented infrastructure explanations.
 4. **Hardware coverage.** Apple M2 is natively qualified under the
-   documented tests. The Linux ARM64 and x86-64 static binaries have
+   documented tests. Hosted Linux x86-64 passed the source-build
+   functional checks. The Linux ARM64 and x86-64 static binaries have
    reproducible cross-build and ELF inspection evidence.
 5. **Raspberry Pi deployment.** Outstanding. The intended Pi needs
    native artifact execution, thermals, contention and clock checks,
