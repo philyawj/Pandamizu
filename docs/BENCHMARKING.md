@@ -801,12 +801,20 @@ py=../lichess-bot/venv/bin/python
 out=.local/session6
 "$py" benchmarks/session-6/openings.py "$out/schedule-reproduction"
 cmp "$out/schedule/schedule.json" "$out/schedule-reproduction/schedule.json"
+export PANDAMIZU_RESULTS="$out/reproduction"
 caffeinate -i bash benchmarks/session-6/campaign.sh primary 2
 caffeinate -i bash benchmarks/session-6/campaign.sh transfer 2
 caffeinate -i bash benchmarks/session-6/campaign.sh clocks 2
+export PANDAMIZU_NATIVE_QA="$out/native-qa-reproduction"
 caffeinate -i bash benchmarks/session-6/native_qa.sh
 caffeinate -i "$py" benchmarks/session-6/soak.py \
-  "$out/artifacts/pandamizu-v1.0-rc1-macos-arm64" "$out/soak"
+  "$out/artifacts/pandamizu-v1.0-rc1-macos-arm64" "$out/soak-reproduction"
+for threads in 1 2; do
+    for hash_mib in 8 32 64; do
+        "$py" benchmarks/session-6/native_profile.py \
+          "$out/artifacts/pandamizu-v1.0-rc1-macos-arm64" "$threads" "$hash_mib" --peak-rss
+    done
+done
 ```
 
 Use fresh output directories. On an independently verified host or
@@ -815,3 +823,12 @@ schedule for the missing pairs from the original frozen order. Keep the
 same resource and candidate settings. Use `--qualification` on the final
 PGN audit and retain the per-game reasons in `events.jsonl`. The native
 soak and contention runs have separate evidence and budget lines.
+
+The first Chess960 referee stopped on the first pair when Stockfish
+Skill 7 returned the legal `b2b3` from the scheduled start and its
+displayed PV began `d2d4`. Both games were interrupted before a result.
+Charge both starts. Use the same 24 frozen families, opponent, options
+and 10+0.1 with the established Python anchor runner, which strictly
+verifies every actual move, flag and terminal result. Its initial
+clock is the base and increments are credited on completed moves.
+For a standalone replay use `campaign.sh chess960` with fresh outputs.

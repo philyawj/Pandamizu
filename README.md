@@ -52,7 +52,9 @@ for the exact OS, build and execution coverage before deployment.
 On the Apple M2, a cold 32-position Release batch at depth six searched
 3,176,761 nodes in a median 0.601 s. Results matched frozen Session 4C
 in depth, nodes, scores and PVs. Performance depends on positions,
-limits, hash and hardware. [Qualification record](docs/HANDOFF.md)
+limits, hash and hardware. At 10+0.1 on the same M2, the candidate scored
+92.97% against Pandafish v1.0 and 78.13% against Pandatran checkpoint 10
+over 384 held-out games per opponent. [Qualification record](docs/HANDOFF.md)
 
 ## License
 

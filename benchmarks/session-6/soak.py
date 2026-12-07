@@ -136,6 +136,7 @@ def main():
                             time.sleep(activity)
                             began = time.monotonic()
                             analysis.stop()
+                            player.ping()  # Bound cancellation by the client's response timeout.
                             assert analysis.wait().move in board.legal_moves
                             elapsed = (time.monotonic() - began) * 1000
                             assert elapsed <= 100, elapsed
@@ -166,8 +167,9 @@ def main():
     own = resource.getrusage(resource.RUSAGE_SELF)
     result = {**counts, "active_s": active, "cpu_s": usage.ru_utime + usage.ru_stime + own.ru_utime + own.ru_stime,
               "anchor_cpu_s": final_cpu - initial_cpu, "initial_idle_kib": initial_idle,
-              "final_idle_kib": final_idle, "stop_p50_ms": statistics.median(stops),
-              "stop_p99_ms": sorted(stops)[int(.99 * len(stops))], "stop_max_ms": max(stops),
+              "final_idle_kib": final_idle, "cancel_and_ready_p50_ms": statistics.median(stops),
+              "cancel_and_ready_p99_ms": sorted(stops)[int(.99 * len(stops))],
+              "cancel_and_ready_max_ms": max(stops),
               "minimum_game_clock_margin_ms": min(margins, default=None)}
     (args.out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

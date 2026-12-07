@@ -6,10 +6,15 @@ import os
 import resource
 import statistics
 import subprocess
+import sys
 import time
+from pathlib import Path
 
 import chess
 import chess.engine
+
+sys.path.insert(0, str(Path("tests").resolve()))
+from protocol import Pipe
 
 
 def snapshot(pid):
@@ -20,13 +25,32 @@ def snapshot(pid):
     return int(rss), seconds
 
 
+def peak_rss(args):
+    with open(os.devnull, "w") as trace:
+        pipe = Pipe(args.engine, trace)
+        try:
+            pipe.send(f"setoption name Threads value {args.threads}")
+            pipe.send(f"setoption name Hash value {args.hash}")
+            pipe.send("go movetime 1575")
+            assert pipe.finish(chess.Board()) != "bestmove 0000"
+            pipe.send("quit")
+        finally:
+            pipe.close()
+    return resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine")
     parser.add_argument("threads", type=int, choices=(1, 2))
     parser.add_argument("hash", type=int, choices=(1, 8, 32, 64, 128))
     parser.add_argument("--idle", action="store_true", help="measure ten idle seconds and ten parked-ponder seconds")
+    parser.add_argument("--peak-rss", action="store_true", help="measure lifetime RSS of a single direct subprocess")
     args = parser.parse_args()
+    if args.peak_rss:
+        print(json.dumps({"threads": args.threads, "hash_mib": args.hash,
+                          "peak_rss_macos_bytes": peak_rss(args)}))
+        return
     rows = []
     board = chess.Board()
     with chess.engine.SimpleEngine.popen_uci(args.engine) as engine:
@@ -59,10 +83,6 @@ def main():
             idle["idle_10s_cpu_s"] = snapshot(pid)[1] - cpu
             # A capped explicit ponder must park on its held result until stop.
             # Use an independent pipe through the established raw protocol fixture.
-            import sys
-            from pathlib import Path
-            sys.path.insert(0, str(Path("tests").resolve()))
-            from protocol import Pipe
             with open(os.devnull, "w") as trace:
                 pipe = Pipe(args.engine, trace)
                 try:
@@ -81,9 +101,9 @@ def main():
                 finally:
                     pipe.close()
         final_idle = snapshot(pid)
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    samples = [initial[0], final_idle[0]] + [row["rss_after_kib"] for row in rows]
     print(json.dumps({"threads": args.threads, "hash_mib": args.hash, "initial_idle_rss_kib": initial[0],
-                      "final_idle_rss_kib": final_idle[0], "peak_child_rss_macos_bytes": usage.ru_maxrss,
+                      "final_idle_rss_kib": final_idle[0], "peak_sampled_rss_kib": max(samples),
                       "rows": rows, "median_timed_1pv_nps": statistics.median(
                           row["reported_nps"] for row in rows if row["name"] == "timed" and row["multipv"] == 1),
                       "load": os.getloadavg(), **idle}))

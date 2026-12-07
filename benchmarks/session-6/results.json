@@ -1,0 +1,1749 @@
+{
+  "local_root": ".local/session6",
+  "candidate": {
+    "source": "49546cfe8dd2a27d693b3b059c94afd940f39202",
+    "tree": "6f402949b6010b1d0d19966702ac979f7bb6fd7b",
+    "uci_name": "Pandamizu v1.0-rc1",
+    "control_source": "02a206b81d8e11ca99d387a11b819de8dca05c04",
+    "control_macos_sha256": "7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca",
+    "macos_32_position_signature_sha256": "01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125",
+    "artifacts": {
+      "pandamizu-v1.0-rc1-macos-arm64": "523b82a07a3028ca4d356e2f0e7d140223cf2c391cfc37e0a098c3b9732ae070",
+      "pandamizu-v1.0-rc1-linux-aarch64": "67f13d9a321284823ae647bb49ba500c8bf79a72da1f7d6cd9dbb2e9af43a04b",
+      "pandamizu-v1.0-rc1-linux-x86_64": "fd03402d339b0cbd1fd736812f5c30d47441619093991666b3154d98a8f6d1da"
+    },
+    "macos_build": {
+      "compiler": "AppleClang 21.0.0 (clang-2100.3.34.2)",
+      "cmake": "3.30.2",
+      "sdk": "MacOSX27.0.sdk",
+      "target": "arm64, macOS 26.6",
+      "configuration": "Release; -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic",
+      "runtime": [
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "independent_byte_identical_builds": 2
+    },
+    "linux_cross_build": {
+      "compiler": "Zig 0.15.2 c++",
+      "toolchain_sha256": "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b",
+      "targets": [
+        "aarch64-linux-musl",
+        "x86_64-linux-musl"
+      ],
+      "configuration": "-mcpu=baseline -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -pthread -static -s",
+      "runtime": "Static musl, libc++, libc++abi, libunwind and compiler runtime; no dynamic libraries",
+      "independent_byte_identical_builds_per_target": 2
+    },
+    "match_settings": {
+      "Style": "Neutral",
+      "clock_policy": "Fixed (built in)",
+      "Threads": 1,
+      "Hash": 32,
+      "Move Overhead": 75,
+      "MultiPV": 1,
+      "Ponder": false,
+      "UCI_Chess960": false
+    },
+    "excluded": [
+      "Verify",
+      "Zen",
+      "Zen Eval",
+      "Zen Defense",
+      "Zen Replies",
+      "Zen Lines",
+      "Adaptive"
+    ],
+    "experimental_source": "bccdb92",
+    "differences_from_control": [
+      "UCI id name contains v1.0-rc1",
+      "CMake identifies version 1.0"
+    ],
+    "m2_equivalence": {
+      "positions": 32,
+      "repeats": 5,
+      "depth": 6,
+      "node_cap": 300000,
+      "depth_6_nodes": 3176761,
+      "node_cap_completed_iteration_nodes": 5719282
+    }
+  },
+  "schedule_sha256": "081cd3dc1d5e868b47cd194a679151b416a18901939684dce9178487cedc159a",
+  "lanes": {
+    "chess960-stockfish": {
+      "execution": {
+        "exit": 1,
+        "issue": null,
+        "wall_seconds": 2.3101070830598474,
+        "cpu_seconds": 3.807938,
+        "peak_sampled_engine_kib": 352992,
+        "samples_with_engines": 1,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 2,
+          "game_aborted": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {},
+        "max_reported_nodes": {
+          "Pandamizu": 2861129,
+          "Stockfish-19-Skill-7": 748284
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 9585,
+          "Stockfish-19-Skill-7": 8628
+        }
+      },
+      "plan_sha256": "360fd9eeb46845d437f160035f36d7ee2f6ab24a1b4bcd161e4ba7dfb8058746",
+      "audit": null,
+      "event_audit": null,
+      "artifacts": {
+        "events.jsonl": "b24cd304ec0ff7807deea241a1c4ec713b05066f9d1fc7de21f060a3e29e7efa",
+        "games.pgn": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wire.log": "b9be435a17579d61042c7f9585b1e51ae400d8f7cf802a3659e589a51f3228b4",
+        "rss.jsonl": "f7afedadeeb8491ab1f8119f0aafe5167a4bf6f1d94311fd8f709420715095f2",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "direct-fixed": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 39.492645542137325,
+        "cpu_seconds": 58.34567,
+        "peak_sampled_engine_kib": 35888,
+        "samples_with_engines": 19,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 48,
+          "move": 6120,
+          "game_finished": 48,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Black mates": 22,
+          "Draw by 3-fold repetition": 4,
+          "Draw by stalemate": 2,
+          "White mates": 16,
+          "Draw by fifty moves rule": 4
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 49984,
+          "4C": 49984
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 309977,
+          "4C": 309977
+        }
+      },
+      "plan_sha256": "c741eb4371f1ec187f0542bd8fcef861fe5c784db0bfc72dbf6514bfeb3df94d",
+      "audit": {
+        "games": 48,
+        "plies": 6120,
+        "wdl": [
+          19,
+          10,
+          19
+        ],
+        "penta": [
+          0,
+          0,
+          24,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0.22277868896125547,
+          0.7772213110387445
+        ],
+        "elo_ci95": [
+          -217.1,
+          217.1
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 48
+        },
+        "median_reported_depth": {
+          "Pandamizu": 6.0,
+          "4C": 6.0
+        },
+        "score_ci97_5": [
+          0.197853973126063,
+          0.802146026873937
+        ],
+        "elo_ci97_5": [
+          -243.2,
+          243.2
+        ],
+        "score_ci98_75": [
+          0.1748342148728262,
+          0.8251657851271739
+        ],
+        "elo_ci98_75": [
+          -269.6,
+          269.6
+        ],
+        "p50_game_s": 1.0,
+        "p90_game_s": 1
+      },
+      "event_audit": {
+        "starts": 48,
+        "finished": 48,
+        "counted": 48,
+        "aborted": {},
+        "exact_reasons": {
+          "Black mates": 22,
+          "Draw by 3-fold repetition": 4,
+          "Draw by stalemate": 2,
+          "White mates": 16,
+          "Draw by fifty moves rule": 4
+        },
+        "moves": {
+          "Pandamizu": 3060,
+          "4C": 3060
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 304977,
+          "4C": 304977
+        },
+        "castles": 54,
+        "promotions": 30,
+        "50000_node_wire_commands": 6120
+      },
+      "artifacts": {
+        "events.jsonl": "6111c256c4519e9ec94a98e08305d342b04702df085956767543f1dec04c1c28",
+        "games.pgn": "9db3cb2b5dc1ae298c13a1daefbad008ff29fcdcb796b47bab8022c81e2c6dd6",
+        "wire.log": "0a0c5a3bcdf9c936d0cfa95bbfbda40fc2011ef45e10e98fc10aa440fc46df53",
+        "rss.jsonl": "5a86208d10f5a89426f93df2da0735b263a70afe563e9d65367ebefe0b65986e",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "pilot/slots-1": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 262.27726033423096,
+        "cpu_seconds": 260.577201,
+        "peak_sampled_engine_kib": 35952,
+        "samples_with_engines": 129,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 8,
+          "move": 1044,
+          "game_finished": 8,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Draw by insufficient mating material": 3,
+          "Black mates": 3,
+          "White mates": 2
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 6044717,
+          "Control": 6044717
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 172,
+          "Control": 174
+        }
+      },
+      "plan_sha256": "b7fdff7cb4a4887f8f2844919e7d13dbcc724e1008fb822588d4f255c49604ad",
+      "audit": {
+        "games": 8,
+        "plies": 1044,
+        "wdl": [
+          3,
+          3,
+          2
+        ],
+        "penta": [
+          0,
+          0,
+          3,
+          1,
+          0
+        ],
+        "raw_score": 0.5625,
+        "elo_estimate": 43.7,
+        "score_ci95": [
+          0.5,
+          0.6875
+        ],
+        "elo_ci95": [
+          0.0,
+          137.0
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "normal": 8
+        },
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Control": 9
+        },
+        "p50_game_s": 30.5,
+        "p90_game_s": 41
+      },
+      "event_audit": null,
+      "artifacts": {
+        "events.jsonl": "65ab64e857f1354dc19052cd92be060eb8647cb25934fed1a0c0cb80d8bd5b80",
+        "games.pgn": "59c9139e278c68d5c1786d31e7ec4b2b2591c3d1e984d9b88b6a9e5719e3a5c9",
+        "wire.log": "2ef042b0c32730f47772239cd0b3dd09f788393454887e5d02cba43748b425fb",
+        "rss.jsonl": "ca2b1fc1e5632e2d5f7bddf5fa54405e1b56456a60cea52518c2df9093c159ef",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "pilot/slots-2": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 133.72426316700876,
+        "cpu_seconds": 258.028164,
+        "peak_sampled_engine_kib": 36416,
+        "samples_with_engines": 66,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 8,
+          "move": 1029,
+          "game_finished": 8,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Black mates": 5,
+          "Draw by 3-fold repetition": 2,
+          "White mates": 1
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 6044717,
+          "Control": 6044717
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 176,
+          "Control": 175
+        }
+      },
+      "plan_sha256": "d0627893eb8b19a328594f90b2cff7a4de942116f75af9745d6403260a795303",
+      "audit": {
+        "games": 8,
+        "plies": 1029,
+        "wdl": [
+          3,
+          2,
+          3
+        ],
+        "penta": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0.375,
+          0.5625
+        ],
+        "elo_ci95": [
+          -88.7,
+          43.7
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "normal": 8
+        },
+        "median_reported_depth": {
+          "Control": 9.0,
+          "Pandamizu": 9
+        },
+        "p50_game_s": 30.5,
+        "p90_game_s": 43
+      },
+      "event_audit": null,
+      "artifacts": {
+        "events.jsonl": "6cf347db2046c0550a04be42e3b1a191c353d92249f70084c7437b8e9660faf8",
+        "games.pgn": "59f4a53e1e1dd9de4fe238fb0d0c11ef87622926c6920c5fca5eed4c263f986e",
+        "wire.log": "9d75438e5b203a5f412b53c0539fa3837b73e47df7db9931040d18ca1b4d4dc6",
+        "rss.jsonl": "43d45a427ec9064328ea8c080fcb9bd04c4cd214546a52573d5f14edf799d9a1",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary-pandafish": {
+      "execution": {
+        "exit": 1,
+        "issue": null,
+        "wall_seconds": 1979.6893105837516,
+        "cpu_seconds": 3821.394601,
+        "peak_sampled_engine_kib": 36096,
+        "samples_with_engines": 980,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 149,
+          "move": 14389,
+          "game_finished": 147,
+          "game_aborted": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "White mates": 72,
+          "Draw by insufficient mating material": 3,
+          "Draw by fifty moves rule": 3,
+          "Black mates": 67,
+          "Draw by 3-fold repetition": 2
+        },
+        "max_reported_nodes": {
+          "Pandafish-v1.0": 800819,
+          "Pandamizu": 6204726
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 0,
+          "Pandafish-v1.0": 0
+        }
+      },
+      "plan_sha256": "519f3a7856224225a6867904113e49163f4063487da16d4732d7e9a3bc4cd694",
+      "audit": null,
+      "event_audit": null,
+      "artifacts": {
+        "events.jsonl": "aac7084febd14e165c8a32486c21579d899a338d6c12e3aa74a997242dd04ea1",
+        "games.pgn": "6b578f7db6c65dfe4296c5f90626f125f10aeaf0343e5fc1f4b7689e8bfd9362",
+        "wire.log": "bbdee1661dc86c9bd7a2423b366ab6ed772ad9d8d1c784e7a4d3d2a109c1b0c8",
+        "rss.jsonl": "1b5763eed320a21fc1c46ca3482b5ad8b2b9c4655f502f78637a26f96fd81e8a",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary-pandafish-replay": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 3157.6334837498143,
+        "cpu_seconds": 6067.861596,
+        "peak_sampled_engine_kib": 35984,
+        "samples_with_engines": 1562,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 238,
+          "move": 22539,
+          "game_finished": 238,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "White mates": 117,
+          "Black mates": 111,
+          "Draw by 3-fold repetition": 5,
+          "Draw by insufficient mating material": 2,
+          "Draw by fifty moves rule": 3
+        },
+        "max_reported_nodes": {
+          "Pandafish-v1.0": 807678,
+          "Pandamizu": 6577898
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 168,
+          "Pandafish-v1.0": 911
+        }
+      },
+      "plan_sha256": "c27a2bedd045e595cc07ba4e7552ff92be1b9b685e9605ed64eea5d50f0140a5",
+      "audit": null,
+      "event_audit": {
+        "starts": 238,
+        "finished": 238,
+        "counted": 238,
+        "aborted": {},
+        "exact_reasons": {
+          "White mates": 117,
+          "Black mates": 111,
+          "Draw by 3-fold repetition": 5,
+          "Draw by insufficient mating material": 2,
+          "Draw by fifty moves rule": 3
+        },
+        "moves": {
+          "Pandamizu": 11321,
+          "Pandafish-v1.0": 11218
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 68,
+          "Pandafish-v1.0": 811
+        },
+        "castles": 227,
+        "promotions": 180
+      },
+      "artifacts": {
+        "events.jsonl": "4f4156cebbd8847b9b0f0fe37f36c36e1e05125ea779db8edf1420154560c883",
+        "games.pgn": "7ba05f1678a98bc4e2956353cb8d5b75214c6b62844c7f5192041267bb616afc",
+        "wire.log": "0da8f8563a8f5fe686b1fde8c9a3df4f40c65e6e20e010397bd29fd9a15fb8ad",
+        "rss.jsonl": "44b0e312deb47209ad5d4e3f995da57959ecf4edd5ceb5906ae3506eab23c303",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary-pandatran": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 5423.461364500225,
+        "cpu_seconds": 10322.72099,
+        "peak_sampled_engine_kib": 36176,
+        "samples_with_engines": 2682,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 384,
+          "move": 46664,
+          "game_finished": 384,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Black mates": 160,
+          "Draw by 3-fold repetition": 22,
+          "White mates": 172,
+          "Draw by fifty moves rule": 19,
+          "Draw by insufficient mating material": 11
+        },
+        "max_reported_nodes": {
+          "Pandatran-cp10": 1069076,
+          "Pandamizu": 6623260
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 153,
+          "Pandatran-cp10": 828
+        }
+      },
+      "plan_sha256": "ce04ef484dab26ab8ae96d7fb2182838e873dddb25abcfad0a2ee89e02399499",
+      "audit": {
+        "games": 384,
+        "plies": 46664,
+        "wdl": [
+          274,
+          52,
+          58
+        ],
+        "penta": [
+          4,
+          6,
+          45,
+          44,
+          93
+        ],
+        "raw_score": 0.78125,
+        "elo_estimate": 221.1,
+        "score_ci95": [
+          0.7447916666666666,
+          0.81640625
+        ],
+        "elo_ci95": [
+          186.1,
+          259.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "normal": 384
+        },
+        "median_reported_depth": {
+          "Pandatran-cp10": 7,
+          "Pandamizu": 9
+        },
+        "score_ci97_5": [
+          0.7395833333333334,
+          0.8216145833333334
+        ],
+        "elo_ci97_5": [
+          181.3,
+          265.3
+        ],
+        "score_ci98_75": [
+          0.734375,
+          0.8255208333333334
+        ],
+        "elo_ci98_75": [
+          176.7,
+          270.0
+        ],
+        "p50_game_s": 26.0,
+        "p90_game_s": 37
+      },
+      "event_audit": {
+        "starts": 384,
+        "finished": 384,
+        "counted": 384,
+        "aborted": {},
+        "exact_reasons": {
+          "Black mates": 160,
+          "Draw by 3-fold repetition": 22,
+          "White mates": 172,
+          "Draw by fifty moves rule": 19,
+          "Draw by insufficient mating material": 11
+        },
+        "moves": {
+          "Pandatran-cp10": 23279,
+          "Pandamizu": 23385
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandatran-cp10": 728,
+          "Pandamizu": 53
+        },
+        "castles": 388,
+        "promotions": 282
+      },
+      "artifacts": {
+        "events.jsonl": "6f8e66759a6437a4dcb6691ec6a7fd5b5d4f52890bff7a7bbbf3a864270edc80",
+        "games.pgn": "ee7661a5b6d55311894d888437b71f6054c906fdc90df7d886967744ab78f97e",
+        "wire.log": "be8b15db457c556e42364c3ad00f7d8cf6913341a02f39a239ab198aaefbf707",
+        "rss.jsonl": "49137a9599282720c3eb163a728e5744c6d694e3ff881315dc8e9c5c31013004",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-180+0": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 301.13550066715106,
+        "cpu_seconds": 598.9413079999999,
+        "peak_sampled_engine_kib": 35408,
+        "samples_with_engines": 149,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 122,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "White mates": 2
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 67241093,
+          "4C": 67241155
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 31837,
+          "4C": 27331
+        }
+      },
+      "plan_sha256": "50659b4bdc443663cf3fdfda5a7ed89499d6dab682d48bfccc35e7f0882bafe0",
+      "audit": {
+        "games": 2,
+        "plies": 122,
+        "wdl": [
+          1,
+          0,
+          1
+        ],
+        "penta": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "4C": 10,
+          "Pandamizu": 10
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 298.0,
+        "p90_game_s": 300
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "White mates": 2
+        },
+        "moves": {
+          "4C": 61,
+          "Pandamizu": 61
+        },
+        "minimum_pre_increment_margin_ms": {
+          "4C": 27331,
+          "Pandamizu": 31837
+        },
+        "castles": 4,
+        "promotions": 0
+      },
+      "artifacts": {
+        "events.jsonl": "5608e49950082eee99a177c6da257036bb0cde2e580821372b4f8e98fa986f1a",
+        "games.pgn": "106040e208a0b19b11c2138ba38b1aac361168cf5402874209ff66b5882cbdc6",
+        "wire.log": "fcb54d9d97bd5631d3b7e25b71ecf98a331fd448bc0c3df133ff96438d621fa1",
+        "rss.jsonl": "5517495376a6df5e48b7f3b510f1730c0826adf3c8aa472675c22188871353cf",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-180+2": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 578.6110452502035,
+        "cpu_seconds": 1154.4463170000001,
+        "peak_sampled_engine_kib": 35680,
+        "samples_with_engines": 286,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 230,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "White mates": 2
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 82740342,
+          "4C": 82740342
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 2075,
+          "4C": 2075
+        }
+      },
+      "plan_sha256": "22bcf8f257c7683c9e0ce227275fe536e99b39d58ed7eb446171c990b54cb42c",
+      "audit": {
+        "games": 2,
+        "plies": 230,
+        "wdl": [
+          1,
+          0,
+          1
+        ],
+        "penta": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "Pandamizu": 13,
+          "4C": 13
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 575.0,
+        "p90_game_s": 578
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "White mates": 2
+        },
+        "moves": {
+          "Pandamizu": 115,
+          "4C": 115
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 75,
+          "4C": 75
+        },
+        "castles": 0,
+        "promotions": 2
+      },
+      "artifacts": {
+        "events.jsonl": "af3b297a13a48f4f70a7e2e88daa9990797d1c402b0abe89c42e61477c0e5abf",
+        "games.pgn": "039065a7f3e4abb390a038a4f20a7f039975fc0d9b64129c797d644f2cf4813e",
+        "wire.log": "be1de8b11ec5d1d996a0ee246c3bd72b236151118b96d324494bb196c5bbd9e3",
+        "rss.jsonl": "1f48fb99d8d91157fbcda3a7ba5f5f48d4bdd054e8cab6c9df9f395bf85b88ab",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-1800+10": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 4563.154627166688,
+        "cpu_seconds": 8130.234478,
+        "peak_sampled_engine_kib": 35712,
+        "samples_with_engines": 2258,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 161,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 1,
+          "White mates": 1
+        },
+        "max_reported_nodes": {
+          "4C": 984421068,
+          "Pandamizu": 984421068
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 10076,
+          "4C": 58760
+        }
+      },
+      "plan_sha256": "cf35796d567fb041961a1b360db61d4b0db3ef21e308cfeb4eefb0934426b808",
+      "audit": {
+        "games": 2,
+        "plies": 161,
+        "wdl": [
+          1,
+          1,
+          0
+        ],
+        "penta": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "raw_score": 0.75,
+        "elo_estimate": 190.8,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "4C": 14.0,
+          "Pandamizu": 14
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 4048.5,
+        "p90_game_s": 4562
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 1,
+          "White mates": 1
+        },
+        "moves": {
+          "4C": 80,
+          "Pandamizu": 81
+        },
+        "minimum_pre_increment_margin_ms": {
+          "4C": 48760,
+          "Pandamizu": 76
+        },
+        "castles": 4,
+        "promotions": 1
+      },
+      "artifacts": {
+        "events.jsonl": "a294e83abecdb96fe8902d26f9d9533c015f3edb92bc142711417463c62f40c6",
+        "games.pgn": "99cd31d3758531b43116da18be4d90075e0e7e2a10702ee1dc66f53edfa43794",
+        "wire.log": "0cc2a0a27feb023d20d03ba418d4f6e8567cd7c19ce7bad4f90b6b007a15a2c8",
+        "rss.jsonl": "ed87e3e1728c4150805f305ad9db510650e688d187b1297601191cc63aa2d781",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-60+0": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 104.04156866576523,
+        "cpu_seconds": 207.415193,
+        "peak_sampled_engine_kib": 35392,
+        "samples_with_engines": 51,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 122,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 2
+        },
+        "max_reported_nodes": {
+          "4C": 25036461,
+          "Pandamizu": 25036461
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 7412,
+          "4C": 6612
+        }
+      },
+      "plan_sha256": "dbe29ab532f4d35d3042992a30763844cf26578e4759ae4e49e02a64697c0728",
+      "audit": {
+        "games": 2,
+        "plies": 122,
+        "wdl": [
+          0,
+          2,
+          0
+        ],
+        "penta": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "Pandamizu": 12,
+          "4C": 12
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 102.5,
+        "p90_game_s": 103
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 2
+        },
+        "moves": {
+          "Pandamizu": 61,
+          "4C": 61
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 7412,
+          "4C": 6612
+        },
+        "castles": 2,
+        "promotions": 0
+      },
+      "artifacts": {
+        "events.jsonl": "bd22898275ef599140936c1e0f704bd3bf2c8e32853de6ce8c28f0de5121f8cd",
+        "games.pgn": "322c413a7c48c1f812b66cf34ab0254d995ded06c436bca8b7904b5ea45bc7d7",
+        "wire.log": "73a3e63fc89b90408c0a2607bc277cfa174d2f116436f6cdffaff5e8d13e0491",
+        "rss.jsonl": "81cb02fa3a1e21d53e41ab18cc969c767739b246f2afd02a85df1b39c5bb7d09",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-60+1": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 322.1473700837232,
+        "cpu_seconds": 550.3260670000001,
+        "peak_sampled_engine_kib": 35904,
+        "samples_with_engines": 159,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 326,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Black mates": 1,
+          "Draw by fifty moves rule": 1
+        },
+        "max_reported_nodes": {
+          "4C": 37275100,
+          "Pandamizu": 37275100
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 1075,
+          "4C": 1076
+        }
+      },
+      "plan_sha256": "8c721eee2d1890383374d2b60cdf16b0010e12d158f52598fee993fb5442b9ef",
+      "audit": {
+        "games": 2,
+        "plies": 326,
+        "wdl": [
+          0,
+          1,
+          1
+        ],
+        "penta": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "raw_score": 0.25,
+        "elo_estimate": -190.8,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "Pandamizu": 11,
+          "4C": 12
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 273.5,
+        "p90_game_s": 321
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "Black mates": 1,
+          "Draw by fifty moves rule": 1
+        },
+        "moves": {
+          "Pandamizu": 163,
+          "4C": 163
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 75,
+          "4C": 76
+        },
+        "castles": 2,
+        "promotions": 1
+      },
+      "artifacts": {
+        "events.jsonl": "f9b461ee55bb845967c562a246140fe9049c7dafd7b06364b9bd1a5e06bd12cc",
+        "games.pgn": "5e084ab721683e504a8b9b46a3fa1b568a684a01318810b2816b91f34a4e7b3a",
+        "wire.log": "e26607c8a2a204aa19249924192482039b0eb5082d2402b5631719af1ec65cde",
+        "rss.jsonl": "cdcaf4d2385b1fade50caeebc8f4412489931e5edfcc710c9fe4b69efc5a8eac",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "real-600+5": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 2225.4544940833002,
+        "cpu_seconds": 4444.994436,
+        "peak_sampled_engine_kib": 35808,
+        "samples_with_engines": 1101,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 2,
+          "move": 406,
+          "game_finished": 2,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Draw by fifty moves rule": 2
+        },
+        "max_reported_nodes": {
+          "Pandamizu": 340759746,
+          "4C": 340759746
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 5075,
+          "4C": 5075
+        }
+      },
+      "plan_sha256": "fee2c5badfac6bfd8511add65071a913bdec1eb9f36c2637e81cb963c9ec83ea",
+      "audit": {
+        "games": 2,
+        "plies": 406,
+        "wdl": [
+          0,
+          2,
+          0
+        ],
+        "penta": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw_score": 0.5,
+        "elo_estimate": 0.0,
+        "score_ci95": [
+          0,
+          1
+        ],
+        "elo_ci95": [
+          "-inf",
+          "+inf"
+        ],
+        "interval_method": "Hoeffding bounded pair scores",
+        "faults": {},
+        "terminations": {
+          "normal": 2
+        },
+        "median_reported_depth": {
+          "Pandamizu": 14,
+          "4C": 14
+        },
+        "score_ci97_5": [
+          0,
+          1
+        ],
+        "elo_ci97_5": [
+          "-inf",
+          "+inf"
+        ],
+        "score_ci98_75": [
+          0,
+          1
+        ],
+        "elo_ci98_75": [
+          "-inf",
+          "+inf"
+        ],
+        "p50_game_s": 2214.5,
+        "p90_game_s": 2225
+      },
+      "event_audit": {
+        "starts": 2,
+        "finished": 2,
+        "counted": 2,
+        "aborted": {},
+        "exact_reasons": {
+          "Draw by fifty moves rule": 2
+        },
+        "moves": {
+          "Pandamizu": 203,
+          "4C": 203
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandamizu": 75,
+          "4C": 75
+        },
+        "castles": 0,
+        "promotions": 0
+      },
+      "artifacts": {
+        "events.jsonl": "3929eb3b029ead7bc280ee6cfc91945f5f357547a007b9461e495524bbb5f3f0",
+        "games.pgn": "f6ee0fac8be6e898f6499d3c7734157b81330e622c48c7b87189528fb2c0e546",
+        "wire.log": "d900e5acc26ba76e2d4a12aff7aaf284b6901feadcd6a1cb17b0055e820a6795",
+        "rss.jsonl": "b14471225bc2d6567eed70a254a8dfbfcf1dac7f972cbc6d136e2bc36f72056c",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "slower-pandatran": {
+      "execution": {
+        "exit": 0,
+        "issue": null,
+        "wall_seconds": 1553.0768224159256,
+        "cpu_seconds": 2963.032607,
+        "peak_sampled_engine_kib": 36144,
+        "samples_with_engines": 768,
+        "events": {
+          "tournament_started": 1,
+          "game_started": 36,
+          "move": 4628,
+          "game_finished": 36,
+          "tournament_finished": 1
+        },
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 5,
+          "White mates": 18,
+          "Draw by fifty moves rule": 1,
+          "Black mates": 12
+        },
+        "max_reported_nodes": {
+          "Pandatran-cp10": 2741887,
+          "Pandamizu": 18150923
+        },
+        "min_post_increment_ms": {
+          "Pandamizu": 375,
+          "Pandatran-cp10": 3075
+        }
+      },
+      "plan_sha256": "c889af012398f117c8f044a406edf3f78981201995be0cabd99cc4e73e3493dd",
+      "audit": {
+        "games": 36,
+        "plies": 4628,
+        "wdl": [
+          24,
+          6,
+          6
+        ],
+        "penta": [
+          0,
+          1,
+          5,
+          5,
+          7
+        ],
+        "raw_score": 0.75,
+        "elo_estimate": 190.8,
+        "score_ci95": [
+          0.6388888888888888,
+          0.8472222222222222
+        ],
+        "elo_ci95": [
+          99.1,
+          297.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "normal": 36
+        },
+        "median_reported_depth": {
+          "Pandatran-cp10": 8,
+          "Pandamizu": 10
+        },
+        "score_ci97_5": [
+          0.625,
+          0.8611111111111112
+        ],
+        "elo_ci97_5": [
+          88.7,
+          317.0
+        ],
+        "score_ci98_75": [
+          0.6111111111111112,
+          0.875
+        ],
+        "elo_ci98_75": [
+          78.5,
+          338.0
+        ],
+        "p50_game_s": 82.0,
+        "p90_game_s": 116
+      },
+      "event_audit": {
+        "starts": 36,
+        "finished": 36,
+        "counted": 36,
+        "aborted": {},
+        "exact_reasons": {
+          "Draw by 3-fold repetition": 5,
+          "White mates": 18,
+          "Draw by fifty moves rule": 1,
+          "Black mates": 12
+        },
+        "moves": {
+          "Pandatran-cp10": 2309,
+          "Pandamizu": 2319
+        },
+        "minimum_pre_increment_margin_ms": {
+          "Pandatran-cp10": 2775,
+          "Pandamizu": 75
+        },
+        "castles": 43,
+        "promotions": 27
+      },
+      "artifacts": {
+        "events.jsonl": "2330e2e5cde2284c032e41d631e2cfcb122383fec398f32c6a1b37b0bcd78e9c",
+        "games.pgn": "fd89cfce7f24ed8463bfbb81234446d55a9ebd13b70b9919212aab9e8b07b7cc",
+        "wire.log": "82c8741287215e6e8fe8c1d3f01831e5cda6a892787a50300cfdacaf516e6e98",
+        "rss.jsonl": "8402e2580ff217874f9c59d6057972fde2148237663ea202e8abf0472e7f5bdc",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "stockfish": {
+      "execution": {
+        "wdl": {
+          "W": 12,
+          "L": 22,
+          "D": 14
+        },
+        "wall_seconds": 691.4618017920293,
+        "cpu_seconds": 683.645801,
+        "max_child_rss_native_units": 413466624,
+        "p50_game_s": 14.522988937562332,
+        "p90_game_s": 17.652397375088185
+      },
+      "audit": {
+        "games": 48,
+        "plies": 5018,
+        "wdl": [
+          12,
+          14,
+          22
+        ],
+        "penta": [
+          4,
+          7,
+          8,
+          5,
+          0
+        ],
+        "raw_score": 0.3958333333333333,
+        "elo_estimate": -73.5,
+        "score_ci95": [
+          0.3020833333333333,
+          0.4895833333333333
+        ],
+        "elo_ci95": [
+          -145.5,
+          -7.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "CHECKMATE": 34,
+          "THREEFOLD_REPETITION": 14
+        },
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Stockfish-19-Skill-7": 12.0
+        }
+      },
+      "configuration": {
+        "label": "Stockfish-19-Skill-7",
+        "pairs": 24,
+        "options": {
+          "Skill Level": 7,
+          "Hash": 32,
+          "Threads": 1
+        },
+        "event": "Pandamizu v1.0-rc1 external"
+      },
+      "artifacts": {
+        "games.pgn": "4b51604ecdcdc08fd47131f96065339dc11be3f5a81381d013f5d96ef2af9123",
+        "wire.log": "452919f9be9c67291a42fb7a93a8017a404187ddec6041d823a5a8258e90edcb",
+        "timings.jsonl": "196c1e5caf92f76e5f42f92264486de0b609147f0867774c7a61a6bc8b69b998"
+      }
+    },
+    "arasan": {
+      "execution": {
+        "wdl": {
+          "L": 19,
+          "W": 24,
+          "D": 5
+        },
+        "wall_seconds": 558.9260824159719,
+        "cpu_seconds": 357.569605,
+        "max_child_rss_native_units": 67993600,
+        "p50_game_s": 11.385648291558027,
+        "p90_game_s": 14.720914999954402
+      },
+      "audit": {
+        "games": 48,
+        "plies": 3955,
+        "wdl": [
+          24,
+          5,
+          19
+        ],
+        "penta": [
+          4,
+          0,
+          12,
+          3,
+          5
+        ],
+        "raw_score": 0.5520833333333334,
+        "elo_estimate": 36.3,
+        "score_ci95": [
+          0.4270833333333333,
+          0.6770833333333334
+        ],
+        "elo_ci95": [
+          -51.0,
+          128.6
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "CHECKMATE": 43,
+          "THREEFOLD_REPETITION": 5
+        },
+        "median_reported_depth": {
+          "Pandamizu": 8.0,
+          "Arasan-26.1-Elo-2200": 9
+        }
+      },
+      "configuration": {
+        "label": "Arasan-26.1-Elo-2200",
+        "pairs": 24,
+        "options": {
+          "Threads": "1",
+          "Hash": "32",
+          "OwnBook": "false",
+          "Position learning": "false",
+          "Use tablebases": "false",
+          "UCI_LimitStrength": "true",
+          "UCI_Elo": "2200"
+        },
+        "event": "Pandamizu v1.0-rc1 external"
+      },
+      "artifacts": {
+        "games.pgn": "737691119a70ab77ea045365ebaa5d25da9721f9713e1819c3140c2ef1c181f7",
+        "wire.log": "74ec92fd1041796fd280d17edebaa6edc97efeefce845c3aea4274c05f88159f",
+        "timings.jsonl": "d0b1a3a5054ee499af73f1072bfce373ff9f680e2b9f32f6a768681b81e3dccc"
+      }
+    },
+    "chess960-anchor-stockfish": {
+      "execution": {
+        "wdl": {
+          "W": 10,
+          "D": 16,
+          "L": 22
+        },
+        "wall_seconds": 1502.2854152922519,
+        "cpu_seconds": 1488.898332,
+        "max_child_rss_native_units": 413777920,
+        "p50_game_s": 30.18802852020599,
+        "p90_game_s": 40.69259420782328
+      },
+      "audit": {
+        "games": 48,
+        "plies": 6132,
+        "wdl": [
+          10,
+          16,
+          22
+        ],
+        "penta": [
+          5,
+          8,
+          6,
+          4,
+          1
+        ],
+        "raw_score": 0.375,
+        "elo_estimate": -88.7,
+        "score_ci95": [
+          0.2604166666666667,
+          0.4895833333333333
+        ],
+        "elo_ci95": [
+          -181.3,
+          -7.2
+        ],
+        "interval_method": "stratified pairs bootstrap",
+        "faults": {},
+        "terminations": {
+          "CHECKMATE": 32,
+          "THREEFOLD_REPETITION": 16
+        },
+        "median_reported_depth": {
+          "Pandamizu": 9,
+          "Stockfish-19-Skill-7": 13
+        }
+      },
+      "configuration": {
+        "label": "Stockfish-19-Skill-7",
+        "pairs": 24,
+        "options": {
+          "Skill Level": 7,
+          "Hash": 32,
+          "Threads": 1
+        },
+        "event": "Pandamizu v1.0-rc1 Chess960 transfer",
+        "clock": "10+0.1",
+        "chess960": true
+      },
+      "artifacts": {
+        "games.pgn": "af58a9c667fbfef90e15f824b5bf30233aad6f17644559092d82e6830709c757",
+        "wire.log": "7c20a41997b93d095b7f46ea4b6e1037308fafbc2d73f4d16630f37738446b5e",
+        "timings.jsonl": "e0aa116cc91f23143ab8863d6e9081e05e1ccce526d5fc1a748f7bd0245d0809"
+      }
+    }
+  },
+  "pandafish_combined": {
+    "audit": {
+      "games": 384,
+      "plies": 36827,
+      "wdl": [
+        348,
+        18,
+        18
+      ],
+      "penta": [
+        0,
+        1,
+        17,
+        17,
+        157
+      ],
+      "raw_score": 0.9296875,
+      "elo_estimate": 448.5,
+      "score_ci95": [
+        0.90625,
+        0.9518229166666666
+      ],
+      "elo_ci95": [
+        394.1,
+        518.3
+      ],
+      "interval_method": "stratified pairs bootstrap",
+      "faults": {},
+      "terminations": {
+        "normal": 384
+      },
+      "median_reported_depth": {
+        "Pandamizu": 9,
+        "Pandafish-v1.0": 7.0
+      },
+      "score_ci97_5": [
+        0.9036458333333334,
+        0.9544270833333334
+      ],
+      "elo_ci97_5": [
+        388.9,
+        528.4
+      ],
+      "score_ci98_75": [
+        0.8997395833333334,
+        0.95703125
+      ],
+      "elo_ci98_75": [
+        381.2,
+        539.1
+      ],
+      "p50_game_s": 25.0,
+      "p90_game_s": 33
+    },
+    "pgn_sha256": "f7c1e2a35c8eefe20478fc0ba859a5b33274fcff079327c1e93e9340afb38f6a"
+  },
+  "soak": {
+    "results": {
+      "process_starts": 130,
+      "game_starts": 26,
+      "complete_games": 26,
+      "legal_plies": 2639,
+      "chess960_games": 13,
+      "interruptions": 387,
+      "active_s": 7200.032874166034,
+      "cpu_s": 8043.247209,
+      "anchor_cpu_s": 4429.4,
+      "initial_idle_kib": 34720,
+      "final_idle_kib": 35904,
+      "cancel_and_ready_p50_ms": 0.5410830490291119,
+      "cancel_and_ready_p99_ms": 1.149917021393776,
+      "cancel_and_ready_max_ms": 1.8448750488460064,
+      "minimum_game_clock_margin_ms": 48.86450003832418
+    },
+    "rss_sha256": "d13281e5cf4c9a0716681a98f3c5fbd8fb8406084e175951a86869ba117a8fa8",
+    "pgn_sha256": "d28d57a0f5c4328504975d847bd8abaade5e2a032565caf5d5a6a5d203d80787"
+  },
+  "fixed_work": [
+    {
+      "control": {
+        "median_seconds": 0.5978237902745605,
+        "all_seconds": [
+          0.5878351726569235,
+          0.6015543341636658,
+          0.6166635430417955,
+          0.5895714983344078,
+          0.5978237902745605
+        ],
+        "completed_nodes": 3176761,
+        "relative_speed": 1.0,
+        "faster_batches": 0,
+        "fixed_work_parity": true
+      },
+      "rc": {
+        "median_seconds": 0.6008756211958826,
+        "all_seconds": [
+          0.5943104992620647,
+          0.6155722932890058,
+          0.6041839150711894,
+          0.6008756211958826,
+          0.6004795851185918
+        ],
+        "completed_nodes": 3176761,
+        "relative_speed": 0.9949210272248219,
+        "faster_batches": 1,
+        "fixed_work_parity": true
+      }
+    },
+    {
+      "control": {
+        "median_seconds": 1.6777057112194598,
+        "all_seconds": [
+          1.6737268376164138,
+          1.666351622901857,
+          1.6777057112194598,
+          1.9203194552101195,
+          1.8090142901055515
+        ],
+        "completed_nodes": 5719282,
+        "relative_speed": 1.0,
+        "faster_batches": 0,
+        "fixed_work_parity": true
+      },
+      "rc": {
+        "median_seconds": 1.6758644552901387,
+        "all_seconds": [
+          1.663217579945922,
+          1.6744697508402169,
+          1.6758644552901387,
+          1.7322733788751066,
+          1.9210690846666694
+        ],
+        "completed_nodes": 5719282,
+        "relative_speed": 1.0010986902452097,
+        "faster_batches": 3,
+        "fixed_work_parity": true
+      }
+    }
+  ],
+  "qualification_artifacts": {
+    "clock-safety/samples.json": "f4927591be40fcebf55da65772b49b6aa3bbd0db3a0c7dfa02d782c806df6522",
+    "native-qa/clock-safety/samples.json": "147776520404dbc0208f40abcde76dba73aaaf64eda3e7621ca1d0f22a76233f",
+    "native-qa/profiles.jsonl": "ea64ea54cb0278b1953545b591530c617dbb309baacdd582878b767b24d67030",
+    "native-qa/evaluation.txt": "848fb99f216d4cc4c6a85b07883a4428fd3612144c204bf5eb39b83bfafdc2f9",
+    "native-qa/attack-oracle.txt": "045c16333fbd89b17dc85c4748e69213b3a4d33edb9b1649837cf839f6d51eff",
+    "native-qa/peak-rss.jsonl": "cc674e9708883dcb21f18c1bb8e783d918ad37d2320761a1d78ca2cc3b081d4d",
+    "native-qa/regressions.log": "02c23b077c155960f75dced603f40af849681f590f1f9083a176c9fd12478330",
+    "native-qa/cold-linux-rebuilds.sha256": "e2ecc339d41ee967d44332240efdaa6835d2311f74c73adff0bcbc4920d1257b",
+    "recovery-fish/suspension.txt": "bc133dbd634b09d4f17c8de2176f883ebc484b16b69dcb180ec3907387e867dd",
+    "native-qa/fallback/result.txt": "045c16333fbd89b17dc85c4748e69213b3a4d33edb9b1649837cf839f6d51eff",
+    "native-qa/rollback/wrapper-games/games.pgn": "b5314a0293a98896ad622e0386fc53ef7ec26bc4da272dfec82fdf6d8016ddea",
+    "regressions.log": "16ce585d0bcd94efa5d4f30d852fb60ed20de7679c0dfd7658b58a7be6de7e7e",
+    "wrapper.log": "c15c4c1ccbed12432021682c9a4d23c0a68b4ab4ed98e25c395b89e7e30f4ac3",
+    "wrapper-games/games.pgn": "b4da207aeb04d443a8d3b0f31fd2aeb262dc8db7dc2635355196923ccbc11073",
+    "qa-Debug.log": "8412e9ec88fc9c1e3ffd029beea40f16d0f58b39ef966035a5c64ca79a5c0f5d",
+    "qa-address,undefined.log": "a00f921e403c49a2da87069ffdb9c312a09a22dffe2d7ab617d7e67dac48b8d0",
+    "qa-thread.log": "5683b90945368f25f429416c709ff6c73542948090bd535b2e92ed0f8b60410a"
+  },
+  "metered_tournament_and_soak": {
+    "starts": 1055,
+    "cpu_hours": 13.726524309166667,
+    "active_hours": 8.499698899155353
+  },
+  "ancillary": {
+    "integration_games": 7,
+    "metered_cpu_hours": 0.12455277777777778,
+    "metered_active_hours": 0.07285833333333334,
+    "estimated_early_cpu_hours": 0.5,
+    "estimated_early_active_hours": 0.3
+  },
+  "charged_budget": {
+    "starts": 1062,
+    "cpu_hours": 14.351077086944445,
+    "active_hours": 8.872557232488687
+  },
+  "ceilings": {
+    "starts": 2400,
+    "cpu_hours": 64,
+    "active_hours": 50
+  }
+}

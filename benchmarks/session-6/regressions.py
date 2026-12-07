@@ -76,6 +76,19 @@ def main(control, candidate):
                 assert board.legal_moves.count() == 1
             print("rule", name, result["pv"][0].uci(), result["score"])
 
+        perpetual = chess.Board("4Q1k1/rr6/8/8/8/8/4K3/q7 b - - 1 1")
+        for move in "g8h7 e8h5 h7g8 h5e8 g8h7 e8h5 h7g8".split():
+            perpetual.push_uci(move)
+        assert perpetual.can_claim_threefold_repetition() and not perpetual.is_repetition(3)
+        limit = chess.engine.Limit(depth=5)
+        result = cold(child, perpetual, limit)
+        assert exact(result) == exact(cold(parent, perpetual, limit)) and outcome(result, 0)
+        move = result["pv"][0]
+        assert move.uci() == "h5e8" and perpetual.gives_check(move)
+        perpetual.push(move)
+        assert perpetual.is_repetition(3)
+        print("rule saving perpetual check", move.uci(), result["score"])
+
         for threads in (1, 2):
             for hash_size in (1, 32, 64, 128):
                 for engine in (parent, child):

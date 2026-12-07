@@ -17,7 +17,8 @@ The frozen RC artifact and its tournament evidence remain identifiable.
 
 Source `49546cfe8dd2a27d693b3b059c94afd940f39202`. The project’s
 AppleClang native build and each Linux cross-build reproduced from two
-separate archives. The four position/search source files match the
+separate archives. Additional Linux rebuilds used fresh Zig caches and
+matched the frozen artifacts. The four position/search source files match the
 Session 4C commit byte for byte. The RC's new UCI identification yields
 a different macOS binary with the same 32-position fixed-work signature.
 [Full build and reference identities](../benchmarks/session-6/freeze.json)

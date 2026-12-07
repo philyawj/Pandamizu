@@ -1,208 +1,270 @@
-# Session 5C handoff · multi-reply personality research
+# Session 6 handoff · Pandamizu v1.0-rc1
 
-**Retain frozen Session 4C Neutral/Fixed.** Both experiments changed
-chess decisions. Neither established a recognizable Zen personality.
-Zen Lines also failed the development objective-quality gate.
+Pandamizu v1.0-rc1 cleared both independent predecessor strength gates.
+Release and deployment readiness also depend on the technical and
+platform results below. The candidate is Neutral with Fixed time
+management. The owner deferred Zen for v1.0 after Sessions 5–5C.
+[Exact owner prompt](../PROMPTS.md#session-6--final-optimization-qualification-and-v10) ·
+[Session 5C handoff](https://github.com/philyawj/Pandamizu/blob/bccdb9277d0ffe5357f9d4a6d4186d414de27e57/docs/HANDOFF.md)
 
-Session 5C used GPT-6.2-Sol at High on `development/session-5c`,
-branched from merged main `3867bb99f51fc3f74d6afb1692939f9729ddc9de`.
-[Exact starting prompt](../PROMPTS.md#session-5c-zen-personality-research-redesign-and-qualification) ·
-[Session 5B handoff](https://github.com/philyawj/Pandamizu/blob/3867bb99f51fc3f74d6afb1692939f9729ddc9de/docs/HANDOFF.md)
+Session 6 used GPT-6.2-Sol at High on `development/session-6` from
+merged main `bccdb9277d0ffe5357f9d4a6d4186d414de27e57`. The release
+candidate source is `49546cfe8dd2a27d693b3b059c94afd940f39202`.
+The native match binary SHA-256 is
+`523b82a07a3028ca4d356e2f0e7d140223cf2c391cfc37e0a098c3b9732ae070`.
+The macOS and two Linux artifacts, exact toolchains and checksums are
+recorded in the [artifact manifest](RELEASE.md#artifact-manifest) and
+[`freeze.json`](../benchmarks/session-6/freeze.json).
 
-## Frozen control and historical evidence
+## Competitive foundation and engineering
 
-| Identity | Use |
-| --- | --- |
-| Neutral source | `02a206b81d8e11ca99d387a11b819de8dca05c04` |
-| M2 Release binary SHA-256 | `7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca` |
-| 32-position Neutral signature SHA-256 | `01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125` |
-| Primary settings | Style=Neutral, Time Policy=Fixed, Threads=1, Hash=32 MiB, MultiPV=1, Move Overhead=75 ms, Ponder=false |
-| Zen Replies experiment | `7ff7a7f`, `c0a516ce1753e55538c004027260d39647c78bc7c977c260ff322a3cb3d1636d` |
-| Zen Lines experiment | `3aaa2bf`, `44e0de4be2b4124641a243513c2c02b0ba12e7307c44551459994dae62d6474c` |
+A fresh archive build of immutable Session 4C source
+`02a206b81d8e11ca99d387a11b819de8dca05c04` reproduced the historical
+M2 binary SHA-256 `7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca`.
+The four position and search source files and the compiled M2 position
+and search object files match the control. The candidate executable's
+UCI name includes `v1.0-rc1`, and CMake identifies version 1.0.
+The original Session 5–5C experiments remain at the historical source
+pins. The production UCI options expose Neutral and the built-in Fixed
+clock. [Architecture](ARCHITECTURE.md#v10-release-candidate)
 
-The historical binary uses its built-in fixed clock policy. The
-current branch exposes the equivalent policy as `Time Policy=Fixed`.
-A fresh archive build of frozen Neutral matched the historical M2
-binary byte for byte and reproduced the cold signature. Frozen Neutral
-also reproduced all 240 historical decisions in depth, complete
-work, score and PV. The archived Pandafish and Pandatran binaries,
-their 4C PGNs, fastchess, Stockfish, Arasan assets, Session 5 labels
-and replay binary, and Session 5B candidate binaries all matched
-their pinned hashes. In the historical 4C 10+0.1 lanes, Neutral
-scored 113/4/3 against Pandafish (95.83%, paired 95% 92.50–98.75%)
-and 83/18/19 against Pandatran (76.67%, 69.58–83.33%), over 120
-games each. Those comparisons identify the frozen source and settings.
-[4C evidence](../benchmarks/session-4c-manifest.json) ·
-[Session 5 evidence](../benchmarks/session-5/manifest.json) ·
-[Session 5B evidence](../benchmarks/session-5b/manifest.json)
+The M2 100k-node cold signature still hashes to
+`01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125`.
+All 32 positions also matched 4C in depth, complete work, score and PV
+in five alternating batches at depth six and 300k requested nodes.
+Completed-node sums were 3,176,761 and 5,719,282 respectively. The
+respective native batch medians were 0.601 s and 1.676 s for RC1 against
+0.598 s and 1.678 s for 4C. The small differences varied across batches.
+The compact 4C sliding attacks were retained. Arm64 disassembly uses
+`rev` and the baseline Linux x86-64 artifact uses `bswapq`.
+The 48-game, 50k-node direct check against 4C reproduced all 24
+color-reversed move sequences. It scored 19/10/19 at nonbinding 300+5
+clocks. [Reproduction](BENCHMARKING.md#session-6--v10-release-qualification)
 
-## Research findings
+The two historical 4C development lanes scored 95.83% against Pandafish
+v1.0 and 76.67% against Pandatran cp10. The Session 4, 4B and 4C ledgers
+account for 6,932 completed tournament games without recorded engine
+faults. The final holdout was sealed during those experiments.
+[4C manifest](../benchmarks/session-4c-manifest.json)
 
-Patricia combines material- and score-gated position incentives,
-history and search behavior. Rodent shows how coordinated positional
-weights can express an asymmetric policy. Leela's outcome
-transformations illustrate how opponent assumptions can alter risk.
-The transfer to Pandamizu is to start from strategically meaningful,
-objectively competitive choices, then test for a repeatable preference
-under resistance. Matching game trajectories and opponent context
-matters more than the absolute aggression score. Source details and
-licensing are recorded in [Research](RESEARCH.md#session-5c--what-a-recognizable-decision-looks-like).
+## Held-out strength
 
-Session 5 suffered both a narrow checking-reply definition and scarce
-completed verifications. Session 5B moved decisions in the ordinary
-tree, with small or absent directional signals and a real tactical loss.
-Its natural disagreement floor was provisional. This session assesses
-direction on independently evaluated alternatives, frequency on
-an unfiltered position sample, and objective cost separately. The extra
-MultiPV audit caught mixed-depth groups in the referee's interrupted
-output. The original analysis survives as provisional, and the
-matched-depth repair preserves the thresholds, independently specified
-positions and both candidate binaries. See [design history](EXPERIMENTS.md#session-5c--preregistered-behavior-and-candidate-development).
+Apple M2, frozen macOS artifact, 10+0.1, 1T, Hash=32 for Pandamizu,
+75 ms engine overhead, Fixed, MultiPV=1, pondering off. Both predecessor
+binaries use fixed hash settings. Pandatran is checkpoint 10 at
+`be79ccd44fe89756647182ce1f85f72c1d5f5420`. Two simultaneous game slots
+were qualified in a separate 4C identity pilot. Each lane had its own
+192 four-ply families, reversed colors, zero grace, fresh engine
+processes and no score or length adjudication.
 
-## Behavioral evidence
+| Opponent | W/D/L | Score | Paired 95% | Paired 97.5% | Paired 98.75% | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Pandafish v1.0 | 348/18/18 | 92.97% | 90.63–95.18% | 90.36–95.44% | 89.97–95.70% | Pass |
+| Pandatran cp10 | 274/52/58 | 78.13% | 74.48–81.64% | 73.96–82.16% | 73.44–82.55% | Pass |
 
-The candidate-blind referee program screened **2,773 archived positions**
-from 1,200 distinct opening families. Development and validation each
-contained 160 natural families and 440 different families enrolled for
-enrichment. The audited final positions had no cross-family transpositions.
-The natural validation split had 76 White-to-move positions, 12 Chess960
-positions and 3–32 pieces. Its phase counts were 70 early, 31 middle and
-59 late. Both natural samples yielded 12 verified opportunities (7.5%
-of their archive population). The expanded independent screens yielded
-89 development and 76 validation opportunities. The latter included
-50 balanced, 16 advantaged and ten defensive positions under the
-referee bands, with eight forcing high choices and three Chess960
-positions. The more restrictive
-disjoint-branch test yielded 32 development and 37 validation enriched
-opportunities. Nine of 24 certified development pairs checked with
-Arasan remained within 70 of its best observed score at both matched
-depths. This agreement check is expressed in Arasan's own scale.
+The simultaneous coverage target is 95% across the two comparisons.
+Both 97.5% intervals clear 50%. Pair bins were `0/1/17/17/157` against
+Pandafish and `4/6/45/44/93` against Pandatran. All 83,491 counted plies
+replayed independently, with zero unexplained engine faults. The
+candidate's smallest pre-increment margins in the audited games were
+56 ms and 53 ms respectively. Peak sampled engine RSS across these
+lanes was 35.33 MiB. The score estimates describe this schedule and
+these execution conditions. [Frozen opening schedule](../benchmarks/session-6/schedule.json)
 
-| Frozen experimental setting | 300k natural validation changes / 160 | 300k enriched validation effect, pp [paired 95%] | Favorable / reverse |
-| --- | ---: | ---: | ---: |
-| Zen Replies 1 | 9 | 0.0 [−31.2, +31.2] | 2 / 2 |
-| Zen Replies 2 | 12 | −1.3 [−32.5, +29.8] | 2 / 3 |
-| Zen Lines 1 | 18 | +2.6 [−3.9, +9.2] | 5 / 3 |
-| Zen Lines 2 | 19 | +1.3 [−5.3, +9.2] | 5 / 4 |
+The first Pandafish run ended during a verified 917-second clamshell
+sleep. The two timeout reports exceeded both active clocks by more than
+906 seconds. All 73 complete pairs were retained. Both colors of the
+partly finished pair and all untouched pairs were run on the original
+schedule and conditions. The first 149 starts, including two aborted
+games and one replaced finished game, are charged to Session 6.
+[Recovery procedure](BENCHMARKING.md#session-6--v10-release-qualification)
 
-The comparator is frozen Neutral. Zen Lines' zero-bias control used
-identical traversal and produced 14/76 high choices against Neutral's
-11/76. Its two preferences produced 13/76 and 12/76, so their contrasts
-against the same-work control are −1.3 and −2.6 pp. At 1M nodes those
-contrasts were −1.3 and 0.0 pp. No enabled profile made a verified
-low-to-high switch at 300k in the enriched validation sample. Each had
-one high-to-low switch against frozen Neutral. The natural and enriched
-replays measure different quantities. Higher disagreement at deeper
-budgets did not establish a positive style effect. All four settings
-missed the +8 pp development advancement criterion in the corrected
-89-case enriched set, and validation had fewer than 80 cases.
-[Detailed behavior and annotated positions](PERSONALITY.md#session-5c--useful-options-through-strong-replies)
+## Transfer matches
 
-Both profiles passed the 15 mandatory tactical decisions, including
-5B's `12...fxe4` defense, at both biases. The broader independent
-quality checks still identified strategic errors. In the natural
-development sample, Zen Lines replaced **32.Rb5** with **32.Kf1**
-in a rook ending. The same-work control found Rb5 and the preference
-lost 142 and 192 Stockfish cp at its two check budgets. A deeper
-Stockfish and matched-depth Arasan check agreed on direction. In a
-second example, the wider traversal dropped an iteration and played
-**19.h3** instead of **19.Qe1** at every bias. A separate Chess960 case
-shows Zen Replies bias 2 losing 130 and 97 referee cp after castling.
-The 300k natural validation rechecks found persistent losses greater
-than 50 referee cp in 1/9 and 3/12 comparable changes for Replies,
-and 1/18 and 2/19 for Lines. The high-budget medians were 0, 0,
-−0.5 and 0 cp respectively. Some changed moves also improved objective
-quality. The individual cases expose persistent losses that the medians and
-mandatory suite miss.
-[Adverse fixtures and independent lines](../benchmarks/session-5c/adverse-cases.json)
-
-## Strength disposition
-
-Zero tournament starts. The fresh 512-pair direct noninferiority lane
-and both 60-pair Panda regressions stayed reserved. The direct
-one-sided 95% lower bound strictly above −20 local Elo therefore remains
-unestablished. There are no experimental game-level style, conversion,
-defense, EAS, independent-opponent, slower-clock or variant-transfer
-match estimates. The Chess960 probes and protocol checks give
-position-level and correctness evidence. The Session 6 opening
-reserve remained sealed. Preserve the strongest competitive control and
-retain the two new modes as documented research instruments.
-
-## Technical qualification
-
-Release core, differential legality, 960 and standard perft, protocol,
-ASan/UBSan, TSan and the pinned, credential-free lichess-bot wrapper
-passed on the native Apple M2. Differential replay covered 13,893
-legal sets, all 960 start divides and 148 special divides. Standard
-startpos and Kiwipete totaled 4,865,609 and 4,085,603. Two clean
-AppleClang Release builds matched each other and the frozen Zen Lines
-binary. The local SDK-adjusted GCC 14.1 build passed core and reproduced
-the Neutral signature. Release results for 48 cold mode/position
-combinations matched ASan/UBSan, TSan and GCC in nodes, depth, score
-and PV. The two local protocol fixtures reached mate at plies 25
-and 27. These are integration fixtures.
-
-The QA includes 1,000 raw-pipe sequences in each Release Neutral and
-experimental run and both sanitizer builds. Nine deterministic rule
-and endgame checks passed, including saving repetition, stalemate,
-underpromotions and last-move mate before automatic draw. The 16 warm
-returns matched frozen depth, work, scores and PV at 1T/2T and MultiPV
-1/3. A further eight warm returns exercised the new policies at depth
-five or more, then returned to Neutral on standard and Chess960 with
-the same cold result. Active search changes drained exactly one old
-result before applying the next objective request. Native Pi performance
-and sustained on-host qualification remain Session 6 work.
-[Reproduction and scope](BENCHMARKING.md#session-5c--independent-alternatives-and-root-policy-replays) ·
-[Protocol](UCI.md#session-5c-experimental-root-options)
-
-## Cost and next decision
-
-Five alternating serial M2 batches after warm-up used the same 32
-boards and 300k requested nodes per search. Completion-depth sums
-and throughput below describe the finished iterations.
-
-| Configuration | Batch wall | Completed nodes/s | Depth sum | Peak RSS, 1T / 2T |
+| Opponent and condition | Games | W/D/L | Score | Paired 95% |
 | --- | ---: | ---: | ---: | ---: |
-| Frozen 4C | 1.682 s | 3.40 M | 251 | 34.00 / 34.52 MiB |
-| Current Neutral | 1.685 s | 3.39 M | 251 | 34.06 / 34.56 MiB |
-| Zen Replies 1 / 2 | 1.681 / 1.689 s | 3.54 / 3.50 M | 251 / 250 | 34.06 / ≤34.56 MiB |
-| Zen Lines 1 / 2 | 1.677 / 1.676 s | 3.24 / 3.24 M | 241 / 241 | 34.08 / ≤34.56 MiB |
+| Pandatran cp10, standard 30+0.3 | 36 | 24/6/6 | 75.00% | 63.89–84.72% |
+| Stockfish 19 Skill 7, standard 5+0.05 | 48 | 12/14/22 | 39.58% | 30.21–48.96% |
+| Arasan 26.1, configured Elo 2200, standard 5+0.05 | 48 | 24/5/19 | 55.21% | 42.71–67.71% |
+| Frozen 4C, standard 50,000 nodes | 48 | 19/10/19 | 50.00% | 22.28–77.72% |
+| Stockfish 19 Skill 7, Chess960 10+0.1 | 48 | 10/16/22 | 37.50% | 26.04–48.96% |
 
-Wall time at the fixed cap varied by less than 0.5% from frozen 4C
-at the medians. Zen Lines' zero-bias traversal also finished a depth
-sum of 241. This gives a useful-depth cost despite similar batch wall
-time. The working search state adds a 2 KiB per-root preference buffer
-and, in Zen Lines, one saved PV per permitted root. It needs no network,
-per-node persistent state, or change in hash size. The feasibility
-evidence applies to native macOS and leaves Pi hardware results open.
+Each lane had separate fresh starts and clean independent replay. The
+50k comparison had identical pair scores and uses the conservative
+bounded-mean interval. All 6,120 requests carried the node cap. The
+two anchors use their historical serial python-chess time accounting.
+Peak child RSS was 394.31 MiB for the Stockfish lane and 64.84 MiB for
+the Arasan lane, within their declared 512 MiB envelope. These are
+local head-to-head estimates at the pinned opponent settings.
 
-The clock fixture returned 144/144 legal on-time responses per
-profile across six controls with 20 ms simulated transport. Worst
-remaining margin was 42.82 ms for Zen Lines and 44.76 ms for
-Zen Replies. Stop p99/max was 0.53/0.94 ms in the Zen Lines nominal
-lane and 0.45/1.55 ms with the explicit CPU competitor. Background
-referee work was active. The serial Zen Replies run recorded
-0.060/0.065 ms idle and 0.078/0.079 ms with the competitor.
-These environments differ. No hardware or full-game clock claims
-follow for the Raspberry Pi.
+The final Chess960 lane replayed 6,132 plies and 45 legal castles.
+Stockfish Skill 7 may choose a legal move outside its displayed first
+PV. The strict fastchess preflight interrupted both starts when this
+occurred, before any result. Preserve that transcript and charge both
+starts. The pinned Python referee completed the same frozen schedule
+and validated the actual moves, clocks and terminal results. This lane
+used the same clock for both sides with increment credited after moves.
 
-The ledger charges **0 tournament starts, 2.00 CPU-hours and 0.85
-active host-hours**. The instrumented jobs account for about 1.77
-CPU-hours. The rounded charge covers short commands, builds and
-unmetered preparation. Remaining ceilings are 2,400 starts, 38.00
-CPU-hours and 29.15 active host-hours. Raw referee evidence,
-engine traces, comparisons and timings are under `.local/session5c`.
-[Digests, exact replay summaries and cost ledger](../benchmarks/session-5c/manifest.json) ·
-[Reproduction commands](BENCHMARKING.md#session-5c--independent-alternatives-and-root-policy-replays)
+## Correctness and client integration
 
-**Recommended configuration.** Use frozen `02a206b`, Neutral, Fixed, one
-search thread, 32 MiB hash, 75 ms move overhead, MultiPV=1 and
-pondering disabled. If a recognizably styled engine remains a release
-requirement, the next useful experiment is independently reproducing
-a set of defensible strategic trajectory labels and showing that an
-affordable runtime predictor can select them at matched depth.
-Only nine of 24 sampled alternatives received the defined objective
-corroboration from both referees. Raising these weights or widening
-more root searches would address a different problem. If shipping a
-strong neutral engine is the immediate priority, frozen Neutral
-can enter a separately approved Session 6 qualification.
+The frozen M2 candidate passed Release and Debug core tests, combined
+ASan/UBSan and TSan. The raw protocol suite passed 1,000 randomized
+sequences per build. Differential replay covered 13,893 legal move
+sets, every Chess960 start divide and 148 special divides. Startpos
+depth five and Kiwipete depth four produced 4,865,609 and 4,085,603.
+The 240 historical position decisions and all 15 mandatory tactical
+decisions reproduced. The adverse fixture replay matched 4C at each
+registered cap, including the better king defense in Chess960 and the
+rook-ending defense. The rule suite covered perpetual and historical
+repetition and draw resources, stalemate, the move-count rules,
+last-move mate, underpromotions and an only legal defense. Sixteen
+MultiPV checks matched at both thread counts and Hash 1/32/64/128,
+spanning standard chess and Chess960.
+
+With lichess-bot 2026.11.22.1 at
+`a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd`, the offline fixture verified
+variant reconstruction, first-move allowance, ponder hits and misses,
+transport loss, reconnect and clean shutdown. Four additional complete
+standard and Chess960 wrapper games replayed 494 legal plies with four
+clean process exits. Their wire logs recorded 185 hits and 57 ponder
+cancellations. They exercised both thread counts and small/default hash.
+[Protocol matrix](UCI.md) · [Token-free deployment example](../examples/lichess-bot.yml)
+
+## Clock safety
+
+One color-reversed pair per control against frozen 4C, with both
+players using the full real clocks, 1T and Fixed management. The minimum
+candidate margin is the referee's clock after charging the move and
+before adding the increment. All 1,367 plies, including 684 by the
+candidate, were legal and on time. There were zero flags or forfeits.
+
+| Clock in seconds | Games | Candidate moves | Minimum candidate margin |
+| --- | ---: | ---: | ---: |
+| 60+0 | 2 | 61 | 7,412 ms |
+| 60+1 | 2 | 163 | 75 ms |
+| 180+0 | 2 | 61 | 31,837 ms |
+| 180+2 | 2 | 115 | 75 ms |
+| 600+5 | 2 | 203 | 75 ms |
+| 1800+10 | 2 | 81 | 76 ms |
+
+The isolated accelerated run returned 84/84 legal on-time moves per
+condition at 10–500 ms remaining, with 4 or 20 ms injected transport.
+This included an only-move fixture, ordinary searches and ponder hits.
+Minimum charged margins were 3.15 ms nominal and 3.35 ms with one
+runnable CPU competitor. Stop median/p99/max was 0.041/0.063/0.065 ms
+nominal and 0.026/0.058/0.076 ms under contention. Each condition
+tested 200 stops, including 100 active ponder cancellations. Among
+timed requests with at least two reported PVs, 63 retained their root
+move and 69 changed it. The UCI trace shows completed iterations and
+leaves exact abandoned iteration counts unavailable.
+
+## Native performance and release artifacts
+
+The host was an Apple M2 MacBook Air with 16 GiB RAM, four performance
+and four efficiency cores, and macOS 26.6.2. The clocks and profiling
+ran under normal host load. The primary games used up to two active
+searches. The isolated contention condition added one runnable CPU
+competitor. The OS power tool recorded no thermal or performance warning
+around profiling. Temperature and frequency telemetry required an
+administrative sampler and remained unavailable.
+
+At Hash=32 on native startpos, median reported throughput in the timed
+probe was 4.66M NPS with one thread and 8.82M with two. One versus two
+threads took 0.167 s versus 0.496 s at depth eight and 0.217 s versus
+0.120 s for a million requested nodes. The searches use different work
+when roots are split. Timed CPU utilization was approximately 100% and
+197% of one core respectively. Idle and capped parked-ponder CPU stayed
+below the 10 ms sampling resolution over ten seconds. The isolated
+evaluator ran at a median 31.7 ns per evaluation on the mixed suite.
+Both sliding-attack implementations matched the independent geometric
+walk in 2,239,488 cases each, including the forced C++20 fallback.
+
+| Threads | Hash | Initial / final idle RSS | Peak RSS through startup, resize and search |
+| ---: | ---: | ---: | ---: |
+| 1 | 8 MiB | 41.44 / 10.19 MiB | 42.02 MiB |
+| 1 | 32 MiB | 33.42 / 34.19 MiB | 34.00 MiB |
+| 1 | 64 MiB | 97.44 / 98.20 MiB | 98.02 MiB |
+| 2 | 8 MiB | 41.44 / 42.66 MiB | 42.53 MiB |
+| 2 | 32 MiB | 33.42 / 34.64 MiB | 34.52 MiB |
+| 2 | 64 MiB | 97.44 / 98.70 MiB | 98.53 MiB |
+
+The idle readings and single-child peak measurements come from separate
+process runs. The initial composite profiler returned the helper `ps`
+process's resource figure for some profiles. The peak column uses new
+direct, single-child measurements. Runtime resizing starts from a 32 MiB
+default table. The 64 MiB trial exceeded the shared 64 MiB RSS envelope.
+Use Hash=32 for the shared profile.
+
+The two native AppleClang builds reproduced, and the two Linux artifacts
+matched new rebuilds with fresh Zig caches. ELF inspection found baseline
+AArch64 and x86-64 files without a dynamic loader. The checked Linux
+artifacts were cross-compiled. Native Pi 4, Pi 5 and deployment-host
+thermal and sustained qualification require an authorized machine.
+[Platform compatibility and runtime notices](RELEASE.md#platform-compatibility)
+
+The offline rollback restored the byte-reproduced 4C binary and a saved
+configuration in a scratch directory. The restored UCI identity and
+checksum matched. Standard and Chess960 games completed through the
+pinned wrapper, with 211 legally replayed plies. The test used local
+transport fixtures and the artifact handoff includes deployment and
+rollback commands. [Deployment and rollback](DEPLOYMENT.md)
+
+## Sustained reliability and budget
+
+The M2 soak ran for 7,200.03 active seconds after warmup with 120
+roughly minute-spaced RSS samples. It completed 26 games, 13 of them
+Chess960, 2,639 independently replayed legal plies, 387 search
+cancellations and 130 process starts with clean exits. The minimum
+game clock margin was 48.86 ms. Median/p99/maximum cancellation plus
+ready-barrier latency was 0.54/1.15/1.84 ms. The sustained process
+went from 33.91 to 35.06 MiB at comparable idle points, a 1.16 MiB
+increase. Peak sampled engine RSS was 42.63 MiB. There were no
+orphan processes, crashes, hangs, protocol errors, flags or continuing
+RSS growth above the threshold.
+
+Total charged resources are **1,062 starts, 14.35 CPU-hours and 8.87
+active host-hours**. The remaining budget is 1,338 starts, 49.65
+CPU-hours and 41.13 active host-hours. The ledger includes referee and
+opponent CPU, the two infrastructure-aborted Chess960 starts, all
+Pandafish recovery starts, full integration fixtures, native QA and
+the soak. The early builds and shorter checks use a conservative
+0.50 CPU-hour and 0.30 host-hour estimate. The accounting separates
+system sleep from active test time. [Machine-readable results](../benchmarks/session-6/results.json)
+
+Run the source, protocol, wrapper and lane commands from [release
+reproduction](RELEASE.md#rebuild-from-frozen-source), the [UCI test
+matrix](UCI.md), and the [Session 6 benchmark procedure](BENCHMARKING.md#session-6--v10-release-qualification).
+Bulk evidence is under `.local/session6`, with RC payloads and notices
+under `artifacts`, strict referee traces in their lane directories and
+the initial closed-lid event preserved under `recovery-fish`. The
+original 4C artifacts remain in `.local/session4c`.
+
+## Release checkpoint
+
+1. **Competitive strength against both predecessors.** Established on
+   both independent 192-pair 10+0.1 standard-chess schedules.
+2. **Session 4C playing behavior.** Preserved in source and compiled
+   core objects, fixed-work replays and the 24 direct fixed-node pairs.
+3. **Technical stability.** Passed the M2 rule, protocol, sanitizer,
+   wrapper, clock and local soak gates. The two observed referee
+   interruptions have documented infrastructure explanations.
+4. **Hardware coverage.** Apple M2 is natively qualified under the
+   documented tests. The Linux ARM64 and x86-64 static binaries have
+   reproducible cross-build and ELF inspection evidence.
+5. **Raspberry Pi deployment.** Outstanding. The intended Pi needs
+   native artifact execution, thermals, contention and clock checks,
+   and its own two-hour soak in an authorized test slot.
+6. **v1.0 release.** RC1 is ready for owner review and release approval
+   within the measured M2 scope. Label the Linux artifacts with their
+   actual qualification coverage.
+7. **Before publication or deployment.** Review and approve the PR.
+   After separate owner approval, rebuild the final UCI identity and
+   checksum, repeat the fixed-work and protocol checks, and approve
+   the release publication. Complete the native Pi checkpoint and
+   obtain separate deployment approval before starting OneZenPanda.
+
+Recommended production configuration is Neutral, Fixed, one thread,
+32 MiB hash, 75 ms overhead, MultiPV=1, pondering off and one concurrent
+wrapper game. Native Pi resource profiling is the next practical
+engineering checkpoint. Future strength or personality work can use
+the preserved evidence and a separately approved development schedule.

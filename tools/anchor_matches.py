@@ -23,15 +23,15 @@ INC = 0.05
 CANDIDATE = "Pandamizu"
 
 
-def play(board, candidate_color, candidate, opponent, label, options, round_no, event):
+def play(board, candidate_color, candidate, opponent, label, options, round_no, event, base=BASE, increment=INC):
     game = chess.pgn.Game()
     game.setup(board)
     names = {candidate_color: CANDIDATE, not candidate_color: label}
     game.headers.update(Event=event,
                         White=names[chess.WHITE], Black=names[chess.BLACK],
-                        Round=str(round_no), TimeControl="5+0.05")
+                        Round=str(round_no), TimeControl=f"{base:g}+{increment:g}")
     node = game
-    clock = {chess.WHITE: BASE, chess.BLACK: BASE}
+    clock = {chess.WHITE: base, chess.BLACK: base}
     termination = None
     started = time.monotonic()
     with chess.engine.SimpleEngine.popen_uci(candidate, timeout=4) as neutral, \
@@ -45,7 +45,7 @@ def play(board, candidate_color, candidate, opponent, label, options, round_no, 
             try:
                 result = engines[color].play(board, chess.engine.Limit(
                     white_clock=clock[chess.WHITE], black_clock=clock[chess.BLACK],
-                    white_inc=INC, black_inc=INC), game=game, info=chess.engine.INFO_ALL)
+                    white_inc=increment, black_inc=increment), game=game, info=chess.engine.INFO_ALL)
             except (TimeoutError, chess.engine.EngineError) as error:
                 termination = f"Engine error: {type(error).__name__}: {error}"
                 break
@@ -56,7 +56,7 @@ def play(board, candidate_color, candidate, opponent, label, options, round_no, 
             if result.move not in board.legal_moves:
                 termination = "Illegal move"
                 break
-            clock[color] += INC - wall
+            clock[color] += increment - wall
             node = node.add_variation(result.move)
             node.set_clock(clock[color])
             if "depth" in result.info:
@@ -86,8 +86,16 @@ def main():
     parser.add_argument("--event", default="Pandamizu Session 2 anchor pilot")
     parser.add_argument("--skill", type=int)
     parser.add_argument("--pairs", type=int, default=12)
+    parser.add_argument("--clock", default=f"{BASE:g}+{INC:g}", metavar="SECONDS+INCREMENT")
+    parser.add_argument("--chess960", action="store_true")
     parser.add_argument("--option", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args()
+    try:
+        base, increment = map(float, args.clock.split("+"))
+        if not 0 < base < 1_000_000 or not 0 <= increment < 1_000_000:
+            raise ValueError
+    except ValueError:
+        parser.error("clock must have a positive base and nonnegative increment in seconds")
     args.out.mkdir(parents=True, exist_ok=False)
     logging.basicConfig(filename=args.out / "wire.log", level=logging.DEBUG,
                         format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -108,8 +116,8 @@ def main():
     with (args.out / "games.pgn").open("w") as pgn, (args.out / "timings.jsonl").open("w") as timing:
         for index, epd in enumerate(rows):
             for color in (chess.WHITE, chess.BLACK):
-                game, seconds = play(chess.Board(epd + " 0 1"), color, args.candidate,
-                                     args.anchor, args.label, options, index + 1, args.event)
+                game, seconds = play(chess.Board(epd + " 0 1", chess960=args.chess960), color, args.candidate,
+                                     args.anchor, args.label, options, index + 1, args.event, base, increment)
                 pgn.write(str(game) + "\n\n")
                 pgn.flush()
                 result = game.headers["Result"]

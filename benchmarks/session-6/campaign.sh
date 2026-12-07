@@ -4,12 +4,13 @@ set -euo pipefail
 # Run from the repository root. Keep phase outputs in fresh directories.
 phase=$1
 slots=${2:-1}
-out=.local/session6
-schedule=$out/schedule
+inputs=.local/session6
+out=${PANDAMIZU_RESULTS:-$inputs}
+schedule=$inputs/schedule
 tool=benchmarks/session-6
 py=${PANDAMIZU_ORACLE:-../lichess-bot/venv/bin/python}
-rc=$out/artifacts/pandamizu-v1.0-rc1-macos-arm64
-frozen=$out/control-build/pandamizu
+rc=$inputs/artifacts/pandamizu-v1.0-rc1-macos-arm64
+frozen=$inputs/control-build/pandamizu
 checkpoint=../Pandatran/.local/checkpoint-10
 runner=$checkpoint/fastchess
 fish=$checkpoint/engine/pandafish-v1.0
@@ -17,7 +18,7 @@ tran=$checkpoint/engine/pandatran-cp10
 stockfish=../Pandatran/.local/stockfish-calibration-01/engine/stockfish-19
 arasan=.local/session2/arasan-26.1/arasanx-64-neon
 
-"$py" - "$tool" "$out" <<'PY'
+"$py" - "$tool" "$inputs" <<'PY'
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -36,9 +37,10 @@ for directory, files in groups:
 assert sha256((out / 'control-build/pandamizu').read_bytes()).hexdigest() == freeze['control_macos_sha256']
 PY
 
+mkdir -p "$out"
+
 normal=(--opponent-option Threads=1 --opponent-option Hash=32 --opponent-option Ponder=false
         --opponent-option 'Move Overhead=75')
-stock=(--opponent-option Threads=1 --opponent-option Hash=32 --opponent-option 'Skill Level=7')
 
 play() {
     local lane=$1 opponent=$2 label=$3 epd=$4
@@ -50,6 +52,14 @@ play() {
     date -u +%FT%TZ
     "$py" "$tool/match.py" "$runner" "$rc" "$opponent" "$epd" "$out/$lane" --label "$label" "$@"
     "$py" tools/audit_matches.py "$out/$lane/games.pgn" "$epd" "${audit[@]}" > "$out/$lane/audit.json"
+}
+
+play_chess960() {
+    "$py" tools/anchor_matches.py "$rc" "$stockfish" "$schedule/chess960.epd" "$out/chess960-anchor-stockfish" \
+        --label Stockfish-19-Skill-7 --pairs 24 --skill 7 --clock 10+0.1 --chess960 \
+        --event 'Pandamizu v1.0-rc1 Chess960 transfer' > "$out/chess960-anchor-stockfish.stdout"
+    "$py" tools/audit_matches.py "$out/chess960-anchor-stockfish/games.pgn" "$schedule/chess960.epd" --chess960 \
+        > "$out/chess960-anchor-stockfish/audit.json"
 }
 
 case $phase in
@@ -72,9 +82,9 @@ case $phase in
             --option 'Use tablebases=false' --option UCI_LimitStrength=true --option UCI_Elo=2200 \
             > "$out/arasan.stdout"
         "$py" tools/audit_matches.py "$out/arasan/games.pgn" "$schedule/arasan.epd" > "$out/arasan/audit.json"
-        play chess960-stockfish "$stockfish" Stockfish-19-Skill-7 "$schedule/chess960.epd" --chess960 \
-            --concurrency "$slots" --wall-cap 3600 --memory-limit 512 "${stock[@]}"
+        play_chess960
         ;;
+    chess960) play_chess960 ;;
     clocks)
         clocks=(60+0 60+1 180+0 180+2 600+5 1800+10)
         wall_caps=(600 1200 1500 2400 5400 14400)
@@ -88,5 +98,5 @@ case $phase in
                 --concurrency "$slots" --wall-cap "${wall_caps[$index]}" "${normal[@]}"
         done
         ;;
-    *) echo 'Expected primary, transfer or clocks.' >&2; exit 2 ;;
+    *) echo 'Expected primary, transfer, chess960 or clocks.' >&2; exit 2 ;;
 esac

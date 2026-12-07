@@ -8,7 +8,7 @@ py=${PANDAMIZU_ORACLE:-../lichess-bot/venv/bin/python}
 rc=$out/artifacts/pandamizu-v1.0-rc1-macos-arm64
 control=$out/control-build/pandamizu
 wrapper=.local/session3/wrapper
-qa=$out/native-qa
+qa=${PANDAMIZU_NATIVE_QA:-$out/native-qa}
 mkdir "$qa"
 exec > "$qa/run.log" 2>&1
 date -u +%FT%TZ
@@ -19,6 +19,19 @@ uptime
 "$py" "$tool/openings.py" "$qa/schedule-reproduction" > "$qa/openings.log"
 diff -r "$out/schedule" "$qa/schedule-reproduction"
 "$py" tests/clock_samples.py "$rc" "$qa/clock-safety" --very-low
+"$py" "$tool/regressions.py" "$control" "$rc" > "$qa/regressions.log"
+
+absolute_qa="$(cd "$qa" && pwd)"
+zig="$PWD/$out/zig-aarch64-macos-0.15.2/zig"
+for arch in aarch64 x86_64; do
+    (cd "$out/source-b" && ZIG_GLOBAL_CACHE_DIR="$absolute_qa/zig-global-$arch" \
+        ZIG_LOCAL_CACHE_DIR="$absolute_qa/zig-local-$arch" "$zig" c++ -target "$arch-linux-musl" \
+        -mcpu=baseline -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -pthread -static -s \
+        '-DPANDAMIZU_VERSION="1.0-rc1"' src/position.cpp src/search.cpp src/uci.cpp \
+        -o "$absolute_qa/pandamizu-linux-$arch")
+    cmp "$qa/pandamizu-linux-$arch" "$out/artifacts/pandamizu-v1.0-rc1-linux-$arch"
+    shasum -a 256 "$qa/pandamizu-linux-$arch" >> "$qa/cold-linux-rebuilds.sha256"
+done
 
 mkdir "$qa/fallback"
 sed 's/^#if defined(__clang__) || defined(__GNUC__)$/#if 0/' src/position.cpp > "$qa/fallback/position.cpp"

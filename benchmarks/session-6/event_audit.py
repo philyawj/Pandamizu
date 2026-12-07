@@ -43,7 +43,7 @@ def audit(lane, openings):
             assert ended["result"] == game.headers["Result"], (key, ended, game.headers)
             assert started["white"] == game.headers["White"] and started["black"] == game.headers["Black"]
             assert board == chess.Board(started["start_fen"], chess960=board.chess960)
-            increment = round(1000 * float(started["tc"].split("+")[1]))
+            increment = round(1000 * float(started["tc"].partition("+")[2] or 0))
             for move, record in zip(game.mainline_moves(), clocks[key], strict=True):
                 assert record["legal"] and board.parse_uci(record["move"]) == move and move in board.legal_moves, record
                 castles += board.is_castling(move)
