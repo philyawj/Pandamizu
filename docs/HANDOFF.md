@@ -1,3 +1,107 @@
+# Session 6B handoff · Pandamizu v1.0
+
+Session 6B used GPT-6.2-Sol at High on `development/session-6b`
+from merged main `930e2c2140688f06308827c67b48808e9efdecc9`.
+The owner authorized merging and publishing after the release gates
+passed. The build input commit is
+`7ac60735ae320a366b48d4ee8f89bdd44b56d3b6`. The final Git tag identifies
+the approved release source, and GitHub preserves the checks for the
+PR and merged source.
+[Exact owner prompt](../PROMPTS.md#session-6b--final-release-and-publication) ·
+[Release source and assets](https://github.com/philyawj/Pandamizu/releases/tag/v1.0) ·
+[Final checks and manifest](RELEASE.md#artifact-manifest)
+
+## Source and artifact verification
+
+Verified the RC1 Git tree, three executable digests, 4C executable,
+32-position reference signatures, frozen schedule, recovered Pandafish
+PGN, match logs and qualification-file hashes against the Session 6
+ledger. All figures in the release notes are from that ledger. The
+original RC1 qualified source is `49546cfe8dd2a27d693b3b059c94afd940f39202`
+and frozen 4C is `02a206b81d8e11ca99d387a11b819de8dca05c04`.
+
+The executable build changes only the CMake version definition passed
+to the UCI translation unit. The whole `src` tree matches RC1, the
+position/search sources and native core objects match both RC1 and 4C,
+and the handshake matches RC1 after removing its suffix. Two clean
+AppleClang builds and two independent Zig builds per Linux target
+reproduced. Both Linux files are static baseline ELFs, with the final
+UCI name present in each. The native packaged executable also passed the
+local handshake. The two packaging passes reproduced each archive.
+All archive members, modes and bytes were checked against the inputs.
+`gzip -t` and `shasum -a 256 -c SHA256SUMS` passed.
+[Build and package digests](RELEASE.md#artifact-manifest)
+
+## Focused native checks
+
+Run from the repository root with the pinned test dependencies and
+wrapper checkout. These are the commands used for the final M2 suite.
+
+```sh
+out=.local/session6b
+py=../lichess-bot/venv/bin/python
+bin="$out/macos-a/pandamizu"
+rc=.local/session6/artifacts/pandamizu-v1.0-rc1-macos-arm64
+control=.local/session6/control-build/pandamizu
+ctest --test-dir "$out/macos-a" --output-on-failure
+"$py" tests/differential.py "$bin"
+"$py" tests/protocol.py "$bin" "$out/protocol"
+"$py" tests/bench.py "$bin" "$out/bench-final"
+"$py" tests/bench.py "$rc" "$out/bench-rc1"
+"$py" tests/bench.py "$control" "$out/bench-frozen-4c"
+"$py" benchmarks/session-6/regressions.py "$control" "$bin"
+"$py" tests/wrapper.py "$bin" .local/session3/wrapper "$out/wrapper-wire.log"
+"$py" benchmarks/session-6/wrapper_games.py "$bin" .local/session3/wrapper   examples/lichess-bot.yml "$out/wrapper-games" --cycles 1
+```
+
+Core tests passed. Differential legality covered 13,893 legal sets,
+all 960 Chess960 start divides and 148 special divides. Startpos at
+depth five and Kiwipete at depth four returned 4,865,609 and 4,085,603.
+The raw suite passed 1,000 randomized command sequences and 507
+explicit stops, including genuine pondering and clean shutdown. The
+regression suite reproduced 240 historical position decisions, all
+15 mandatory tactical decisions, adverse and draw-rule fixtures and
+16 MultiPV checks at one or two threads and Hash 1/32/64/128.
+
+The final, RC1 and 4C each reproduced the 32-position cold signature
+twice. A direct three-way replay also matched completed depth,
+selective depth, nodes, score and PV in all 32 positions at depth six
+and at a 300,000-node cap. Completed-node sums were 3,176,761 and
+5,719,282. This supports applying RC1 qualification to the final
+version-only rebuild. The original held-out matches used RC1.
+
+The pinned lichess-bot fixture passed standard and Chess960
+reconstruction, ponder hit and miss, reconnect and clean shutdown.
+Two local full wrapper games replayed 211 legal plies. RelWithDebInfo
+builds with `-DPANDAMIZU_SANITIZER=address,undefined` and
+`-DPANDAMIZU_SANITIZER=thread` both passed `ctest` and
+`tests/protocol.py --skip-game` with 1,000 sequences each. The
+hosted workflow exercises the release UCI identity, portable source
+build, correctness, protocol and signature jobs, and both sanitizer
+jobs.
+
+Session 6B ran zero competitive tournament starts and no strength
+experiments. Computation was limited to clean builds, targeted replays,
+three local test games, sanitizer runs and package checks. Build CPU
+time was not separately metered. Local logs and final packages are in
+`.local/session6b` and `.local/session6b/release-v1.0`. Historical
+qualification artifacts remain at their Session 6 paths.
+
+## Future milestones
+
+Use Neutral, built-in Fixed, one thread, 32 MiB hash, 75 ms move overhead,
+MultiPV=1, pondering off and one concurrent wrapper game. The macOS
+release retains the qualified 26.6 deployment target. Linux architecture
+claims are limited to the cross-build and ELF evidence, with hosted
+x86-64 source-build coverage reported separately.
+
+Native Raspberry Pi execution, clock and contention checks, RSS,
+thermals and sustained reliability remain a separate qualification
+milestone. OneZenPanda deployment and live games need separate owner
+authorization after that qualification and a rollback rehearsal.
+Further strength, Zen, Adaptive and NNUE work are deferred.
+[Deployment and rollback](DEPLOYMENT.md)
+
 # Session 6 handoff · Pandamizu v1.0-rc1
 
 Pandamizu v1.0-rc1 cleared both independent predecessor strength gates.
@@ -13,7 +117,7 @@ candidate source is `49546cfe8dd2a27d693b3b059c94afd940f39202`.
 The native match binary SHA-256 is
 `523b82a07a3028ca4d356e2f0e7d140223cf2c391cfc37e0a098c3b9732ae070`.
 The macOS and two Linux artifacts, exact toolchains and checksums are
-recorded in the [artifact manifest](RELEASE.md#artifact-manifest) and
+recorded in the [historical artifact manifest](RELEASE.md#historical-rc1-artifact-manifest) and
 [`freeze.json`](../benchmarks/session-6/freeze.json).
 
 ## Competitive foundation and engineering
@@ -235,7 +339,7 @@ the soak. The early builds and shorter checks use a conservative
 system sleep from active test time. [Machine-readable results](../benchmarks/session-6/results.json)
 
 Run the source, protocol, wrapper and lane commands from [release
-reproduction](RELEASE.md#rebuild-from-frozen-source), the [UCI test
+reproduction](https://github.com/philyawj/Pandamizu/blob/930e2c2140688f06308827c67b48808e9efdecc9/docs/RELEASE.md#rebuild-from-frozen-source), the [UCI test
 matrix](UCI.md), and the [Session 6 benchmark procedure](BENCHMARKING.md#session-6--v10-release-qualification).
 Bulk evidence is under `.local/session6`, with RC payloads and notices
 under `artifacts`, strict referee traces in their lane directories and

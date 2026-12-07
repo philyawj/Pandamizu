@@ -1,4 +1,6 @@
-# Merge this fragment into the pinned client's private configuration.
+# Pandamizu v1.0 fragment for the pinned lichess-bot client.
+# Install the verified executable as ./engines/pandamizu.
+# The engine defaults to MultiPV=1 and uses built-in Fixed time management.
 engine:
   dir: ./engines/
   name: pandamizu

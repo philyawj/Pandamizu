@@ -14,6 +14,7 @@
 | 5B · Sol High | Merged Session 5 and separate owner approval | Test original handcrafted positional preferences with independent natural and enriched probes, then qualify strength only for surviving candidates. |
 | 5C · Sol High | Merged Session 5B and separate owner approval | Establish independent multi-reply position evidence, test original root policies, and qualify only a candidate with directional behavior and tactical safety. |
 | 6 · Sol High | Frozen candidates, qualification hosts and owner decisions | Held-out tournament report, reproducible builds, safe bot dry run, deployment/rollback material and release decision. |
+| 6B · Sol High | Merged Session 6 and publication authorization | Version-only rebuild, verification, packaging, hosted CI and GitHub publication. |
 
 ## 2 · Build the reference engine
 
@@ -154,3 +155,21 @@ for a separately approved Session 6. If Zen remains a release
 requirement, the next evidence priority is a multi-referee,
 chess-annotated trajectory study with a staged baseline and an
 independent prospective sample. See the [Session 5C handoff](HANDOFF.md).
+
+## Session 6B · finalize and publish v1.0
+
+The initial engine-development project has concluded. The release uses
+frozen Session 4C Neutral and Fixed time management. Session 6 qualified
+RC1 on the M2 and established held-out superiority over both predecessor
+engines under the registered conditions. Session 6B gates publication on
+matching source and fixed work, focused functional and sanitizer checks,
+reproducible packages, hosted CI and asset verification. Zen, Adaptive,
+NNUE and further competitive development are deferred.
+[Session 6B authorization](../PROMPTS.md#session-6b--final-release-and-publication) ·
+[Release verification](RELEASE.md)
+
+Native Pi 4 and Pi 5 qualification and live OneZenPanda deployment
+are separate, owner-authorized milestones. Qualify the exact artifact
+and intended configuration before deployment. Rehearse rollback and
+validate the pinned client offline before an approved live test.
+[Deployment guide](DEPLOYMENT.md)

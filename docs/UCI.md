@@ -14,7 +14,7 @@ Treat stdin as a stream of events. An accepted go owns exactly one result until 
 | info / bestmove | Flush depth, seldepth, time (ms), nodes, nps, score cp or mate from root mover, lowerbound/upperbound when warranted, pv, sampled hashfull per mille. MultiPV lines from same completed iteration, distinct legal roots, ranked and indexed. Emit bestmove 0000 if no legal move. | Replay every PV and optional ponder reply on its own board. Test terminal root, partial iteration and fail-high retry. Correct mate sign and units. |
 | stop / quit / EOF / overlapping requests | Stop an active go, drain one bestmove, no duplicate on repeated stop. On orderly quit drain accepted work and join, EOF tolerates closed output pipe. During replacement finalize old result before accepting new go. | Flood stop-position-go-isready, quit during held/cancelled search, closed pipes; verify generation-to-position legal result and prompt exit. |
 
-The [v1.0 options](#v10-rc1-interface) below supersede the original
+The [v1.0 options](#v10-interface) below supersede the original
 release proposal of selectable Neutral and Zen. The UCI state contract
 and test matrix above apply to both standard chess and Chess960.
 
@@ -295,9 +295,12 @@ active preference-bias transition drains old work and clears the TT.
 Neutral with Fixed clocks, one thread, 32 MiB, 75 ms overhead and
 pondering off remains the recommended profile.
 
-## v1.0-rc1 interface
+## v1.0 interface
 
-`uci` returns `id name Pandamizu v1.0-rc1` and the options below.
+<a id="v10-rc1-interface"></a>
+
+`uci` returns `id name Pandamizu v1.0` and the options below. RC1
+exposes the same options with the historical version suffix.
 Clock management uses the built-in Fixed policy. The Session 5–5C
 option tables describe historical checkouts.
 
@@ -317,5 +320,5 @@ Chess960 and clear-hash changes. The next search snapshots the current
 Move Overhead. `go ponder` and `ponderhit` work with either thread count.
 Fixed-work replay uses one thread, one PV and a cold table. See the
 [deployment profile](DEPLOYMENT.md) for wrapper-managed settings and
-the [candidate manifest](../benchmarks/session-6/freeze.json) for the
-tested artifact identity.
+the [release manifest](RELEASE.md#artifact-manifest) for final artifact
+identities.

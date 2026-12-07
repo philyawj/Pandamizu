@@ -324,15 +324,17 @@ writes new permanent game state, touches per-position/undo storage, or
 adds a cache or trained data. Zen Replies uses a 512-entry root
 preference buffer and Zen Lines reserves one PV slot per allowed root.
 
-## v1.0 release candidate
+## v1.0 release
+
+<a id="v10-release-candidate"></a>
 
 The production build takes its position, evaluation, search and UCI
-implementation directly from frozen Session 4C. The UCI identity adds
-`v1.0-rc1`. The controller offers only `Style=Neutral` for configuration
-compatibility and uses the built-in Fixed clock policy. There is no
-second evaluator domain or experimental root policy in the RC. The
-production target has one implementation and one build path. See the
-[frozen source and binaries](../benchmarks/session-6/freeze.json).
+implementation from frozen Session 4C. The controller offers
+`Style=Neutral` for configuration compatibility and uses the built-in
+Fixed clock policy. The final build reports `Pandamizu v1.0`. The
+qualified RC1 reported `Pandamizu v1.0-rc1` and ran the held-out matches.
+The final build reproduces the same fixed-work signature.
+[Final build and RC1 source pins](RELEASE.md#artifact-manifest)
 
 Session 5, 5B and 5C retain their implementation history and original
 build flags. Reproduce them from their pinned source commits in a
