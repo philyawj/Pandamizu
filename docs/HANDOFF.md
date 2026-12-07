@@ -76,9 +76,9 @@ Two local full wrapper games replayed 211 legal plies. RelWithDebInfo
 builds with `-DPANDAMIZU_SANITIZER=address,undefined` and
 `-DPANDAMIZU_SANITIZER=thread` both passed `ctest` and
 `tests/protocol.py --skip-game` with 1,000 sequences each. The
-hosted workflow exercises the release UCI identity, portable source
-build, correctness, protocol and signature jobs, and both sanitizer
-jobs.
+existing hosted workflow exercises portable source builds, correctness,
+protocol, signature and both sanitizer jobs. The final UCI identity
+was checked directly on the packaged native binary.
 
 Session 6B ran zero competitive tournament starts and no strength
 experiments. Computation was limited to clean builds, targeted replays,
