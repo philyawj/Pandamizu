@@ -1728,3 +1728,49 @@ evidence remain open. This closes the two Session 5C mechanisms
 without a qualified candidate. Further architecture work needs
 a stronger independently corroborated behavioral target and a
 preflight showing that the affordable runtime signal identifies it.
+
+## Session 6 · v1.0-rc1 preregistration
+
+The owner deferred Zen and authorized a Neutral-only release candidate.
+The RC uses the frozen 4C search and evaluation sources with an updated
+UCI version string. The experimental sources remain at the merged 5C
+commit. The M2 binary and two Linux cross-builds are frozen in the
+[candidate manifest](../benchmarks/session-6/freeze.json). Both clean
+M2 builds and both builds per cross-target match byte for byte. M2
+reproduces the 32-position signature, and the five alternating depth-six
+and 300k batches preserve every completed line and node count. There is
+no further hot-path change to qualify. Run an equal-clock 4C identity
+pilot on four archived development pairs at concurrency 1 and 2. Use
+concurrency 2 only if the pilot has clean games and the measured host and
+clock checks support it. Use a single primary lane at a time.
+
+After this freeze verify the original 60-family Session 6 reserve and
+recover its legal ancestry from the pinned source book. Exclude any
+endpoint or family already used and any ambiguous cross-family book
+transposition. Split the valid reserve among two disjoint 192-pair lanes
+and supplement each to 64 e4, 64 d4 and 64 other four-ply families with
+new legal eight-ply lines, using the frozen v0 depth-five ±85 cp filter.
+Verify ancestry and disjointness across primary and standard transfer
+lanes. Prime the schedule with seed `2026120608` and hash all inputs
+before the first held-out game. No candidate play informs allocation.
+
+Play 384 games per predecessor (768 starts), 10+0.1, 1T, Ponder=false,
+75 ms candidate overhead, 32 MiB candidate hash, supported predecessor
+defaults, GOMAXPROCS=1, fresh processes, strict with zero grace and no
+score or length adjudication. Sample the 64 MiB resident envelope. Audit
+each game's exact reason and independently replay the pairs. Score each
+opponent independently. The gate is ≥55% with two-sided 97.5% lower
+endpoint above 50% and zero unexplained faults. Report 95% and 98.75%
+intervals too. Use the established 20,000 within-stratum pair bootstrap
+draws with seed `20261202`. Do not promote an incomplete sample.
+
+Transfer uses 24 pairs each against Stockfish 19 Skill 7 and Arasan 26.1
+Elo 2200 at the established 5+0.05 anchor clock. Additional lanes are
+18 pairs against Pandatran at 30+0.3, 24 fixed-work pairs against 4C
+at 50k nodes with a nonbinding clock, and 24 new Chess960 start pairs
+against Stockfish Skill 7 at 10+0.1. The 512 MiB external envelope
+applies to the neural opponents. Real-clock safety uses a reversed
+pair at each of the six project clocks, plus low-clock and contention
+fixtures. Run a two-hour local soak. Start, CPU and host ceilings are
+2,400, 64 hours and 50 hours. Keep safety and soak costs in the ledger
+and favor complete primary pairs over optional additional comparisons.
