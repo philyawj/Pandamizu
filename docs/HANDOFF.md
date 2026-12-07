@@ -1,134 +1,170 @@
-# Session 5 handoff · Zen personality and productive patience
+# Session 5B handoff · expressive handcrafted personality
 
-**Keep frozen 4C Neutral with Fixed time management and Ponder=false.**
-The Z1 experiment produced no measurable change in style. Adaptive
-time management redistributed work between stable and less stable
-positions. Neither experimental policy qualified for promotion.
+**Keep frozen 4C Neutral/Fixed.** Supported activity and king
+resilience both changed fixed-work decisions. Neither achieved the
+registered activation rate on natural-frequency validation. Supported
+activity also missed a mandatory tactical defense. Session 5B produced
+experimental profiles and evidence, with a recognizable, competitively
+qualified Zen still open.
 
-This session used the owner-specified GPT-6.2-Astra at High, branching
-from merged main `e94e485` into `development/session-5`. The
-[exact starting prompt](../PROMPTS.md#session-5--zen-personality-and-productive-patience)
-and [previous handoff](https://github.com/philyawj/Pandamizu/blob/e94e485/docs/HANDOFF.md)
-preserve the scope and historical qualifications.
+Session 5B used GPT-6.2-Sol at High, as authorized, on
+`development/session-5b` from merged main `17cc6dd`.
+[Exact starting prompt](../PROMPTS.md#session-5b-expressive-zen-personality) ·
+[Session 5 handoff](https://github.com/philyawj/Pandamizu/blob/17cc6dd/docs/HANDOFF.md)
 
-## Frozen controls and decisions
+## Frozen control and experimental profiles
 
-| Configuration | Identity | Disposition |
-| --- | --- | --- |
-| 4C Neutral, Fixed | `02a206b`, binary SHA-256 `7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca` | Selected competitive engine |
-| Z1, Verify, T1 experimental build | `e4610b9`, binary SHA-256 `c1463647ccfc6d2ccbba00a4308322e5a325c82035f3f168a4b2e654cd8526ef` | Reproducible opt-in candidates |
-| Cold Neutral | 32-position SHA-256 `01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125` | Repeated for control and candidate Neutral |
+| Identity | Disposition |
+| --- | --- |
+| Competitive Neutral, frozen source `02a206b81d8e11ca99d387a11b819de8dca05c04` | Use Style=Neutral, Time Policy=Fixed, Threads=1, Hash=32 MiB, Move Overhead=75 ms, MultiPV=1 and Ponder=false |
+| Session 5 `e4610b9`, Zen root verifier, Verify, Adaptive | Historical reproducible diagnostics |
+| Session 5B `a70095f`, Zen Eval at intensities 1 and 2 | Missed development activation and added one mandatory tactical failure at either intensity |
+| Session 5B `f0b40ac`, Zen Defense | Missed development activation, passed all mandatory cases in the sampled safety suite |
 
-Verified archived match/referee/runner identities against the 4C
-manifest and compared engine source to 4C before changing it.
-All 240 cold probe positions matched the archived binary on completed
-depth, node count, score and full PV. The historical opening block hashes matched. The sealed Session 6
-reserve was never read. One thread, 32 MiB, 75 ms overhead, MultiPV=1
-and Ponder=false apply to primary comparisons.
+The archived 4C engine and clean Release build from the pinned source
+were byte-identical at SHA-256
+`7ce1498e11bb183277351e8deb41615a421c04129ca333c615d35e1ecb3119ca`.
+The cold 32-position Neutral signature remained
+`01fd460943a607a8777a5ff2fb1425a8ecdf3869121320df1842b252851ce125`.
+The archived engine matched 240 historical Neutral decisions, including
+completed depth, work, score and PV. Both historical Panda binaries,
+the local fastchess runner, Stockfish referee, and the source PGNs
+matched the pinned manifest. The Session 5 experimental binary and
+opening hashes matched their archive. The Session 6 allocation stayed
+sealed.
 
-## Personality
+## What changed inside search
 
-240 independent families, six strata, 120 development and 120 validation
-positions, each equally split by moving color. All three modes chose the
-same move on every position. One development family and one validation
-family satisfied the strict independent opportunity definition. In
-validation, all modes chose the exposed move: 0 pp reduction, 0/1
-discordances. One family leaves the paired interval uninformative.
-The comparison cannot establish the required ≥10 pp reduction.
-Aggregate verifier use was 0.18% of the development node budget and
-0.20% of validation. At 100k requested nodes, the verifier completed
-0/15 development attempts and 2/8 validation attempts. Neither completed
-comparison yielded a substitution. Cold development outputs reproduced
-across release and both sanitizer builds.
+Zen Eval scores shared access and supported footholds with the mobility
+rays already available in 4C. It is symmetric and phase-tapered. Zen
+Defense fixes the defended color at each root and penalizes exposed
+approach squares under opposing piece access. It leaves draw and
+mate scores at their rule values. It can shift judgments about whether
+to claim a draw because it lowers some live estimates from the mover's
+perspective. Both profiles influence quiescence, guarded null probes
+and subsequent cutoff ordering through their scores. No new pruning
+or separate root verification was added. The existing TT clears both
+shards on an evaluation-domain transition, including a defended-color
+change. Each mode's reported cp score describes its own evaluation.
+[Architecture](ARCHITECTURE.md#session-5b-experimental-evaluation-domains) ·
+[Protocol](UCI.md#session-5b-experimental-style-options)
 
-A development-only three-line exact search found a directional
-opportunity on 4/120 positions even before the additional tactical
-safeguards. Median cost was 630,526 nodes at depth six. Uncapping that
-work would be expensive on shared hardware, and the independent
-evidence for the narrower choice remains sparse. No candidate calibrated
-a per-position strength loss bound. [Annotated positions and secondary
-measures](PERSONALITY.md#session-5-observations) · [Phase calibration
-and alternatives](RESEARCH.md#session-5--opportunity-frequency-and-the-meaning-of-8-cp)
+## Validation and strength disposition
 
-## Clock, pondering and correctness
+| Profile | Natural validation at 100k | Natural validation at 300k |
+| --- | ---: | ---: |
+| Zen Eval 2 | 10/120 different, 8.3% [4.6%, 14.7%] | 11/120 different, 9.2% [5.2%, 15.7%] |
+| Zen Defense | 8/120 different, 6.7% [3.4%, 12.6%] | 8/120 different, 6.7% [3.4%, 12.6%] |
 
-In the 30-position factorial, all four cells agreed on every move.
-Neutral/Adaptive saved 14.5 ms on the stable subset and spent 13.7 ms
-more on the less stable subset. Across all positions it abandoned
-three iterations to Fixed's one. The 144 Zen/Adaptive low-clock samples
-completed on time with transport delay. Release, ASan/UBSan and TSan
-passed core and 1,000 protocol sequences each. The M2 clean builds were
-byte-identical. 13,893 legal sets and 1,108 divides passed, along with
-the offline wrapper, six targeted rule fixtures and three-PV parity
-at one and two threads. An initial probe request used file-letter
-castling rights in standard mode; its PV replay caught the rejected FEN.
-The corrected run used canonical standard rights for all 360 development
-requests. The first raw protocol run rejected a valid debug info string;
-the parser now checks its seven numeric fields, and the full rerun passed.
+The preregistered natural floors were 15% and 10% respectively.
+Both profiles had some changes at identical completed depth. The
+supported-activity endpoint moved by +1.9 pp (52 opportunities,
+three favorable and two reverse discordances, paired 95% interval
+−5.8 to +9.6 pp). King resilience moved by 0 pp (13 opportunities,
+zero discordances, paired bounded 95% interval −75.3 to +75.3 pp).
+The enriched results and annotated cases appear in
+[Personality](PERSONALITY.md#session-5b--in-tree-personality-experiments).
+The natural samples estimate behavior at these node budgets on the
+archived opening/game populations. Independent referee scores are
+position estimates with depth and PV variability.
 
-The archive-conditioned ponder replay hit on 8/15 predictions. Mean
-next-move completed depth rose from 7.60 to 8.27. Batch child CPU rose
-from 1.200 s to 1.955 s. Max miss cancellation was 0.472 ms. No
-strength benefit is established. [UCI and latency checks](UCI.md#session-5-experimental-options)
-· [Factorial and clock results](EXPERIMENTS.md#z1-and-t1-measurements)
+**No Session 5B tournament games started.** The development gates
+closed direct confirmation, both Panda regressions, slower-clock and
+independent-opponent transfer matches. The −20 local Elo criterion is
+unestablished for either new profile. The 512 independent opening
+pairs remain unplayed, and Session 6's separate reserve stayed sealed.
+The [4C results](../benchmarks/session-4c-manifest.json) and
+[Session 5 results](../benchmarks/session-5/manifest.json) retain
+their own engine and opening identities. In the archived 4C
+10+0.1 lanes, Neutral scored 95.83% against Pandafish (paired 95%
+92.50–98.75%) and 76.67% against Pandatran (69.58–83.33%), each
+over 120 games. Those results apply to the frozen 4C profile.
 
-## Direct and predecessor matches
+## Correctness and protocol
 
-All four lanes used fresh development openings, colors reversed, one
-game at a time, 5+0.05, zero runner time margin and pondering off.
-Intervals resample whole pairs within opening strata. Both candidate
-configurations played the archived 4C binary in the direct lanes.
+Release core, 13,893 legal-move sets, 960 start divides, 148 special
+divides, standard startpos depth five (4,865,609) and Kiwipete
+depth four (4,085,603) passed. Two clean Release builds matched.
+The local GCC 14.1 SDK-adjusted fallback passed its core suite and
+reproduced the Neutral signature. The pinned credential-free
+lichess-bot wrapper passed standard and Chess960 reconstruction,
+ponder hit/miss, and shutdown with each new profile exercised in its
+qualification. Each experimental family passed Release, ASan/UBSan
+and TSan core and 1,000 raw-pipe sequences in its respective build.
+The two offline protocol games reached checkmate at ply 23 (Neutral)
+and ply 27 (Zen Defense). These were fixtures outside tournament play.
 
-| Candidate and opponent | Games | W/D/L | Score | Paired 95% score interval |
-| --- | ---: | --- | ---: | --- |
-| Zen/Fixed vs 4C | 24 | 10/6/8 | 54.17% | 43.75–64.58% |
-| Neutral/Adaptive vs 4C | 24 | 7/5/12 | 39.58% | 29.17–52.08% |
-| Zen/Fixed vs Pandafish v1.0 | 48 | 43/3/2 | 92.71% | 84.38–98.96% |
-| Zen/Fixed vs Pandatran cp10 | 48 | 34/10/4 | 81.25% | 72.92–88.54% |
+All scoring profiles passed the nine deterministic endgame, draw and
+rule checks. They included only legal defense, stalemate, repetition,
+promotion to rook or knight and mate before the automatic draw.
+On 40 archived tactical positions the referee verified 15 mandatory
+choices. Frozen Neutral and Zen Defense found 15/15. Both supported
+activity intensities played the same worse knight capture in place of
+the mandatory pawn capture and found 14/15. This is a tactical
+regression, while the protocol and legal move tests were fault-free.
 
-**Noninferiority remains unestablished.** The direct pilot's local
-estimate was +29.0 Elo, two-sided interval [−43.7, +104.4] and
-descriptive one-sided lower bound −29.0. The −20 floor was missed.
-The 512-pair independent strength confirmation was reserved for a
-candidate surviving development. Its estimated power for truly equal
-strength was about 70% assuming paired score SD 0.30. It would not
-resolve the failed personality endpoint. The positive predecessor
-results clear a regression smoke test. They use development families
-and a faster clock than the 4C predecessor matches.
+Sixteen warm returns to Neutral matched frozen depth, nodes, scores
+and PVs with 1T/2T and MultiPV 1/3. Eight defended-color switches
+matched the cold comparison. Switching during an active ponder
+drained exactly one old result and took the new Neutral request.
+Zen Defense had 144/144 legal on-time responses at low remaining
+clocks across six time controls with 20 ms simulated transport,
+including the one-CPU competitor. Stop p99/max was 0.40/0.76 ms in
+the nominal idle lane and 1.26/1.76 ms under the explicit competitor.
+The smallest remaining clock after simulated transport was 24.71 ms.
+Background referee screening was active then. Twelve cold positions
+per experimental setting matched completed depth, nodes, score and PV
+across Release, ASan/UBSan and TSan. See the
+[reproduction commands](BENCHMARKING.md#session-5b--fixed-work-activation-and-enriched-opportunities)
+and `.local/session5b/final-qa.log`. These are native Apple M2 results.
 
-The adaptive pilot scored −73.5 Elo [−154.1, +14.5]. Its point estimate
-and increased abandoned iterations favor retaining Fixed. The same
-12 openings were used for the clock pilot, but the direct Zen and
-adaptive samples do not constitute an independent full factorial
-strength confirmation. No slower-clock, Chess960 match or independent
-ladder lane was entered after the stop. The style and protocol probes
-did include Chess960. No tablebase, official EAS ranking or native Pi
-qualification was claimed.
+## Cost and budget
 
-## Reproduction and resources
+Five alternating serial 32-position batches at a 300k-node cap gave
+the following native M2 medians. Completed-node throughput includes
+the effect of different completed iterations. Isolated evaluator
+time is a separate loop over the same 32 boards after warmup.
 
-The [experiment register](EXPERIMENTS.md#session-5-preregistration--before-candidate-decisions)
-records the development stop. The [manifest](../benchmarks/session-5/manifest.json)
-contains per-mode signatures, phase calibration, detailed game descriptors,
-opening identities, runner arguments by digest and per-lane audits.
-Raw data reside in `.local/session5`. See the [replay commands](BENCHMARKING.md#session-5--disjoint-style-replay-and-diagnostics).
-The 144 starts produced 15,522 replayed legal plies and zero engine faults.
-Tournament time totaled 0.5983 active host-hours and 0.5813 CPU-hours.
-The clean QA rerun took 178.55 seconds wall and 190.66 CPU seconds.
-Conservatively charge **1.25 active host-hours and 1.50 CPU-hours**
-including preparation, the first protocol attempt, referee work,
-diagnostics, implementation and final QA. These are rounded allowances.
-The idle interval between tournament closure and report assembly is
-excluded. Remaining budget is 2,256 starts, 28.75 host-hours and
-38.5 CPU-hours. No unused capacity is carried forward.
+| Configuration | Batch wall | Completed nodes/s | Eval ns/call | RSS at 1T/2T, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen 4C | 1.672 s | 3.421 M | — | 33.98 / 34.52 |
+| 5B Neutral | 1.668 s | 3.429 M | 29.7 | 34.05 / 34.56 |
+| Zen Eval 1 | 1.711 s | 3.496 M | 40.9 | 34.03 / 34.55 |
+| Zen Eval 2 | 1.718 s | 3.255 M | 41.3 | 34.03 / 34.56 |
+| Zen Defense | 1.752 s | 2.973 M | 47.2 | 34.05 / 34.56 |
 
-## Owner decision
+Zen Eval added about 2.6–3.0% batch wall time relative to 5B Neutral.
+Zen Defense added about 5.0%. The initial memory harness reported zero
+before the subprocess had been reaped. Explicit UCI shutdown and a
+fresh repeat produced the positive RSS measurements above. Both raw
+runs are archived. Isolated evaluation is more expensive in the two
+experimental profiles. There is no extra TT entry, position or per-ply
+storage. Runtime on Pi and real-clock Elo remain unmeasured.
 
-The strength/style frontier contains one independently qualified
-configuration: 4C Neutral/Fixed. Keep Z1 and T1 available for
-reproduction. Neither has shown a competitive reason to replace the
-selected engine. Before spending another match budget, seek owner
-approval for a new style experiment with enough prelabelled opportunities
-and demonstrate a decision difference on development positions.
-Neutral can be considered for separately authorized release qualification.
-The Zen personality release gate remains open.
+The resource ledger charges **0 tournament starts, 2.25 CPU-hours
+and 0.75 active host-hours** including preparation and measurements.
+The instrumented jobs total about 1.88 CPU-hours. The rounded charge
+covers other short jobs and the second performance run. Remaining
+allocation is 2,400 starts, 37.75 CPU-hours and 29.25 active host-hours.
+The direct schedule was generated and hashed with zero games started.
+Review exact input hashes, benchmark timings, and compact outcomes in
+the [Session 5B manifest](../benchmarks/session-5b/manifest.json).
+Raw inputs, UCI logs, referee rows, timing and configurations are
+retained under `.local/session5b`.
+
+## Next decision
+
+Recommend a separately authorized Session 5C if a recognizable Zen
+remains a release requirement. Start by collecting verified decisions
+with several close, robust lines and enough independent examples of
+productive defense and piece coordination. Use the Session 5B safety
+failures as regressions. Evaluate the opportunity rate at ordinary
+search budgets before choosing a mechanism. A targeted preference
+that accounts for more than one plausible opponent reply is the
+strongest remaining research direction. These experiments offer
+little support for sweeping larger weights on the same static terms.
+
+Frozen 4C Neutral is the only configuration ready to enter a separately
+authorized Session 6 qualification. Zen and Adaptive remain
+unqualified. Native Pi performance, real-clock soak, held-out matches
+and release readiness still belong to future owner-approved work.

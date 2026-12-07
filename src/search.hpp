@@ -36,6 +36,7 @@ public:
     bool resize(unsigned mib);
     void splitWith(Table& helper);
     void clear();
+    void selectEvaluation(Evaluation evaluation);
     void nextGeneration();
     Entry probe(const State& state) const;
     void store(const State& state, Move move, int depth, int score, Bound bound);
@@ -47,6 +48,7 @@ private:
     std::vector<Cluster> storage_;
     std::span<Cluster> clusters_;
     std::uint16_t generation_ = 0;
+    Evaluation evaluation_ = Evaluation::Neutral;
 };
 
 using Clock = std::chrono::steady_clock;
@@ -57,6 +59,7 @@ enum class RootPolicy { Neutral, Verify, Zen };
 
 struct Limits {
     RootPolicy policy = RootPolicy::Neutral;
+    Evaluation evaluation = Evaluation::Neutral;
     bool adaptive = false;
     int depth = MaxPly / 2;
     std::uint64_t nodes = std::numeric_limits<std::uint64_t>::max();

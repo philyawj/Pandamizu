@@ -586,3 +586,69 @@ No throughput advantage was established. The two independently eligible
 label cases replayed with equal completed depth across the competing
 moves and no bound flags at either referee budget (development 17/23,
 validation 14/18).
+
+## Session 5B · fixed-work activation and enriched opportunities
+
+Use frozen 4C as the competitive control. The known source commit and
+the archived binary are independently identified in the 4C manifest.
+Regenerate an isolated checkout with `git archive 02a206b src tests CMakeLists.txt`
+and build Release with C++20 and deployment target 26.6. Confirm a
+byte-identical engine, the committed Neutral signature and the
+historical 240-decision control replay. The comparison profile is
+one thread, Hash=32, Move Overhead=75, Fixed, MultiPV=1 and Ponder=false.
+
+The split and screen recipes operate only on archived development games.
+A family contributes at most one position to a given final endpoint.
+The natural samples are distinct from the enrichment search and from
+each other. R1's source is 4C, R2's source is 4B. Draw includes live
+post-opening play with enough remaining archived plies for the screen.
+FEN replay omits reversible game history before that FEN. The rule suite
+supplies full history separately. Match schedules, if a candidate
+advances, have independent generated opening families. The source-book
+exclusion removes the sealed reserve without reading its allocation.
+
+Run from the repository root with a fresh output directory for a replay.
+Guide the second and final replay through the preregistered development decision. Source `a70095f` reproduces the
+R1 release binary. Source `f0b40ac` adds the R2 binary.
+
+```sh
+py=../lichess-bot/venv/bin/python
+out=.local/session5b
+tool=benchmarks/session-5b
+"$py" "$tool/corpus.py" "$out/corpus"
+"$py" "$tool/enrich.py" "$out/corpus" dev
+"$py" "$tool/enrich.py" "$out/corpus" validation
+"$py" "$tool/resilience.py" "$out/corpus-r2" "$out/corpus" dev
+"$py" "$tool/resilience.py" "$out/corpus-r2" "$out/corpus" validation
+"$py" "$tool/decisions.py" "$out/release/pandamizu" "$out/corpus/dev-natural.json" \
+  "$out/dev-natural.jsonl" --referee
+"$py" "$tool/decisions.py" "$out/resilience/pandamizu" "$out/corpus-r2/dev-natural.json" \
+  "$out/r2-dev-natural.jsonl" --modes 3 --referee
+bash "$tool/qualify.sh" "$out/final-qa"
+"$py" "$tool/performance.py" "$out/resilience/pandamizu"
+bash "$tool/openings.sh" "$out/families"
+```
+
+Use `--nodes 100000` for the registered enriched primary decision.
+The independent referee verifies all different moves at both announced
+budgets and retains bound and mate flags. The quality summarizer reports
+unflagged matched differences, persistent adverse findings and
+comparable changes in checking replies. Timing in decision replays
+documents cost under the concurrently running referee jobs. Use the
+dedicated serial alternating benchmark for controlled comparison.
+Compile `evaluation.cpp` with
+`c++ -std=c++20 -O3 -mmacosx-version-min=26.6 -Isrc` and the
+Release static core library. Its input is one flag (0 for orthodox,
+1 for Chess960), a space and a six-field FEN per line. Use the 32
+`tests/bench.py` suite positions and alternate evaluation modes.
+The reported elapsed nanoseconds per evaluation include traversal and
+checksum accumulation.
+
+R1, R2, and later independent final qualification require separate
+evidence. Do not pool the natural or enriched estimates across profiles.
+The owner authorized separate Session 5B ceilings of 2,400 starts,
+40 CPU-hours and 30 active host-hours. Reserve 1,024 starts for
+512 direct pairs at 10+0.1 before secondary work. The registered stop
+permits zero tournament starts when activation and development style
+gates fail. See the [preregistration](EXPERIMENTS.md#session-5b-preregistration--supported-activity)
+for thresholds and screen rules.

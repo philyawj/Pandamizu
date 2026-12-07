@@ -30,6 +30,8 @@ def main():
                         help="accept a complete opening prefix from a stopped sequential match")
     parser.add_argument("--chess960", action="store_true",
                         help="require Chess960 PGNs and compare canonical file-letter rights")
+    parser.add_argument("--one-sided", action="store_true",
+                        help="include the one-sided 95%% lower bound for noninferiority")
     args = parser.parse_args()
 
     def opening_key(board):
@@ -105,6 +107,11 @@ def main():
         lo, hi = max(0, mean - radius), min(1, mean + radius)
         method = "Hoeffding bounded pair scores"
     bins = Counter(int(sample * 4) for sample in samples)
+    lower_summary = {}
+    if args.one_sided:
+        lower = draws[1000] if method == "stratified pairs bootstrap" else max(
+            0, mean - math.sqrt(math.log(20) / (2 * len(samples))))
+        lower_summary = {"score_lower95": lower, "elo_lower95": elo(lower)}
     duration_summary = {} if not durations else {
         "p50_game_s": statistics.median(durations),
         "p90_game_s": sorted(durations)[int(len(durations) * .9)],
@@ -115,6 +122,7 @@ def main():
                       "elo_ci95": [elo(lo), elo(hi)], "interval_method": method, "faults": dict(faults),
                       "median_reported_depth": {name: statistics.median(values)
                                                 for name, values in depths.items()},
+                      **lower_summary,
                       **duration_summary},
                      indent=2))
 

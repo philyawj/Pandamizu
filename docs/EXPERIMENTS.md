@@ -1255,3 +1255,215 @@ below the starting material balance. None finished within 60
 played plies. None of six draws ended three material points ahead.
 These descriptors and the published counts for all lanes have
 limited precision. They cannot establish a shift in personality.
+
+## Session 5B preregistration · supported activity
+
+Frozen 4C at `02a206b81d8e11ca99d387a11b819de8dca05c04` is the
+control. The owner authorized evaluation throughout the tree, conventional
+search experiments, and separate ceilings of 2,400 starts, 40 CPU-hours
+and 30 active host-hours. Use the M2, serial matches, one search thread,
+32 MiB, Fixed, 75 ms overhead and Ponder=false. Preserve Session 5 options
+and artifacts. Session 6 inputs stay sealed.
+
+Test one symmetric middlegame hypothesis at two fixed intensities.
+Reward joint control of central and forward squares free of opponent
+pawn attack, and developed nonqueen pieces supported there by another
+piece or pawn. Reuse the slider reach already computed for mobility.
+Neutral mobility counts destinations per piece. This term distinguishes
+shared access and occupied footholds. It carries no material, move-type,
+draw or root-color preference. Score one or two times a maximum 20 cp
+per side before standard phase tapering. Preserve legal search, rule and
+mate handling, and isolate evaluator-specific TT entries. Search order
+and bounds may change through ordinary static scores and cutoffs.
+Risk includes overconcentration, ignoring multi-purpose flank play, and
+a static supported square appearing useful when a pinned defender
+cannot recapture. Test both intensities against the zero-term ablation
+at equal fixed work. Do not fit constants to final observations.
+
+**Corpus and primary endpoint.** Draw from played 4C development games,
+excluding every Session 5 probe source family. Draw one position per
+opening family by seeded selection, uniformly over live positions after
+six played plies with at least five plies remaining in the archive.
+Assign each family to development or validation by stable seeded order.
+The first 120 of each split's shuffled positions form the natural
+sample, subject to availability. Keep the two halves disjoint.
+Enrich separately from the remaining families plus unused natural
+families in that same split after the natural allocation, screening
+with no candidate outputs. If available, include distinct 960 start
+families in the sampling frame. Match/position inferences refer to
+these archived game populations and tested node limits.
+
+Use the pinned full-strength Stockfish 19, Hash=32, Threads=1, cold per
+request, four PVs at 100k and then 400k total nodes for provisional
+opportunities. Require exact unflagged scores, absolute best score at
+most 150 cp, and both contrasting quiet moves within 25 referee cp of
+best at both budgets. A quiet move is noncapture/nonpromotion and does
+not give check. At plies 1, 3 and 5 of each independent PV, count up to
+four empty or enemy-occupied squares beyond the center line reachable
+by each nonking, nonpawn own piece which itself is backed by another
+own piece. Exclude destinations covered by an enemy pawn and use
+geometric piece attacks with occupied rays. Average the three
+snapshots. High moves must exceed the same low move by at least two
+destinations per snapshot on average at both budgets. Use a unique
+high move (highest common qualifying mean at the deep budget, break
+ties by UCI text). This measures persistent access by supported pieces,
+including flank activity, and is separate from the candidate's static
+joint-control score. It remains a PV proxy for one line of resistance.
+Only enrich outside the natural sample. Freeze eligible families and
+the high/low labels before candidate replay. Keep all prelisted
+families and report outside-shortlist decisions separately.
+
+The primary style measure is the absolute change in the proportion of
+independent enriched positions selecting that high move. Report favorable
+and reverse discordances, an exact two-sided sign/McNemar p-value at
+5%, and a paired 95% family bootstrap (20,000 samples, seed 20261205).
+Use a bounded-mean interval for degenerate bootstrap. Require at least
+40 validation opportunities, +10 pp observed and the interval lower
+endpoint above zero. For scale, at N=40 a 0.30 discordance probability
+and true +0.15 effect yields only about 41% approximate two-sided power;
+at N=100 about 82%. An inadequate pool cannot qualify; changes remain
+descriptive. Natural recognition requires ≥15% different moves at
+100k and ≥10% at 300k on untouched validation FENs. Report Wilson 95%
+intervals, same-depth/phase breakdowns and the historical immediate
+checking-reply proxy as exploratory. Label changed choices by cold
+independent restricted single-PV analysis at 100k and 400k, with
+unrestricted 400k context. Report score losses and outliers; investigate
+persistent adverse differences greater than 50 cp. Require zero new
+failures in the historical rule fixtures and additional forced
+tactical/endgame checks. A loss of a confirmed mate, only defense, or
+draw resource is disqualifying. No global claim of tactical equivalence
+follows from the finite suite.
+
+**Advancement and spend.** Compare both intensities on development at
+100k/300k. Advance only with ≥15% and ≥10% disagreement respectively,
+at least +5 pp on a development pool of ≥20 enriched opportunities,
+zero new mandatory failures, and median fixed-node wall cost ≤15%.
+Choose the lower intensity if both pass. Freeze one finalist before
+validation outputs. Do not use validation to retune. If neither passes,
+stop this mechanism. A new mechanism would require a different
+testable hypothesis and independent validation families, with at most
+three consecutive unsuccessful high-priority trials. Separate
+root-policy and ordering work are deferred unless the diagnostics
+show a specific need.
+
+If the development and final style/safety gates pass, run a 32-pair
+fresh 5+0.05 gross-harm screen, require ≥45% and zero faults, then
+1,024 games on independently generated 512 pairs at 10+0.1.
+Use a fixed-N one-sided 95% stratified bootstrap lower bound above
+−20 local Elo, seed 20261202, 20,000 draws. Pair SD 0.30 gives about
+70% power at true even; estimate again from the screen without revising
+the floor. Allocate 1,024 starts and up to 13 host/16 CPU-hours to
+this lane before starting secondary tournaments. If the style gate
+fails with substantial activation and clean safety, permit one 32-pair
+descriptive direct lane for the development-frontier candidate and
+24 pairs per Panda as a regression diagnostic. No credentials, live
+or production hardware use. Preserve exact match and probe inputs
+locally with committed hashes. If confirmation qualifies, test 60
+fresh 10+0.1 pairs per Panda, each ≥55% with paired 95% lower bound
+above 50%, plus slower/960/fixed-node and independent transfer
+as budget allows. No use of the Session 6 reserve.
+
+### Pre-candidate enrichment expansion
+
+The first referee-only pass found too few stable labels on development
+for the registered gate. Before running any candidate replay, expand
+referee screening within the existing enrichment families. Retain each
+verified initial label. In families without a label, revisit the same
+archived source game and screen up to 20 more live positions, one
+randomized pass per family, after the first six played plies and with at
+least five plies remaining. Screen only positions with at least four
+total nonpawn, nonking pieces and an immediate geometric access spread
+of at least two squares between legal quiet candidates. Use the same
+two referee budgets and contrast rule. Keep the first verified position
+per family, never sample a natural family, and stop after 60 eligible
+families per split or exhaustion. Record the full original screen and
+supplement separately. This expands the search for opportunities using
+only independent evidence. The endpoint and advancement thresholds
+remain as registered above.
+
+### S5B-R2 · defend access to the king
+
+The supported-activity candidate changed 6/120 and 13/120 natural
+development moves at 100k nodes, below the registered 15% threshold
+at either intensity. Its validation cannot qualify it. Preserve the
+candidate and run its locked higher intensity once on validation for
+descriptive evidence. Use an independent archived 4B sampling frame for
+a second mechanism with a different chess hypothesis and endpoint.
+
+R2 penalizes weak access lanes around the root mover's king only. A
+forward two-rank gateway on the king's file or its neighbors is exposed
+when uncovered by a friendly pawn and accessible by an opponent
+nonpawn piece. The evaluator weights open pawn lanes and convergence
+by multiple pieces or a heavy piece. It caps the penalty at 48 cp
+before the existing phase taper. It leaves the opponent's king under
+the 4C valuation, avoiding a direct incentive to chase king attacks.
+A quiet preventive move or a blocking piece should help alongside
+active counterplay that removes the relevant attacker. The risks are
+overvaluing geometric exposure, disfavoring trades that make sense under
+calculation, and suppressing necessary sacrifices near the king. Use no
+extra attack generation in the search. The TT domain includes the root
+mover for this mode. Keep all established tactical and rule gates.
+
+Use 4B's history confirmation, mobility confirmation and selected
+transfer games, in that order, with seed 202612054, excluding every
+Session 5 and 5B-R1 family and variant endpoint if shared. Draw the
+natural corpus and first enrichment position as in R1. For each spare
+family screen up to 20 additional positions where legal quiet moves
+produce a spread of at least two immediate risk units. The independent
+primary label uses the R1 fixed referee settings and same-score band.
+At plies 1, 3 and 5 on the referee PV, measure distinct reachable
+destinations of *legal nonpawn opponent moves* within two squares of
+the root mover's current king, excluding mover pawn-controlled squares.
+This measures a larger legal access zone and varied reply types,
+including quiet approaches. The favorable move has at least two fewer
+access squares on average at both budgets. Retain the first verified
+pair per family and at most 60 enriched families per split. Stop R2
+or advance using the same sample sizes, magnitude, disagreement, safety,
+cost and tournament gates as R1. Make a single fixed-intensity trial.
+
+### Supplementary adversarial replay
+
+Replay the 40 archived Session 5 tactical-stratum positions at 300k
+nodes with all four scoring settings. The original sample contains
+tactical indications, not 40 proven forced moves. Independently label
+a mandatory move only when the referee identifies the same sole legal
+root or the same unflagged leader over the next move by at least 100
+referee cp, at both 100k and 400k MultiPV=3. Cross-check changed moves by
+the same cold restricted single-PV procedure as natural play. Count a
+mandatory regression when Neutral finds the labelled move and Zen
+misses it. Preserve both positive and adverse cases as diagnostics.
+
+Both candidates missed the 100k natural-frequency development
+threshold. Resilience changed 11/120 decisions at 100k and 12/120 at
+300k. Keep both profiles and report one descriptive validation replay
+for each at its locked expressive setting. Spend no direct or transfer
+match games. The independent 512-pair and Session 6 reserves remain
+unused. The development rates are too low to justify a third
+evaluation trial against the same scientific objective with another
+nearby set of static weights. No candidate-specific validation
+results may alter these decisions.
+
+The referee's final UCI update can be a bound. For objective-quality
+diagnostics only, additionally replay changed moves and capture the
+last unflagged completed iteration within each of the same 100k and
+400k budgets. Preserve final-bound outputs from the original run.
+Report exact depths, and separately list matched-depth differences.
+This supplementary quality replay does not change opportunity labels
+or any advancement threshold.
+
+### Session 5B disposition
+
+Supported activity reached 52 enriched validation families after
+expansion. Intensity 2 produced three favorable and two reverse
+discordances, +1.9 pp [−5.8, +9.6]. Both intensities missed the same
+mandatory tactical defense. King resilience reached 13 validation
+families and produced zero directional discordances despite five
+changed choices. Its natural validation rate was 8/120 at both node
+caps. Neither evaluation passed the preregistered gates.
+
+The 512-pair lane, Panda regressions and independent-opponent matches
+remain unplayed. Preserve frozen Neutral and the opt-in experiments.
+The [personality report](PERSONALITY.md#session-5b--in-tree-personality-experiments)
+contains annotated cases and secondary measurements. The
+[Session 5B manifest](../benchmarks/session-5b/manifest.json) records
+identity, exact samples, intervals, artifact hashes and budget use.

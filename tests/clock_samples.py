@@ -12,7 +12,7 @@ import chess
 from protocol import Pipe, percentile
 
 
-def sample(engine, out, loaded, style, policy):
+def sample(engine, out, loaded, style, policy, zen_intensity):
     label = "loaded" if loaded else "idle"
     rows = []
     pings = []
@@ -23,6 +23,8 @@ def sample(engine, out, loaded, style, policy):
             pipe.send("uci")
             pipe.recv("uciok")
             pipe.send(f"setoption name Style value {style}")
+            if zen_intensity is not None:
+                pipe.send(f"setoption name Zen Intensity value {zen_intensity}")
             pipe.send(f"setoption name Time Policy value {policy}")
             for minutes, increment in ((1, 0), (1, 1), (3, 0), (3, 2), (10, 5), (30, 10)):
                 for remaining in (75, 150, 500):
@@ -74,12 +76,13 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--style", default="Neutral")
     parser.add_argument("--policy", default="Fixed")
+    parser.add_argument("--zen-intensity", type=int, choices=(1, 2))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
-    results = [sample(args.engine, args.out, False, args.style, args.policy)]
+    results = [sample(args.engine, args.out, False, args.style, args.policy, args.zen_intensity)]
     with subprocess.Popen([sys.executable, "-c", "while True: pass"]) as competitor:
         try:
-            results.append(sample(args.engine, args.out, True, args.style, args.policy))
+            results.append(sample(args.engine, args.out, True, args.style, args.policy, args.zen_intensity))
         finally:
             competitor.terminate()
     (args.out / "samples.json").write_text(json.dumps(results, indent=2) + "\n")

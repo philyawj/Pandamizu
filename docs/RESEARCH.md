@@ -416,3 +416,63 @@ narrow-window alternative search on development data and include checks
 that retain compensation over several replies. Compare against the same
 additional-work control. A broader pressure or resilient-defense rubric
 would need its own independent referee agreement and promotion test.
+
+## Session 5B · evaluate supported activity and defensive exposure in the tree
+
+The owner authorized two original handcrafted evaluation experiments
+after the Session 5 root verifier returned identical decisions across
+240 positions. Position scoring gives a coherent positional preference
+throughout a principal variation and avoids paying for a separate exact
+root alternative. It also changes the search tree. Quiescence can
+stand pat at a different score, guarded null probes can activate at
+different nodes, and quiet ordering learns from different cutoff
+outcomes. Equal requested nodes, equal completed depth subsets and an
+independent referee help distinguish evaluation effects from time and
+selection effects. They cannot establish timed playing strength.
+
+Patricia's pinned search provides a useful precedent for player-relative
+incentives. Its project's published description and release history also
+show that style mechanisms and strength must be measured together under
+their actual operating configuration. Pandamizu's first candidate uses
+support and access within the position. Its second fixes the defended
+king to the root mover and lets ordinary search resolve the consequences.
+No external playing code, weights or assets enter Pandamizu.
+[Patricia pinned search](https://github.com/Adam-Kulju/Patricia/blob/8a19babe82a4ff6f701121e5e688ee89c164bcb4/engine/src/search.h) ·
+[Patricia project and release notes](https://github.com/Adam-Kulju/Patricia/releases)
+
+Neutral already measures reach after excluding enemy pawn attacks, so
+adding more per-piece mobility would largely repeat the existing signal.
+Supported activity instead counts joint access and defended footholds.
+This differs from the 4C minor package's fixed pawn-outpost criteria and
+bishop pair, and avoids requiring an expensive dynamic attack map.
+The king experiment uses opposing piece access through pawn gaps and
+one root-relative defended side. Session 4's shelter experiment scored
+pawn shield and storms, and 4C's ring-contact bonus rewarded attack
+on the opponent's king. The two new objectives have distinct predictions
+and separate independent position labels.
+[Mobility](https://chessprogramming.org/Mobility) ·
+[Outposts](https://chessprogramming.org/Outposts) ·
+[Classical king evaluation](https://chessprogramming.org/CPW_King)
+
+The first candidate-blind sample again found that multiple quiet
+alternatives can be hard to verify at close independent scores.
+Testing additional positions from the same archived game can increase
+the conditional opportunity pool while keeping one observation per
+opening family. Frequency in normal play still requires the unfiltered
+sample. Referee PV snapshots represent one continuation, attack
+geometry may include pins, and a deeper referee can change either
+the ranking or the reply. These uncertainties motivate explicit
+opportunity counts, adverse rows and separate match qualification.
+
+A style-aware move ordering could carry a positional signal into cheap
+scout searches while preserving the nominal score. In a full fixed-depth
+search that only saves work, unless a tie changes or a selective search
+reduces a different move. The earlier continuation-ordering trial
+changed the reduction workload and fell short in its timed test.
+Broader root choice can retain a principled objective score constraint,
+but the Session 5 full-window diagnostic measured a substantial cost
+before any selection. A future bounded root trial would need a
+different verified set of opportunities and evidence that a small
+number of additional reply comparisons changes choices at ordinary
+clocks. Session 5B used ordinary search for both evaluators and
+made no dedicated ordering or extra-root-work change.

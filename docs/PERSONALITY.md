@@ -86,3 +86,154 @@ played **20.Nh4** (+25 at depth 6). White lost the first game and drew
 the second. The players completed different depths with different
 search histories. The paired game scores alone cannot attribute this
 divergence to the root preference.
+
+## Session 5B · in-tree personality experiments
+
+The owner authorized expanding beyond the historical Session 5 root
+verifier. The experiments use original evaluation terms within the
+ordinary search. Supported activity values shared access and defended
+central footholds for both players. King resilience penalizes pathways
+to the root mover's king through pawn gaps. The latter can lower the
+estimated value of continuing relative to an available draw in some
+positions, even though rules and draw scores stay fixed. That matters
+when interpreting savings, conversion and repetition. Direct evidence
+on those game outcomes would be required before competitive use.
+
+The development decision required 15% different moves at 100k nodes
+and 10% at 300k nodes plus directional activation on independent
+opportunities, no new mandatory failures and an acceptable search cost.
+The two archived natural samples contain 120 positions per half.
+Each split uses unique opening families, and each hypothesis has its
+own archive. These are fixed-work results on the sampled game mix.
+
+| Candidate | Development changes at 100k | Development changes at 300k | Mandatory tactical replay |
+| --- | ---: | ---: | ---: |
+| Supported activity 1 | 6/120 (5.0%) | 14/120 (11.7%) | 14/15 |
+| Supported activity 2 | 13/120 (10.8%) | 13/120 (10.8%) | 14/15 |
+| King resilience | 11/120 (9.2%) | 12/120 (10.0%) | 15/15 |
+| Frozen Neutral | reference | reference | 15/15 |
+
+One adverse decision repeats across both supported-activity strengths.
+In archived 4C activity-confirm game 429, Black to move at
+`r2qk2r/1b1n2pp/2pb1n2/3p1p2/pP1PP3/B1Q1P2N/P2NB1PP/R4RK1 b kq - 0 12`,
+Neutral and king resilience played **12...fxe4**. Both supported-activity
+settings chose **12...Nxe4**, allowing **13.Nxe4 fxe4 14.b5**.
+The independent referee ranked the pawn capture as the mandatory
+choice at both budgets. The knight capture received −377 and −415
+referee cp on the two exact restricted searches. The practical lesson
+is to track necessary active decisions even when a candidate changes
+few moves. This replay used an archived position and did not play a
+new game.
+
+One favorable move change in development 4C continuation-confirm game
+325 came after **21.Qd5+** by Neutral versus **21.Qf3** by both activity
+strengths in the position
+`r3q1k1/p2b4/3p1bN1/2p5/2PpQ3/P7/5PPP/1R3RK1 w - - 0 21`.
+The forced referee difference favored Qf3 by 91 and 94 cp. This is an
+example of a quiet alternative preserving objective value. The
+position-specific evidence alone cannot establish a persistent
+preference or its cause across other games.
+
+The historical Session 5 exposure statistics remain as recorded above.
+Session 5B's enriched endpoints use prespecified relative support or
+legal king access measured on independent referee PVs, with matched
+budgets and a narrow score band. That qualification uses whole
+opening families. Descriptive exposure changes on equal-quality
+changed moves use the older immediate-check idea as a secondary
+measure. Both proxies can miss threats outside the reported PV.
+
+### Natural-frequency validation
+
+| Locked profile | 100k nodes, different moves (Wilson 95%) | 300k nodes, different moves (Wilson 95%) |
+| --- | ---: | ---: |
+| Supported activity 2 | 10/120, 8.3% [4.6%, 14.7%] | 11/120, 9.2% [5.2%, 15.7%] |
+| King resilience | 8/120, 6.7% [3.4%, 12.6%] | 8/120, 6.7% [3.4%, 12.6%] |
+
+Of the supported-activity changes, six at 100k and four at 300k
+occurred at the same completed depth as Neutral. The corresponding
+counts for king resilience were five and five. Cold TT, one thread
+and identical node caps isolate the evaluation setting. Changes in
+completed depth reflect a different tree, so the matched-depth subset
+helps interpret the result. Both candidates influence move choice,
+with disagreement below the recognizability requirement at both budgets.
+
+The last-exact-iteration referee replay found median changes of +20 cp
+at 100k and −1 cp at 300k for the supported-activity validation choices,
+relative to the corresponding Neutral move at 400k referee nodes.
+One validation change at the 300k engine cap was worse by more than
+50 referee cp at both independent budgets. On development king
+resilience, the corresponding medians were −3 and −21 cp, with
+two and three persistent adverse moves respectively. One development
+position in 4B's slower lane illustrates the risk. Zen Defense chose
+**Bh6** where Neutral chose **f4**. The difference was −212 and −208
+referee cp across the two budgets. These differences describe only
+changed choices and the sampled referee continuations. They do not
+estimate expected score or local Elo.
+
+### Enriched validation
+
+Supported activity's first independent pass found one development
+and two validation opportunities across 218 screened positions per
+half. The additional candidate-blind per-family screen checked 3,937
+more development and 3,853 more validation positions. It produced
+39 and 52 eligible families in total. At 100k nodes, both development
+intensities chose the prelabelled high move on 2/39, the same as
+Neutral, with zero favorable or reverse discordances. In validation,
+the higher intensity chose 13/52 versus 12/52 from Neutral. Three
+choices moved toward the endpoint and two moved away. The +1.9 pp
+effect had a paired 95% interval of −5.8 to +9.6 pp and exact
+p=1.00. Both modes chose an option outside the deep referee shortlist
+on 13/52 positions. Such moves receive no credit in this endpoint.
+
+In 4C direct game 209's position
+`4r1k1/3b4/2p1p1p1/q1N1Pp1p/1bBPpP1P/1P4P1/5Q2/1R4K1 b - - 10 28`,
+Neutral selected **28...Qa7**, while supported activity selected
+**28...Bc8**. Both scored +5 cp on the 400k multi-line referee replay.
+Supported access over the three PV snapshots was 0, 3, 4 after Qa7
+and 7, 3, 4 after Bc8. The bishop retreats while keeping the queen
+on a5 and allowing the other bishop to trade on c5 in the reported
+PV. This family counts as one favorable discordance, alongside
+two other favorable and two reverse decisions.
+
+King resilience yielded eight development and 13 validation
+opportunities after screening 2,705 and 2,659 positions. Each mode
+chose the high move on 1/8 in development and 1/13 in validation.
+Five validation moves changed, with zero favorable or reverse
+discordances on the primary endpoint. The conservative paired
+bounded-mean 95% interval is −75.3 to +75.3 pp and exact p=1.00.
+Outside-shortlist choices increased from one to four. The enriched
+sample missed the required 40 cases and the observed effect was 0 pp.
+The five disagreements in this enriched set cannot represent ordinary
+play. The independent natural rate was 8/120 at the same node cap.
+
+Both 100k natural-frequency validation comparisons supplied some
+same-depth differences but too few moves in the intended direction to
+establish the distinct personality. The improved sample size for
+supported activity makes the directional finding clearer. Further
+work should first assemble a larger library of independently
+verified alternatives spanning more than one credible reply per move.
+Then test an intervention that can demonstrate improvement in both
+tactics and sustained positional choices before running strength
+confirmation.
+
+King resilience's validation exact-score medians were 0 cp across
+seven comparable changes at 100k and +27.5 cp across eight at 300k.
+The latter group contained one persistent gain and one persistent
+loss above 50 cp. In 4B direct game 30, **7...Re8** held the
+h-pawn in place, while Neutral played **7...h6**. The referee
+estimated +519 versus +297 cp at matched depth 20. In 4B
+mobility-confirm game 23, Zen Defense's **14.c5** scored −420
+versus −369 for Neutral's **14.O-O-O** at the higher referee
+budget. In the secondary checking-reply proxy, the candidate reduced
+checks on one of one independently comparable changed choices at
+300k, with none at 100k. Supported activity had no checking-reply
+change in three comparable cases at each limit. These denominators
+are too small for a reliable broader exposure estimate.
+
+The registered enriched endpoints were orthodox. The 4C Chess960
+archive used for the R1 source had already contributed its families
+to the Session 5 probe, which R1 excluded. R2's natural split
+included five development and six validation Chess960 positions.
+The full protocol and move-generation tests separately exercised
+Chess960. This sample cannot establish recognizability or strength
+transfer for the variant.

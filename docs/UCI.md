@@ -247,3 +247,28 @@ mate before an automatic draw. Sixteen three-PV comparisons at one
 and two threads also matched. Native M2 child RSS was 35,684,352
 bytes at one thread and 36,241,408 bytes at two in the Neutral RSS
 fixture. These measurements apply to the tested host.
+
+## Session 5B experimental style options
+
+`Style=Zen Eval` enables supported-activity evaluation. `Zen Intensity`
+is a spin option accepting 1 or 2, default 1, and applies to Zen Eval.
+`Style=Zen Defense` enables the root mover's king-resilience evaluator
+at its fixed weight. The historical `Style=Zen` and `Style=Verify`
+retain the Session 5 behavior. The recommendation is `Style=Neutral`
+with `Time Policy=Fixed`, one thread, 32 MiB, 75 ms overhead and
+pondering off.
+
+With either new profile, `score cp` reports the searched,
+style-conditioned estimate from the root mover's perspective. Mate
+and draw scores retain their rule meaning. MultiPV ranks in the chosen
+scoring domain, searchmoves restricts its root set, and fixed work or
+timed search uses the same evaluation as an explicit ponder request.
+Ponderhit keeps the active root and the existing time accounting.
+Option changes drain active searches. The next search clears both
+table shards if its score domain differs. Changing intensity in
+Neutral has no effect on evaluation or the existing TT domain.
+
+Use the pinned wrapper fixture and `tests/protocol.py` with
+`--style "Zen Defense"` or `--zen-intensity 2` for Zen Eval. The
+dedicated [safety replay](../benchmarks/session-5b/safety.py) exercises
+both scoring families including the defended-color transition.

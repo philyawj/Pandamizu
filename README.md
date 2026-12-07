@@ -45,3 +45,9 @@ identical moves on the 240-position style probe. The recommended
 configuration remains `Style=Neutral`, `Time Policy=Fixed`, one thread,
 32 MiB hash and pondering off. See [personality measurements](docs/PERSONALITY.md)
 and the [UCI options](docs/UCI.md#session-5-experimental-options).
+
+Session 5B tests `Style=Zen Eval` for supported piece activity and
+`Style=Zen Defense` for resilience around the mover's king. Both missed the
+registered activation threshold. Use frozen Session 4C Neutral/Fixed
+for competitive play.
+[Session 5B evidence](docs/HANDOFF.md) · [UCI details](docs/UCI.md#session-5b-experimental-style-options)
