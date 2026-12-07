@@ -83,6 +83,8 @@ private:
     bool quietClaim();
     bool safeLine(const SearchLine& line, bool checkingReply);
     bool liveLine(const SearchLine& line) const;
+    std::optional<std::array<int, 2>> lineAccess(const SearchLine& line) const;
+    SearchLine preferTrajectory(const SearchLine& objective, const std::vector<SearchLine>& alternatives) const;
     bool replyPreferences(const MoveList& roots, std::array<int, 512>& preferences);
     Clock::time_point verifyDeadline_ = Clock::time_point::max();
     int branch(Move move, int depth, int ply, int alpha, int beta, bool scout, bool reduce = false);
@@ -437,6 +439,47 @@ bool Search::liveLine(const SearchLine& line) const {
     return true;
 }
 
+constexpr int TrajectoryMargin = 16;
+
+std::optional<std::array<int, 2>> Search::lineAccess(const SearchLine& line) const {
+    if (line.length < 5 || !liveLine(line)) return std::nullopt;
+    std::array<int, 2> access{};
+    const Color mover = board_.side();
+    Position path = board_;
+    for (int ply = 0; ply < 5; ++ply) {
+        Undo undo;
+        path.make(line.moves[ply], undo);
+        if (ply == 2 || ply == 4)
+            access[ply / 2 - 1] = path.strategicAccess(mover) - path.strategicAccess(opposite(mover));
+    }
+    return access;
+}
+
+SearchLine Search::preferTrajectory(const SearchLine& objective,
+                                   const std::vector<SearchLine>& alternatives) const {
+    if (limits_.replyBias == 0 || alternatives.size() < 2 || objective.score == 0
+        || std::abs(objective.score) >= 200) return objective;
+    const auto baseline = lineAccess(objective);
+    if (!baseline) return objective;
+
+    SearchLine selected = objective;
+    int best = objective.score;
+    for (const auto& line : alternatives) {
+        if (objective.score - line.score > TrajectoryMargin || line.score == 0
+            || (objective.score > 0) != (line.score > 0) || line.moves[0] == objective.moves[0]) continue;
+        const auto access = lineAccess(line);
+        if (!access) continue;
+        const int gain = std::min((*access)[0] - (*baseline)[0], (*access)[1] - (*baseline)[1]);
+        if (gain < 3) continue;
+        const int grade = line.score + gain * limits_.replyBias;
+        if (grade > best) {
+            selected = line;
+            best = grade;
+        }
+    }
+    return selected;
+}
+
 SearchResult Search::run(const std::function<void(const Iteration&)>& report, Table* helperTable) {
     MoveList legal = board_.legalMoves();
     MoveList roots;
@@ -470,9 +513,13 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
     const bool compare = limits_.policy != RootPolicy::Neutral && !limits_.ponder && !limits_.infinite
         && roots.size > 1 && !board_.inCheck() && board_.occurrences() == 1
         && !board_.mayClaimByMove() && limits_.softMs >= 30;
-    const bool replyPolicy = limits_.replyPolicy && !reference_ && !limits_.ponder && !limits_.infinite
-        && roots.size > 1 && !board_.inCheck() && board_.occurrences() == 1
-        && !board_.mayClaimByMove() && limits_.softMs >= 25;
+    const bool styleEligible = (limits_.replyPolicy || limits_.linePolicy) && !reference_
+        && !limits_.ponder && !limits_.infinite && roots.size > 1 && !board_.inCheck()
+        && board_.occurrences() == 1 && !board_.mayClaimByMove() && limits_.softMs >= 25;
+    const bool replyPolicy = styleEligible && limits_.replyPolicy;
+    const bool linePolicy = styleEligible && limits_.linePolicy;
+    std::vector<SearchLine> alternatives;
+    if (linePolicy) alternatives.reserve(roots.size);
     std::array<int, 512> preferences{};
     bool preferReplies = false;
     int stable = 0;
@@ -490,6 +537,8 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
         SearchLine line;
         line.score = -Infinity;
         SearchLine preferred;
+        const bool collect = linePolicy && depth >= 5;
+        if (collect) alternatives.clear();
         int grade = -Infinity;
         while (Move move = picker.pick()) {
             int preference = 0;
@@ -504,8 +553,14 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
                     alpha = std::min(alpha, bound);
                 }
             }
+            if (collect && std::abs(alpha) < 200) alpha -= TrajectoryMargin;
             int score = branch(move, depth - 1, 0, alpha, Infinity, line.length != 0);
             if (aborted_) break;
+            if (collect && score > alpha && std::abs(score) < 200) {
+                auto& alternative = alternatives.emplace_back();
+                alternative.prepend(move, pv_[1]);
+                alternative.score = score;
+            }
             if (preferReplies && score > alpha && preferredScore(score, preference) > grade) {
                 preferred.prepend(move, pv_[1]);
                 preferred.score = score;
@@ -529,7 +584,8 @@ SearchResult Search::run(const std::function<void(const Iteration&)>& report, Ta
         stable = line.moves[0] == objective.moves[0] && std::abs(line.score - objective.score) <= 20
             ? stable + 1 : 0;
         objective = line;
-        result.line = line;
+        result.line = collect ? preferTrajectory(line, alternatives) : line;
+        if (result.line.moves[0] != line.moves[0]) ++result.substitutions;
         if (preferReplies && preferred.moves[0] != line.moves[0]
             && std::abs(line.score) < 200 && line.score != 0
             && (preferred.score > 0) == (line.score > 0)

@@ -46,13 +46,14 @@ def paired_interval(data, key=lambda row: row["source"]):
     if not n:
         return None
     values = [value for _, value in data]
-    if len(set(values)) == 1:
-        width = sqrt(2 * log(40) / n)
-        return [max(-1, values[0] - width), min(1, values[0] + width)]
-    rng = random.Random(202612067)
-    samples = sorted(sum(sum(rng.choices(v, k=len(v))) for v in grouped.values()) / n
-                     for _ in range(20_000))
-    return [samples[500], samples[19499]]
+    if sum(v != 0 for v in values) >= 6:
+        rng = random.Random(202612067)
+        samples = sorted(sum(sum(rng.choices(v, k=len(v))) for v in grouped.values()) / n
+                         for _ in range(20_000))
+        if samples[500] != samples[19499]:
+            return [samples[500], samples[19499]]
+    width = sqrt(2 * log(40) / n)
+    return [max(-1, mean(values) - width), min(1, mean(values) + width)]
 
 
 def wilson(count, n):
@@ -66,8 +67,8 @@ def wilson(count, n):
     return [middle - half, middle + half]
 
 
-def summarize(rows, bias):
-    comparisons = [(row, row["choices"]["frozen"], row["choices"][str(bias)]) for row in rows]
+def summarize(rows, bias, control="frozen"):
+    comparisons = [(row, row["choices"][control], row["choices"][str(bias)]) for row in rows]
     changed = [(r, f, c) for r, f, c in comparisons if f["move"] != c["move"]]
     moves = [(r, int(c["move"] == r["label"]["high"]) - int(f["move"] == r["label"]["high"]))
              for r, f, c in comparisons if r.get("label")]
@@ -75,8 +76,9 @@ def summarize(rows, bias):
     discordant = counts[1] + counts[-1]
     signed_p = min(1, 2 * sum(comb(discordant, i) for i in range(min(counts[1], counts[-1]) + 1))
                    / 2 ** discordant)
-    outside = [sum(r.get("label") is not None and v["move"] not in r.get("branches", {})
-                   for r, f, c in comparisons for v in [f if i == 0 else c]) for i in range(2)]
+    outside = [sum(row.get("label") is not None and choice["move"] not in row.get("branches", {})
+                   for row, *choices in comparisons for choice in choices[i:i + 1])
+               for i in range(2)]
     return dict(n=len(rows), changed=len(changed), change_interval=wilson(len(changed), len(rows)),
                 same_depth_changes=sum(f["depth"] == c["depth"] for _, f, c in changed),
                 eligible=len(moves), favorable=counts[1], reverse=counts[-1],
@@ -84,7 +86,7 @@ def summarize(rows, bias):
                 interval=paired_interval(moves), p=signed_p, outside=outside)
 
 
-def replay(binary, source, out, budgets, enriched):
+def replay(binary, source, out, budgets, enriched, style):
     entries = read_rows(source)
     with (chess.engine.SimpleEngine.popen_uci(FROZEN) as frozen,
           chess.engine.SimpleEngine.popen_uci(binary) as candidate,
@@ -99,19 +101,27 @@ def replay(binary, source, out, budgets, enriched):
                 control = search(frozen, board, nodes)
                 choices = {"frozen": control}
                 for bias in (0, 1, 2):
-                    candidate.configure({"Style": PROFILE, "Zen Reply Bias": bias})
+                    candidate.configure({"Style": style, "Zen Reply Bias": bias})
                     choices[str(bias)] = search(candidate, board, nodes)
-                for key in ("move", "score", "depth", "nodes", "pv"):
-                    assert choices["0"][key] == control[key], (row["fen"], nodes, key, choices)
+                if style == PROFILE:
+                    for key in ("move", "score", "depth", "nodes", "pv"):
+                        assert choices["0"][key] == control[key], (row["fen"], nodes, key, choices)
+                else:
+                    for bias in (1, 2):
+                        for key in ("depth", "nodes"):
+                            assert choices["0"][key] == choices[str(bias)][key], (row["fen"], nodes, key, choices)
                 result = dict(row, label=label, choices=choices, work=nodes)
                 results.append(result)
                 stream.write(json.dumps(result) + "\n")
             stream.flush()
             for bias in (1, 2):
                 print(json.dumps(dict(nodes=nodes, bias=bias, **summarize(results, bias))), flush=True)
+                if style != PROFILE:
+                    print(json.dumps(dict(nodes=nodes, bias=bias, baseline="0",
+                                          **summarize(results, bias, "0"))), flush=True)
 
 
-def tactical(binary):
+def tactical(binary, style):
     path = Path(".local/session5b/tactical.jsonl")
     rows = read_rows(path)
     with (chess.engine.SimpleEngine.popen_uci(FROZEN) as frozen,
@@ -124,7 +134,7 @@ def tactical(binary):
             summary = {"fen": row["fen"], "expected": expected,
                        "frozen": search(frozen, board, 300_000)}
             for bias in (0, 1, 2):
-                candidate.configure({"Style": PROFILE, "Zen Reply Bias": bias})
+                candidate.configure({"Style": style, "Zen Reply Bias": bias})
                 summary[str(bias)] = search(candidate, board, 300_000)
             print(json.dumps(summary), flush=True)
 
@@ -160,15 +170,18 @@ def main():
     run.add_argument("out", type=Path)
     run.add_argument("--nodes", type=int, nargs="+", default=(100_000, 300_000, 1_000_000))
     run.add_argument("--enriched", action="store_true")
-    sub.add_parser("tactical").add_argument("binary")
+    run.add_argument("--style", default=PROFILE)
+    safety = sub.add_parser("tactical")
+    safety.add_argument("binary")
+    safety.add_argument("--style", default=PROFILE)
     verify = sub.add_parser("quality")
     verify.add_argument("source")
     verify.add_argument("out", type=Path)
     args = parser.parse_args()
     if args.command == "replay":
-        replay(args.binary, args.source, args.out, args.nodes, args.enriched)
+        replay(args.binary, args.source, args.out, args.nodes, args.enriched, args.style)
     elif args.command == "tactical":
-        tactical(args.binary)
+        tactical(args.binary, args.style)
     else:
         objective_quality(args.source, args.out)
 

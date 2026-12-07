@@ -1637,3 +1637,11 @@ the same 1x/2x tradeoff, with zero choosing the objective line. This
 uses a searched principal reply sequence. It does not verify a second
 deep reply at runtime. The independent label still uses both replies
 at both referee budgets. No final holdout input guided this design.
+
+For a sparse endpoint (fewer than six discordant families) or an
+equal-endpoint bootstrap interval, use the bounded-mean 95% interval.
+A stratified bootstrap with only one or two informative families
+can report a degenerate positive bound, as the natural development
+replay demonstrated. Preserve the underlying transitions, recompute
+with the conservative interval and retain the exact McNemar p-value.
+This rule precedes candidate validation.

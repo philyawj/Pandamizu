@@ -74,6 +74,7 @@ private:
     bool debug_ = false;
     RootPolicy policy_ = RootPolicy::Neutral;
     bool replyPolicy_ = false;
+    bool linePolicy_ = false;
     int replyBias_ = 1;
     bool zenEval_ = false;
     bool zenDefense_ = false;
@@ -182,19 +183,21 @@ void Controller::setOption(std::span<const std::string> tokens) {
     } else if (name == "ponder" && (value == "true" || value == "false")) {
         // Pondering itself is initiated by the GUI with an explicit go ponder.
     } else if (name == "style" && (value == "neutral" || value == "verify" || value == "zen"
-                                   || value == "zen eval" || value == "zen defense" || value == "zen replies")) {
+                                   || value == "zen eval" || value == "zen defense"
+                                   || value == "zen replies" || value == "zen lines")) {
         drain();
-        if (replyPolicy_ != (value == "zen replies")) {
+        if (replyPolicy_ != (value == "zen replies") || linePolicy_ != (value == "zen lines")) {
             table_.clear();
             helperTable_.clear();
         }
         replyPolicy_ = value == "zen replies";
+        linePolicy_ = value == "zen lines";
         zenEval_ = value == "zen eval";
         zenDefense_ = value == "zen defense";
         policy_ = value == "zen" ? RootPolicy::Zen : value == "verify" ? RootPolicy::Verify : RootPolicy::Neutral;
     } else if (name == "zen reply bias" && n && *n <= 2) {
         drain();
-        if (replyPolicy_ && replyBias_ != static_cast<int>(*n)) {
+        if ((replyPolicy_ || linePolicy_) && replyBias_ != static_cast<int>(*n)) {
             table_.clear();
             helperTable_.clear();
         }
@@ -224,6 +227,7 @@ void Controller::go(std::span<const std::string> tokens) {
     limits.multiPV = multiPV_;
     limits.policy = policy_;
     limits.replyPolicy = replyPolicy_;
+    limits.linePolicy = linePolicy_;
     limits.replyBias = replyBias_;
     if (zenEval_) limits.evaluation = zenIntensity_ == 1 ? Evaluation::SupportedActivity
                                                        : Evaluation::StrongSupportedActivity;
@@ -268,7 +272,10 @@ void Controller::go(std::span<const std::string> tokens) {
                 workLimited = true;
                 if (word == "nodes") limits.nodes = std::min(limits.nodes, *n);
                 else {
-                    if (word == "mate") limits.replyPolicy = false;
+                    if (word == "mate") {
+                        limits.replyPolicy = false;
+                        limits.linePolicy = false;
+                    }
                     auto depth = word == "depth" ? v : std::max<std::int64_t>(0, 2 * v - 1);
                     limits.depth = static_cast<int>(std::min<std::int64_t>(limits.depth, depth));
                 }
@@ -355,7 +362,7 @@ void Controller::run() {
                  "option name Ponder type check default false\n"
                  "option name UCI_Chess960 type check default false\n"
                  "option name Move Overhead type spin default 75 min 0 max 5000\n"
-                 "option name Style type combo default Neutral var Neutral var Zen var Verify var Zen Eval var Zen Defense var Zen Replies\n"
+                 "option name Style type combo default Neutral var Neutral var Zen var Verify var Zen Eval var Zen Defense var Zen Replies var Zen Lines\n"
                  "option name Zen Reply Bias type spin default 1 min 0 max 2\n"
                  "option name Zen Intensity type spin default 1 min 1 max 2\n"
                  "option name Time Policy type combo default Fixed var Fixed var Adaptive\nuciok");

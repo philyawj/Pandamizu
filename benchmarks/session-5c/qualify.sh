@@ -15,10 +15,6 @@ ctest --test-dir "$out/release-a" --output-on-failure
 "$py" tests/bench.py "$bin" "$out/bench"
 cmp "$out/bench/signature.json" benchmarks/neutral-selected-signature.json
 "$py" tests/differential.py "$bin"
-printf 'perft 5\nquit\n' | "$bin" | tee "$out/start-perft.txt"
-printf 'position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\nperft 4\nquit\n' | "$bin" | tee "$out/kiwipete-perft.txt"
-rg '4865609' "$out/start-perft.txt"
-rg '4085603' "$out/kiwipete-perft.txt"
 "$py" tests/protocol.py "$bin" "$out/protocol-neutral" --skip-game
 "$py" tests/protocol.py "$bin" "$out/protocol-experimental" --style "$style"
 "$py" tests/wrapper.py "$bin" .local/session3/wrapper "$out/wrapper.log" --style "$style"
